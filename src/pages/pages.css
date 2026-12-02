@@ -42,7 +42,7 @@
   gap: var(--gap-lg);
   min-width: 0;
   padding: var(--padding-lg) var(--padding-xl);
-  border: var(--border-width-default) solid var(--card-border);
+  border: var(--border-width-default) solid var(--border-secondary);
   border-radius: var(--radius-lg);
   background: var(--surface-primary-default);
 }
@@ -188,7 +188,7 @@
 .upload-preview__placeholder {
   display: flex; align-items: center; justify-content: center;
   height: var(--course-card-cover-height);
-  background: var(--course-card-cover-background); color: var(--course-card-cover-icon);
+  background: var(--background-primary); color: var(--course-card-cover-icon);
 }
 .upload-preview__placeholder svg { width: var(--icon-size-lg); height: var(--icon-size-lg); }
 .upload-preview__bar { display: flex; align-items: center; gap: var(--gap-sm); padding: var(--padding-sm) var(--padding-md); }
@@ -263,7 +263,7 @@
 .copy-btn svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 
 /* ---------- Skeleton card ---------- */
-.skeleton-card { display: flex; flex-direction: column; gap: var(--gap-md); padding: var(--padding-lg); border: var(--border-width-default) solid var(--course-card-border); border-radius: var(--course-card-radius); background: var(--course-card-background); }
+.skeleton-card { display: flex; flex-direction: column; gap: var(--gap-md); padding: var(--padding-lg); border: var(--border-width-default) solid var(--border-secondary); border-radius: var(--course-card-radius); background: var(--surface-primary-default); }
 
 /* ---------- Error summary ---------- */
 .error-summary ul { margin-top: var(--gap-2xs); display: flex; flex-direction: column; gap: var(--gap-2xs); }

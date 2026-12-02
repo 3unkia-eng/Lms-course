@@ -13,7 +13,7 @@
 .lms-activity__table th {
   padding: var(--padding-sm);
   background: var(--table-header-background);
-  color: var(--table-header-text);
+  color: var(--text-primary);
   font-size: var(--size-xs);
   line-height: var(--leading-1);
   font-weight: var(--weight-semibold);
@@ -25,9 +25,9 @@
 .lms-activity__table td:nth-child(4) { text-align: center; }
 .lms-activity__table td {
   padding: var(--padding-sm);
-  border-bottom: var(--border-width-default) solid var(--table-row-border);
-  background: var(--table-row-background);
-  color: var(--table-row-title-text);
+  border-bottom: var(--border-width-default) solid var(--border-secondary);
+  background: var(--surface-primary-default);
+  color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

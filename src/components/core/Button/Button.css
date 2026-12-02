@@ -34,123 +34,123 @@
 .lms-button::after {
   content: "";
   position: absolute;
-  inset: calc(var(--button-focus-width) * -2);
-  border: var(--button-focus-width) solid var(--lms-button-ring);
-  border-radius: var(--button-focus-radius);
+  inset: calc(var(--focus-ring-width) * -2);
+  border: var(--focus-ring-width) solid var(--lms-button-ring);
+  border-radius: var(--focus-ring-radius);
   opacity: 0;
   pointer-events: none;
 }
-.lms-button:focus-visible::after { opacity: var(--button-focus-opacity); }
+.lms-button:focus-visible::after { opacity: var(--focus-ring-opacity); }
 
 /* Appearance × Intent. Tokens: Button/<appearance>/<intent>/<property>/<state> */
 .lms-button--filled-brand,
-.lms-button--outlined-brand { --lms-button-ring: var(--button-focus-brand-border); }
+.lms-button--outlined-brand { --lms-button-ring: var(--button-brand-focus-border); }
 .lms-button--filled-brand {
-  background: var(--button-filled-brand-background-default);
-  color: var(--button-filled-brand-foreground);
+  background: var(--button-filled-brand-default-background);
+  color: var(--button-filled-foreground);
 }
-.lms-button--filled-brand:hover:not(:disabled) { background: var(--button-filled-brand-background-hover); }
-.lms-button--filled-brand:active:not(:disabled) { background: var(--button-filled-brand-background-pressed); }
+.lms-button--filled-brand:hover:not(:disabled) { background: var(--button-filled-brand-hover-background); }
+.lms-button--filled-brand:active:not(:disabled) { background: var(--button-filled-brand-pressed-background); }
 .lms-button--filled-neutral,
-.lms-button--outlined-neutral { --lms-button-ring: var(--button-focus-neutral-border); }
+.lms-button--outlined-neutral { --lms-button-ring: var(--button-neutral-focus-border); }
 .lms-button--filled-neutral {
-  background: var(--button-filled-neutral-background-default);
+  background: var(--button-filled-neutral-default-background);
   color: var(--button-filled-neutral-foreground);
 }
-.lms-button--filled-neutral:hover:not(:disabled) { background: var(--button-filled-neutral-background-hover); }
-.lms-button--filled-neutral:active:not(:disabled) { background: var(--button-filled-neutral-background-pressed); }
+.lms-button--filled-neutral:hover:not(:disabled) { background: var(--button-filled-neutral-hover-background); }
+.lms-button--filled-neutral:active:not(:disabled) { background: var(--button-filled-neutral-pressed-background); }
 .lms-button--filled-danger,
-.lms-button--outlined-danger { --lms-button-ring: var(--button-focus-danger-border); }
+.lms-button--outlined-danger { --lms-button-ring: var(--button-danger-focus-border); }
 .lms-button--filled-danger {
-  background: var(--button-filled-danger-background-default);
-  color: var(--button-filled-danger-foreground);
+  background: var(--button-filled-danger-default-background);
+  color: var(--button-filled-foreground);
 }
-.lms-button--filled-danger:hover:not(:disabled) { background: var(--button-filled-danger-background-hover); }
-.lms-button--filled-danger:active:not(:disabled) { background: var(--button-filled-danger-background-pressed); }
+.lms-button--filled-danger:hover:not(:disabled) { background: var(--button-filled-danger-hover-background); }
+.lms-button--filled-danger:active:not(:disabled) { background: var(--button-filled-danger-pressed-background); }
 .lms-button--filled-warning,
-.lms-button--outlined-warning { --lms-button-ring: var(--button-focus-warning-border); }
+.lms-button--outlined-warning { --lms-button-ring: var(--button-warning-focus-border); }
 .lms-button--filled-warning {
-  background: var(--button-filled-warning-background-default);
+  background: var(--button-filled-warning-default-background);
   color: var(--button-filled-warning-foreground);
 }
-.lms-button--filled-warning:hover:not(:disabled) { background: var(--button-filled-warning-background-hover); }
-.lms-button--filled-warning:active:not(:disabled) { background: var(--button-filled-warning-background-pressed); }
+.lms-button--filled-warning:hover:not(:disabled) { background: var(--button-filled-warning-hover-background); }
+.lms-button--filled-warning:active:not(:disabled) { background: var(--button-filled-warning-pressed-background); }
 .lms-button--filled-info,
-.lms-button--outlined-info { --lms-button-ring: var(--button-focus-info-border); }
+.lms-button--outlined-info { --lms-button-ring: var(--button-info-focus-border); }
 .lms-button--filled-info {
-  background: var(--button-filled-info-background-default);
-  color: var(--button-filled-info-foreground);
+  background: var(--button-filled-info-default-background);
+  color: var(--button-filled-foreground);
 }
-.lms-button--filled-info:hover:not(:disabled) { background: var(--button-filled-info-background-hover); }
-.lms-button--filled-info:active:not(:disabled) { background: var(--button-filled-info-background-pressed); }
+.lms-button--filled-info:hover:not(:disabled) { background: var(--button-filled-info-hover-background); }
+.lms-button--filled-info:active:not(:disabled) { background: var(--button-filled-info-pressed-background); }
 .lms-button--filled-success,
-.lms-button--outlined-success { --lms-button-ring: var(--button-focus-success-border); }
+.lms-button--outlined-success { --lms-button-ring: var(--button-success-focus-border); }
 .lms-button--filled-success {
-  background: var(--button-filled-success-background-default);
-  color: var(--button-filled-success-foreground);
+  background: var(--button-filled-success-default-background);
+  color: var(--button-filled-foreground);
 }
-.lms-button--filled-success:hover:not(:disabled) { background: var(--button-filled-success-background-hover); }
-.lms-button--filled-success:active:not(:disabled) { background: var(--button-filled-success-background-pressed); }
+.lms-button--filled-success:hover:not(:disabled) { background: var(--button-filled-success-hover-background); }
+.lms-button--filled-success:active:not(:disabled) { background: var(--button-filled-success-pressed-background); }
 .lms-button--outlined-brand {
   background: var(--background-primary);
-  border-color: var(--button-outlined-brand-border-default);
-  color: var(--button-outlined-brand-foreground);
+  border-color: var(--button-outlined-brand-border);
+  color: var(--button-subtle-brand-foreground);
 }
 .lms-button--outlined-brand:hover:not(:disabled) {
-  background: var(--button-outlined-brand-background-hover);
-  border-color: var(--button-outlined-brand-border-hover);
+  background: var(--button-subtle-brand-hover-background);
+  border-color: var(--button-outlined-brand-border);
 }
-.lms-button--outlined-brand:active:not(:disabled) { background: var(--button-outlined-brand-background-pressed); }
+.lms-button--outlined-brand:active:not(:disabled) { background: var(--button-subtle-brand-pressed-background); }
 .lms-button--outlined-neutral {
   background: var(--background-primary);
-  border-color: var(--button-outlined-neutral-border-default);
-  color: var(--button-outlined-neutral-foreground);
+  border-color: var(--button-outlined-neutral-default-border);
+  color: var(--button-subtle-neutral-foreground);
 }
 .lms-button--outlined-neutral:hover:not(:disabled) {
-  background: var(--button-outlined-neutral-background-hover);
-  border-color: var(--button-outlined-neutral-border-hover);
+  background: var(--button-outlined-neutral-hover-background);
+  border-color: var(--button-outlined-neutral-hover-border);
 }
-.lms-button--outlined-neutral:active:not(:disabled) { background: var(--button-outlined-neutral-background-pressed); }
+.lms-button--outlined-neutral:active:not(:disabled) { background: var(--button-subtle-neutral-pressed-background); }
 .lms-button--outlined-danger {
   background: var(--background-primary);
-  border-color: var(--button-outlined-danger-border-default);
-  color: var(--button-outlined-danger-foreground);
+  border-color: var(--button-outlined-danger-border);
+  color: var(--button-subtle-danger-foreground);
 }
 .lms-button--outlined-danger:hover:not(:disabled) {
-  background: var(--button-outlined-danger-background-hover);
-  border-color: var(--button-outlined-danger-border-hover);
+  background: var(--button-subtle-danger-hover-background);
+  border-color: var(--button-outlined-danger-border);
 }
-.lms-button--outlined-danger:active:not(:disabled) { background: var(--button-outlined-danger-background-pressed); }
+.lms-button--outlined-danger:active:not(:disabled) { background: var(--button-subtle-danger-pressed-background); }
 .lms-button--outlined-warning {
   background: var(--background-primary);
-  border-color: var(--button-outlined-warning-border-default);
-  color: var(--button-outlined-warning-foreground);
+  border-color: var(--button-outlined-warning-border);
+  color: var(--button-subtle-warning-foreground);
 }
 .lms-button--outlined-warning:hover:not(:disabled) {
-  background: var(--button-outlined-warning-background-hover);
-  border-color: var(--button-outlined-warning-border-hover);
+  background: var(--button-subtle-warning-hover-background);
+  border-color: var(--button-outlined-warning-border);
 }
-.lms-button--outlined-warning:active:not(:disabled) { background: var(--button-outlined-warning-background-pressed); }
+.lms-button--outlined-warning:active:not(:disabled) { background: var(--button-subtle-warning-pressed-background); }
 .lms-button--outlined-info {
   background: var(--background-primary);
-  border-color: var(--button-outlined-info-border-default);
-  color: var(--button-outlined-info-foreground);
+  border-color: var(--button-outlined-info-border);
+  color: var(--button-subtle-info-foreground);
 }
 .lms-button--outlined-info:hover:not(:disabled) {
-  background: var(--button-outlined-info-background-hover);
-  border-color: var(--button-outlined-info-border-hover);
+  background: var(--button-subtle-info-hover-background);
+  border-color: var(--button-outlined-info-border);
 }
-.lms-button--outlined-info:active:not(:disabled) { background: var(--button-outlined-info-background-pressed); }
+.lms-button--outlined-info:active:not(:disabled) { background: var(--button-subtle-info-pressed-background); }
 .lms-button--outlined-success {
   background: var(--background-primary);
-  border-color: var(--button-outlined-success-border-default);
-  color: var(--button-outlined-success-foreground);
+  border-color: var(--button-outlined-success-border);
+  color: var(--button-subtle-success-foreground);
 }
 .lms-button--outlined-success:hover:not(:disabled) {
-  background: var(--button-outlined-success-background-hover);
-  border-color: var(--button-outlined-success-border-hover);
+  background: var(--button-subtle-success-hover-background);
+  border-color: var(--button-outlined-success-border);
 }
-.lms-button--outlined-success:active:not(:disabled) { background: var(--button-outlined-success-background-pressed); }
+.lms-button--outlined-success:active:not(:disabled) { background: var(--button-subtle-success-pressed-background); }
 
 /* Functional state: disabled (all appearances and intents) */
 .lms-button:disabled {

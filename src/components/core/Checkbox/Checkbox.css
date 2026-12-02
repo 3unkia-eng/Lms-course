@@ -18,19 +18,19 @@
   flex: none;
   width: var(--space-5);
   height: var(--space-5);
-  border: var(--border-width-default) solid var(--checkbox-border-unchecked);
+  border: var(--border-width-default) solid var(--checkbox-unchecked-border);
   border-radius: var(--checkbox-radius);
-  background: var(--checkbox-background-unchecked);
+  background: var(--checkbox-unchecked-background);
   color: var(--checkbox-icon);
 }
 .lms-checkbox__box--checked {
-  border-color: var(--checkbox-background-checked);
-  background: var(--checkbox-background-checked);
+  border-color: var(--checkbox-checked-background);
+  background: var(--checkbox-checked-background);
 }
-.lms-checkbox:hover .lms-checkbox__input:not(:disabled) + .lms-checkbox__box:not(.lms-checkbox__box--checked) { border-color: var(--checkbox-border-unchecked-hover); }
-.lms-checkbox:hover .lms-checkbox__input:not(:disabled) + .lms-checkbox__box--checked { border-color: var(--checkbox-background-checked-hover); background: var(--checkbox-background-checked-hover); }
-.lms-checkbox--readonly:hover .lms-checkbox__box--checked { border-color: var(--checkbox-background-checked); background: var(--checkbox-background-checked); }
-.lms-checkbox__input:disabled + .lms-checkbox__box { border-color: var(--checkbox-border-disabled); background: var(--checkbox-background-disabled); color: var(--checkbox-icon-disabled); }
+.lms-checkbox:hover .lms-checkbox__input:not(:disabled) + .lms-checkbox__box:not(.lms-checkbox__box--checked) { border-color: var(--checkbox-unchecked-hover-border); }
+.lms-checkbox:hover .lms-checkbox__input:not(:disabled) + .lms-checkbox__box--checked { border-color: var(--checkbox-checked-hover-background); background: var(--checkbox-checked-hover-background); }
+.lms-checkbox--readonly:hover .lms-checkbox__box--checked { border-color: var(--checkbox-checked-background); background: var(--checkbox-checked-background); }
+.lms-checkbox__input:disabled + .lms-checkbox__box { border-color: var(--checkbox-disabled-border); background: var(--checkbox-disabled-background); color: var(--checkbox-disabled-icon); }
 .lms-checkbox__box svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 .lms-checkbox__input:focus-visible + .lms-checkbox__box {
   outline: var(--border-width-thick) solid var(--border-focus);

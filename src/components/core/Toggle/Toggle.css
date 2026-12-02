@@ -6,11 +6,11 @@
   padding: var(--padding-xs);
   border: 0;
   border-radius: var(--toggle-radius);
-  background: var(--toggle-track-background-off);
+  background: var(--toggle-track-off-background);
   cursor: pointer;
   transition: background-color var(--motion-duration-base) var(--motion-easing);
 }
-.lms-toggle--on { background: var(--toggle-track-background-on); }
+.lms-toggle--on { background: var(--toggle-track-on-background); }
 .lms-toggle__thumb {
   display: block;
   width: var(--spacing-4);
@@ -21,5 +21,5 @@
 }
 .lms-toggle--on .lms-toggle__thumb { transform: translateX(var(--spacing-4)); }
 /* Figma State=disabled (2.1.0) */
-.lms-toggle:disabled { background: var(--toggle-track-background-disabled); cursor: not-allowed; }
-.lms-toggle:disabled .lms-toggle__thumb { background: var(--toggle-thumb-background-disabled); }
+.lms-toggle:disabled { background: var(--toggle-track-disabled-background); cursor: not-allowed; }
+.lms-toggle:disabled .lms-toggle__thumb { background: var(--toggle-thumb-disabled-background); }

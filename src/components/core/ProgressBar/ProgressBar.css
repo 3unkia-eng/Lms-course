@@ -12,7 +12,7 @@
   flex: none;
   width: var(--spacing-8);
   text-align: right;
-  color: var(--progress-bar-label-text);
+  color: var(--text-secondary);
   font-size: var(--size-xs);
   line-height: var(--leading-1);
   font-variant-numeric: tabular-nums;

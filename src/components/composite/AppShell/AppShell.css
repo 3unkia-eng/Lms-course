@@ -31,12 +31,12 @@
     gap: var(--gap-md);
     min-height: var(--layout-mobile-header-height);
     padding: var(--padding-md) var(--padding-lg);
-    border-bottom: var(--border-width-default) solid var(--topbar-border);
-    background: var(--topbar-background);
+    border-bottom: var(--border-width-default) solid var(--border-secondary);
+    background: var(--surface-primary-default);
   }
   .app-shell__mobile-heading { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
   .app-shell__mobile-title {
-    color: var(--topbar-title-text);
+    color: var(--text-primary);
     font-size: var(--size-base);
     line-height: var(--leading-3);
     font-weight: var(--weight-semibold);
@@ -48,7 +48,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--gap-sm);
-    color: var(--topbar-subtitle-text);
+    color: var(--text-secondary);
     font-size: var(--size-xs);
     line-height: var(--leading-1);
   }
