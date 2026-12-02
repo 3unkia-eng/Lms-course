@@ -3,21 +3,21 @@
   flex-direction: column;
   gap: var(--gap-lg);
   padding: var(--padding-xl);
-  border: var(--border-width-default) solid var(--card-border);
+  border: var(--border-width-default) solid var(--border-secondary);
   border-radius: var(--card-radius);
-  background: var(--card-background);
+  background: var(--surface-primary-default);
   min-width: 0;
 }
 .lms-card__header { display: flex; align-items: flex-start; gap: var(--gap-md); }
 .lms-card__heading { display: flex; flex-direction: column; gap: var(--gap-2xs); flex: 1 1 auto; min-width: 0; }
 .lms-card__title {
-  color: var(--card-title-text);
+  color: var(--text-primary);
   font-size: var(--size-base);
   line-height: var(--leading-3);
   font-weight: var(--weight-semibold);
 }
 .lms-card__description {
-  color: var(--card-description-text);
+  color: var(--text-secondary);
   font-size: var(--size-sm);
   line-height: var(--leading-2);
 }

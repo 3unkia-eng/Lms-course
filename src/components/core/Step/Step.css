@@ -24,13 +24,13 @@
   font-weight: var(--weight-semibold);
 }
 .lms-step__indicator svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
-.lms-step__indicator--completed { background: var(--step-indicator-background-completed); color: var(--step-indicator-icon); }
+.lms-step__indicator--completed { background: var(--step-indicator-completed-background); color: var(--step-indicator-icon); }
 .lms-step__indicator--current {
-  background: var(--step-indicator-background-current);
-  border-color: var(--step-indicator-border-current);
-  color: var(--step-indicator-text-current);
+  background: var(--step-indicator-current-background);
+  border-color: var(--step-indicator-current-border);
+  color: var(--step-indicator-current-text);
 }
-.lms-step__indicator--upcoming { background: var(--step-indicator-background-upcoming); color: var(--step-indicator-text-upcoming); }
+.lms-step__indicator--upcoming { background: var(--step-indicator-upcoming-background); color: var(--step-indicator-upcoming-text); }
 .lms-step__text { display: flex; flex-direction: column; }
 .lms-step__title {
   color: var(--step-title-text);

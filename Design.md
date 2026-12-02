@@ -1,6 +1,6 @@
 # Design.md — visual rules for the LMS prototype
 
-> Reference for every style in this repo. Source of truth: Figma file Foundation (`fkI3mGHWAToov6nhyWUZx5`), design system v2.2.0, live docs: https://lms-course-rho.vercel.app/docs/
+> Reference for every style in this repo. Source of truth: Figma file Foundation (`fkI3mGHWAToov6nhyWUZx5`), design system v3.0.0 (tokens synced 2026-12-02), live docs: https://lms-course-rho.vercel.app/docs/
 > Status: AI draft, awaiting owner review.
 
 ## 1. Token architecture
@@ -116,6 +116,8 @@ Designed at **1440** (desktop) and **375** (mobile). Breakpoints:
 | Tablet | 768–1023 | Same shell as mobile (no sidebar), course grid 2 columns, form rows side by side. |
 | Desktop | ≥ 1024 | Sidebar 264 + Topbar. Wizard = main column + 360 aside. Footer actions at the bottom of the content. |
 | Wide | ≥ 1280 | Stats in 4 columns (2 columns below 1280). |
+
+> Figma 3.0.0 makes breakpoints tokens (collection `✨ Layout`): `--breakpoint-md` 768 and `--breakpoint-lg` 1280, plus `--layout-card-min-width` 160 and `--layout-course-card-min-width` 280. In Figma the Sidebar becomes a drawer below 1280 (Topbar `Show menu`). This prototype still switches at 1024; aligning it is a separate prototype task. Full rules: https://lms-course-rho.vercel.app/docs/#responsive
 
 Rules:
 - The Sidebar is never shown below 1024 (agent.md: "Not for narrow widths below 1024px"); it opens as a drawer from the menu button.

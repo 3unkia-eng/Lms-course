@@ -1,8 +1,8 @@
 .lms-stepper {
   padding: var(--padding-lg) var(--padding-xl);
-  border: var(--border-width-default) solid var(--card-border);
+  border: var(--border-width-default) solid var(--border-secondary);
   border-radius: var(--card-radius);
-  background: var(--card-background);
+  background: var(--surface-primary-default);
   overflow-x: auto;
 }
 .lms-stepper__list { display: flex; align-items: center; gap: var(--gap-lg); }
@@ -11,6 +11,6 @@
   min-width: var(--spacing-6);
   height: var(--border-width-thick);
   border-radius: var(--radius-full);
-  background: var(--step-connector-border-default);
+  background: var(--border-secondary);
 }
-.lms-stepper__connector--completed { background: var(--step-connector-border-completed); }
+.lms-stepper__connector--completed { background: var(--border-brand); }

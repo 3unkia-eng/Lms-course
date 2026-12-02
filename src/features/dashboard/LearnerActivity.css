@@ -12,7 +12,7 @@
 .activity-heatmap__day, .activity-heatmap__time, .activity-heatmap__scale {
   font-size: var(--size-xs);
   line-height: var(--leading-1);
-  color: var(--bar-chart-axis-text);
+  color: var(--text-tertiary);
 }
 .activity-heatmap__day { text-align: left; }
 .activity-heatmap__time { text-align: center; }

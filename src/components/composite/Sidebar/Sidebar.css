@@ -5,7 +5,7 @@
   width: var(--layout-sidebar-width);
   height: 100%;
   padding: var(--padding-xl) var(--padding-lg);
-  border-right: var(--border-width-default) solid var(--sidebar-border);
+  border-right: var(--border-width-default) solid var(--border-secondary);
   background: var(--sidebar-background);
 }
 .lms-sidebar__logo { display: flex; align-items: center; gap: var(--gap-sm); padding: 0 var(--padding-md); }
@@ -34,23 +34,23 @@
   gap: var(--gap-md);
   padding: var(--padding-md);
   border-radius: var(--radius-md);
-  background: var(--sidebar-user-background);
+  background: var(--surface-primary-default);
 }
 .lms-sidebar__user-text { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
 .lms-sidebar__user-name {
-  color: var(--sidebar-user-name-text);
+  color: var(--text-primary);
   font-size: var(--size-sm);
   line-height: var(--leading-2);
   font-weight: var(--weight-semibold);
 }
-.lms-sidebar__user-role { color: var(--sidebar-user-role-text); font-size: var(--size-xs); line-height: var(--leading-1); }
+.lms-sidebar__user-role { color: var(--text-secondary); font-size: var(--size-xs); line-height: var(--leading-1); }
 .lms-sidebar__settings {
   display: inline-flex;
   padding: var(--padding-xs);
   border: 0;
   border-radius: var(--radius-xs);
   background: none;
-  color: var(--sidebar-user-icon);
+  color: var(--icon-primary);
   cursor: pointer;
 }
 .lms-sidebar__settings svg { width: var(--icon-size-md); height: var(--icon-size-md); }

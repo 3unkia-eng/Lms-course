@@ -54,7 +54,7 @@
   --layout-success-width: calc(var(--space-96) + var(--space-44));
   --layout-card-min-width: calc(var(--space-72) + var(--spacing-4));
   --layout-mobile-header-height: var(--space-16);
-  --layout-content-padding: var(--layout-page-gutter);
+  --layout-content-padding: var(--padding-xl);
   --layout-content-padding-mobile: var(--padding-lg);
 
   /* Course card cover (Figma Course card › Cover: 218 high) and preview cover (200 x 128) */
@@ -62,7 +62,7 @@
 
   /* Figma surface/brand/soft/default (Stat Card › icon box, brand/50) is not in the token snapshot yet:
      aliased to background/brand/subtle (brand/50 | dark brand/950) until the next token sync. */
-  --surface-brand-soft-default: var(--background-brand-subtle);
+  --surface-brand-soft-default: var(--surface-brand-soft-default);
 
   /* Badge › Archived (Figma Course card › status, Archived): surface/tertiary + text/secondary. Proposal. */
   --badge-archived-background: var(--surface-tertiary-default);
@@ -71,7 +71,7 @@
   --course-cover-preview-height: var(--space-32);
 
   /* Elevation for floating layers (Toast, Dialog). Proposal. */
-  --shadow-overlay: 0 var(--spacing-2) var(--spacing-6) color-mix(in srgb, var(--neutral-950) 16%, transparent);
+  --shadow-overlay: 0 var(--spacing-2) var(--spacing-6) color-mix(in srgb, var(--colors-black) 16%, transparent);
 
   /* Skeleton shimmer surface */
   --skeleton-background: var(--surface-secondary-default);
@@ -89,7 +89,7 @@
 }
 
 [data-theme="dark"] {
-  --shadow-overlay: 0 var(--spacing-2) var(--spacing-6) color-mix(in srgb, var(--neutral-950) 60%, transparent);
+  --shadow-overlay: 0 var(--spacing-2) var(--spacing-6) color-mix(in srgb, var(--colors-black) 60%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

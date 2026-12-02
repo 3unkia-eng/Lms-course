@@ -5,13 +5,13 @@
   border: 0;
   border-radius: var(--tab-radius);
   background: transparent;
-  color: var(--tab-text-default);
+  color: var(--tab-default-text);
   font-size: var(--size-sm);
   line-height: var(--leading-2);
   font-weight: var(--weight-medium);
   white-space: nowrap;
   cursor: pointer;
 }
-.lms-tab:hover:not(.lms-tab--active) { background: var(--tab-background-hover); color: var(--tab-text-hover); }
-.lms-tab--active { background: var(--tab-background-active); color: var(--tab-text-active); }
+.lms-tab:hover:not(.lms-tab--active) { background: var(--tab-hover-background); color: var(--tab-hover-text); }
+.lms-tab--active { background: var(--tab-active-background); color: var(--tab-active-text); }
 .lms-tab:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }

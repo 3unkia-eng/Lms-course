@@ -5,34 +5,34 @@
   justify-content: center;
   flex: none;
   padding: var(--padding-md);
-  border: var(--border-width-default) solid var(--icon-button-border-default);
-  border-radius: var(--icon-button-radius);
-  background: var(--icon-button-background-default);
+  border: var(--border-width-default) solid var(--icon-button-border);
+  border-radius: var(--radius-md);
+  background: var(--icon-button-default-background);
   color: var(--icon-button-icon);
   cursor: pointer;
   transition: background-color var(--motion-duration-fast) var(--motion-easing);
 }
-.lms-icon-button:hover:not(:disabled) { background: var(--icon-button-background-hover); border-color: var(--icon-button-border-hover); }
-.lms-icon-button:active:not(:disabled) { background: var(--icon-button-background-pressed); }
+.lms-icon-button:hover:not(:disabled) { background: var(--icon-button-hover-background); border-color: var(--icon-button-hover-border); }
+.lms-icon-button:active:not(:disabled) { background: var(--icon-button-pressed-background); }
 /* Focus ring (Figma boolean Focus ring): Icon button/focus/border at 50%, 2px gap, radius/lg */
 .lms-icon-button:focus-visible { outline: none; }
 .lms-icon-button::after {
   content: "";
   position: absolute;
-  inset: calc(var(--icon-button-focus-width) * -2);
-  border: var(--icon-button-focus-width) solid var(--icon-button-focus-border);
-  border-radius: var(--icon-button-focus-radius);
+  inset: calc(var(--focus-ring-width) * -2);
+  border: var(--focus-ring-width) solid var(--icon-button-focus-border);
+  border-radius: var(--focus-ring-radius);
   opacity: 0;
   pointer-events: none;
 }
-.lms-icon-button:focus-visible::after { opacity: var(--icon-button-focus-opacity); }
+.lms-icon-button:focus-visible::after { opacity: var(--focus-ring-opacity); }
 .lms-icon-button--ghost {
   padding: var(--padding-sm);
   border-color: transparent;
   background: transparent;
-  color: var(--session-row-icon);
+  color: var(--icon-primary);
 }
-.lms-icon-button:disabled { background: var(--icon-button-background-disabled); color: var(--icon-button-icon-disabled); cursor: not-allowed; }
+.lms-icon-button:disabled { background: var(--icon-button-disabled-background); color: var(--icon-button-disabled-icon); cursor: not-allowed; }
 .lms-icon-button--ghost:disabled { background: transparent; }
 .lms-icon-button__icon { display: inline-flex; }
 .lms-icon-button__icon svg { width: var(--icon-size-md); height: var(--icon-size-md); }
