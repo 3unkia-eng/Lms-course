@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { CheckCircle2 } from '../components/icons';
+import { CheckCircle2, ChevronLeft } from '../components/icons';
 import { useNavigate } from 'react-router-dom';
 import { ActionBar } from '../components/composite';
 import { Alert, Button, Card, Dialog, Input } from '../components/core';
@@ -125,7 +125,7 @@ export default function CreateCourse() {
 
       <ActionBar
         hideStartOnMobile
-        start={<Button appearance="outlined" intent="neutral" onClick={onCancel}>Cancel</Button>}
+        start={<Button appearance="outlined" intent="neutral" leadingIcon={<ChevronLeft />} onClick={onCancel}>Back</Button>}
         end={
           <>
             <Button appearance="outlined" onClick={onSaveDraft}>Save as draft</Button>
@@ -137,17 +137,17 @@ export default function CreateCourse() {
       {/* U8: leaving the wizard with changes */}
       <Dialog
         open={leaving}
-        title="Leave without finishing?"
+        title="Leave course creation?"
         onClose={() => setLeaving(false)}
         actions={
           <>
-            <Button fullWidth onClick={() => { setLeaving(false); toast.show({ tone: 'success', message: 'Draft saved. Find it under Courses → Drafts.' }); navigate('/courses?tab=draft'); }}>Save draft and leave</Button>
-            <Button fullWidth appearance="outlined" intent="neutral" onClick={() => { removeCourse(course.id); setLeaving(false); navigate('/courses'); }}>Discard course</Button>
-            <Button fullWidth appearance="outlined" intent="neutral" onClick={() => setLeaving(false)}>Stay</Button>
+            <Button fullWidth appearance="outlined" intent="neutral" onClick={() => setLeaving(false)}>Keep editing</Button>
+            <Button fullWidth appearance="outlined" onClick={() => { setLeaving(false); toast.show({ tone: 'success', message: 'Draft saved. Find it under Courses → Drafts.' }); navigate('/courses?tab=draft'); }}>Save as draft</Button>
+            <Button fullWidth appearance="outlined" intent="danger" onClick={() => { removeCourse(course.id); setLeaving(false); navigate('/courses'); }}>Discard</Button>
           </>
         }
       >
-        Your changes are saved as a draft. You can keep it and finish later, or discard this course.
+        Your progress is saved as a draft. Keep editing, save it as a draft and finish later, or discard this course.
       </Dialog>
     </WizardFrame>
   );

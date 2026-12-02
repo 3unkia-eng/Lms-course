@@ -26,3 +26,12 @@
   line-height: var(--leading-2);
 }
 .lms-topbar__search { width: calc(var(--space-64) + var(--spacing-6)); } /* Figma 280 */
+
+/* Breadcrumb (Figma Breadcrumb composite, Page header › Show breadcrumb) */
+.lms-breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-xs); list-style: none; margin: 0; padding: 0 0 var(--padding-xs); }
+.lms-breadcrumb li { display: inline-flex; align-items: center; gap: var(--gap-xs); min-width: 0; font-size: var(--size-sm); line-height: var(--leading-2); }
+.lms-breadcrumb__link { display: inline-flex; align-items: center; gap: var(--gap-xs); color: var(--text-secondary); text-decoration: none; }
+.lms-breadcrumb__link:hover { color: var(--text-primary); text-decoration: underline; }
+.lms-breadcrumb__current { color: var(--text-primary); font-weight: var(--weight-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: calc(var(--space-64) + var(--spacing-6)); }
+.lms-breadcrumb__home, .lms-breadcrumb__sep { width: var(--icon-size-sm); height: var(--icon-size-sm); flex: none; }
+.lms-breadcrumb__sep { color: var(--text-tertiary); }

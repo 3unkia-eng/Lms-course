@@ -19,14 +19,15 @@ const FIGMA_ORDER = seedCourses().map((c) => c.id);
 function byFigmaOrder(a: Course, b: Course) {
   const ia = FIGMA_ORDER.indexOf(a.id);
   const ib = FIGMA_ORDER.indexOf(b.id);
-  if (ia >= 0 || ib >= 0) return (ia < 0 ? Infinity : ia) - (ib < 0 ? Infinity : ib);
+  if (ia >= 0 || ib >= 0) return (ia < 0 ? -1 : ia) - (ib < 0 ? -1 : ib);
   return b.updatedAt - a.updatedAt;
 }
 
 export default function Courses() {
   const { courses: all } = useStore();
-  // Figma 250:2257: the grid shows exactly the six Figma courses with their Figma images (3D covers are for the cover step only).
-  const courses = all.filter((c) => FIGMA_ORDER.includes(c.id));
+  // Figma 08 · Courses · Published: the user's own courses (newest first) come before the six Figma courses.
+  // Empty drafts (no title yet) are left out so an abandoned "New course" click never shows an "Untitled" card.
+  const courses = all.filter((c) => FIGMA_ORDER.includes(c.id) || c.title.trim() !== '');
   const { state, retry } = useCourseList();
   const start = useStartCourse();
   const [params, setParams] = useSearchParams();
