@@ -60,3 +60,7 @@ svg.lms-input__icon { width: var(--icon-size-md); height: var(--icon-size-md); }
 }
 .lms-input--disabled .lms-input__control { color: var(--input-disabled-foreground); cursor: not-allowed; }
 .lms-input__control[readonly] { cursor: text; }
+/* Prefix (Figma Input › Show prefix): fixed unit before the value, e.g. "$". Screen readers get it from the label. */
+.lms-input__prefix { flex: none; color: var(--input-icon); font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-medium); }
+.lms-input__field:has(.lms-input__prefix) { gap: var(--gap-xs); }
+.lms-input__field:has(:disabled) .lms-input__prefix { color: var(--input-placeholder-text); }

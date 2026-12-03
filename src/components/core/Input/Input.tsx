@@ -26,6 +26,8 @@ export interface InputProps {
   /** Renders a select (Figma: Trailing icon = chevron-down) */
   options?: Option[];
   leadingIcon?: ReactNode;
+  /** Fixed text before the value, e.g. "$" for a price (Figma Input › Show prefix). Not part of the value. */
+  prefix?: string;
   disabled?: boolean;
   readOnly?: boolean;
   required?: boolean;
@@ -45,7 +47,7 @@ export interface InputProps {
 export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement, InputProps>(
   function Input(
     {
-      label, value, onChange, placeholder, helper, error, maxLength, multiline, options, leadingIcon,
+      label, value, onChange, placeholder, helper, error, maxLength, multiline, options, leadingIcon, prefix,
       disabled, readOnly, required, hideLabel, type = 'text', inputMode, trailing, id, name, className, autoFocus, min,
     },
     ref,
@@ -83,6 +85,7 @@ export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSel
         </label>
         <div className="lms-input__field">
           {leadingIcon && <span className="lms-input__icon" aria-hidden>{leadingIcon}</span>}
+          {prefix && !options && <span className="lms-input__prefix" aria-hidden>{prefix}</span>}
           {options ? (
             <select {...shared} ref={ref} onChange={(e) => onChange(e.target.value)}>
               {placeholder && <option value="" disabled>{placeholder}</option>}
