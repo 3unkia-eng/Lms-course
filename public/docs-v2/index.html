@@ -1053,6 +1053,26 @@ input.search { border-radius: 999px; border: 1px solid var(--line); background: 
 .side .mnav { display: none; flex-wrap: wrap; gap: 6px; padding: 0 8px 16px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
 .side .mnav a { font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .side .mnav a[aria-current="page"] { background: var(--night); color: var(--colors-white); border-color: transparent; }
+/* v2 component-page layout (2026-12-03): centred previews, even state tiles, stacked light/dark when a component needs the width */
+.app { display: flex; flex-direction: column; }
+.frame { flex: 1 0 auto; width: 100%; }
+.stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; min-height: 200px; padding: 48px 32px; }
+.stage > * { max-width: 100%; }
+.pair { gap: 0; }
+.pair > .ds { padding: 20px; }
+.pair > .ds > .cap { font-weight: 600; letter-spacing: .12em; }
+.states { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; align-items: stretch; }
+.states figure { justify-items: center; align-content: center; gap: 12px; padding: 24px 12px 14px; min-height: 120px; border-radius: 12px; background: color-mix(in srgb, var(--text-primary) 3.5%, transparent); overflow: hidden; }
+.states figure > :first-child { max-width: 100%; }
+.states figcaption { text-align: center; font-size: 11.5px; }
+.states.wide figure { justify-items: center; overflow-x: auto; }
+.pair.stack { grid-template-columns: minmax(0, 1fr); }
+.pair.stack .states { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.pair.stack .states.wide { grid-template-columns: minmax(0, 1fr); }
+td.num, td.mono { white-space: nowrap; }
+@media (max-width: 720px) { .tbl table { min-width: 720px; } .tbl th, .tbl td { padding: 9px 10px; } .stage { padding: 32px 16px; min-height: 160px; } .pair > .ds { padding: 14px; } .states figure { padding: 18px 10px 12px; } }
+.gfig { background: var(--colors-white); }
+.gfig img { max-width: 100%; }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
@@ -2066,6 +2086,25 @@ function setNav(open) {
   document.getElementById('rail').classList.toggle('open', open);
   document.getElementById('scrim').hidden = !open;
 }
+function fitPairs() {
+  document.querySelectorAll('#view .pair').forEach(p => {
+    p.classList.remove('stack');
+    const over = [...p.querySelectorAll('.states figure')].some(f => f.scrollWidth > f.clientWidth + 1 || [...f.children].some(ch => ch.getBoundingClientRect().width > f.clientWidth + 1));
+    if (over || p.clientWidth < 760) p.classList.add('stack');
+  });
+}
+function fitScale() {
+  document.querySelectorAll('#view .stage, #view .states figure').forEach(box => {
+    const cs = getComputedStyle(box), avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    [...box.children].forEach(ch => {
+      if (ch.tagName === 'FIGCAPTION') return;
+      ch.style.zoom = '';
+      const w = Math.max(ch.scrollWidth, ch.getBoundingClientRect().width);
+      if (w > avail + 1 && avail > 0) ch.style.zoom = (Math.floor(avail / w * 100) / 100).toString();
+    });
+  });
+}
+window.addEventListener('resize', () => { clearTimeout(window.__fp); window.__fp = setTimeout(() => { fitPairs(); fitScale(); }, 120); });
 function route() {
   const [id, sub] = (location.hash || '#overview').slice(1).split('/');
   const p = PAGES.find(x => x.id === id) || PAGES[0];
@@ -2076,6 +2115,8 @@ function route() {
   if (p.id === 'explorer') initExplorer();
   if (p.id === 'whats-new') { const q = document.getElementById('mq'); q.addEventListener('input', () => { const v = q.value.trim().toLowerCase(); document.querySelectorAll('#mtb tr').forEach(tr => { tr.hidden = v && !tr.textContent.toLowerCase().includes(v); }); }); }
   applyModes(document.getElementById('view'));
+  fitPairs();
+  fitScale();
   setNav(false);
   window.scrollTo(0, 0);
   buildToc();
