@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>LMS Design System</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -796,6 +797,11 @@ tr:last-child td { border-bottom: 0; }
 .states figure { margin: 0; min-width: 0; max-width: 100%; overflow-x: auto; display: grid; gap: 8px; justify-items: start; }
 .states figcaption { font-size: 11px; color: var(--text-secondary); }
 .dodont { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.gfig { margin: 12px 0 20px; padding: 0; border: 1px solid var(--border-secondary); border-radius: 12px; background: #fff; overflow: hidden; }
+.gfig a { display: block; }
+.gfig img { display: block; width: 100%; height: auto; margin: 0 auto; }
+.gfig figcaption { padding: 8px 12px; font-size: 12px; color: #5b5f6b; background: #f6f6f8; border-top: 1px solid #e6e6ea; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.gfig figcaption a { display: inline; color: #4f46e5; }
 .dodont .panel { border-top: 3px solid var(--chrome-ok); }
 .dodont .panel.dont { border-top-color: var(--chrome-bad); }
 .dodont ul { margin: 0; padding-left: 18px; }
@@ -1870,6 +1876,19 @@ function apiType(p) {
   return { Text: 'string', Boolean: 'boolean', 'Instance swap': 'IconName', Slot: 'ReactNode' }[p[1]] || p[1];
 }
 const camel = s => s.replace(/\(.*\)/, '').trim().replace(/[^a-zA-Z0-9]+(.)/g, (_, ch) => ch.toUpperCase()).replace(/^./, ch => ch.toLowerCase());
+const GIMG = {"dd-accordion":[2000,1658],"dd-activity-heatmap":[1440,2000],"dd-activity-table":[1504,1816],"dd-alert":[1440,1520],"dd-avatar":[1440,1472],"dd-badge":[1440,1412],"dd-bar-chart":[1440,1696],"dd-breadcrumb":[1440,1944],"dd-button":[2000,2972],"dd-card":[2000,1742],"dd-chart-column":[1440,1652],"dd-checkbox":[1500,1368],"dd-chip":[1700,1408],"dd-course-card":[1456,1884],"dd-divider":[1440,1536],"dd-empty-state":[1648,1716],"dd-file-upload":[2000,1484],"dd-gauge":[2000,1732],"dd-heatmap-cell":[1440,1404],"dd-icon-button":[1440,1504],"dd-input":[2000,1500],"dd-legend-item":[1440,1192],"dd-line-chart":[1440,1680],"dd-link":[1900,1232],"dd-menu":[2000,3928],"dd-modal":[2000,2158],"dd-nav-item":[2000,1666],"dd-page-header":[2000,1366],"dd-pagination":[1440,2640],"dd-progress-bar":[1812,1192],"dd-radio":[1460,1828],"dd-segment":[1440,1232],"dd-session-row":[1440,1378],"dd-sidebar":[1728,2576],"dd-skeleton":[1644,1752],"dd-spinner":[1440,1484],"dd-stat-card":[1440,1844],"dd-step":[2000,1462],"dd-stepper":[2000,1280],"dd-tab":[1808,1972],"dd-table-header":[1440,1362],"dd-table-row":[1440,1400],"dd-tabslist":[2000,1328],"dd-toast":[1440,1320],"dd-toggle":[1500,1604],"dd-tooltip":[1504,1496],"dd-topbar":[2000,1250],"edge-accordion":[1520,1752],"edge-alert":[1120,1527],"edge-avatar":[1400,717],"edge-badge":[1400,717],"edge-bar-chart":[1600,1999],"edge-breadcrumb":[1065,990],"edge-card":[1504,919],"edge-checkbox":[1416,1263],"edge-chip":[1438,1004],"edge-course-card":[1288,1861],"edge-divider":[1416,738],"edge-empty-state":[1480,1447],"edge-file-upload":[1480,1406],"edge-icon-button":[1400,717],"edge-input":[1536,1995],"edge-line-chart":[1600,1576],"edge-link":[1384,1244],"edge-menu":[1384,1039],"edge-modal":[1452,2021],"edge-nav-item":[1392,1080],"edge-pagination":[1504,1010],"edge-progress-bar":[1428,719],"edge-radio":[1416,1264],"edge-session-row":[1600,1456],"edge-sidebar":[1416,2620],"edge-skeleton":[1072,787],"edge-spinner":[1064,742],"edge-stat-card":[1392,881],"edge-step":[1448,1015],"edge-stepper":[2432,951],"edge-tab":[1488,1009],"edge-tabslist":[1144,972],"edge-toast":[1384,991],"edge-toggle":[1424,1009],"edge-tooltip":[1392,1010],"edge-topbar":[2512,1196]};
+// Item components share the board of their parent component in Figma.
+// /docs (no trailing slash) is rewritten to /docs/index.html, so relative paths need the folder.
+const GBASE = /\/docs$/.test(location.pathname) ? 'docs/' : '';
+const GALIAS = { 'menu-item': 'menu', 'page-item': 'pagination', 'breadcrumb-item': 'breadcrumb', 'file-item': 'file-upload' };
+function gfig(kind, c, label) {
+  const own = slug(c.name), s = GIMG[kind + '-' + own] ? own : GALIAS[own];
+  const key = kind + '-' + s, d = GIMG[key];
+  if (!d) return '';
+  const scale = kind === 'dd' ? 2 : 1, src = GBASE + 'img/guidelines/' + key + '.webp';
+  const from = s !== own ? ` (shared with ${esc(c.name.replace(/ item$/, ''))})` : '';
+  return `<figure class="gfig" style="max-width:${Math.round(d[0] / scale)}px"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" width="${d[0]}" height="${d[1]}" loading="lazy" decoding="async" alt="${esc(label)} for ${esc(c.name)}, exported from the Figma board"></a><figcaption><span>${esc(label)}, from the Figma board${from}</span><a href="${src}" target="_blank" rel="noopener">Open full size</a></figcaption></figure>`;
+}
 let CUR_TAB = 'overview';
 const CTABS = [['overview', 'Overview'], ['specs', 'Specs'], ['guidelines', 'Guidelines'], ['a11y', 'Accessibility']];
 function compPage(c) {
@@ -1900,12 +1919,14 @@ function compPage(c) {
   <h2 id="tokens">Component tokens</h2>${c.tokens.length ? tokTable(c.tokens) : '<p>Uses tokens of the components it is built from.</p>'}`,
     guidelines: () => `<h2 id="usage">Usage</h2>
   <div class="grid2"><div class="panel"><h4>When to use</h4>${esc(c.use)}</div><div class="panel"><h4>When not to use</h4>${esc(c.avoid)}</div></div>
-  ${c.segment ? `<h2 id="segment">Segment (inside TabsList)</h2><div class="grid2"><div class="panel"><h4>When to use</h4>${esc(c.segment.use)}</div><div class="panel"><h4>When not to use</h4>${esc(c.segment.avoid)}</div></div><div class="dodont" style="margin-top:16px"><div class="panel"><h4 class="pass">Do</h4><ul>${c.segment.do.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="panel dont"><h4 class="fail">Don't</h4><ul>${c.segment.dont.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` : ''}
+  ${c.segment ? `<h2 id="segment">Segment (inside TabsList)</h2>${gfig('dd', {name: 'Segment'}, "Segment do and don't")}<div class="grid2"><div class="panel"><h4>When to use</h4>${esc(c.segment.use)}</div><div class="panel"><h4>When not to use</h4>${esc(c.segment.avoid)}</div></div><div class="dodont" style="margin-top:16px"><div class="panel"><h4 class="pass">Do</h4><ul>${c.segment.do.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="panel dont"><h4 class="fail">Don't</h4><ul>${c.segment.dont.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` : ''}
   <h2 id="dodont">Do and don't</h2>
+  ${gfig('dd', c, "Do and don't")}
   <div class="dodont"><div class="panel"><h4 class="pass">Do</h4><ul>${c.do.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="panel dont"><h4 class="fail">Don't</h4><ul>${c.dont.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
-  ${c.edgeDo.length ? `<h2 id="edge-cases">Edge cases · Do / Don't</h2>
-  <p>Each case is drawn on the board <b>${esc(c.name)} · Edge cases</b> in Figma: the Do card shows the right handling; where a case can be broken on purpose, a Don't card sits next to it.</p>
-  <div class="dodont"><div class="panel"><h4 class="pass">Do · handle these</h4><ul>${c.edgeDo.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="panel dont"><h4 class="fail">Don't</h4><ul>${c.edgeDont.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` : ''}
+  ${c.edgeDo.length || gfig('edge', c, '') ? `<h2 id="edge-cases">Edge cases · Do / Don't</h2>
+  ${gfig('edge', c, '') ? `<p>Every edge case from the Figma board <b>${esc(c.name)} · Edge cases</b>: the Do card shows the right handling; where a case can be broken on purpose, a Don't card sits next to it.</p>` : '<p>No separate edge-case board in Figma yet; the rules below come from the component spec.</p>'}
+  ${gfig('edge', c, "Edge cases, do and don't")}
+  ${c.edgeDo.length ? `<div class="dodont"><div class="panel"><h4 class="pass">Do · handle these</h4><ul>${c.edgeDo.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="panel dont"><h4 class="fail">Don't</h4><ul>${c.edgeDont.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` : ''}` : ''}
   <h2 id="limits">Limits and notes</h2>
   <ul>${c.edge.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`,
     a11y: () => `<h2 id="a11y">Accessibility checklist</h2>
