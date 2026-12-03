@@ -794,7 +794,7 @@ tr:last-child td { border-bottom: 0; }
 .pair > .ds > .cap { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-secondary); margin-bottom: 14px; }
 .states { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 12px; align-items: end; }
 .states.wide { grid-template-columns: minmax(0, 1fr); }
-.states figure { margin: 0; min-width: 0; max-width: 100%; overflow-x: auto; display: grid; gap: 8px; justify-items: start; }
+.states > figure { margin: 0; min-width: 0; max-width: 100%; overflow-x: auto; display: grid; gap: 8px; justify-items: start; }
 .states figcaption { font-size: 11px; color: var(--text-secondary); }
 .dodont { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .gfig { margin: 12px 0 20px; padding: 0; border: 1px solid var(--border-secondary); border-radius: 12px; background: #fff; overflow: hidden; }
@@ -1072,15 +1072,19 @@ input.search { border-radius: 999px; border: 1px solid var(--line); background: 
 .pair > .ds { padding: 20px; }
 .pair > .ds > .cap { font-weight: 600; letter-spacing: .12em; }
 .states { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; align-items: stretch; }
-.states figure { justify-items: center; align-content: center; gap: 12px; padding: 24px 12px 14px; min-height: 120px; border-radius: 12px; background: color-mix(in srgb, var(--text-primary) 3.5%, transparent); overflow: hidden; }
-.states figure > :first-child { max-width: 100%; }
+.states > figure { justify-items: center; align-content: center; gap: 12px; padding: 24px 12px 14px; min-height: 120px; border-radius: 12px; background: color-mix(in srgb, var(--text-primary) 3.5%, transparent); overflow: hidden; }
+.states > figure > :first-child { max-width: 100%; }
+.states > figure { grid-template-rows: 1fr auto; }
+.states > figure > :first-child { align-self: center; }
+.states > figure > figcaption { align-self: end; }
+.states > figure > :first-child:is(.x-col, .x-bc, .x-lc, .x-gauge) { align-self: end; }
 .states figcaption { text-align: center; font-size: 11.5px; }
 .states.wide figure { justify-items: center; overflow-x: auto; }
 .pair.stack { grid-template-columns: minmax(0, 1fr); }
 .pair.stack .states { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
 .pair.stack .states.wide { grid-template-columns: minmax(0, 1fr); }
 td.num, td.mono { white-space: nowrap; }
-@media (max-width: 720px) { .tbl table { min-width: 720px; } .tbl th, .tbl td { padding: 9px 10px; } .stage { padding: 32px 16px; min-height: 160px; } .pair > .ds { padding: 14px; } .states figure { padding: 18px 10px 12px; } }
+@media (max-width: 720px) { .tbl table { min-width: 720px; } .tbl th, .tbl td { padding: 9px 10px; } .stage { padding: 32px 16px; min-height: 160px; } .pair > .ds { padding: 14px; } .states > figure { padding: 18px 10px 12px; } }
 .gfig { background: var(--colors-white); }
 .gfig img { max-width: 100%; }
 /* index cards (2026-12-03): equal grid, whole card clickable via stretched link, previews scaled to fit */
@@ -2153,7 +2157,7 @@ function setNav(open) {
 function fitPairs() {
   document.querySelectorAll('#view .pair').forEach(p => {
     p.classList.remove('stack');
-    const over = [...p.querySelectorAll('.states figure')].some(f => f.scrollWidth > f.clientWidth + 1 || [...f.children].some(ch => ch.getBoundingClientRect().width > f.clientWidth + 1));
+    const over = [...p.querySelectorAll('.states > figure')].some(f => f.scrollWidth > f.clientWidth + 1 || [...f.children].some(ch => ch.getBoundingClientRect().width > f.clientWidth + 1));
     if (over || p.clientWidth < 760) p.classList.add('stack');
   });
 }
@@ -2167,9 +2171,27 @@ function fitCards() {
     if (z < 1 && z > 0) inner.style.zoom = (Math.floor(z * 100) / 100).toString();
   });
 }
+function evenStates() {
+  document.querySelectorAll('#view .states').forEach(s => {
+    const figs = [...s.children]; figs.forEach(f => f.style.gridColumn = '');
+    const cols = getComputedStyle(s).gridTemplateColumns.split(' ').filter(Boolean).length || 1, rem = figs.length % cols;
+    if (cols > 1 && rem) figs[figs.length - 1].style.gridColumn = `span ${cols - rem + 1}`;
+  });
+}
+function roomAbove() {
+  document.querySelectorAll('#view .states > figure, #view .stage').forEach(box => {
+    if (box.dataset.pt == null) box.dataset.pt = getComputedStyle(box).paddingTop;
+    box.style.paddingTop = '';
+    const bt = box.getBoundingClientRect().top; let min = Infinity;
+    box.querySelectorAll('*').forEach(e => { const r = e.getBoundingClientRect(); if (r.width && r.height) min = Math.min(min, r.top); });
+    const need = bt + 10 - min;
+    if (need > 0) box.style.paddingTop = (parseFloat(box.dataset.pt) + need) + 'px';
+  });
+}
 function fitScale() {
+  evenStates();
   fitCards();
-  document.querySelectorAll('#view .stage, #view .states figure').forEach(box => {
+  document.querySelectorAll('#view .stage, #view .states > figure').forEach(box => {
     const cs = getComputedStyle(box), avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     [...box.children].forEach(ch => {
       if (ch.tagName === 'FIGCAPTION') return;
@@ -2178,6 +2200,7 @@ function fitScale() {
       if (w > avail + 1 && avail > 0) ch.style.zoom = (Math.floor(avail / w * 100) / 100).toString();
     });
   });
+  roomAbove();
 }
 window.addEventListener('resize', () => { clearTimeout(window.__fp); window.__fp = setTimeout(() => { fitPairs(); fitScale(); }, 120); });
 function route() {
