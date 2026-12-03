@@ -51,7 +51,7 @@
   --layout-sidebar-width: calc(var(--space-64) + var(--spacing-2));
   --layout-aside-width: calc(var(--space-80) + var(--spacing-10));
   --layout-dialog-width: calc(var(--space-96) + var(--spacing-8));
-  --layout-success-width: calc(var(--space-96) + var(--space-44));
+  --layout-success-width: calc(var(--space-96) + var(--space-32)); /* Figma Step 07 content 512 */
   --layout-card-min-width: calc(var(--space-72) + var(--spacing-4));
   --layout-mobile-header-height: var(--space-16);
   --layout-content-padding: var(--padding-xl);
@@ -60,9 +60,6 @@
   /* Course card cover (Figma Course card › Cover: 218 high) and preview cover (200 x 128) */
   --course-card-cover-height: calc(var(--space-52) + var(--spacing-2-5));
 
-  /* Figma surface/brand/soft/default (Stat Card › icon box, brand/50) is not in the token snapshot yet:
-     aliased to background/brand/subtle (brand/50 | dark brand/950) until the next token sync. */
-  --surface-brand-soft-default: var(--surface-brand-soft-default);
 
   /* Badge › Archived (Figma Course card › status, Archived): surface/tertiary + text/secondary. Proposal. */
   --badge-archived-background: var(--surface-tertiary-default);

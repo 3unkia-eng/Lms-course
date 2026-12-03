@@ -7,3 +7,4 @@ export { CourseCard } from './CourseCard/CourseCard';
 export { CourseCover } from './CourseCard/CourseCover';
 export { SessionRow } from './SessionRow/SessionRow';
 export { ActivityTable } from './ActivityTable/ActivityTable';
+export { PageHeader } from './PageHeader/PageHeader';

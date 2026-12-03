@@ -125,7 +125,7 @@ export default function CreateCourse() {
 
       <ActionBar
         hideStartOnMobile
-        start={<Button appearance="outlined" intent="neutral" onClick={onCancel}>Cancel</Button>}
+        start={<Button appearance="subtle" intent="neutral" onClick={onCancel}>Cancel</Button>}
         end={
           <>
             <Button appearance="outlined" onClick={onSaveDraft}>Save as draft</Button>

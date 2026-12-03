@@ -18,3 +18,5 @@ export { ProgressBar } from './ProgressBar/ProgressBar';
 export { HeatmapCell } from './HeatmapCell/HeatmapCell';
 export type { HeatmapLevel } from './HeatmapCell/HeatmapCell';
 export { Gauge } from './Gauge/Gauge';
+export { Breadcrumb } from './Breadcrumb/Breadcrumb';
+export type { Crumb } from './Breadcrumb/Breadcrumb';

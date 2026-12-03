@@ -29,7 +29,7 @@ export default function Published() {
   };
 
   return (
-    <AppShell title="Course published" subtitle={`${course.title} is now live`} mobileTitle="Course published" back="/courses" showSearch={false} narrow>
+    <AppShell title="Course published" subtitle={`${course.title} is now live`} mobileTitle="Course published" back="/courses" narrow breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Courses', to: '/courses' }, { label: course.title }]}>
       <Card className="success">
         <span className="success__icon" aria-hidden><CircleCheck /></span>
         <div className="success__message" role="status">

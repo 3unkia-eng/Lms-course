@@ -4,7 +4,7 @@ import './Avatar.css';
 /** Avatar (Core · Figma 246:1830). Initials from the first two words. */
 export interface AvatarProps {
   name: string;
-  size?: 'sm' | 'md';
+  size?: 'sm' | 'md' | 'lg';
   className?: string;
 }
 

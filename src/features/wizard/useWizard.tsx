@@ -81,5 +81,6 @@ export function SaveIndicator({ state }: { state: SaveState }) {
 
 export function stepSubtitle(step: WizardStep) {
   const i = STEPS.findIndex((s) => s.key === step);
-  return `Step ${i + 1} of ${STEPS.length} · ${STEPS[i].title}`;
+  // Figma step 03 spells the first step out: "Basic information".
+  return `Step ${i + 1} of ${STEPS.length} · ${step === 'basic' ? 'Basic information' : STEPS[i].title}`;
 }

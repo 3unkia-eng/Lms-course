@@ -19,7 +19,7 @@ export interface WizardFrameProps {
 export function WizardFrame({ step, course, save, goTo, back, children }: WizardFrameProps) {
   if (!course) {
     return (
-      <AppShell title="Course not found" back="/courses" showSearch={false}>
+      <AppShell title="Course not found" back="/courses" breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Courses', to: '/courses' }, { label: 'Not found' }]}>
         <EmptyState
           icon={<FileQuestion />}
           title="We couldn't find this course"
@@ -39,8 +39,8 @@ export function WizardFrame({ step, course, save, goTo, back, children }: Wizard
       mobileTitle={step === 'preview' ? 'Review & publish' : isNew ? 'Create new course' : course.title}
       mobileSubtitle={`Step ${index} of ${STEPS.length} · ${STEPS[index - 1].title}`}
       status={<SaveIndicator state={save} />}
-      showSearch={false}
       back={back}
+      breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Courses', to: '/courses' }, { label: isNew ? 'New course' : course.title }]}
     >
       <div className="only-desktop">
         <Stepper steps={STEPS} current={index} onStepClick={(i) => goTo(STEPS[i - 1].key)} />

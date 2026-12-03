@@ -12,3 +12,4 @@
 }
 .lms-avatar--sm { width: var(--spacing-8);  height: var(--spacing-8); }
 .lms-avatar--md { width: var(--spacing-10); height: var(--spacing-10); }
+.lms-avatar--lg { width: calc(var(--control-height) + var(--spacing-0-5)); height: calc(var(--control-height) + var(--spacing-0-5)); font-size: var(--size-base); line-height: var(--leading-3); } /* Figma Avatar lg 46 */

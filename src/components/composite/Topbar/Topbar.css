@@ -6,23 +6,8 @@
   border-bottom: var(--border-width-default) solid var(--border-secondary);
   background: var(--surface-primary-default);
 }
-.lms-topbar__heading { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
-.lms-topbar__title {
-  color: var(--text-primary);
-  font-size: var(--size-xl);
-  line-height: var(--leading-5);
-  font-weight: var(--weight-semibold);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.lms-topbar__subtitle {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--gap-sm);
-  color: var(--text-secondary);
-  font-size: var(--size-sm);
-  line-height: var(--leading-2);
-}
+/* Figma Topbar › Leading: fills the row, content aligned to the right */
+.lms-topbar__leading { display: flex; justify-content: flex-end; flex: 1 1 auto; min-width: 0; }
 .lms-topbar__search { width: calc(var(--space-64) + var(--spacing-6)); } /* Figma 280 */
+/* Figma Topbar › Notifications: round, same border as the search field */
+.lms-topbar .lms-icon-button { border-radius: var(--avatar-radius); }

@@ -14,7 +14,7 @@ export default function CourseView() {
   const course = getCourse(id);
   if (!course) return <Navigate to="/courses" replace />;
   return (
-    <AppShell title={course.title} subtitle="Course page preview" back="/courses" showSearch={false}>
+    <AppShell title={course.title} subtitle="Course page preview" back="/courses" breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Courses', to: '/courses' }, { label: course.title }]}>
       <div className="section-header">
         <div className="section-header__text">
           <p className="section-header__subtitle">This is how students see your course.</p>

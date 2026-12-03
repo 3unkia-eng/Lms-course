@@ -92,7 +92,7 @@ export default function Courses() {
   };
 
   return (
-    <AppShell title="My courses" subtitle="Create, edit and publish your courses.">
+    <AppShell title="Courses" subtitle="Create, edit and publish your courses." actions={<Button leadingIcon={<Plus />} onClick={start}>New course</Button>}>
       <div className="toolbar">
         <Tabs<Tab>
           label="Filter courses by status"
@@ -105,7 +105,6 @@ export default function Courses() {
             { value: 'all', label: 'All', count: counts.all },
           ]}
         />
-        <Button leadingIcon={<Plus />} onClick={start}>New course</Button>
       </div>
 
       <div id="courses-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
