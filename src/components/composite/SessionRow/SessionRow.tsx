@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp, FileText, HelpCircle, Radio } from 'lucide-react';
 import { GripVertical, Pencil, Trash2, Video } from '../../icons';
 import type { Session, SessionType } from '../../../data/types';
 import { SESSION_TYPES } from '../../../data/types';
+import { sessionLength } from '../../../data/rules';
 import { cx } from '../../../lib/cx';
 import { Badge, IconButton } from '../../core';
 import './SessionRow.css';
@@ -39,7 +40,7 @@ export function SessionRow({ session, index, total, editable = false, selected, 
           {session.title}
         </span>
         <span className="lms-session-row__meta">
-          <Icon aria-hidden /> {typeLabel} · {session.duration} min
+          <Icon aria-hidden /> {typeLabel} · {sessionLength(session)}
         </span>
       </div>
       {session.freePreview && <Badge status="info">Free preview</Badge>}

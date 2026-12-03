@@ -14,15 +14,13 @@ export default function CourseView() {
   const course = getCourse(id);
   if (!course) return <Navigate to="/courses" replace />;
   return (
-    <AppShell title={course.title} subtitle="Course page preview" back="/courses" breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Courses', to: '/courses' }, { label: course.title }]}>
-      <div className="section-header">
-        <div className="section-header__text">
-          <p className="section-header__subtitle">This is how students see your course.</p>
-        </div>
-        <Button appearance="outlined" intent="neutral" leadingIcon={<Pencil />} onClick={() => navigate(`/courses/${course.id}/basic`)}>
-          Edit course
-        </Button>
-      </div>
+    <AppShell
+      title={course.title}
+      subtitle="This is how students see your course."
+      back="/courses"
+      breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Courses', to: '/courses' }, { label: course.title }]}
+      actions={<Button appearance="outlined" intent="neutral" leadingIcon={<Pencil />} onClick={() => navigate(`/courses/${course.id}/basic`)}>Edit course</Button>}
+    >
       <CourseHeader course={course} />
       <Curriculum course={course} />
     </AppShell>

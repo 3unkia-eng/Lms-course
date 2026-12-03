@@ -3,13 +3,28 @@ export type SessionType = 'video' | 'article' | 'quiz' | 'live';
 export type CoverIcon = 'layers' | 'lightbulb' | 'play' | 'type' | 'palette' | 'sparkles' | 'book';
 export type WizardStep = 'basic' | 'details' | 'sessions' | 'preview';
 
+/** Uploaded lesson content (prototype keeps only the file's name and size, not the file) */
+export interface SessionFile {
+  name: string;
+  /** bytes */
+  size: number;
+  kind: 'video' | 'pdf';
+  /** Video length read from the file's metadata */
+  seconds?: number;
+  /** PDF page count read from the file */
+  pages?: number;
+}
+
 export interface Session {
   id: string;
   title: string;
   type: SessionType;
-  /** minutes */
+  /** minutes. Never typed by the instructor: read from the video, estimated from the PDF, or a default for live/quiz. */
   duration: number;
   freePreview: boolean;
+  file?: SessionFile;
+  /** Live sessions only: local date and start time, `YYYY-MM-DDTHH:mm` */
+  startsAt?: string;
 }
 
 export interface Cover {

@@ -11,3 +11,12 @@
 .lms-topbar__search { width: calc(var(--space-64) + var(--spacing-6)); } /* Figma 280 */
 /* Figma Topbar › Notifications: round, same border as the search field */
 .lms-topbar .lms-icon-button { border-radius: var(--avatar-radius); }
+.lms-topbar__avatar-btn { display: inline-flex; padding: 0; border: 0; border-radius: var(--avatar-radius); background: transparent; cursor: pointer; }
+.lms-topbar__avatar-btn:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
+.lms-topbar__menu-header { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-md); }
+.lms-topbar__link { padding: 0; border: 0; background: none; color: var(--text-brand); font: inherit; font-size: var(--size-xs); line-height: var(--leading-1); font-weight: var(--weight-medium); cursor: pointer; }
+.lms-topbar__link:hover { text-decoration: underline; }
+.lms-topbar__link--block { display: block; width: 100%; padding: var(--padding-sm); font-size: var(--size-sm); line-height: var(--leading-2); text-align: center; }
+.lms-topbar__dot { flex: none; width: var(--spacing-2); height: var(--spacing-2); margin-top: var(--spacing-1-5, var(--spacing-1)); border-radius: var(--radius-full); background: var(--background-brand); }
+.lms-topbar__account { display: flex; flex-direction: column; }
+.lms-topbar__account span { font-size: var(--size-xs); line-height: var(--leading-1); font-weight: var(--weight-normal); color: var(--text-tertiary); }

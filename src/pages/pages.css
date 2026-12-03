@@ -238,3 +238,33 @@
   .course-header__title { font-size: var(--size-xl); line-height: var(--leading-5); }
   .success__actions { grid-template-columns: 1fr; }
 }
+
+/* ---------- Session content (Figma v3 Add session › File upload + File item) ---------- */
+.field { display: flex; flex-direction: column; gap: var(--gap-xs); min-width: 0; }
+.field__label { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-medium); color: var(--input-label-text); }
+.upload--compact { min-height: auto; padding: var(--padding-md); }
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  padding: var(--padding-sm) var(--padding-md);
+  border: var(--border-width-default) solid var(--border-secondary);
+  border-radius: var(--radius-md);
+  background: var(--background-primary);
+  min-width: 0;
+}
+.file-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  color: var(--icon-brand);
+}
+.file-item__icon svg { width: 100%; height: 100%; }
+.file-item__text { display: flex; flex-direction: column; gap: var(--gap-xs); flex: 1 1 auto; min-width: 0; }
+.file-item__name { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-medium); color: var(--text-primary); }
+.file-item__meta { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
+.file-item__meta { display: inline-flex; align-items: center; gap: var(--gap-xs); flex-wrap: wrap; }
+.file-item__meta svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }

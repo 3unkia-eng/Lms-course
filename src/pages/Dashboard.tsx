@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Banknote, BookOpen, GraduationCap, PlayCircle, Plus, Users } from '../components/icons';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ActionBar, ActivityTable, AppShell } from '../components/composite';
 import type { ActivityRow } from '../components/composite/ActivityTable/ActivityTable';
 import { Button, Card, EmptyState } from '../components/core';
@@ -10,6 +10,7 @@ import { CompletionGauge } from '../features/dashboard/CompletionGauge';
 import { EnrollmentLine } from '../features/dashboard/EnrollmentLine';
 import { UpcomingSessions } from '../features/dashboard/UpcomingSessions';
 import './pages.css';
+import './pages-extra.css';
 
 /**
  * 01 · Dashboard (Figma "Dashboard v2 · Upcoming sessions" 1010:12748 on page 🟣 dashboard 239:1782)
@@ -31,10 +32,10 @@ export function useStartCourse() {
   };
 }
 
-/** Stat card (Figma Stat Card 144:147): Label + Icon box on top, Value 30/40 bold, Trend (+n success, "this month" tertiary). */
-function Stat({ title, value, icon, trend, caption }: { title: string; value: string; icon: ReactNode; trend?: string; caption: string }) {
-  return (
-    <section className="stat" aria-label={title}>
+/** Stat card (Figma Stat card): Label + Icon box on top, Value 3xl, Trend (+n delta, caption tertiary). With `to` the whole card is a link. */
+export function Stat({ title, value, icon, trend, caption, to }: { title: string; value: string; icon: ReactNode; trend?: string; caption: string; to?: string }) {
+  const body = (
+    <>
       <div className="stat__top">
         <h3 className="stat__label">{title}</h3>
         <span className="stat__icon" aria-hidden>{icon}</span>
@@ -44,7 +45,12 @@ function Stat({ title, value, icon, trend, caption }: { title: string; value: st
         {trend && <strong className="stat__trend-value">{trend}</strong>}
         <span className="stat__trend-caption">{caption}</span>
       </span>
-    </section>
+    </>
+  );
+  return to ? (
+    <Link to={to} className="stat" aria-label={`${title}: ${value}`}>{body}</Link>
+  ) : (
+    <section className="stat" aria-label={title}>{body}</section>
   );
 }
 
@@ -74,10 +80,10 @@ export default function Dashboard() {
     >
       <section className="stats-grid" aria-label="Overview">
         {/* Stats with no data show "—" and a caption, never "0 $" alone (UX doc §9) */}
-        <Stat title="Total courses" icon={<BookOpen />} value={isNew ? '—' : '12'} trend={isNew ? undefined : '+2'} caption={isNew ? 'No courses yet' : 'vs. last 30 days'} />
-        <Stat title="Active students" icon={<Users />} value={isNew ? '—' : '1,248'} trend={isNew ? undefined : '+86'} caption={isNew ? 'No data yet' : 'vs. last 30 days'} />
-        <Stat title="Total sessions" icon={<PlayCircle />} value={isNew ? '—' : '86'} trend={isNew ? undefined : '+14'} caption={isNew ? 'No sessions yet' : 'vs. last 30 days'} />
-        <Stat title="Earnings" icon={<Banknote />} value={isNew ? '—' : '$8,420'} trend={isNew ? undefined : '+12%'} caption={isNew ? 'No earnings yet' : 'vs. last 30 days'} />
+        <Stat title="Total courses" to={isNew ? undefined : '/courses'} icon={<BookOpen />} value={isNew ? '—' : '12'} trend={isNew ? undefined : '+2'} caption={isNew ? 'No courses yet' : 'vs. last 30 days'} />
+        <Stat title="Active students" to={isNew ? undefined : '/students'} icon={<Users />} value={isNew ? '—' : '1,248'} trend={isNew ? undefined : '+86'} caption={isNew ? 'No data yet' : 'vs. last 30 days'} />
+        <Stat title="Total sessions" to={isNew ? undefined : '/courses'} icon={<PlayCircle />} value={isNew ? '—' : '86'} trend={isNew ? undefined : '+14'} caption={isNew ? 'No sessions yet' : 'vs. last 30 days'} />
+        <Stat title="Earnings" to={isNew ? undefined : '/earnings'} icon={<Banknote />} value={isNew ? '—' : '$8,420'} trend={isNew ? undefined : '+12%'} caption={isNew ? 'No earnings yet' : 'vs. last 30 days'} />
       </section>
 
       {isNew ? (
@@ -94,7 +100,7 @@ export default function Dashboard() {
           {/* Figma Overview: Main column (fills) and Side column (360) on gap/lg */}
           <div className="dashboard-overview__main">
             <EnrollmentLine />
-            <ActivityTable rows={ACTIVITY} />
+            <ActivityTable rows={ACTIVITY} action={<Link className="link-aside" to="/students">View all</Link>} />
           </div>
           <div className="dashboard-overview__side">
             <CompletionGauge value={72} target={80} />

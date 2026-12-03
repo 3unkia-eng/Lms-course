@@ -142,8 +142,8 @@ export default function CreateCourse() {
         actions={
           <>
             <Button fullWidth onClick={() => { setLeaving(false); toast.show({ tone: 'success', message: 'Draft saved. Find it under Courses → Drafts.' }); navigate('/courses?tab=draft'); }}>Save draft and leave</Button>
-            <Button fullWidth appearance="outlined" intent="neutral" onClick={() => { removeCourse(course.id); setLeaving(false); navigate('/courses'); }}>Discard course</Button>
-            <Button fullWidth appearance="outlined" intent="neutral" onClick={() => setLeaving(false)}>Stay</Button>
+            <Button fullWidth appearance="outlined" intent="danger" onClick={() => { removeCourse(course.id); setLeaving(false); navigate('/courses'); }}>Discard course</Button>
+            <Button fullWidth appearance="outlined" intent="neutral" onClick={() => setLeaving(false)}>Keep editing</Button>
           </>
         }
       >

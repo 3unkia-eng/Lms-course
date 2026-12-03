@@ -20,3 +20,5 @@ export type { HeatmapLevel } from './HeatmapCell/HeatmapCell';
 export { Gauge } from './Gauge/Gauge';
 export { Breadcrumb } from './Breadcrumb/Breadcrumb';
 export type { Crumb } from './Breadcrumb/Breadcrumb';
+export { Menu } from './Menu/Menu';
+export type { MenuItem } from './Menu/Menu';

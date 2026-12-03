@@ -31,7 +31,9 @@ export interface InputProps {
   required?: boolean;
   /** Visually hide the label (it stays for screen readers) */
   hideLabel?: boolean;
-  type?: 'text' | 'number' | 'search' | 'url';
+  type?: 'text' | 'number' | 'search' | 'url' | 'date' | 'time';
+  /** Earliest value for date inputs */
+  min?: string;
   inputMode?: 'text' | 'decimal' | 'numeric';
   trailing?: ReactNode;
   id?: string;
@@ -44,7 +46,7 @@ export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSel
   function Input(
     {
       label, value, onChange, placeholder, helper, error, maxLength, multiline, options, leadingIcon,
-      disabled, readOnly, required, hideLabel, type = 'text', inputMode, trailing, id, name, className, autoFocus,
+      disabled, readOnly, required, hideLabel, type = 'text', inputMode, trailing, id, name, className, autoFocus, min,
     },
     ref,
   ) {
@@ -100,6 +102,7 @@ export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSel
               {...shared}
               ref={ref}
               type={type}
+              min={min}
               inputMode={inputMode}
               placeholder={placeholder}
               maxLength={maxLength}

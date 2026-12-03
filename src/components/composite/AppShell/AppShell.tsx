@@ -32,7 +32,7 @@ export interface AppShellProps {
   breadcrumb?: Crumb[];
   /** Page header actions (right side), e.g. New course */
   actions?: ReactNode;
-  /** Intercepts breadcrumb links (return false to cancel), e.g. leave-confirmation inside the wizard */
+  /** Intercepts breadcrumb, sidebar and mobile back links (return false to cancel), e.g. leave-confirmation inside the wizard */
   onNavigate?: (to: string) => boolean | void;
 }
 
@@ -60,7 +60,7 @@ export function AppShell({
 
   return (
     <div className="app-shell">
-      <div className="app-shell__sidebar"><Sidebar /></div>
+      <div className="app-shell__sidebar"><Sidebar guard={onNavigate} /></div>
 
       {drawer && (
         <div className="app-shell__drawer" role="dialog" aria-modal="true" aria-label="Main menu">
@@ -69,7 +69,7 @@ export function AppShell({
             <button type="button" className="app-shell__drawer-close" aria-label="Close menu" onClick={() => setDrawer(false)}>
               <X aria-hidden />
             </button>
-            <Sidebar onNavigate={() => setDrawer(false)} />
+            <Sidebar onNavigate={() => setDrawer(false)} guard={onNavigate} />
           </div>
         </div>
       )}
@@ -81,7 +81,7 @@ export function AppShell({
 
         <header className="app-shell__mobile-header">
           {back ? (
-            <Link to={back} className="app-shell__mobile-btn" aria-label="Back"><ChevronLeft aria-hidden /></Link>
+            <Link to={back} className="app-shell__mobile-btn" aria-label="Back" onClick={(e) => { if (onNavigate?.(back) === false) e.preventDefault(); }}><ChevronLeft aria-hidden /></Link>
           ) : (
             <button type="button" className="app-shell__mobile-btn" aria-label="Open menu" onClick={() => setDrawer(true)}>
               <Menu aria-hidden />

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Avatar, Badge, Card, ProgressBar } from '../../core';
 import './ActivityTable.css';
 
@@ -25,8 +25,8 @@ const STATUS = {
 } as const;
 
 export function ActivityTable({
-  title = 'Recent activity', rows, fitHeight = false,
-}: { title?: string; rows: ActivityRow[]; fitHeight?: boolean }) {
+  title = 'Recent activity', rows, fitHeight = false, action,
+}: { title?: string; rows: ActivityRow[]; fitHeight?: boolean; action?: ReactNode }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(rows.length);
 
@@ -47,7 +47,7 @@ export function ActivityTable({
   }, [fitHeight, rows.length]);
 
   return (
-    <Card title={title} className={fitHeight ? 'lms-activity lms-activity--fit' : 'lms-activity'}>
+    <Card title={title} headerAside={action} className={fitHeight ? 'lms-activity lms-activity--fit' : 'lms-activity'}>
       <div ref={scrollRef} className="lms-activity__scroll">
         <table className="lms-activity__table">
           <thead>

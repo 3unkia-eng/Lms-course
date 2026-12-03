@@ -12,7 +12,14 @@ import AddSessions from '../pages/AddSessions';
 import Preview from '../pages/Preview';
 import Published from '../pages/Published';
 import CourseView from '../pages/CourseView';
-import NotInPrototype from '../pages/NotInPrototype';
+import Students from '../pages/Students';
+import StudentDetail from '../pages/StudentDetail';
+import Messages from '../pages/Messages';
+import Analytics from '../pages/Analytics';
+import Earnings from '../pages/Earnings';
+import Settings from '../pages/Settings';
+import Notifications from '../pages/Notifications';
+import { NotificationsProvider } from '../data/notifications';
 import { useStartCourse } from '../pages/Dashboard';
 
 function NewCourse() {
@@ -43,6 +50,7 @@ export default function App() {
     <PrototypeProvider>
       <StoreProvider>
         <HashRouter>
+          <NotificationsProvider>
           <ToastProvider>
             <ScrollToTop />
             <Routes>
@@ -55,14 +63,18 @@ export default function App() {
               <Route path="/courses/:id/sessions" element={<AddSessions />} />
               <Route path="/courses/:id/preview" element={<Preview />} />
               <Route path="/courses/:id/published" element={<Published />} />
-              <Route path="/students" element={<NotInPrototype title="Students" />} />
-              <Route path="/messages" element={<NotInPrototype title="Messages" />} />
-              <Route path="/analytics" element={<NotInPrototype title="Analytics" />} />
-              <Route path="/earnings" element={<NotInPrototype title="Earnings" />} />
+              <Route path="/students" element={<Students />} />
+              <Route path="/students/:id" element={<StudentDetail />} />
+              <Route path="/messages" element={<Messages />} />
+              <Route path="/analytics" element={<Analytics />} />
+              <Route path="/earnings" element={<Earnings />} />
+              <Route path="/settings" element={<Settings />} />
+              <Route path="/notifications" element={<Notifications />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
             <PrototypePanel />
           </ToastProvider>
+          </NotificationsProvider>
         </HashRouter>
       </StoreProvider>
     </PrototypeProvider>

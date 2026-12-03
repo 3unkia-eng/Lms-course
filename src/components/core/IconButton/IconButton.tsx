@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 import { cx } from '../../../lib/cx';
 import './IconButton.css';
 
@@ -13,6 +13,8 @@ export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   appearance?: 'outlined' | 'ghost';
   /** Shows a dot (e.g. unread notifications). */
   indicator?: boolean;
+  /** React 19: ref is a plain prop (Menu triggers need it). */
+  ref?: Ref<HTMLButtonElement>;
 }
 
 export function IconButton({

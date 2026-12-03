@@ -1,4 +1,4 @@
-import type { Course, CourseStatus } from './types';
+import type { Course, CourseStatus, Session } from './types';
 
 /** Business rules from the UX strategy doc (section 10, acceptance criteria). */
 export const TITLE_MIN = 5;
@@ -101,4 +101,48 @@ export function formatMinutes(min: number) {
   const h = Math.floor(min / 60);
   const m = min % 60;
   return m ? `${h} h ${m} min` : `${h} h`;
+}
+
+/** Session content (Figma v3 Add session › File upload): video for Video sessions, PDF for Article sessions */
+export const SESSION_FILE_MAX_GB = 2;
+export const SESSION_FILE_RULES = {
+  video: { accept: 'video/mp4,video/quicktime,.mp4,.mov', exts: ['mp4', 'mov'], hint: `MP4 or MOV, up to ${SESSION_FILE_MAX_GB} GB` },
+  article: { accept: 'application/pdf,.pdf', exts: ['pdf'], hint: `PDF, up to ${SESSION_FILE_MAX_GB} GB` },
+} as const;
+/** Reading time used to estimate an article's duration from its PDF pages */
+export const MINUTES_PER_PAGE = 2;
+/** Planned length of a live session and the estimate for a quiz (no field to type them) */
+export const LIVE_MINUTES = 60;
+export const QUIZ_MINUTES = 10;
+
+/** 12:30 or 1:05:09 */
+export function formatClock(totalSeconds: number) {
+  const t = Math.max(0, Math.round(totalSeconds));
+  const h = Math.floor(t / 3600);
+  const m = Math.floor((t % 3600) / 60);
+  const sec = String(t % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
+}
+
+/** "Dec 12 · 18:00" */
+export function formatStart(startsAt: string) {
+  const d = new Date(startsAt);
+  if (Number.isNaN(d.getTime())) return 'Date not set';
+  const day = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  return `${day} · ${time}`;
+}
+
+/** The length shown next to a session, by type: video clock time, PDF pages + reading time, live start, quiz estimate */
+export function sessionLength(s: Session) {
+  if (s.type === 'video') return formatClock(s.file?.seconds ?? s.duration * 60);
+  if (s.type === 'article') return s.file?.pages ? `${s.file.pages} ${s.file.pages === 1 ? 'page' : 'pages'} · ${s.duration} min read` : `${s.duration} min read`;
+  if (s.type === 'live') return s.startsAt ? formatStart(s.startsAt) : `${s.duration} min`;
+  return `about ${s.duration} min`;
+}
+
+export function formatBytes(n: number) {
+  if (n >= 1024 ** 3) return `${(n / 1024 ** 3).toFixed(1)} GB`;
+  if (n >= 1024 ** 2) return `${(n / 1024 ** 2).toFixed(1)} MB`;
+  return `${Math.max(1, Math.round(n / 1024))} KB`;
 }

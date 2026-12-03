@@ -1,5 +1,5 @@
 import { Button, Card } from '../../components/core';
-import { useToast } from '../../app/toast';
+import { useNavigate } from 'react-router-dom';
 import { useInView } from '../../lib/useInView';
 import './CompletionGauge.css';
 
@@ -15,9 +15,9 @@ const SEGMENTS = 37;
 const R_IN = 114;
 const R_OUT = 138;
 
-export function CompletionGauge({ value = 72, target = 80 }: { value?: number; target?: number }) {
+export function CompletionGauge({ value = 72, target = 80, hideDetails = false }: { value?: number; target?: number; hideDetails?: boolean }) {
   const [ref, inView] = useInView<HTMLElement>();
-  const toast = useToast();
+  const navigate = useNavigate();
   const filled = Math.round((value / 100) * (SEGMENTS - 1)) + 1;
   return (
     <Card title="Course completion" className="completion-gauge" headingLevel={2}>
@@ -43,9 +43,9 @@ export function CompletionGauge({ value = 72, target = 80 }: { value?: number; t
           <span className="seg-gauge__caption">On track for {target}% target</span>
         </figcaption>
       </figure>
-      <Button size="sm" appearance="outlined" intent="neutral" onClick={() => toast.show({ tone: 'info', message: 'Course completion details are not part of this prototype.' })}>
+      {!hideDetails && <Button size="sm" appearance="outlined" intent="neutral" onClick={() => navigate('/analytics')}>
         Show details
-      </Button>
+      </Button>}
     </Card>
   );
 }
