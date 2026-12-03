@@ -1108,6 +1108,30 @@ td.num, td.mono { white-space: nowrap; }
   .ovgrid .ovc p { font-size: 12px; line-height: 17px; padding: 0 4px; }
   .ovgrid .chip { display: none; }
 }
+/* dark sidebar with all navigation (2026-12-03) */
+.side { --ink: var(--colors-white); --muted: color-mix(in srgb, var(--colors-white) 70%, transparent); --line: color-mix(in srgb, var(--colors-white) 10%, transparent); --accent: var(--brand-300);
+  background: var(--night); color: var(--ink); border-right: 0; padding-top: 24px; scrollbar-color: color-mix(in srgb, var(--colors-white) 20%, transparent) transparent; }
+.ds[data-ds-theme="dark"] .side { background: color-mix(in srgb, var(--night) 70%, var(--colors-black)); border-right: 1px solid var(--line); }
+.top { border-bottom-color: color-mix(in srgb, var(--colors-white) 9%, transparent); }
+.side .sh { color: var(--accent); padding: 0 12px 12px; }
+.side a.sec { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; margin-top: 2px; border-radius: 10px; color: var(--muted); text-decoration: none; font-size: 14.5px; font-weight: 600; }
+.side a.sec svg { width: 18px; height: 18px; flex: none; }
+.side a.sec span { flex: 1 1 auto; }
+.side a.sec small { font-size: 11.5px; font-weight: 500; opacity: .75; font-variant-numeric: tabular-nums; }
+.side a.sec .chev { width: 14px; height: 14px; opacity: .6; transition: transform .15s; }
+.side a.sec[aria-expanded="true"] { color: var(--ink); background: color-mix(in srgb, var(--colors-white) 8%, transparent); }
+.side a.sec[aria-expanded="true"] .chev { transform: rotate(90deg); }
+.side a.sec:hover { color: var(--ink); background: color-mix(in srgb, var(--colors-white) 6%, transparent); }
+.side .sub { margin: 4px 0 10px 14px; padding-left: 10px; border-left: 1px solid var(--line); }
+.side h6 { color: color-mix(in srgb, var(--colors-white) 62%, transparent); margin: 14px 10px 4px; }
+.side a.it { min-height: 34px; padding: 0 10px; color: var(--muted); font-size: 13.5px; }
+.side a.it:hover { color: var(--ink); background: color-mix(in srgb, var(--colors-white) 6%, transparent); }
+.side a.it[aria-current="page"] { color: var(--ink); background: color-mix(in srgb, var(--brand-300) 18%, transparent); box-shadow: none; }
+.side a.it[aria-current="page"]::before { left: -11px; top: 8px; bottom: 8px; background: var(--brand-300); }
+.side a.it[aria-current="page"] svg, .side a.it[aria-current="page"] .aa { color: var(--brand-300); }
+.side a:focus-visible { outline: 2px solid var(--brand-300); outline-offset: 1px; }
+@media (min-width: 861px) { .tnav { display: none !important; } .top { flex-wrap: nowrap !important; padding-top: env(safe-area-inset-top, 0px) !important; } .side { top: 60px !important; height: calc(100vh - 60px) !important; } .ctabs { top: 68px !important; } }
+@media (max-width: 860px) { .side { background: var(--night); } }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
@@ -2089,8 +2113,13 @@ function renderRail(cur) {
   document.getElementById('tnav').innerHTML = tabs;
   const list = PAGES.filter(q => inDest(d, q));
   const groups = [...new Set(list.map(q => q.group))];
-  document.getElementById('rail').innerHTML = `<div class="mnav">${tabs}</div><div class="sh">${d.label}</div><div class="sv">${list.length} page${list.length > 1 ? 's' : ''}</div>` +
-    groups.map(g => (groups.length > 1 && g !== 'Components' ? `<h6>${esc(g)}</h6>` : '') + list.filter(q => q.group === g).map(q => `<a class="it" href="#${q.id}" ${q.id === cur ? 'aria-current="page"' : ''}>${nic(q.icon)}<span>${esc(q.title)}</span>${q.small !== '' && q.small != null ? `<small>${q.small}</small>` : ''}</a>`).join('')).join('');
+  document.getElementById('rail').innerHTML = `<div class="sh">Documentation</div>` + DEST.map(x => {
+    const on = x === d, list = PAGES.filter(q => inDest(x, q)), groups = [...new Set(list.map(q => q.group))];
+    const head = `<a class="sec" href="#${first(x)}" ${on ? 'aria-expanded="true"' : 'aria-expanded="false"'}>${nic(x.icon)}<span>${x.label}</span><small>${list.length}</small><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a>`;
+    if (!on) return head;
+    return head + `<div class="sub">` + groups.map(g => (groups.length > 1 && g !== 'Components' ? `<h6>${esc(g)}</h6>` : '') + list.filter(q => q.group === g).map(q => `<a class="it" href="#${q.id}" ${q.id === cur ? 'aria-current="page"' : ''}>${nic(q.icon)}<span>${esc(q.title)}</span>${q.small !== '' && q.small != null ? `<small>${q.small}</small>` : ''}</a>`).join('')).join('') + `</div>`;
+  }).join('');
+  const ca = document.querySelector('#rail [aria-current="page"]'); if (ca && window.innerWidth > 860) { const r = document.getElementById('rail'), cr = ca.getBoundingClientRect(), rr = r.getBoundingClientRect(); if (cr.bottom > rr.bottom - 40 || cr.top < rr.top) r.scrollTop += cr.top - rr.top - rr.height / 3; }
   document.getElementById('foot').innerHTML = `<span>LMS Design System · v${DATA.meta.version} · synced from Figma ${DATA.meta.generated}</span><span>Classic layout: <a href="../docs/">/docs/</a></span>`;
 }
 function buildToc() {
