@@ -62,6 +62,7 @@ vercel.json              ← Vercel build, SPA rewrite, cache and security heade
 Design.md                ← tokens, spacing, type, responsive and dark-mode rules
 tokens/tokens.json       ← token snapshot exported from Figma (W3C format, reference only)
 public/docs/             ← GENERATED live design-system docs, served at /docs/ (replace, never hand-edit)
+public/docs-v2/          ← GENERATED redesigned docs (v2 layout, same data), served at /docs-v2/; reuses /docs/img/ (replace, never hand-edit)
 scripts/
   check-hardcoded.mjs    ← token lint
   check-token-source.mjs ← tokens.css must equal the Figma snapshot (tokens/tokens.json)
