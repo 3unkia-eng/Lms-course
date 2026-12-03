@@ -223,7 +223,7 @@ export default function AddSessions() {
             />
             {hasContent(draft.type) && (
               <div className="field">
-                <span className="field__label" id="content-label">{draft.type === 'video' ? 'Video' : 'Lesson PDF'}</span>
+                <span className="field__label" id="content-label">Session content</span>
                 {draft.file && upload.state === 'idle' ? (
                   <div className="file-item">
                     <span className="file-item__icon" aria-hidden>{draft.file.kind === 'video' ? <Video /> : <FileText />}</span>
@@ -231,8 +231,8 @@ export default function AddSessions() {
                       <span className="file-item__name truncate" title={draft.file.name}>{draft.file.name}</span>
                       <span className="file-item__meta">
                         {draft.file.kind === 'video'
-                          ? <><Clock aria-hidden /> {formatClock(draft.file.seconds ?? 0)} · {formatBytes(draft.file.size)}</>
-                          : <>{draft.file.pages} {draft.file.pages === 1 ? 'page' : 'pages'} · about {(draft.file.pages ?? 1) * MINUTES_PER_PAGE} min read · {formatBytes(draft.file.size)}</>}
+                          ? <><Clock aria-hidden /> {formatClock(draft.file.seconds ?? 0)} · {draft.file.name.split('.').pop()?.toUpperCase()} · {formatBytes(draft.file.size)}</>
+                          : <>{draft.file.pages} {draft.file.pages === 1 ? 'page' : 'pages'} · {(draft.file.pages ?? 1) * MINUTES_PER_PAGE} min read · PDF · {formatBytes(draft.file.size)}</>}
                       </span>
                     </span>
                     <Button appearance="subtle" intent="neutral" onClick={() => fileRef.current?.click()}>Replace</Button>
