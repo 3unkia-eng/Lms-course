@@ -1073,6 +1073,31 @@ td.num, td.mono { white-space: nowrap; }
 @media (max-width: 720px) { .tbl table { min-width: 720px; } .tbl th, .tbl td { padding: 9px 10px; } .stage { padding: 32px 16px; min-height: 160px; } .pair > .ds { padding: 14px; } .states figure { padding: 18px 10px 12px; } }
 .gfig { background: var(--colors-white); }
 .gfig img { max-width: 100%; }
+/* index cards (2026-12-03): equal grid, whole card clickable via stretched link, previews scaled to fit */
+.ovgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); grid-auto-rows: 1fr; gap: 16px; }
+.ovgrid .ovc { position: relative; display: flex; flex-direction: column; height: 100%; padding: 10px 10px 18px; margin: 0; }
+.ovgrid .ovc:hover, .ovgrid .ovc:focus-within { border-color: var(--accent); transform: translateY(-2px); }
+.ovgrid .pv { position: relative; height: 148px; flex: none; display: grid; place-items: center; overflow: hidden; pointer-events: none; user-select: none; margin-bottom: 14px; }
+.ovgrid .pvi { display: grid; place-items: center; transform-origin: center; }
+.ovgrid .pvi > * { margin: 0 !important; transform: none !important; }
+.ovgrid .ovt { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 6px; }
+.ovgrid .ovl { font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.ovgrid .ovl::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.ovgrid .ovl:focus-visible { outline: none; }
+.ovgrid .ovc:has(.ovl:focus-visible) { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+.ovgrid .ovc p { margin: 6px 0 0; padding: 0 6px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.toc a { gap: 6px; align-items: center; }
+.toc a .num { font-size: 11px; color: var(--muted); font-weight: 500; }
+.tbl td code, .tbl td .mono { white-space: nowrap; }
+@media (max-width: 720px) {
+  .ovgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 10px; }
+  .ovgrid .ovc { padding: 8px 8px 14px; }
+  .ovgrid .pv { height: 104px; margin-bottom: 10px; }
+  .ovgrid .ovt { flex-wrap: wrap; padding: 0 4px; }
+  .ovgrid .ovl { font-size: 14px; }
+  .ovgrid .ovc p { font-size: 12px; line-height: 17px; padding: 0 4px; }
+  .ovgrid .chip { display: none; }
+}
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
@@ -1743,7 +1768,7 @@ page('overview', 'Foundations', 'Overview', () => {
       ['One snapshot, four outputs', '<code>tokens.css</code>, <code>tokens.json</code>, <code>agent.md</code> and this site come from the same data.'],
       ['Republished to the same link', 'Open pages update on their own. No PDFs or screenshots to keep in sync.']].map((s, i) => `<div><span class="n">${i + 1}</span><div><b>${s[0]}</b><p>${s[1]}</p></div></div>`).join('')}</div>
   ${H2('02', 'Components')}
-  <div class="ovgrid">${DATA.components.map(c => `<a href="#c-${slug(c.name)}"><div class="panel"><div class="pv">${ovPreview(c)}</div><b>${esc(c.name)}</b> <span class="chip">${c.kind}</span><p>${esc(c.summary)}</p></div></a>`).join('')}</div>
+  <div class="ovgrid">${DATA.components.map(c => `<div class="panel ovc"><div class="pv" aria-hidden="true" inert><div class="pvi">${ovPreview(c)}</div></div><div class="ovt"><a class="ovl" href="#c-${slug(c.name)}">${esc(c.name)}</a><span class="chip">${c.kind}</span></div><p>${esc(c.summary)}</p></div>`).join('')}</div>
   ${H2('03', 'Collections')}${collTable(DATA.collections)}
   <div class="meta" style="margin-top:20px"><span class="chip2 warn">${esc(m.status)}</span><span class="chip2">Synced from Figma ${m.generated}</span></div>
   ${nextPrev('overview')}`;
@@ -1934,7 +1959,7 @@ page('explorer', 'Tools', 'Token explorer', () => `${head('Tools', 'explorer', '
 
 /* components overview */
 page('components', 'Components', 'All components', () => `<header class="band"><div class="eyebrow"><span>Components</span></div><h1 class="pt">Building blocks for every course screen</h1><p class="lede">${DATA.components.filter(c => c.kind === 'Core').length} core components do one job each. ${DATA.components.filter(c => c.kind !== 'Core').length} composites combine them once a pattern repeats in three or more places.</p></header>
-  ${['Core', 'Composite'].map(k => `${H2('', k + ' components')}<div class="ovgrid">${DATA.components.filter(c => (c.kind === 'Core') === (k === 'Core')).map(c => `<a href="#c-${slug(c.name)}"><div class="panel"><div class="pv">${ovPreview(c)}</div><b>${esc(c.name)}</b><p>${esc(c.summary)}</p></div></a>`).join('')}</div>`).join('')}`, DATA.components.length, 'core');
+  ${['Core', 'Composite'].map(k => `${H2('', k + ' components')}<div class="ovgrid">${DATA.components.filter(c => (c.kind === 'Core') === (k === 'Core')).map(c => `<div class="panel ovc"><div class="pv" aria-hidden="true" inert><div class="pvi">${ovPreview(c)}</div></div><div class="ovt"><a class="ovl" href="#c-${slug(c.name)}">${esc(c.name)}</a></div><p>${esc(c.summary)}</p></div>`).join('')}</div>`).join('')}`, DATA.components.length, 'core');
 /* component pages */
 DATA.components.forEach(c => page('c-' + slug(c.name), c.kind === 'Core' ? 'Core components' : 'Composite components', c.name, () => compPage(c), c.variants > 1 ? c.variants : '', c.kind === 'Core' ? 'core' : 'composite'));
 
@@ -2093,7 +2118,18 @@ function fitPairs() {
     if (over || p.clientWidth < 760) p.classList.add('stack');
   });
 }
+function fitCards() {
+  document.querySelectorAll('#view .ovgrid .pv').forEach(pv => {
+    const inner = pv.firstElementChild; if (!inner) return;
+    inner.style.zoom = '';
+    const aw = pv.clientWidth - 24, ah = pv.clientHeight - 20;
+    const w = inner.scrollWidth, h = inner.scrollHeight;
+    const z = Math.min(1, aw / w, ah / h);
+    if (z < 1 && z > 0) inner.style.zoom = (Math.floor(z * 100) / 100).toString();
+  });
+}
 function fitScale() {
+  fitCards();
   document.querySelectorAll('#view .stage, #view .states figure').forEach(box => {
     const cs = getComputedStyle(box), avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     [...box.children].forEach(ch => {
