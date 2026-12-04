@@ -268,3 +268,10 @@
 .file-item__meta { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
 .file-item__meta { display: inline-flex; align-items: center; gap: var(--gap-xs); flex-wrap: wrap; }
 .file-item__meta svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+.file-item--uploading { align-items: flex-start; }
+.file-item__status { display: inline-flex; align-items: center; gap: var(--gap-2xs); flex: none; font-size: var(--size-xs); line-height: var(--leading-1); font-weight: var(--weight-medium); color: var(--text-success); }
+.file-item__status svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+.file-preview { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; margin-top: var(--gap-sm); border-radius: var(--radius-md); background: var(--background-inverse); }
+.file-preview__link { display: inline-flex; align-items: center; gap: var(--gap-2xs); margin-top: var(--gap-xs); }
+.file-preview__link svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+.upload__browse { text-decoration: underline; }

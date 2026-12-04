@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
-import { FileText, ListVideo, Loader2, TriangleAlert, Upload as UploadIcon } from 'lucide-react';
+import { CircleCheck, ExternalLink, RefreshCw, FileText, ListVideo, Loader2, TriangleAlert, Upload as UploadIcon, X } from 'lucide-react';
 import { Calendar, Clock, Plus, ChevronLeft, Trash2, Video } from '../components/icons';
 import { ActionBar, SessionRow } from '../components/composite';
 import { Button, Card, EmptyState, IconButton, Input, ProgressBar, Toggle } from '../components/core';
@@ -19,7 +19,7 @@ import './pages.css';
  */
 type Draft = { title: string; type: SessionType; freePreview: boolean; file: SessionFile | null; date: string; time: string };
 const EMPTY: Draft = { title: '', type: 'video', freePreview: false, file: null, date: '', time: '' };
-type Upload = { state: 'idle' } | { state: 'uploading'; name: string; progress: number } | { state: 'error'; reason: string };
+type Upload = { state: 'idle' } | { state: 'uploading'; name: string; size: number; progress: number } | { state: 'error'; reason: string };
 type Field = 'title' | 'file' | 'date' | 'time';
 const hasContent = (t: SessionType): t is 'video' | 'article' => t === 'video' || t === 'article';
 const today = () => new Date().toISOString().slice(0, 10);
@@ -42,11 +42,16 @@ export default function AddSessions() {
   const [drag, setDrag] = useState(false);
   const alive = useRef(true);
   useEffect(() => () => { alive.current = false; }, []);
+  /** Bumped by Cancel so a running upload loop stops */
+  const uploadRun = useRef(0);
+  /** Local preview of the picked file (prototype: the file never leaves the browser) */
+  const [preview, setPreview] = useState<string | null>(null);
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
   if (!course) return <WizardFrame step="sessions" course={course} save={save} goTo={goTo} back="/courses">{null}</WizardFrame>;
 
   const count = course.sessions.length;
-  const resetForm = () => { setDraft(EMPTY); setUpload({ state: 'idle' }); };
+  const resetForm = () => { uploadRun.current++; setDraft(EMPTY); setUpload({ state: 'idle' }); setPreview(null); };
 
   /** Figma v3 Add session › File upload: validate, "upload" with progress, then read the duration from the file */
   const handleFile = async (file: File | undefined) => {
@@ -63,15 +68,19 @@ export default function AddSessions() {
     }
     const kind = draft.type === 'video' ? 'video' : 'pdf';
     const measuring = kind === 'video' ? videoSeconds(file) : pdfPages(file);
-    const step = Math.max(60, Math.min(proto.latency, 1200) / 6);
-    for (let p = 0; p <= 100; p += 20) {
-      if (!alive.current) return;
-      setUpload({ state: 'uploading', name: file.name, progress: p });
-      if (p === 60 && (proto.uploadFails || proto.offline)) {
-        setUpload({ state: 'error', reason: proto.offline ? 'You’re offline. Connect to upload this file.' : `Upload of “${file.name}” stopped. Check your connection and try again.` });
+    // Paced like a real upload: about 2 s for a small file, up to 8 s for a big one, so every state is visible.
+    const run = ++uploadRun.current;
+    const total = Math.min(8000, 2000 + (file.size / (50 * 1024 * 1024)) * 1000);
+    const tick = 100;
+    for (let t = 0; t <= total; t += tick) {
+      if (!alive.current || run !== uploadRun.current) return;
+      const progress = Math.min(100, Math.round((t / total) * 100));
+      setUpload({ state: 'uploading', name: file.name, size: file.size, progress });
+      if (progress >= 60 && (proto.uploadFails || proto.offline)) {
+        setUpload({ state: 'error', reason: proto.offline ? 'You’re offline. Connect to upload this file.' : `Upload of “${file.name}” stopped at 60%. Check your connection and try again.` });
         return;
       }
-      await wait(step);
+      await wait(tick);
     }
     const measured = await measuring;
     if (!alive.current) return;
@@ -81,7 +90,9 @@ export default function AddSessions() {
     }
     // A PDF whose pages can't be counted is estimated from its size (about 60 KB per page).
     const pageCount = kind === 'pdf' ? measured ?? Math.max(1, Math.round(file.size / (60 * 1024))) : undefined;
+    if (run !== uploadRun.current) return;
     setUpload({ state: 'idle' });
+    setPreview(URL.createObjectURL(file));
     setDraft((d) => ({
       ...d,
       title: d.title || file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/^./, (ch) => ch.toUpperCase()),
@@ -91,7 +102,8 @@ export default function AddSessions() {
     toast.show({ tone: 'success', message: kind === 'video' ? `Uploaded · ${formatClock(measured!)} long` : `Uploaded · ${pageCount} ${pageCount === 1 ? 'page' : 'pages'}, about ${pageCount! * MINUTES_PER_PAGE} min read` });
   };
   const onDrop = (e: DragEvent) => { e.preventDefault(); setDrag(false); handleFile(e.dataTransfer.files?.[0]); };
-  const removeFile = () => setDraft((d) => ({ ...d, file: null }));
+  const removeFile = () => { setDraft((d) => ({ ...d, file: null })); setPreview(null); };
+  const cancelUpload = () => { uploadRun.current++; setUpload({ state: 'idle' }); toast.show({ tone: 'info', message: 'Upload cancelled.' }); };
   const focusForm = () => {
     titleRef.current?.focus();
     titleRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -139,6 +151,7 @@ export default function AddSessions() {
     setEditing(s.id);
     setErrors({});
     setUpload({ state: 'idle' });
+    setPreview(null);
     const [date = '', time = ''] = s.startsAt?.split('T') ?? [];
     setDraft({ title: s.title, type: s.type, freePreview: s.freePreview, file: s.file ?? null, date, time });
     focusForm();
@@ -225,26 +238,37 @@ export default function AddSessions() {
               <div className="field">
                 <span className="field__label" id="content-label">Session content</span>
                 {draft.file && upload.state === 'idle' ? (
+                  <>
                   <div className="file-item">
                     <span className="file-item__icon" aria-hidden>{draft.file.kind === 'video' ? <Video /> : <FileText />}</span>
                     <span className="file-item__text">
                       <span className="file-item__name truncate" title={draft.file.name}>{draft.file.name}</span>
+                      <span className="file-item__status"><CircleCheck aria-hidden />Uploaded</span>
                       <span className="file-item__meta">
                         {draft.file.kind === 'video'
                           ? <><Clock aria-hidden /> {formatClock(draft.file.seconds ?? 0)} · {draft.file.name.split('.').pop()?.toUpperCase()} · {formatBytes(draft.file.size)}</>
                           : <>{draft.file.pages} {draft.file.pages === 1 ? 'page' : 'pages'} · {(draft.file.pages ?? 1) * MINUTES_PER_PAGE} min read · PDF · {formatBytes(draft.file.size)}</>}
                       </span>
                     </span>
-                    <Button appearance="subtle" intent="neutral" onClick={() => fileRef.current?.click()}>Replace</Button>
+                    <IconButton appearance="ghost" label={`Replace ${draft.file.name}`} icon={<RefreshCw />} onClick={() => fileRef.current?.click()} />
                     <IconButton appearance="ghost" label={`Remove ${draft.file.name}`} icon={<Trash2 />} onClick={removeFile} />
                   </div>
+                  {preview && draft.file.kind === 'video' && (
+                    <video className="file-preview" src={preview} controls preload="metadata" aria-label={`Preview of ${draft.file.name}`} />
+                  )}
+                  {preview && draft.file.kind === 'pdf' && (
+                    <a className="link-aside file-preview__link" href={preview} target="_blank" rel="noreferrer">Open the PDF <ExternalLink aria-hidden /></a>
+                  )}
+                  </>
                 ) : upload.state === 'uploading' ? (
-                  <div className="file-item" role="status">
+                  <div className="file-item file-item--uploading" role="status">
                     <span className="file-item__icon" aria-hidden><Loader2 className="save-indicator__spin" /></span>
                     <span className="file-item__text">
-                      <span className="file-item__name truncate">Uploading {upload.name}…</span>
+                      <span className="file-item__name truncate">Uploading {upload.name}</span>
+                      <span className="file-item__meta">{formatBytes((upload.size * upload.progress) / 100)} of {formatBytes(upload.size)}</span>
                       <ProgressBar value={upload.progress} label={`Uploading ${upload.name}`} />
                     </span>
+                    <IconButton appearance="ghost" label="Cancel upload" icon={<X />} onClick={cancelUpload} />
                   </div>
                 ) : (
                   <label
@@ -263,7 +287,7 @@ export default function AddSessions() {
                     ) : (
                       <>
                         <UploadIcon className="upload__icon" aria-hidden />
-                        <span className="upload__title">Drag & drop or browse</span>
+                        <span className="upload__title">Drag a file here or <span className="upload__browse">choose a file</span></span>
                         <span className="upload__hint">{SESSION_FILE_RULES[draft.type].hint}. {draft.type === 'video' ? 'We read the length from the file.' : 'We count the pages to estimate reading time.'}</span>
                         {errors.file && <span className="upload__hint" role="alert">{errors.file}</span>}
                       </>
