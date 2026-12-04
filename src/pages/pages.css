@@ -275,3 +275,4 @@
 .file-preview__link { display: inline-flex; align-items: center; gap: var(--gap-2xs); margin-top: var(--gap-xs); }
 .file-preview__link svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 .upload__browse { text-decoration: underline; }
+.upload__switch { position: relative; z-index: 1; padding: 0; border: 0; background: none; color: var(--text-brand); font: inherit; font-weight: var(--weight-semibold); text-decoration: underline; cursor: pointer; }

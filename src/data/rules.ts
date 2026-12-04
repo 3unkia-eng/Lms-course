@@ -106,7 +106,7 @@ export function formatMinutes(min: number) {
 /** Session content (Figma v3 Add session › File upload): video for Video sessions, PDF for Article sessions */
 export const SESSION_FILE_MAX_GB = 2;
 export const SESSION_FILE_RULES = {
-  video: { accept: 'video/mp4,video/quicktime,.mp4,.mov', exts: ['mp4', 'mov'], hint: `MP4 or MOV, up to ${SESSION_FILE_MAX_GB} GB` },
+  video: { accept: 'video/*,.mp4,.mov,.m4v,.webm', exts: ['mp4', 'mov', 'm4v', 'webm'], hint: `MP4, MOV or WebM, up to ${SESSION_FILE_MAX_GB} GB` },
   article: { accept: 'application/pdf,.pdf', exts: ['pdf'], hint: `PDF, up to ${SESSION_FILE_MAX_GB} GB` },
 } as const;
 /** Reading time used to estimate an article's duration from its PDF pages */

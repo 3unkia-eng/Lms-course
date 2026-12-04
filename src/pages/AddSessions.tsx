@@ -17,10 +17,18 @@ import './pages.css';
  * No duration field (UX review 2026-12-03): the length comes from the content itself.
  * Video → read from the file; Article → PDF pages × reading time; Live → date + start time; Quiz → estimate.
  */
-type Draft = { title: string; type: SessionType; freePreview: boolean; file: SessionFile | null; date: string; time: string };
-const EMPTY: Draft = { title: '', type: 'video', freePreview: false, file: null, date: '', time: '' };
-type Upload = { state: 'idle' } | { state: 'uploading'; name: string; size: number; progress: number } | { state: 'error'; reason: string };
-type Field = 'title' | 'file' | 'date' | 'time';
+/** `minutes` is only asked for when the browser can't read a video's length (e.g. some HEVC .mov files) */
+type Draft = { title: string; type: SessionType; freePreview: boolean; file: SessionFile | null; date: string; time: string; minutes: string };
+const EMPTY: Draft = { title: '', type: 'video', freePreview: false, file: null, date: '', time: '', minutes: '' };
+type Upload = { state: 'idle' } | { state: 'uploading'; name: string; size: number; progress: number } | { state: 'error'; reason: string; prototypeSwitch?: boolean };
+type Field = 'title' | 'file' | 'date' | 'time' | 'minutes';
+/** Video or PDF, judged by MIME type first and extension second (Mac files can have an empty type or an upper-case extension) */
+function fileKind(file: File): 'video' | 'pdf' | null {
+  const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
+  if (file.type.startsWith('video/') || (SESSION_FILE_RULES.video.exts as readonly string[]).includes(ext)) return 'video';
+  if (file.type === 'application/pdf' || ext === 'pdf') return 'pdf';
+  return null;
+}
 const hasContent = (t: SessionType): t is 'video' | 'article' => t === 'video' || t === 'article';
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -35,9 +43,10 @@ export default function AddSessions() {
   const titleRef = useRef<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement>(null);
   const dateRef = useRef<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement>(null);
   const timeRef = useRef<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement>(null);
+  const minutesRef = useRef<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement>(null);
   const dropRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
-  const { settings: proto } = usePrototype();
+  const { settings: proto, set: setProto } = usePrototype();
   const [upload, setUpload] = useState<Upload>({ state: 'idle' });
   const [drag, setDrag] = useState(false);
   const alive = useRef(true);
@@ -56,17 +65,22 @@ export default function AddSessions() {
   /** Figma v3 Add session › File upload: validate, "upload" with progress, then read the duration from the file */
   const handleFile = async (file: File | undefined) => {
     if (!file || !hasContent(draft.type)) return;
-    const rule = SESSION_FILE_RULES[draft.type];
-    const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
-    if (!(rule.exts as readonly string[]).includes(ext)) {
-      setUpload({ state: 'error', reason: `“${file.name}” isn’t supported here. Use ${rule.hint.split(',')[0]}.` });
+    const picked = fileKind(file);
+    if (!picked) {
+      setUpload({ state: 'error', reason: `“${file.name}” isn’t a video or a PDF. Choose an MP4, MOV or WebM video, or a PDF.` });
       return;
+    }
+    // Picked a PDF while Type is Video (or the other way round): follow the file instead of failing.
+    const sessionType: 'video' | 'article' = picked === 'video' ? 'video' : 'article';
+    if (sessionType !== draft.type) {
+      setDraft((d) => ({ ...d, type: sessionType, file: null }));
+      toast.show({ tone: 'info', message: `Type changed to ${sessionType === 'video' ? 'Video' : 'Article'} to match the file.` });
     }
     if (file.size > SESSION_FILE_MAX_GB * 1024 ** 3) {
       setUpload({ state: 'error', reason: `This file is ${formatBytes(file.size)}. Lesson files can be up to ${SESSION_FILE_MAX_GB} GB.` });
       return;
     }
-    const kind = draft.type === 'video' ? 'video' : 'pdf';
+    const kind = picked;
     const measuring = kind === 'video' ? videoSeconds(file) : pdfPages(file);
     // Paced like a real upload: about 2 s for a small file, up to 8 s for a big one, so every state is visible.
     const run = ++uploadRun.current;
@@ -77,17 +91,15 @@ export default function AddSessions() {
       const progress = Math.min(100, Math.round((t / total) * 100));
       setUpload({ state: 'uploading', name: file.name, size: file.size, progress });
       if (progress >= 60 && (proto.uploadFails || proto.offline)) {
-        setUpload({ state: 'error', reason: proto.offline ? 'You’re offline. Connect to upload this file.' : `Upload of “${file.name}” stopped at 60%. Check your connection and try again.` });
+        setUpload(proto.offline
+          ? { state: 'error', reason: 'You’re offline. Connect to upload this file.' }
+          : { state: 'error', reason: `Upload of “${file.name}” stopped at 60%. Check your connection and try again.`, prototypeSwitch: true });
         return;
       }
       await wait(tick);
     }
     const measured = await measuring;
     if (!alive.current) return;
-    if (kind === 'video' && !measured) {
-      setUpload({ state: 'error', reason: `We couldn’t read the length of “${file.name}”. The file may be damaged. Try exporting it again as MP4.` });
-      return;
-    }
     // A PDF whose pages can't be counted is estimated from its size (about 60 KB per page).
     const pageCount = kind === 'pdf' ? measured ?? Math.max(1, Math.round(file.size / (60 * 1024))) : undefined;
     if (run !== uploadRun.current) return;
@@ -96,10 +108,11 @@ export default function AddSessions() {
     setDraft((d) => ({
       ...d,
       title: d.title || file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/^./, (ch) => ch.toUpperCase()),
-      file: { name: file.name, size: file.size, kind, ...(kind === 'video' ? { seconds: measured! } : { pages: pageCount }) },
+      minutes: '',
+      file: { name: file.name, size: file.size, kind, ...(kind === 'video' ? (measured ? { seconds: measured } : {}) : { pages: pageCount }) },
     }));
     setErrors((e) => ({ ...e, file: undefined, title: undefined }));
-    toast.show({ tone: 'success', message: kind === 'video' ? `Uploaded · ${formatClock(measured!)} long` : `Uploaded · ${pageCount} ${pageCount === 1 ? 'page' : 'pages'}, about ${pageCount! * MINUTES_PER_PAGE} min read` });
+    toast.show({ tone: 'success', message: kind === 'video' ? (measured ? `Uploaded · ${formatClock(measured)} long` : 'Uploaded. Add the length below, this browser couldn’t read it.') : `Uploaded · ${pageCount} ${pageCount === 1 ? 'page' : 'pages'}, about ${pageCount! * MINUTES_PER_PAGE} min read` });
   };
   const onDrop = (e: DragEvent) => { e.preventDefault(); setDrag(false); handleFile(e.dataTransfer.files?.[0]); };
   const removeFile = () => { setDraft((d) => ({ ...d, file: null })); setPreview(null); };
@@ -114,6 +127,8 @@ export default function AddSessions() {
     const e: typeof errors = {};
     if (!draft.title.trim()) e.title = 'Give the session a title';
     if (hasContent(draft.type) && !draft.file) e.file = draft.type === 'video' ? 'Upload the video for this session' : 'Upload the PDF for this session';
+    const needsMinutes = draft.type === 'video' && draft.file && !draft.file.seconds;
+    if (needsMinutes && !(Number(draft.minutes) > 0)) e.minutes = 'Enter the video length in minutes';
     if (draft.type === 'live') {
       if (!draft.date) e.date = 'Pick a date';
       else if (draft.date < today()) e.date = 'Pick today or a later date';
@@ -124,9 +139,10 @@ export default function AddSessions() {
     if (e.file) return dropRef.current?.focus();
     if (e.date) return dateRef.current?.focus();
     if (e.time) return timeRef.current?.focus();
+    if (e.minutes) return minutesRef.current?.focus();
     const f = hasContent(draft.type) ? draft.file! : undefined;
     const duration =
-      draft.type === 'video' ? Math.max(1, Math.round((f?.seconds ?? 60) / 60))
+      draft.type === 'video' ? Math.max(1, f?.seconds ? Math.round(f.seconds / 60) : Number(draft.minutes) || 1)
         : draft.type === 'article' ? Math.max(1, (f?.pages ?? 1) * MINUTES_PER_PAGE)
           : draft.type === 'live' ? LIVE_MINUTES : QUIZ_MINUTES;
     const data: Omit<Session, 'id'> = {
@@ -153,7 +169,7 @@ export default function AddSessions() {
     setUpload({ state: 'idle' });
     setPreview(null);
     const [date = '', time = ''] = s.startsAt?.split('T') ?? [];
-    setDraft({ title: s.title, type: s.type, freePreview: s.freePreview, file: s.file ?? null, date, time });
+    setDraft({ title: s.title, type: s.type, freePreview: s.freePreview, file: s.file ?? null, date, time, minutes: s.file && !s.file.seconds ? String(s.duration) : '' });
     focusForm();
   };
 
@@ -246,7 +262,7 @@ export default function AddSessions() {
                       <span className="file-item__status"><CircleCheck aria-hidden />Uploaded</span>
                       <span className="file-item__meta">
                         {draft.file.kind === 'video'
-                          ? <><Clock aria-hidden /> {formatClock(draft.file.seconds ?? 0)} · {draft.file.name.split('.').pop()?.toUpperCase()} · {formatBytes(draft.file.size)}</>
+                          ? <><Clock aria-hidden /> {draft.file.seconds ? formatClock(draft.file.seconds) : 'Length unknown'} · {draft.file.name.split('.').pop()?.toUpperCase()} · {formatBytes(draft.file.size)}</>
                           : <>{draft.file.pages} {draft.file.pages === 1 ? 'page' : 'pages'} · {(draft.file.pages ?? 1) * MINUTES_PER_PAGE} min read · PDF · {formatBytes(draft.file.size)}</>}
                       </span>
                     </span>
@@ -282,6 +298,12 @@ export default function AddSessions() {
                         <TriangleAlert className="upload__icon" aria-hidden />
                         <span className="upload__title">Upload failed</span>
                         <span className="upload__hint" role="alert">{upload.reason}</span>
+                        {upload.prototypeSwitch && proto.uploadFails && (
+                          <span className="upload__hint">
+                            This failure is simulated: “Upload fails” is on in the Prototype panel.{' '}
+                            <button type="button" className="upload__switch" onClick={(e) => { e.preventDefault(); setProto({ uploadFails: false }); setUpload({ state: 'idle' }); }}>Turn it off</button>
+                          </span>
+                        )}
                         <span className="upload__title">Try again</span>
                       </>
                     ) : (
@@ -296,7 +318,7 @@ export default function AddSessions() {
                       ref={dropRef}
                       className="upload__input"
                       type="file"
-                      accept={SESSION_FILE_RULES[draft.type].accept}
+                      accept={`${SESSION_FILE_RULES.video.accept},${SESSION_FILE_RULES.article.accept}`}
                       aria-labelledby="content-label"
                       onChange={(e) => { handleFile(e.target.files?.[0]); e.target.value = ''; }}
                     />
@@ -306,10 +328,23 @@ export default function AddSessions() {
                   ref={fileRef}
                   hidden
                   type="file"
-                  accept={SESSION_FILE_RULES[draft.type].accept}
+                  accept={`${SESSION_FILE_RULES.video.accept},${SESSION_FILE_RULES.article.accept}`}
                   onChange={(e) => { handleFile(e.target.files?.[0]); e.target.value = ''; }}
                 />
               </div>
+            )}
+            {draft.type === 'video' && draft.file && !draft.file.seconds && upload.state === 'idle' && (
+              <Input
+                ref={minutesRef}
+                label="Video length (minutes)"
+                value={draft.minutes}
+                onChange={(v) => setDraft({ ...draft, minutes: v.replace(/[^0-9]/g, '') })}
+                inputMode="numeric"
+                leadingIcon={<Clock />}
+                helper="This browser couldn’t read the length from this file, so add it here."
+                error={errors.minutes}
+                required
+              />
             )}
             {draft.type === 'live' && (
               <div className="field-row">
