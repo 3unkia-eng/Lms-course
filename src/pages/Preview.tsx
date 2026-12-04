@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
 import { Info } from 'lucide-react';
-import { BookOpen, Clock, Globe, GraduationCap, Rocket } from '../components/icons';
+import { BookOpen, CheckCircle2, ChevronRight, CircleEmpty, Clock, Globe, GraduationCap, Rocket } from '../components/icons';
 import { useNavigate } from 'react-router-dom';
 import { ActionBar, CourseCard, CourseCover, SessionRow } from '../components/composite';
-import { Badge, Button, Card, Checkbox } from '../components/core';
+import { Badge, Button, Card } from '../components/core';
 import { wait } from '../data/prototype';
 import { useStore } from '../data/store';
 import type { Course } from '../data/types';
@@ -90,13 +90,24 @@ export default function Preview() {
       description={canPublish ? 'Everything looks good. Check the list before going live.' : `${checks.filter((c) => !c.ok).length} item${checks.filter((c) => !c.ok).length === 1 ? '' : 's'} left before you can publish.`}
       as="aside"
     >
+      {/* Status list, not checkboxes: the system ticks items itself. Each row opens the step that fixes it. */}
       <ul className="checklist" aria-label="Publish checklist">
         {checks.map((c) => (
-          <li key={c.key} className="checklist__item">
-            <Checkbox checked={c.ok} readOnly label={<>{c.label}<span className="visually-hidden">{c.ok ? ' (done)' : ' (not done)'}</span></>} />
-            {!c.ok && (
-              <button type="button" className="checklist__fix" onClick={() => goTo(c.step)}>{c.fix}</button>
-            )}
+          <li key={c.key}>
+            <button
+              type="button"
+              className={`checklist__item ${c.ok ? 'checklist__item--done' : 'checklist__item--todo'}`}
+              onClick={() => goTo(c.step)}
+            >
+              {c.ok
+                ? <CheckCircle2 className="checklist__icon" aria-hidden />
+                : <CircleEmpty className="checklist__icon" aria-hidden />}
+              <span className="checklist__text">
+                <span className="checklist__label">{c.label}<span className="visually-hidden">{c.ok ? ', done' : ', to do'}</span></span>
+                <span className="checklist__hint">{c.ok ? 'Done' : c.fix}</span>
+              </span>
+              <ChevronRight className="checklist__chevron" aria-hidden />
+            </button>
           </li>
         ))}
       </ul>
