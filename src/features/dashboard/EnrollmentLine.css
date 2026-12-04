@@ -63,3 +63,5 @@
   .enrollment-line__summary { flex-wrap: wrap; }
   .enrollment-line__range { width: 100%; }
 }
+
+@media (max-width: 767px) { .line-chart__x .line-chart__x-minor { display: none; } }

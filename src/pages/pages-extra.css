@@ -107,7 +107,7 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 
 /* ---------- Bars (Earnings per month, Chart column tokens) ---------- */
 .bars { display: flex; align-items: flex-end; gap: var(--gap-lg); height: calc(var(--space-52)); padding-top: var(--padding-xl); margin: 0; list-style: none; padding-left: 0; }
-.bars li { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: var(--gap-xs); height: 100%; justify-content: flex-end; }
+.bars li { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: var(--gap-xs); height: 100%; justify-content: flex-end; }
 .bars__bar { width: 100%; max-width: var(--spacing-10); border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: var(--surface-brand-strong-default); position: relative; }
 .bars li.is-current .bars__bar { background: var(--background-brand); }
 .bars__value { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
@@ -155,3 +155,15 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
   .filters__field { width: 100%; }
   .bubble { max-width: 85%; }
 }
+
+/* Mobile tables keep the identifying column, status and actions; secondary columns hide (Figma mobile rule: Learner + Status). */
+@media (max-width: 767px) {
+  .data-table { min-width: 0; }
+  .data-table .data-table__optional { display: none; }
+  /* The first column takes the remaining width and truncates, so the row never scrolls sideways */
+  .data-table td:first-child { width: 100%; max-width: 0; }
+  .data-table .person { display: flex; }
+  .data-table .person__meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+.bars__short { display: none; }
+@media (max-width: 767px) { .bars { gap: var(--gap-sm); } .bars__full { display: none; } .bars__short { display: inline; } }

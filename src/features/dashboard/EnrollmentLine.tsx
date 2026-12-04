@@ -21,8 +21,10 @@ const RANGES = [
 const W = 664;
 const H = 132;
 
-export function EnrollmentLine() {
-  const [range, setRange] = useState('30');
+/** `range` set by the page (Analytics period tabs) hides the card's own Time range select, so there is one control. */
+export function EnrollmentLine({ range: fixed }: { range?: '7' | '30' } = {}) {
+  const [picked, setRange] = useState('30');
+  const range = fixed ?? picked;
   const data = DAYS.slice(-Number(range));
   const first = DAYS.length - data.length + 1;
   const [active, setActive] = useState<number | null>(null);
@@ -41,7 +43,7 @@ export function EnrollmentLine() {
           <span className="enrollment-line__value">{total.toLocaleString('en-US')}</span>
           <span className="enrollment-line__caption">New enrollments · {rangeLabel.toLowerCase()}</span>
         </div>
-        <Input label="Time range" hideLabel value={range} onChange={(v) => { setRange(v); setActive(null); }} options={RANGES} className="enrollment-line__range" />
+        {!fixed && <Input label="Time range" hideLabel value={range} onChange={(v) => { setRange(v); setActive(null); }} options={RANGES} className="enrollment-line__range" />}
       </div>
       <figure className="line-chart" aria-label={`New enrollments per day, ${rangeLabel.toLowerCase()}`}>
         <ol className="line-chart__axis" aria-hidden>
@@ -87,7 +89,9 @@ export function EnrollmentLine() {
             {data.map((_, i) => {
               const day = first + i;
               const show = range === '30' ? LABEL_DAYS.includes(day) : true;
-              return show ? <li key={day} style={{ left: `${(x(i) / W) * 100}%` }}>Nov {day}</li> : null;
+              // Mobile shows every other label so they never overlap (Figma mobile rule).
+              const minor = (range === '30' ? LABEL_DAYS.indexOf(day) : i) % 2 === 1;
+              return show ? <li key={day} className={minor ? 'line-chart__x-minor' : undefined} style={{ left: `${(x(i) / W) * 100}%` }}>Nov {day}</li> : null;
             })}
           </ol>
         </div>

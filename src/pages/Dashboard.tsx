@@ -54,12 +54,12 @@ export function Stat({ title, value, icon, trend, caption, to }: { title: string
   );
 }
 
-// Figma Recent activity rows (Dashboard v2), names as written in the design.
+// Figma Recent activity rows (Dashboard v2). Names are proper nouns, so they are capitalised.
 const ACTIVITY: ActivityRow[] = [
-  { learner: 'kimiya kalhor', course: 'Design Systems 101', progress: 100, lastActive: 'Nov 23', status: 'completed' },
-  { learner: 'sheida bakhshi', course: 'UX Research Basics', progress: 64, lastActive: 'Nov 23', status: 'in-progress' },
-  { learner: 'ali parsa', course: 'Design Systems 101', progress: 100, lastActive: 'Nov 22', status: 'completed' },
-  { learner: 'neda maleki', course: 'Design Systems 101', progress: 0, lastActive: 'Nov 22', status: 'enrolled' },
+  { learner: 'Kimiya Kalhor', course: 'Design Systems 101', progress: 100, lastActive: 'Nov 23', status: 'completed' },
+  { learner: 'Sheida Bakhshi', course: 'UX Research Basics', progress: 64, lastActive: 'Nov 23', status: 'in-progress' },
+  { learner: 'Ali Parsa', course: 'Design Systems 101', progress: 100, lastActive: 'Nov 22', status: 'completed' },
+  { learner: 'Neda Maleki', course: 'Design Systems 101', progress: 0, lastActive: 'Nov 22', status: 'enrolled' },
 ];
 
 export default function Dashboard() {

@@ -84,7 +84,7 @@ export interface AppNotification { id: string; kind: NotificationKind; title: st
 
 export const NOTIFICATIONS: AppNotification[] = [
   { id: 'n1', kind: 'enrollment', title: '3 new students enrolled', detail: 'Design Systems 101', time: '12 min ago', unread: true, to: '/students' },
-  { id: 'n2', kind: 'message', title: 'New message from sheida bakhshi', detail: 'Also, is the live Q&A still on Tuesday?', time: '1 h ago', unread: true, to: '/messages' },
+  { id: 'n2', kind: 'message', title: 'New message from Sheida Bakhshi', detail: 'Also, is the live Q&A still on Tuesday?', time: '1 h ago', unread: true, to: '/messages' },
   { id: 'n3', kind: 'review', title: 'New 5-star review', detail: 'Advanced Figma Prototyping', time: '3 h ago', unread: true, to: '/analytics' },
   { id: 'n4', kind: 'payout', title: 'Payout of $1,240 sent', detail: 'To your bank account ending 4021', time: 'Yesterday', unread: false, to: '/earnings' },
   { id: 'n5', kind: 'system', title: 'Live Q&A starts tomorrow', detail: 'Design Systems 101 · Tue, Dec 2 · 6:00 pm', time: 'Dec 1', unread: false, to: '/' },

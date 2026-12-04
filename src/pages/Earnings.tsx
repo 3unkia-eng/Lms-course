@@ -56,9 +56,9 @@ export default function Earnings() {
           <ol className="bars" aria-label="Earnings per month">
             {MONTHLY_EARNINGS.map((m, i) => (
               <li key={m.label} className={i === MONTHLY_EARNINGS.length - 1 ? 'is-current' : undefined}>
-                <span className="bars__value">{money(m.value)}</span>
+                <span className="bars__value"><span className="visually-hidden">{m.label}: {money(m.value)}</span><span className="bars__full" aria-hidden>{money(m.value)}</span><span className="bars__short" aria-hidden>${(m.value / 1000).toFixed(1)}k</span></span>
                 <span className="bars__bar" style={{ height: `${(m.value / max) * 75}%` }} aria-hidden />
-                <span className="bars__label">{m.label}</span>
+                <span className="bars__label" aria-hidden>{m.label}</span>
               </li>
             ))}
           </ol>
@@ -81,8 +81,8 @@ export default function Earnings() {
             <thead>
               <tr>
                 <th scope="col">Payout</th>
-                <th scope="col">Date</th>
-                <th scope="col">Method</th>
+                <th scope="col" className="data-table__optional">Date</th>
+                <th scope="col" className="data-table__optional">Method</th>
                 <th scope="col">Status</th>
                 <th scope="col" className="data-table__num">Amount</th>
                 <th scope="col"><span className="visually-hidden">Invoice</span></th>
@@ -92,8 +92,8 @@ export default function Earnings() {
               {payouts.map((p) => (
                 <tr key={p.id}>
                   <td className="person__name">{p.id}</td>
-                  <td className="data-table__muted">{p.date}</td>
-                  <td>{p.method}</td>
+                  <td className="data-table__muted data-table__optional">{p.date}</td>
+                  <td className="data-table__optional">{p.method}</td>
                   <td><Badge status={PAYOUT_BADGE[p.status].status}>{PAYOUT_BADGE[p.status].label}</Badge></td>
                   <td className="data-table__num">{money(p.amount)}</td>
                   <td className="data-table__num">

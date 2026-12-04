@@ -53,8 +53,8 @@ export function ActivityTable({
           <thead>
             <tr>
               <th scope="col">Learner</th>
-              <th scope="col">Course</th>
-              <th scope="col">Progress</th>
+              <th scope="col" className="lms-activity__optional">Course</th>
+              <th scope="col" className="lms-activity__optional">Progress</th>
               <th scope="col">Status</th>
             </tr>
           </thead>
@@ -62,8 +62,8 @@ export function ActivityTable({
             {rows.slice(0, visible).map((r) => (
               <tr key={r.learner + r.course}>
                 <td><span className="lms-activity__learner"><Avatar name={r.learner} size="sm" />{r.learner}</span></td>
-                <td>{r.course}</td>
-                <td><ProgressBar value={r.progress} label={`${r.learner} progress`} /></td>
+                <td className="lms-activity__optional">{r.course}</td>
+                <td className="lms-activity__optional"><ProgressBar value={r.progress} label={`${r.learner} progress`} /></td>
                 <td><Badge status={STATUS[r.status].badge}>{STATUS[r.status].label}</Badge></td>
               </tr>
             ))}

@@ -90,9 +90,9 @@ export default function Students() {
                   <thead>
                     <tr>
                       <th scope="col">Student</th>
-                      <th scope="col">Course</th>
-                      <th scope="col">Progress</th>
-                      <th scope="col">Last active</th>
+                      <th scope="col" className="data-table__optional">Course</th>
+                      <th scope="col" className="data-table__optional">Progress</th>
+                      <th scope="col" className="data-table__optional">Last active</th>
                       <th scope="col">Status</th>
                       <th scope="col"><span className="visually-hidden">Actions</span></th>
                     </tr>
@@ -109,9 +109,9 @@ export default function Students() {
                             </span>
                           </span>
                         </td>
-                        <td>{s.course}</td>
-                        <td><ProgressBar value={s.progress} label={`${s.name} progress`} /></td>
-                        <td className="data-table__muted">{s.lastActive}</td>
+                        <td className="data-table__optional">{s.course}</td>
+                        <td className="data-table__optional"><ProgressBar value={s.progress} label={`${s.name} progress`} /></td>
+                        <td className="data-table__muted data-table__optional">{s.lastActive}</td>
                         <td><StatusBadge status={s.status} /></td>
                         <td className="data-table__num">
                           <Menu

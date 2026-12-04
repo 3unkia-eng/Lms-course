@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Bell, Search } from '../../icons';
 import { CircleHelp, LogOut, Settings, User } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Avatar, IconButton, Input, Menu } from '../../core';
 import { useNotifications } from '../../../data/notifications';
 import { useToast } from '../../../app/toast';
@@ -18,8 +18,19 @@ export interface TopbarProps {
 }
 
 export function Topbar({ showSearch = true }: TopbarProps) {
-  const [q, setQ] = useState('');
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const [params, setParams] = useSearchParams();
+  const onCourses = pathname === '/courses';
+  const [typed, setTyped] = useState('');
+  // On Courses the search filters the grid as you type (and shows the ?q= in the URL); elsewhere Enter opens Courses.
+  const q = onCourses ? params.get('q') ?? '' : typed;
+  const setQ = (v: string) => {
+    if (!onCourses) { setTyped(v); return; }
+    const next = new URLSearchParams(params);
+    if (v) next.set('q', v); else next.delete('q');
+    setParams(next, { replace: true });
+  };
   const toast = useToast();
   const { items, unread, markRead, markAllRead } = useNotifications();
   return (
@@ -31,7 +42,7 @@ export function Topbar({ showSearch = true }: TopbarProps) {
             className="lms-topbar__search"
             onSubmit={(e) => {
               e.preventDefault();
-              navigate(`/courses?q=${encodeURIComponent(q)}`);
+              if (!onCourses) { navigate(q ? `/courses?q=${encodeURIComponent(q)}` : '/courses'); setTyped(''); }
             }}
           >
             <Input label="Search courses" hideLabel type="search" value={q} onChange={setQ} placeholder="Search courses…" leadingIcon={<Search />} />

@@ -22,6 +22,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 a { color: var(--text-brand); }
 img, svg { display: block; }
+/* lucide icons default to stroke 2; match the 1.5 Hugeicons set so every icon has the same weight */
+svg.lucide { stroke-width: var(--icon-stroke-width); }
 
 :focus-visible {
   outline: var(--border-width-thick) solid var(--border-focus);

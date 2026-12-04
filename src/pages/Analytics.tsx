@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Star, TrendingUp } from 'lucide-react';
-import { Clock, PlayCircle, Users } from '../components/icons';
+import { Clock, Users } from '../components/icons';
 import { AppShell } from '../components/composite';
 import { Card, ProgressBar, Tabs } from '../components/core';
 import { COURSE_STATS } from '../data/mock';
@@ -37,11 +37,11 @@ export default function Analytics() {
         <Stat title="New enrollments" icon={<Users />} value={f.enroll} trend={f.d1} caption={f.caption} />
         <Stat title="Watch time" icon={<Clock />} value={f.watch} trend={f.d2} caption={f.caption} />
         <Stat title="Completion rate" icon={<TrendingUp />} value={f.completion} trend={f.d3} caption={f.caption} />
-        <Stat title="Avg. rating" icon={<PlayCircle />} value={f.rating} caption="from 1,032 reviews" />
+        <Stat title="Avg. rating" icon={<Star />} value={f.rating} caption="from 1,032 reviews" />
       </section>
       <div className="dashboard-overview">
         <div className="dashboard-overview__main">
-          <EnrollmentLine />
+          <EnrollmentLine range={period === '7' ? '7' : '30'} />
           <Card title="Course performance" description="Sorted by revenue">
             <div className="data-table-wrap">
               <table className="data-table">

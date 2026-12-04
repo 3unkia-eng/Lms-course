@@ -83,6 +83,9 @@
   --layer-sticky: 10;
   --layer-overlay: 100;
   --layer-toast: 200;
+
+  /* Icons: one stroke weight for every icon (Figma Hugeicons · Stroke Rounded 1.5) */
+  --icon-stroke-width: 1.5;
 }
 
 [data-theme="dark"] {
