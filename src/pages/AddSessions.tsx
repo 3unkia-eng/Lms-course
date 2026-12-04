@@ -50,7 +50,11 @@ export default function AddSessions() {
   const [upload, setUpload] = useState<Upload>({ state: 'idle' });
   const [drag, setDrag] = useState(false);
   const alive = useRef(true);
-  useEffect(() => () => { alive.current = false; }, []);
+  useEffect(() => {
+    // Set on mount too: React StrictMode (dev) runs this cleanup once before the real mount.
+    alive.current = true;
+    return () => { alive.current = false; };
+  }, []);
   /** Bumped by Cancel so a running upload loop stops */
   const uploadRun = useRef(0);
   /** Local preview of the picked file (prototype: the file never leaves the browser) */
