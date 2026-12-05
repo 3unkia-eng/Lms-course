@@ -41,6 +41,7 @@ export function WizardFrame({ step, course, save, goTo, back, children }: Wizard
       status={<SaveIndicator state={save} />}
       showSearch={false}
       back={back}
+      breadcrumb={[{ label: 'Courses', to: '/courses' }, { label: isNew ? 'New course' : course.title }]}
     >
       <div className="only-desktop">
         <Stepper steps={STEPS} current={index} onStepClick={(i) => goTo(STEPS[i - 1].key)} />

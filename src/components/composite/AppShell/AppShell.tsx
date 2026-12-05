@@ -27,10 +27,20 @@ export interface AppShellProps {
   children: ReactNode;
   /** Centered narrow content (Publish success) */
   narrow?: boolean;
+  /** Breadcrumb trail after Home. Defaults from the route. */
+  breadcrumb?: { label: string; to?: string }[];
+}
+
+/** Default breadcrumb per route (Figma v3: Home > Dashboard, Home > Courses, Home > Courses > New course). */
+function defaultTrail(pathname: string, title: string) {
+  if (pathname === '/' || pathname === '') return [{ label: 'Dashboard' }];
+  if (pathname === '/courses') return [{ label: 'Courses' }];
+  if (pathname.startsWith('/courses/')) return [{ label: 'Courses', to: '/courses' }, { label: title }];
+  return [{ label: title }];
 }
 
 export function AppShell({
-  title, subtitle, mobileTitle, mobileSubtitle, status, showSearch = true, back, children, narrow,
+  title, subtitle, mobileTitle, mobileSubtitle, status, showSearch = true, back, children, narrow, breadcrumb,
 }: AppShellProps) {
   const [drawer, setDrawer] = useState(false);
   const { settings, set } = usePrototype();
@@ -69,7 +79,7 @@ export function AppShell({
 
       <div className="app-shell__main">
         <div className="app-shell__topbar">
-          <Topbar title={title} subtitle={subtitle} status={status} showSearch={showSearch} />
+          <Topbar title={title} subtitle={subtitle} status={status} showSearch={showSearch} breadcrumb={[{ label: 'Home', to: '/' }, ...(breadcrumb ?? defaultTrail(pathname, title))]} />
         </div>
 
         <header className="app-shell__mobile-header">

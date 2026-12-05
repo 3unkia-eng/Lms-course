@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { CircleCheck, Copy } from 'lucide-react';
-import { Check, ChevronRight, Eye, Link2 } from '../components/icons';
+import { Check, ChevronRight, Eye, Link2, Plus } from '../components/icons';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { AppShell, CourseCard } from '../components/composite';
 import { Badge, Button, ButtonLink, Card, Input } from '../components/core';
 import { useStore } from '../data/store';
 import { slugify } from '../data/rules';
+import { useStartCourse } from './Dashboard';
 import './pages.css';
 
 /** 07 · Publish success (Figma 252:3463): Draft → Published, course link. */
@@ -15,6 +16,7 @@ export default function Published() {
   const navigate = useNavigate();
   const course = getCourse(id);
   const [copied, setCopied] = useState(false);
+  const start = useStartCourse();
   if (!course) return <Navigate to="/courses" replace />;
 
   const link = `academy.io/c/${slugify(course.title)}`;
@@ -58,6 +60,7 @@ export default function Published() {
           <ButtonLink to="/courses?tab=published" appearance="outlined" intent="neutral" fullWidth>Back to courses</ButtonLink>
           <Button leadingIcon={<Eye />} fullWidth onClick={() => navigate(`/courses/${course.id}`)}>View course</Button>
         </div>
+        <Button appearance="outlined" intent="neutral" leadingIcon={<Plus />} fullWidth onClick={start}>Create another course</Button>
       </Card>
     </AppShell>
   );

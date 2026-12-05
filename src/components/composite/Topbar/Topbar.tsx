@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
-import { Bell, Search } from '../../icons';
-import { useNavigate } from 'react-router-dom';
+import { Home } from 'lucide-react';
+import { Bell, ChevronRight, Search } from '../../icons';
+import { Link, useNavigate } from 'react-router-dom';
 import { Avatar, IconButton, Input } from '../../core';
 import './Topbar.css';
 
@@ -14,14 +15,38 @@ export interface TopbarProps {
   showSearch?: boolean;
   /** Small status after the subtitle, e.g. the autosave indicator */
   status?: ReactNode;
+  /** Breadcrumb above the title (Figma Page header › Show breadcrumb). Last item is the current page. */
+  breadcrumb?: { label: string; to?: string }[];
 }
 
-export function Topbar({ title, subtitle, showSearch = true, status }: TopbarProps) {
+export function Topbar({ title, subtitle, showSearch = true, status, breadcrumb }: TopbarProps) {
   const [q, setQ] = useState('');
   const navigate = useNavigate();
   return (
     <header className="lms-topbar">
       <div className="lms-topbar__heading">
+        {breadcrumb && breadcrumb.length > 0 && (
+          <nav aria-label="Breadcrumb" className="lms-breadcrumb">
+            <ol>
+              {breadcrumb.map((b, i) => {
+                const last = i === breadcrumb.length - 1;
+                return (
+                  <li key={i}>
+                    {i > 0 && <ChevronRight aria-hidden className="lms-breadcrumb__sep" />}
+                    {!last && b.to ? (
+                      <Link to={b.to} className="lms-breadcrumb__link">
+                        {i === 0 && <Home aria-hidden className="lms-breadcrumb__home" />}
+                        {b.label}
+                      </Link>
+                    ) : (
+                      <span className="lms-breadcrumb__current" aria-current={last ? 'page' : undefined}>{b.label}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+        )}
         <h1 className="lms-topbar__title" title={title}>{title}</h1>
         {(subtitle || status) && (
           <p className="lms-topbar__subtitle">
