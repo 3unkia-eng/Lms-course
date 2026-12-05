@@ -348,6 +348,7 @@ Triggers an action. One Button = one action. Use for: Actions on a page, form or
 - **must**: Use a native <button> element; type="button" unless it submits a form. Keyboard: Tab to focus, Enter and Space activate. Visible focus ring (State=focus): 2px ring in Button/focus/<intent>/border at Focus ring/opacity (50%), 2px gap, radius Focus ring/radius. In code: a ::after ring on :focus-visible using those variables. Loading: keep the button width, set aria-busy="true" and keep the label for screen readers (visually hidden). Disabled: use the disabled attribute and keep the label readable; explain why nearby if the reason is not obvious. md height 44 meets the 44×44 touch target; sm 32 is for desktop-dense areas only.
 - **do**: Use exactly one filled brand Button per view (e.g. Publish course). Write labels as verb + object: "Add session". Pair a filled brand with an outlined neutral for Cancel/Back. Use Intent=danger for destructive actions (Delete course).
 - **never**: Don't detach the Button to change its color. Pick another Intent instead. Don't use two filled brand Buttons side by side. Don't use warning/info/success Intents for the main action of a page; they are for contextual actions inside alerts and banners.
+- **edge cases (Do / Don't, no Figma board yet; drawn live on the docs site)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: 2026-12-01 cleanup: removed 360 hidden, unbound Focus ring and Spinner layers from variants that never show them (984 nodes left in the set); layer renamed Focus Ring → Focus ring. The old backyard Button set (20:402, Type × appreance, 8 variants) was deleted after its 48 instances were swapped to this set (filled/outlined, primary→brand, secondary→neutral, md, default). Long labels: Button hugs its text; above ~24 characters rewrite the label rather than wrap it. Labels never wrap to two lines. Loading keeps the width of the label so the layout does not jump. Outlined brand keeps border/brand on hover and changes only the background.
 
 ### Badge (Core, Figma 246:1825, 4 variants)
@@ -365,7 +366,7 @@ Shows a short, read-only status such as Draft or Published. Use for: Course and 
 - **must**: Badge is not interactive: no tabindex, no hover. Color is never the only signal: the label always names the status. If the badge updates live, announce it with a polite live region in the parent.
 - **do**: Use draft for unpublished courses and published for live ones. Keep the label to one word.
 - **never**: Don't add icons by detaching. Request a property instead. Don't invent new colors per screen; map new statuses to the 4 existing ones first.
-- **edge cases (Do / Don't, board `Badge · Edge cases`)**: Do: Long label (keep to 1–2 words); Short label; With a count; Next to a title; Dark mode; RTL. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Badge · Edge cases`)**: Do: {labels}. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Docs board: Badge · Documentation; edge cases board: Badge · Edge cases on the Edge case page (long label, all statuses, dark, RTL) and Badge · Usage examples. Max label length ~16 characters; beyond that, truncate in code with title attribute. Dark mode (since 1.1.0): status surfaces use the 900 step and text the 300 step, so badges stay above 5.2:1.
 
 ### Avatar (Core, Figma 246:1830, 3 variants)
@@ -383,7 +384,7 @@ Represents a person with their initials. Use for: Instructor and student identit
 - **must**: Decorative next to a visible name: aria-hidden="true". Alone: role="img" with aria-label set to the full name.
 - **do**: Show the full name next to the Avatar wherever space allows. Use lg (46) in the Topbar and md (40) in lists; keep one size per list.
 - **never**: Don't put more than 2 letters. Don't use it as a button without wrapping it in Icon button behaviour.
-- **edge cases (Do / Don't, board `Avatar · Edge cases`)**: Do: One-word name → 1 letter; Wide letters still fit; With name and email; Group of learners (+N); Dark mode; RTL / Persian initials. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Avatar · Edge cases`)**: Do: {labels}. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Docs board: Avatar · Documentation; edge cases board: Avatar · Edge cases on the Edge case page (one-letter and non-Latin initials, sizes, dark, RTL) and Avatar · Usage examples. No photo variant yet. Adding one is a minor release (new boolean 'Photo' + image fill). Non-Latin names: use the first two grapheme clusters.
 
 ### Icon button (Core, Figma 246:1837, 4 variants)
@@ -401,7 +402,7 @@ An action shown only as an icon, such as notifications or more options. Use for:
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. aria-label is required and describes the action ("Open notifications"). Keyboard: Tab, Enter, Space. 46×46 exceeds the 44×44 target.
 - **do**: Add a tooltip with the same text as aria-label. Use an icon everyone knows (bell, more, close) and keep it 20 px.
 - **never**: Don't use for destructive actions without confirmation. Don't use an Icon button without a tooltip and aria-label.
-- **edge cases (Do / Don't, board `Icon button · Edge cases`)**: Do: With Tooltip (names the action); Toolbar group; Toggle-like (menu open = pressed); Disabled at list end; Dark mode; RTL: directional icons mirror; Mobile: 46×46 already ≥ 44. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Icon button · Edge cases`)**: Do: {labels}. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Docs board: Icon button · Documentation; edge cases board: Icon button · Edge cases on the Edge case page (tooltip, toolbar group, pressed (menu open), disabled, dark, RTL mirroring) and Icon button · Usage examples. border/secondary on background/primary is below 3:1; the icon, not the border, carries meaning.
 
 ### Input (Core, Figma 247:1844, 14 variants)
@@ -419,7 +420,7 @@ Lets people enter or pick a single value. Also covers Textarea (Multiline) and S
 - **must**: Every field has a visible <label for>. Placeholder never replaces the label. Error: aria-invalid="true" and aria-describedby pointing to the helper text. Error is shown by text, not only by the red border. Focus: border becomes 2px border/brand (State=focus variant, as in Figma). Select: use native <select> or a combobox with listbox semantics.
 - **do**: Keep labels short and specific: "Course title". Use helper text for format hints ("Max 60 characters").
 - **never**: Don't make a new 'Login Input' or 'Search Input' component. Use properties. Don't put a slot inside Input.
-- **edge cases (Do / Don't, board `Input · Edge cases`)**: Do: Leading icon (search); Trailing icon (Select); Long label wraps above; Long error wraps below; Long value truncates; Email / URL stay LTR; Narrow width (200); Very short value; Suffix (trailing icon as unit); Dark mode; RTL layout (labels and text align right); LTR email inside RTL form. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
+- **edge cases (Do / Don't, board `Input · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
 - **limits**: 2026-12-01: disabled Leading/Trailing icons now use Input/disabled/foreground (→ text/disabled, shared with disabled text); before, they stayed Input/icon. Field border now border/primary/hover (neutral/400 | neutral/600) at Sani request, 2026-12-01. Long values: single line scrolls horizontally; Multiline grows to max 5 lines then scrolls.
 
 ### Toggle (Core, Figma 247:1849, 8 variants)
@@ -437,7 +438,7 @@ Turns a setting on or off immediately. Use for: Settings that take effect at onc
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. role="switch" with aria-checked. Keyboard: Space toggles. Always pair with a visible text label. Hit area must be at least 44×24 including label (track alone is 40×24).
 - **do**: Put the label on the left and the Toggle on the right in settings rows. Apply the change at once and show the new state in the label if it is not obvious.
 - **never**: Don't use a Toggle inside a form that has a Submit button. Don't use a Toggle for choices that need a Save button.
-- **edge cases (Do / Don't, board `Toggle · Edge cases`)**: Do: Settings row: label start, toggle end; Long label wraps, toggle stays top; Label + description; Disabled with reason; Keyboard focus ring; Dark mode; RTL (label right, toggle left); Mobile: 44 tap height, no hover. Don't: Don't let long text overflow the component or push other parts out. Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Toggle · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Docs board: Toggle · Documentation; edge cases board: Toggle · Edge cases on the Edge case page (settings row, long label, description, disabled with reason, focus, dark, RTL, 44 tap area) and Toggle · Usage examples. Off-track hover and pressed share surface/tertiary/pressed (no darker neutral surface yet). Off track (neutral/300) on white is ~1.5:1; the thumb position and label carry meaning.
 
 ### Checkbox (Core, Figma 247:1854, 12 variants)
@@ -455,7 +456,7 @@ Selects one or more options from a list. Use for: Multi-select lists, agreeing t
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. Indeterminate: set input.indeterminate = true (aria-checked="mixed"). Native <input type="checkbox"> with a <label>. 20×20 is below the 24×24 minimum (WCAG 2.5.8); the clickable label must extend the target. Keyboard: Space.
 - **do**: Always render with a text label that is also clickable. Use an indeterminate parent for "Select all" when only some rows are checked.
 - **never**: Don't use for a single instant setting. Don't use Checkboxes for options that exclude each other (use Radio).
-- **edge cases (Do / Don't, board `Checkbox · Edge cases`)**: Do: With label (row is the hit area); Long label wraps, box stays top-aligned; Label + description; Indeterminate parent (select all); Disabled checked + disabled label; Keyboard focus ring; Dark mode; RTL (box on the right); Mobile: 44×44 tap area, no hover. Don't: Don't let long text overflow the component or push other parts out. Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
+- **edge cases (Do / Don't, board `Checkbox · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
 - **limits**: Docs board: Checkbox · Documentation; edge cases board: Checkbox · Edge cases on the Edge case page (label, long label wraps, description, indeterminate parent, disabled, focus, dark, RTL, 44 tap area) and Checkbox · Usage examples. No error state yet (required consent shows the error under the group).
 
 ### Tab (Core, Figma 247:1859, 5 variants)
@@ -473,7 +474,7 @@ Switches between views of the same content. Use for: Courses list filters (All, 
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. role="tablist" on the group, role="tab" with aria-selected on each, role="tabpanel" on content. Arrow keys move between tabs; Tab moves into the panel. Height 36 is below 44; keep 8px between tabs for touch.
 - **do**: Keep 2–6 tabs. Show counts in the label when helpful: "Draft (3)". Keep the selected Tab visible when the list scrolls.
 - **never**: Don't wrap tabs to two rows; scroll horizontally instead. Don't use Tabs to move to another page (use Nav item).
-- **edge cases (Do / Don't, board `Tab · Edge cases`)**: Do: In a Tabs list (one active); Short labels; Long label truncates in fixed width; Too many tabs: list scrolls; Disabled tab in a list; Keyboard focus (arrow keys move); Dark mode; RTL: order starts on the right; Mobile: full width, equal tabs, no hover. Don't: Don't let long text overflow the component or push other parts out. Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Tab · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Docs board: Tab · Documentation; edge cases board: Tab · Edge cases on the Edge case page (tabs list, short labels, long label truncates, overflow scroll, disabled tab, focus, dark, RTL order, mobile full width) and Tab · Usage examples. Label is one line and truncates with ellipsis when the Tab has a fixed width. Use Tabs in a plain row (gap/xs); TabsList (segmented) is not used on screens anymore. Put counts in the label: Drafts (2).
 
 ### Nav item (Core, Figma 247:1881, 5 variants)
@@ -491,7 +492,7 @@ A link to a top-level page in the Sidebar. Use for: Dashboard, Courses, Students
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. Render as <a href>. The active item gets aria-current="page". Wrap the group in <nav aria-label="Main">.
 - **do**: Use the same icon for a page everywhere it appears. Mark exactly one item as active: the current page.
 - **never**: Don't nest Nav items more than one level. Don't use a Nav item for actions; it only moves between pages.
-- **edge cases (Do / Don't, board `Nav item · Edge cases`)**: Do: Sidebar list (one active); Long label truncates on one line; Icon swap (Icon property); Disabled (feature locked); Keyboard focus ring; Dark mode; RTL: text aligns right, icon moves to the end in code; Mobile drawer: 44 tall rows, no hover. Don't: Don't let long text overflow the component or push other parts out. Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Nav item · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Docs board: Nav item · Documentation; edge cases board: Nav item · Edge cases on the Edge case page (list, long label, icon swap, disabled, focus, dark, RTL, 44px mobile rows) and Nav item · Usage examples. Long labels truncate with ellipsis at 232px width (Label maxLines 1). RTL: icon moves to the end in code (Figma shows text alignment only). Collapsed (icon-only) Sidebar is not designed yet.
 
 ### Step (Core, Figma 247:1906, 3 variants)
@@ -509,7 +510,7 @@ One step of a multi-step flow, with its number and title. Use for: Inside Steppe
 - **must**: Current step: aria-current="step". Completed state must also be announced in text (visually hidden "completed").
 - **do**: Keep titles to 1–2 words. Show the number until the step is completed, then a check.
 - **never**: Don't use Step outside Stepper. Don't write long titles; they truncate in the Stepper.
-- **edge cases (Do / Don't, board `Step · Edge cases`)**: Do: Long title (wraps, max 2 lines); No description; Two-digit number; Vertical list; Dark mode; RTL: number on the right side. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
+- **edge cases (Do / Don't, board `Step · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
 - **limits**: Docs board: Step · Documentation; edge cases board: Step · Edge cases on the Edge case page (long title wraps, no description, two-digit number, vertical list, dark, RTL) and Step · Usage examples. No error state for a step with problems (proposal for a later minor release). Responsive: desktop label + description, tablet label only (Show description=false), mobile indicator only (Show label=false).
 
 ### Card (Core, Figma 247:1907, 1 variant)
@@ -527,7 +528,7 @@ A structural container with optional header and a Content slot. Use for: Groupin
 - **must**: If the card has a title, use a heading element at the right level. A clickable card is a single link wrapping the title, not nested buttons.
 - **do**: Use the slot for any content; keep padding from the card. Give each Card one job and a short Title.
 - **never**: Don't nest a Card inside a Card. Don't add a shadow; separate Cards with the border and gap.
-- **edge cases (Do / Don't, board `Card · Edge cases`)**: Do: Long title wraps; Stat in the slot; Narrow (mobile 328); Dark mode; RTL: header aligns right. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
+- **edge cases (Do / Don't, board `Card · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
 - **limits**: Docs board: Card · Documentation; edge cases board: Card · Edge cases on the Edge case page (no header, long title, slot content, dark, narrow, RTL) and Card · Usage examples. Slot content must use the same tokens; the Card does not restyle children.
 
 ### Sidebar (Composite, Figma 497:7995, 6 variants)
@@ -545,7 +546,7 @@ Main app navigation with logo, nav groups and the user row. Use for: Every app s
 - **must**: <nav aria-label="Main"> landmark. Settings icon in user row needs aria-label.
 - **do**: Pick the active page with the Active item variant. Keep the user block at the bottom and the logo at the top.
 - **never**: Don't detach to reorder items; edit the main component. Don't add more than ~7 Nav items.
-- **edge cases (Do / Don't, board `Sidebar · Edge cases`)**: Do: Long user name (one line, …); Dark mode; RTL: sidebar on the right, text right-aligned. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
+- **edge cases (Do / Don't, board `Sidebar · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
 - **limits**: Docs board: Sidebar · Documentation; edge cases board: Sidebar · Edge cases on the Edge case page (active items, long user name truncates, dark, RTL). Used on every app screen (meets the 3+ reuse rule). Sidebar background is surface/brand/soft/default; the active Nav item is white (surface/primary/default), the others have no fill. No collapsed/mobile variant yet.
 
 ### Topbar (Composite, Figma 248:1857, 1 variant)
@@ -562,7 +563,7 @@ App bar above the page content: optional heading, search, notifications and the 
 - **must**: Title is the page <h1>. Search input has a label (visually hidden is fine) and role="search" on its form.
 - **do**: Keep the subtitle to one line. Keep search on the left and account actions on the right.
 - **never**: Don't add page actions into the Topbar; put them in the page header area. Don't put the page title in the Topbar; it lives in the Page header.
-- **edge cases (Do / Don't, board `Topbar · Edge cases`)**: Do: Long title (one line, …); Tablet width (search hidden); Dark mode; RTL text. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
+- **edge cases (Do / Don't, board `Topbar · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
 - **limits**: Docs board: Topbar · Documentation; edge cases board: Topbar · Edge cases on the Edge case page (long title, tablet width without search, dark, RTL). Used on 7 of 7 screens. Title truncates at one line. Responsive: ≥ 1280 Show menu=false + search field; 768–1279 Show menu=true (Sidebar becomes a drawer); < 768 Show menu=true, Show search=false, Show search button=true.
 
 ### Stepper (Composite, Figma 248:2023, 4 variants)
@@ -579,7 +580,7 @@ Shows progress through the 4-step Create course flow. Use for: Create course flo
 - **must**: <ol> with each step as <li>; current gets aria-current="step".
 - **do**: Change only the Current variant. Let learners go back to completed steps.
 - **never**: Don't edit Step states inside the Stepper by hand. Don't use it for more than 4 steps.
-- **edge cases (Do / Don't, board `Stepper · Edge cases`)**: Do: Long step title (one line, …); Dark mode; RTL: order runs right to left. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
+- **edge cases (Do / Don't, board `Stepper · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
 - **limits**: Docs board: Stepper · Documentation; edge cases board: Stepper · Edge cases on the Edge case page (all 4 states, long step title, dark, RTL). Used on 4 screens (meets the 3+ rule). Fixed to 4 steps; a 3- or 5-step flow needs a new variant set (minor).
 
 ### Course card (Composite, Figma 144:160, 1 variant)
@@ -597,7 +598,7 @@ A course summary with cover, status, title and stats. Use for: Dashboard, Course
 - **must**: Whole card is one link (title is the link text). Cover icon is decorative (aria-hidden).
 - **do**: Show real counts ("0 students" is fine for drafts). Keep cards in a grid with equal widths so titles line up.
 - **never**: Don't put buttons inside the card. Don't show more than 2 lines of title.
-- **edge cases (Do / Don't, board `Course card · Edge cases`)**: Do: Long title (max 2 lines, then …); Big numbers (compact: 12.4k); Dark mode; Narrow (2 per row on mobile); RTL text. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
+- **edge cases (Do / Don't, board `Course card · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
 - **limits**: Docs board: Course card · Documentation; edge cases board: Course card · Edge cases on the Edge case page (long title (2 lines), compact big numbers, dark, narrow, RTL) and Course card · Usage examples. Title over 2 lines truncates with ellipsis. No image cover yet.
 
 ### Session row (Composite, Figma 248:2052, 1 variant)
@@ -615,7 +616,7 @@ One session in a course outline, editable or read-only. Use for: Add sessions, P
 - **must**: Drag handle needs a keyboard alternative (Move up / Move down buttons). Action icons need aria-labels ("Edit session 1").
 - **do**: Turn off drag handle and actions in Preview and Publish. Show the order number so drag and drop has a visible result.
 - **never**: Don't detach to hide parts; use the booleans. Don't show drag handles where the order cannot change.
-- **edge cases (Do / Don't, board `Session row · Edge cases`)**: Do: Long title (one line, …); Read-only (published, no drag, no actions); Two-digit number; Dark mode; RTL text. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
+- **edge cases (Do / Don't, board `Session row · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
 - **limits**: Docs board: Session row · Documentation; edge cases board: Session row · Edge cases on the Edge case page (long title truncates, read-only, two-digit number, dark, RTL) and Session row · Usage examples. Used on 3 screens (meets the 3+ rule). Title truncates at one line. Since 2026-12-02 the Title fills the row and wraps; Meta stays on one line with an ellipsis (mobile 375).
 
 ### Alert (Core, Figma 263:2027, 4 variants)
@@ -632,7 +633,7 @@ An inline message about the page or a section: saved, failed, needs attention. U
 - **must**: Errors and warnings use role="alert"; info and success use role="status". The icon is decorative; the title names the problem in words. Close has aria-label="Dismiss".
 - **do**: Say what happened and what to do next. Place the Alert next to the content it is about.
 - **never**: Don't stack more than one Alert per section. Don't use an Alert for success after an action (use Toast).
-- **edge cases (Do / Don't, board `Alert · Edge cases`)**: Do: Title only (no description, no action); Long description (wraps); Not dismissible (Close=false); Narrow container (mobile); Dark mode; RTL text. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
+- **edge cases (Do / Don't, board `Alert · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
 - **limits**: Docs board: Alert · Documentation; edge cases board: Alert · Edge cases on the Edge case page (title only, long description, not dismissible, narrow/mobile, dark, RTL) and Alert · Usage examples. Status colours come from the coral (error), amber (warning) and jade (success) palettes since 2.1.0.
 
 ### Toast (Core, Figma 263:2057, 4 variants)
@@ -649,7 +650,7 @@ A short, temporary confirmation after an action, with an optional action. Use fo
 - **must**: Render in a polite live region (role="status"); errors use role="alert". Stay at least 5 s; pause on hover and focus. Never put the only path to an action in a Toast.
 - **do**: One Toast at a time. Offer Undo for destructive actions such as Delete session.
 - **never**: Don't use a Toast for errors that block the flow. Don't put long messages in a Toast (max 2 lines).
-- **edge cases (Do / Don't, board `Toast · Edge cases`)**: Do: With action (Undo); Error with Retry, stays open; Long message (max 2 lines); Stack (newest on top, max 3); Dark mode; RTL text. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
+- **edge cases (Do / Don't, board `Toast · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
 - **limits**: Docs board: Toast · Documentation; edge cases board: Toast · Edge cases on the Edge case page (Undo action, error with Retry, long message (2 lines max), stack, dark, RTL) and Toast · Usage examples. On mobile the Toast sits above the sticky action bar.
 
 ### Activity table (Composite, Figma 659:6120, 1 variant)
@@ -666,6 +667,7 @@ Recent learner activity: who, which course, progress, last active and status. Us
 - **must**: Use a real <table> with <th scope="col">. Progress bar has role="progressbar" with aria-valuenow, or the % text next to it. Status is a Badge with a word, not colour only.
 - **do**: Keep Table header and Table row column widths and gap identical. Keep it to 5 rows on the dashboard and link to the full list.
 - **never**: Don't add a column to one row only. Don't let columns change width between rows.
+- **edge cases (Do / Don't, no Figma board yet; drawn live on the docs site)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Below 768px the table scrolls horizontally inside the card.
 
 ### Heatmap cell (Core, Figma 398:2026, 5 variants)
@@ -683,6 +685,7 @@ One square of activity intensity, from Level 0 (none) to Level 4 (highest). Use 
 - **must**: Colour alone carries no meaning for screen readers: the parent table gives each cell its level as text ("Monday 6 PM: High"). The cell itself is aria-hidden. Neighbouring levels must stay distinguishable; the Less → More scale explains the order.
 - **do**: Always show the Less → More scale next to a heatmap. Give each cell a tooltip with the date and the count.
 - **never**: Don't add a sixth level or a custom colour; use the five Level variants. Don't use colour alone; the tooltip gives the number.
+- **edge cases (Do / Don't, no Figma board yet; drawn live on the docs site)**: Do: {labels}. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Dark mode runs the other way: level 1 is darkest (brand/900) and level 4 brightest (brand/400), so More always means more contrast with the card.
 
 ### Activity heatmap (Composite, Figma 400:5995, 1 variant)
@@ -699,6 +702,7 @@ When learners study: 7 days × 6 times of day, built from Heatmap cell, with a L
 - **must**: Use a real <table>: days are row headers, times are column headers, each cell has its level as text. Add a caption such as 'Learner activity by day and time of day, last 4 weeks'. Respect prefers-reduced-motion: no entrance animation.
 - **do**: Keep day labels in one column of the same width so cells line up. Start weeks on the same weekday in every heatmap.
 - **never**: Don't drop the scale or the axis labels. Don't use more than one colour family.
+- **edge cases (Do / Don't, no Figma board yet; drawn live on the docs site)**: Do: {labels}. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Below 1280 px the card stacks above Recent activity and cells stretch to the card width. Used in one place, so in code it lives in features/dashboard (agent.md rule 5).
 
 ### Gauge (Core, Figma 915:9516, 11 variants)
@@ -716,6 +720,7 @@ A segmented semi-circle that shows one percentage, with the value and a caption 
 - **must**: Expose the value as text (role="img" with aria-label "Average course completion rate: 72%"); the ring is decorative. The indicator needs 3:1 against the track and the card. Respect prefers-reduced-motion.
 - **do**: Pair it with a dot legend that gives the counts behind the rate. Show the number in the middle; the arc is only a hint.
 - **never**: Don't show more than one value in a ring. Don't animate the Gauge every time the page scrolls; play it once.
+- **edge cases (Do / Don't, no Figma board yet; drawn live on the docs site)**: Do: {labels}. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Values are clamped to 0–100 and rounded to whole percent. Inside the Course completion card next to Enrollment activity; stacks below it under 1280 px.
 
 ### Spinner (Core, Figma 471:2415, 1 variant)
@@ -733,7 +738,7 @@ Shows that something is loading when the wait time is unknown. Use for: Inside B
 - **must**: Give the busy region aria-busy="true" and a visually hidden text such as 'Loading'. Respect prefers-reduced-motion: slow the rotation or show a static ring.
 - **do**: Inside a Button, recolour it with the Button foreground token. Add a short label when the wait is longer than 1 s ("Loading courses…").
 - **never**: Don't show a Spinner for less than 300 ms; it only flickers. Don't use a Spinner when you can show a Skeleton of the content.
-- **edge cases (Do / Don't, board `Spinner · Edge cases`)**: Do: Inside Button (State=loading); With a label; Centred in an empty area; Dark mode; Reduced motion: show text only. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Spinner · Edge cases`)**: Do: {labels}. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Docs board: Spinner · Documentation; edge cases board: Spinner · Edge cases on the Edge case page (in Button loading, with label, centred area, dark, reduced motion) and Spinner · Usage examples. Inside a filled Button the spinner must take the label colour, not icon/primary.
 
 ### Skeleton (Core, Figma 263:1946, 3 variants)
@@ -750,7 +755,7 @@ Grey placeholder that shows the shape of content while it loads. Use for: Cards,
 - **must**: Mark the loading region aria-busy="true"; skeletons themselves are aria-hidden. No shimmer when prefers-reduced-motion is set.
 - **do**: Match the real layout so nothing jumps when content arrives. Use the same radius and size as the real content.
 - **never**: Don't keep skeletons for more than ~10 s; show an error state instead. Don't animate a shimmer when reduced motion is on.
-- **edge cases (Do / Don't, board `Skeleton · Edge cases`)**: Do: Paragraph (last line shorter); Course card placeholder; List row with avatar; Dark mode; Reduced motion: no shimmer, static fill. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Skeleton · Edge cases`)**: Do: {labels}. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Docs board: Skeleton · Documentation; edge cases board: Skeleton · Edge cases on the Edge case page (paragraph, course card, list row with avatar, dark, reduced motion) and Skeleton · Usage examples. Shown only after 300 ms, so fast loads never flash grey.
 
 ### Empty state (Core, Figma 263:1947, 1 variant)
@@ -767,7 +772,7 @@ Explains why an area has no data and what to do next. Use for: Empty course list
 - **must**: Title is a heading at the right level for the page. The action is a real Button with a clear label.
 - **do**: Always say why it is empty and give one next step. Use one Button for the next step ("Create course").
 - **never**: Don't show an empty state while data is still loading. Don't blame the user ("You have no courses" is fine, "Nothing here" is not helpful).
-- **edge cases (Do / Don't, board `Empty state · Edge cases`)**: Do: Long description (wraps, centred); No action (search result); Error / no permission; Dark mode; RTL text. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Empty state · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Docs board: Empty state · Documentation; edge cases board: Empty state · Edge cases on the Edge case page (long description, no action, no permission (lock icon), dark, RTL) and Empty state · Usage examples. Long description wraps to max 3 lines inside 400 px; rewrite if longer.
 
 ### Chart column (Core, Figma 457:2230, 3 variants)
@@ -802,6 +807,7 @@ Swatch plus label that names a chart series. Use for: Next to Bar chart, Gauge a
 - **must**: Colour is never the only cue: label every series.
 - **do**: Use the same order as the stacked series. Keep labels short and in the same words as the axis.
 - **never**: Don't invent new tones per screen. Don't show a legend for a single series.
+- **edge cases (Do / Don't, no Figma board yet; drawn live on the docs site)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Long series names truncate after ~20 characters.
 
 ### Progress bar (Core, Figma 398:2011, 1 variant)
@@ -819,7 +825,7 @@ Linear progress with a known end, with an optional percentage label. Use for: Le
 - **must**: role="progressbar" with aria-valuenow, aria-valuemin=0, aria-valuemax=100.
 - **do**: Round to whole percent. Show the percent next to the bar when the exact value matters.
 - **never**: Don't animate backwards. Don't use it for unknown waiting times (use Spinner).
-- **edge cases (Do / Don't, board `Progress bar · Edge cases`)**: Do: 0% (not started, track only); 100% (completed); Wide (fills a card); Narrow table cell; Dark mode; RTL: fill starts on the right (mirror). Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
+- **edge cases (Do / Don't, board `Progress bar · Edge cases`)**: Do: {labels}. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
 - **limits**: Docs board: Progress bar · Documentation; edge cases board: Progress bar · Edge cases on the Edge case page (0%, 25/64/100%, wide, narrow cell, dark, RTL fill from the right) and Progress bar · Usage examples. 0% shows only the track; 100% fills it fully.
 
 ### TabsList (Core, Figma 453:5299, 3 variants)
@@ -836,7 +842,7 @@ Segmented control that switches between 2–3 views of the same area. Use for: C
 - **must**: role="tablist"; triggers are role="tab" with aria-selected; arrow keys move between them.
 - **do**: Keep labels to one or two words. Use 2–3 segments of equal width.
 - **never**: Don't put actions in a TabsList. Don't use it to navigate to another page.
-- **edge cases (Do / Don't, board `TabsList · Edge cases`)**: Do: Long label (truncates, full text in tooltip); Dark mode; RTL: first tab on the right. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `TabsList · Edge cases`)**: Do: {labels}. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Docs board: TabsList · Documentation; edge cases board: TabsList · Edge cases on the Edge case page (all 3 selections, long label truncates, dark, RTL). Known issue: triggers are 'shadcn/TabsTrigger' instances, a library-style name that breaks the naming rules; and the set name should be 'Tabs list'. Backlog.
 
 ### Stat card (Composite, Figma 399:2001, 1 variant)
@@ -854,7 +860,7 @@ KPI tile with a label, a big value and a helper line. Use for: Dashboard stats r
 - **must**: Label and value are read together (e.g. a <dl>).
 - **do**: Keep values short (≤ 7 characters). Show the period ("vs. last 30 days") under the value.
 - **never**: Don't colour the value to show good or bad; use the helper text. Don't show more than one number per card.
-- **edge cases (Do / Don't, board `Stat card · Edge cases`)**: Do: Big number (compact); Empty value (no data yet); Long label (wraps); Dark mode; RTL (number stays LTR). Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Stat card · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Docs board: Stat card · Documentation; edge cases board: Stat card · Edge cases on the Edge case page (compact big number, empty value, long label, dark, RTL (numbers stay LTR)) and Stat card · Usage examples. Long values: abbreviate (12.4k). Responsive: cards sit in 2-card 'Pair' wraps with min width layout/card min width (160). 4 cards → 4 in a row ≥ 1280, 2 × 2 below; never 3 + 1.
 
 ### Bar chart (Composite, Figma 399:2011, 1 variant)
@@ -872,7 +878,7 @@ Monthly stacked bar chart with summary, legend, axis and gridlines. Use for: Das
 - **must**: Provide the data as a table or an accessible summary. Columns are reachable by keyboard.
 - **do**: Keep the 0–250 scale on the axis consistent with column heights. Highlight one bar (the current period) and keep the others neutral.
 - **never**: Don't place it in a card narrower than 600 px. Don't start the axis above zero.
-- **edge cases (Do / Don't, board `Bar chart · Edge cases`)**: Do: No data yet (value “—”); Big value (compact); Legend hidden (single series); Dark mode; RTL: caption right, numbers stay LTR. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Bar chart · Edge cases`)**: Do: {labels}. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Docs board: Bar chart · Documentation; edge cases board: Bar chart · Edge cases on the Edge case page (no data (empty grid), compact value, legend hidden, dark, RTL caption). After restructuring the main component, nested instances in Card slots can stay stale; force a resize.
 
 ### Table header (Core, Figma 399:2099, 1 variant)
@@ -890,6 +896,7 @@ Column labels row for a data table. Use for: Top of Activity table. Not for: Sec
 - **must**: Use <th scope="col">.
 - **do**: Mirror the column widths and gap of Table row exactly. Use short column names (one or two words).
 - **never**: Don't change one column width without changing Table row. Don't make header text bold and coloured at the same time.
+- **edge cases (Do / Don't, no Figma board yet; drawn live on the docs site)**: Do: {labels}. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Long labels truncate; never wrap. Mobile: Show course=false and Show progress=false, so only Learner, Last active and Status remain. Always set the same booleans on the Table rows.
 
 ### Table row (Composite, Figma 399:2105, 1 variant)
@@ -906,6 +913,7 @@ One learner row: avatar and name, course, progress, last active, status. Use for
 - **must**: Use a real <tr>; status Badge text is read as is.
 - **do**: Expose nested Avatar, Progress and Badge instead of detaching. Keep row height equal so the table reads as one block.
 - **never**: Don't add hover colour by hand. Don't wrap names to two lines; truncate them.
+- **edge cases (Do / Don't, no Figma board yet; drawn live on the docs site)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Long names and course titles truncate with ellipsis. Mobile: Show course=false, Show progress=false (Learner + Status stay).
 
 ### Radio (Core, Figma 808:6150, 8 variants)
@@ -923,7 +931,7 @@ Picks exactly one option from a short visible list. Use for: Course level, visib
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. Native <input type="radio"> in a <fieldset> with a <legend>. Arrow keys move and select inside the group; Tab enters/leaves the group. 20×20 is below 24×24; the label must be clickable.
 - **do**: Always show a group label and pre-select a sensible default. List options in a logical order (small to large, or by frequency).
 - **never**: Don't use a single Radio alone (use Checkbox). Don't use Radios for more than ~6 options (use a Select).
-- **edge cases (Do / Don't, board `Radio · Edge cases`)**: Do: Group with label (one checked); Long label wraps, dot stays top; Label + description; Disabled option in a group; Keyboard focus (arrows move); Horizontal group (2–3 short options); Dark mode; RTL (dot on the right); Mobile: 44×44 tap area, no hover. Don't: Don't let long text overflow the component or push other parts out. Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
+- **edge cases (Do / Don't, board `Radio · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
 - **limits**: Docs board: Radio · Documentation (group, long label, description, disabled option, focus, horizontal group, dark, RTL, 44 tap area) and Radio · Usage examples.
 
 ### Chip (Core, Figma 808:6231, 8 variants)
@@ -941,7 +949,7 @@ Compact filter or removable tag. Use for: Catalog filters (Design, Free), course
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. Filter chips: role="checkbox" or aria-pressed for Selected. Height 32 < 44: keep 8px gap between chips on touch.
 - **do**: Let chips wrap to new lines; show “+N” when space runs out. Show the selected state with the Selected variant, not a custom colour.
 - **never**: Don't use chips as primary actions. Don't mix filter and removable chips in one row.
-- **edge cases (Do / Don't, board `Chip · Edge cases`)**: Do: Filter row (multi-select); Removable tags; Many chips wrap to new lines; Overflow: show “+3” chip; With leading icon; Disabled (no results); Keyboard focus; Dark mode; RTL: order starts on the right. Don't: Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Chip · Edge cases`)**: Do: {labels}. Don't: Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Selected pressed = hover (no darker brand subtle surface yet). Docs board: Chip · Documentation and Chip · Usage examples.
 
 ### Menu item (Core, Figma 809:6268, 8 variants)
@@ -959,6 +967,7 @@ One row inside a Menu. Use for: ⋯ actions on Course card, Select options, user
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. role="menuitem" (or role="option" with aria-selected in a Select). Arrow keys move, Enter selects, Esc closes and returns focus to the trigger.
 - **do**: Put the danger item last, after a Divider. Start labels with a verb ("Duplicate course").
 - **never**: Don't put more than ~8 items; group with Dividers. Don't put two danger items in one Menu.
+- **edge cases (Do / Don't, board `Menu item · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Swapping the leading icon in an instance drops the icon colour override; re-apply the foreground token.
 
 ### Menu (Composite, Figma 809:6369, 1 variant)
@@ -976,7 +985,7 @@ Dropdown panel of Menu items. Use for: ⋯ menu on Course card, Select dropdown,
 - **must**: Trigger has aria-haspopup and aria-expanded; focus moves to the first item.
 - **do**: Open below the trigger, aligned to its end. Close the Menu after a choice and return focus to the trigger.
 - **never**: Don't nest menus more than one level. Don't open a Menu on hover.
-- **edge cases (Do / Don't, board `Menu · Edge cases`)**: Do: Select options (Selected = check); Long label truncates; Disabled item + danger last; Keyboard: arrows move focus; Dark mode; RTL: text aligns right, icons move to the end in code. Don't: Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Menu · Edge cases`)**: Do: {labels}. Don't: Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: No shadows by design (hard rule): the 1px border separates it from the page.
 
 ### Tooltip (Core, Figma 809:6362, 4 variants)
@@ -994,7 +1003,7 @@ Short hint on hover and keyboard focus. Use for: Icon-only buttons, chart values
 - **must**: Show on hover AND focus; dismiss with Esc. Target gets aria-describedby; icon-only buttons still need aria-label. Touch has no hover: never hide required info in a tooltip.
 - **do**: Keep it under ~80 characters. Show it on hover and on keyboard focus.
 - **never**: Don't put links or buttons inside. Don't repeat the visible label in the Tooltip.
-- **edge cases (Do / Don't, board `Tooltip · Edge cases`)**: Do: Long text wraps at 240; On an icon button (labels the icon); Keyboard focus shows it too; Near the screen edge: flip side; Dark mode (inverse colours flip); RTL: start/end swap sides; Mobile: no hover → use helper text. Don't: Don't let long text overflow the component or push other parts out. Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Tooltip · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Chart column keeps its own Chart column/tooltip tokens (amber).
 
 ### Link (Core, Figma 809:6337, 8 variants)
@@ -1012,7 +1021,7 @@ Inline navigation in text or next to a heading. Use for: Forgot password?, View 
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. Render as <a href>; external links add a visually hidden “(opens in new tab)”. Inside body text, links must not rely on colour alone: underline them.
 - **do**: Use descriptive labels (not “click here”). Add the external icon when the link opens a new tab.
 - **never**: Don't style a Button as a Link. Don't use "click here" or bare URLs as the label.
-- **edge cases (Do / Don't, board `Link · Edge cases`)**: Do: Inline in a sentence; External (opens new tab); Next to a section heading; Long link truncates in tight space; Disabled (not available yet); Keyboard focus; Dark mode; RTL (arrow icons mirror); URL stays LTR. Don't: Don't let long text overflow the component or push other parts out. Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Link · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: URLs and emails stay LTR inside RTL text. Docs board: Link · Documentation and Link · Usage examples.
 
 ### Divider (Core, Figma 809:6291, 3 variants)
@@ -1030,7 +1039,7 @@ Inline navigation in text or next to a heading. Use for: Forgot password?, View 
 - **must**: Decorative by default (aria-hidden); use role="separator" only between real groups.
 - **do**: Let horizontal dividers fill their container. Use the Label variant to name a group ("or").
 - **never**: Don't stack dividers with borders. Don't use a Divider where gap or a Card border already separates.
-- **edge cases (Do / Don't, board `Divider · Edge cases`)**: Do: Between sections (fills width); Vertical between inline meta; Label=true with longer text; Inset (narrow container); Dark mode; RTL: label stays centred. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Divider · Edge cases`)**: Do: {labels}. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Replaces the old 1px rectangle pattern on Border/secondary.
 
 ### Modal (Composite, Figma 812:6514, 4 variants)
@@ -1048,7 +1057,7 @@ Dialog over the page for a decision or a short task. Use for: Delete course, Pub
 - **must**: role="dialog" aria-modal="true" labelled by the title. Focus moves in, is trapped, and returns to the trigger on close; Esc closes. Danger confirm names the action (“Delete course”).
 - **do**: Mobile: full width minus 16px. Put the main action on the right and Cancel next to it.
 - **never**: Don't open a Modal from a Modal. Don't use a Modal for information that can sit on the page.
-- **edge cases (Do / Don't, board `Modal · Edge cases`)**: Do: On the overlay scrim (page dimmed); Long title wraps; With a form in the Content slot; No description, no close (forced choice); Dark mode; RTL: text right, buttons mirror in code; Mobile 360: full width minus 16px, buttons stay. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
+- **edge cases (Do / Don't, board `Modal · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
 - **limits**: Docs board: Modal · Documentation (overlay, long title, form in slot, forced choice, dark, RTL, mobile) and Modal · Usage examples.
 
 ### File upload (Core, Figma 811:6472, 6 variants)
@@ -1066,7 +1075,7 @@ Drop zone for one file. Use for: Course cover image, lesson video, handouts. Not
 - **must**: A real <input type="file"> behind a <label>; keyboard Enter/Space opens the picker. Announce upload progress and errors with aria-live.
 - **do**: Always state the type and size limit before upload. Show the file row with name and size after upload.
 - **never**: Don't rely on drag and drop (mobile has none). Don't hide the error; say the type or size problem in the helper text.
-- **edge cases (Do / Don't, board `File upload · Edge cases`)**: Do: After upload: file row replaces the zone; Long file name truncates; Wrong file type; Video: bigger limit in helper; Narrow (sidebar 280); Dark mode; RTL (centred text stays centred); Mobile: tap to choose (no drag). Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `File upload · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: After upload, a file row (thumbnail, name, size, delete) replaces the zone — composed, not a variant yet. After upload, a File item (1021:5358) replaces or follows the zone. Session content: MP4, MOV or PDF, up to 2 GB.
 
 ### Accordion (Core, Figma 811:6412, 6 variants)
@@ -1084,7 +1093,7 @@ Section that expands to show its content. Use for: Curriculum modules, FAQ. Not 
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. Header is a <button aria-expanded> controlling the content region.
 - **do**: Allow several open at once in curriculum. Show lesson count and time in the meta line.
 - **never**: Don't nest accordions. Don't hide content that most users need; show it open.
-- **edge cases (Do / Don't, board `Accordion · Edge cases`)**: Do: Curriculum list (one open); Long title wraps to 2 lines, then truncates; No meta line; Dark mode; RTL: text right, chevron moves to the start in code; Mobile 360: full width, 44+ header. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
+- **edge cases (Do / Don't, board `Accordion · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
 - **limits**: Title wraps to 2 lines then truncates. RTL: chevron moves to the start in code.
 
 ### Page item (Core, Figma 811:6496, 5 variants)
@@ -1102,7 +1111,8 @@ One page number in Pagination. Use for: Inside Pagination only. Not for: Standal
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. Active page: aria-current="page"; “…” is not focusable.
 - **do**: Keep min width 36 for 2–3 digit numbers. Mark the current page with the active state.
 - **never**: Don't show more than 7 items. Don't use Page items outside Pagination.
-- **limits**: 
+- **edge cases (Do / Don't, board `Page item · Edge cases`)**: Do: {labels}. Don't: Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **limits**: Min width 36 px, so 2–3 digit numbers keep a square-ish tap target; height follows Button sm. Active page uses the brand surface tokens; it is not a link, so it has aria-current="page".
 
 ### Pagination (Composite, Figma 812:6338, 1 variant)
 
@@ -1118,7 +1128,7 @@ Moves through pages of a long list. Use for: Courses list, learners table, activ
 - **must**: Wrap in <nav aria-label="Pagination">; Previous/Next have aria-labels.
 - **do**: Mobile: “Page 2 of 5” with arrows only. Show the total ("1–10 of 248") next to the pages.
 - **never**: Don't hide Previous/Next; disable them. Don't use Pagination for fewer than 2 pages.
-- **edge cases (Do / Don't, board `Pagination · Edge cases`)**: Do: Last page: Next disabled; Few pages: no ellipsis; Many pages: ellipsis both sides; Big numbers keep min width 36; Keyboard focus; Mobile: “Page 2 of 5” + arrows; Dark mode; RTL: order and arrows mirror. Don't: Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Pagination · Edge cases`)**: Do: {labels}. Don't: Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: RTL: order and arrows mirror.
 
 ### Breadcrumb item (Core, Figma 812:6308, 3 variants)
@@ -1133,9 +1143,10 @@ One level of a Breadcrumb. Use for: Inside Breadcrumb only. Not for: Tabs or nav
 - **properties**: `Label` Text = Courses (string); `State` Variant = default (default / hover / current); `Leading icon` Boolean = false; `Focus ring` Boolean = false (true / false)
 - **anatomy**: Leading icon → Breadcrumb/{state}/foreground; Label → Breadcrumb/{state}/foreground
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. Current item: aria-current="page", not a link.
-- **do**: Make every item a link except the current page.
-- **never**: Don't make the current page a link.
-- **limits**: 
+- **do**: Make every item a link except the current page. Use a short page name (one or two words); truncate the middle levels, never the current page.
+- **never**: Don't make the current page a link. Don't add icons to every item; only Home may have one.
+- **edge cases (Do / Don't, board `Breadcrumb item · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **limits**: The current page is plain text (no link, no hover). Separators are drawn by Breadcrumb, not by the item, so the item never shows a chevron on its own.
 
 ### Breadcrumb (Composite, Figma 812:6314, 1 variant)
 
@@ -1152,7 +1163,7 @@ Shows where the page sits (Home › Courses › New course). The last item is th
 - **must**: <nav aria-label="Breadcrumb"> with an ordered list; separators aria-hidden.
 - **do**: Collapse the middle to “…” when deeper than 4. Start with the top-level section, not "Home", when the Sidebar already shows it.
 - **never**: Don't repeat the page title twice in a row. Don't use it on top-level pages.
-- **edge cases (Do / Don't, board `Breadcrumb · Edge cases`)**: Do: Long current page truncates; Deep path collapses the middle; One level only; Keyboard focus; Mobile: back to parent only; Dark mode; RTL: order and separator mirror. Don't: Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Breadcrumb · Edge cases`)**: Do: {labels}. Don't: Don't remove the focus ring; keyboard users lose their place. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Mobile: show only “‹ Parent”. Lives inside Page header (Show breadcrumb=true) on every screen. The composite has 3 items (Home icon + 2), so the deepest path is 3 levels. Inside the course-creation steps the links open the leave-confirmation Modal first.
 
 ### Page header (Composite, Figma 1098:8707, 2 variants)
@@ -1169,6 +1180,7 @@ Top of a page's content: optional breadcrumb, title, optional subtitle and up to
 - **must**: Title is the page <h1>; only one per page.
 - **do**: Keep at most one primary action. Keep the title the same as the Nav item label.
 - **never**: Don't detach to change text; use the Title/Subtitle properties. Don't put more than one primary Button in it.
+- **edge cases (Do / Don't, no Figma board yet; drawn live on the docs site)**: Do: {labels}. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Long title: wraps inside the heading; actions keep their size. Mobile (< 768): use Layout=stacked so the subtitle is never squeezed next to the button. Do not detach to change the text or hide parts; use the properties.
 
 ### File item (Core, Figma 1021:5358, 1 variant)
@@ -1185,6 +1197,7 @@ One uploaded file attached to a form: icon, name, meta, status and a remove acti
 - **must**: The remove button has aria-label "Remove <file name>". Upload progress and errors are announced in a polite live region.
 - **do**: Show the real file name and size. Use one File item per file, under the File upload zone.
 - **never**: Don't hide the remove action while the form is still editable. Don't put several files in one row.
+- **edge cases (Do / Don't, board `File item · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: Long file names truncate on one line; the full name is in a Tooltip. Upload failed: File upload shows State=error with a retry; the File item is not shown. Mobile: fills the width, remove stays 44×44.
 
 ### Line chart (Composite, Figma 875:11196, 2 variants)
@@ -1202,7 +1215,7 @@ A daily trend for one metric: thin brand line, soft fading area, faint gridlines
 - **must**: Give the chart a text summary (role="img" + aria-label with the total and the trend). Offer the data as a table for screen readers. The line needs 3:1 against the card.
 - **do**: Show one metric per chart. Label the x axis sparsely (every 5 days on desktop, every other label on mobile). Use it for change over time with at least 5 points. Show the hover value with the guide line and point.
 - **never**: Don't use it for categories without an order (use Bar chart). Don't draw more than 2 lines in one chart.
-- **edge cases (Do / Don't, board `Line chart · Edge cases`)**: Do: No data yet (value “—”); Big value (compact); Dark mode; RTL: caption right, numbers stay LTR. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
+- **edge cases (Do / Don't, board `Line chart · Edge cases`)**: Do: {labels}. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: No data yet: show the Empty state inside the card instead of a flat line. Mobile: X labels every other tick; the period select moves under the value. Hover is not available on touch: tap a point to show the Tooltip.
 
 ### Segment (usage only; spec, tokens and anatomy not documented here yet: see the `Segment · Documentation` board)
