@@ -33,21 +33,21 @@
 .toolbar { display: flex; align-items: center; gap: var(--gap-lg); }
 .toolbar > .lms-tabs { flex: 1 1 auto; }
 
-/* ---------- Stat card (Figma Stat Card 144:147) ----------
-   padding lg/xl, gap lg: top (Label sm/medium text/secondary + 40 Icon box surface/brand/soft, radius md),
-   Value 3xl/bold on leading-7, Trend xs: value semibold text/success + caption text/tertiary on gap/2xs. */
+/* ---------- Stat card (Figma Stat card, Dashboard v2 1010:12756) ----------
+   padding lg, gap sm: Header (Label sm text/secondary + 40 Icon box Stat card/icon/background, radius md),
+   Value 3xl, Trend xs: delta Stat card/delta/text + caption text/tertiary on gap/2xs. */
 .stat {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-lg);
+  gap: var(--gap-sm);
   min-width: 0;
-  padding: var(--padding-lg) var(--padding-xl);
+  padding: var(--padding-lg);
   border: var(--border-width-default) solid var(--border-secondary);
-  border-radius: var(--radius-lg);
+  border-radius: var(--stat-card-radius);
   background: var(--surface-primary-default);
 }
 .stat__top { display: flex; align-items: center; gap: var(--gap-sm); }
-.stat__label { flex: 1 1 auto; min-width: 0; font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-medium); color: var(--text-secondary); }
+.stat__label { flex: 1 1 auto; min-width: 0; font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-normal); color: var(--text-secondary); }
 .stat__icon {
   display: inline-flex;
   align-items: center;
@@ -56,80 +56,28 @@
   width: var(--spacing-10);
   height: var(--spacing-10);
   border-radius: var(--radius-md);
-  background: var(--surface-brand-soft-default);
-  color: var(--icon-brand);
+  background: var(--stat-card-icon-background);
+  color: var(--stat-card-icon-foreground);
 }
 .stat__icon svg { width: var(--icon-size-md); height: var(--icon-size-md); }
-.stat__value { font-size: var(--size-3xl); line-height: var(--leading-7); font-weight: var(--weight-bold); color: var(--text-primary); }
+.stat__value { font-size: var(--size-3xl); line-height: var(--leading-6); font-weight: var(--weight-semibold); color: var(--text-primary); }
 .stat__trend { display: flex; align-items: center; gap: var(--gap-2xs); font-size: var(--size-xs); line-height: var(--leading-1); white-space: nowrap; }
-.stat__trend-value { font-weight: var(--weight-semibold); color: var(--text-success); }
+.stat__trend-value { font-weight: var(--weight-semibold); color: var(--stat-card-delta-text); }
 .stat__trend-caption { color: var(--text-tertiary); }
 
-/* ---------- Dashboard (Figma 250:1946) ----------
-   Content gap lg. Insights row: Enrollment activity (fill) + Course completion (360).
-   Activity row: Learner activity (360) + Recent activity (fill). Cards: padding lg/xl, header→content gap md.
-   At 1440 × 1024 the sizes are exactly Figma's and everything fits. From 1280 wide the rows share the
-   viewport height under the stats: on shorter screens the plot, ring and heatmap scale down (container
-   query units) instead of anything being removed; on taller ones they grow, ring and cells up to a cap. */
-.app-shell__content:has(> .dashboard-grid) { gap: var(--gap-lg); }
+/* ---------- Dashboard v2 (Figma 1010:12748) ----------
+   Content gap lg: Page header, stats (gap lg), Overview = Main column (fills: Enrollment activity, Recent activity
+   stretching to the bottom) + Side column 360 (Course completion, Upcoming sessions stretching). */
+.app-shell__content:has(> .dashboard-overview) { gap: var(--gap-lg); }
 .stats-grid { gap: var(--gap-lg); }
-.dashboard-grid { display: flex; flex-direction: column; gap: var(--gap-lg); }
-.dashboard-row { display: grid; gap: var(--gap-lg); }
-.dashboard-row--insights { grid-template-columns: minmax(0, 1fr) var(--layout-aside-width); }
-.dashboard-row--activity { grid-template-columns: var(--layout-aside-width) minmax(0, 1fr); }
-/* 1280–1439 wide: Learner activity gives the table room (1 : 3), so learner names are never cut. */
-@media (min-width: 1280px) and (max-width: 1439px) {
-  .dashboard-row--activity { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
-}
-.dashboard-grid .lms-card:not(.lms-activity) { padding: var(--padding-lg) var(--padding-xl); gap: var(--gap-md); }
-/* Figma Bar chart: Summary → Chart area on gap/md */
-.dashboard-grid .enrollment .lms-card__content { gap: var(--gap-md); }
-
-@media (min-width: 1280px) {
-  .dashboard-grid { flex: 1 1 0; }
-  /* Rows share the height under the stats in the Figma ratio, Insights 366 : Activity 331, so at
-     1440 × 1024 they are exactly Figma's size; each row never gets smaller than its content allows. */
-  .dashboard-row { grid-template-rows: 1fr; }
-  .dashboard-row--insights { flex: 366 1 0; }
-  .dashboard-row--activity { flex: 331 1 0; }
-  .dashboard-grid .lms-card { min-height: 0; }
-  .dashboard-grid .lms-card__content { flex: 1 1 auto; min-height: 0; }
-
-  /* Enrollment activity: the plot takes the free height (about Figma's 144 at 1440 × 1024, never under 96). */
-  .dashboard-grid .bar-chart { flex: 1 1 auto; min-height: 0; }
-  .dashboard-grid .bar-chart__body {
-    flex: 1 1 0;
-    min-height: calc(var(--space-12) * 2 + var(--padding-sm) + var(--gap-xs) + var(--leading-1));
-    container-type: size;
-    --bar-chart-plot-height: calc(100cqh - var(--padding-sm) - var(--gap-xs) - var(--leading-1));
-  }
-
-  /* Course completion: the ring is as big as the card allows, up to its Figma size (220). */
-  .dashboard-grid .course-completion__body { container-type: size; flex: 1 1 0; min-height: var(--space-32); }
-  .dashboard-grid .course-completion .lms-gauge__arc {
-    width: min(calc(var(--spacing-1) * 55), 100cqw, calc(100cqh - var(--leading-1) * 2 - var(--gap-sm) - var(--gap-lg)));
-  }
-
-  /* Learner activity: rows share the free height; cells 16–32 tall (Figma 24). */
-  .dashboard-grid .activity-heatmap { flex: 1 1 auto; min-height: 0; }
-  .dashboard-grid .activity-heatmap__grid { flex: 1 1 0; min-height: calc(var(--leading-1) * 8 + var(--gap-2xs) * 7); container-type: size; }
-  .dashboard-grid .activity-heatmap__cell {
-    height: clamp(var(--leading-1), calc((100cqh - var(--leading-1) - var(--gap-2xs) * 7) / 7), var(--spacing-8));
-  }
-  /* Recent activity always shows all its rows. */
-}
-
-/* Shorter desktop screens (under 960 tall, e.g. 1440 × 900, 1536 × 864): same elements, tighter spacing, so the
-   whole dashboard fits the first view down to about 860 tall. Below that (1280 × 800, 1366 × 768) the page scrolls a
-   little rather than squashing the charts or hiding table rows. */
-@media (min-width: 1280px) and (max-height: 959px) {
-  .app-shell__content:has(> .dashboard-grid) { padding-block: var(--padding-lg); gap: var(--gap-md); }
-  .stats-grid, .dashboard-grid, .dashboard-row { gap: var(--gap-md); }
-  .stat { padding-block: var(--padding-md); gap: var(--gap-sm); }
-  .dashboard-grid .lms-card:not(.lms-activity) { padding-block: var(--padding-md); gap: var(--gap-sm); }
-  .dashboard-grid .lms-activity { padding: var(--padding-lg) var(--padding-xl); gap: var(--gap-sm); }
-  .dashboard-grid .bar-chart { padding: var(--padding-sm) var(--padding-md); gap: var(--gap-sm); }
-  .dashboard-grid .activity-heatmap { gap: var(--gap-sm); }
+.dashboard-overview { display: grid; grid-template-columns: minmax(0, 1fr) var(--layout-aside-width); gap: var(--gap-lg); flex: 1 1 auto; }
+.dashboard-overview__main, .dashboard-overview__side { display: flex; flex-direction: column; gap: var(--gap-lg); min-width: 0; }
+.dashboard-overview .lms-card { padding: var(--padding-lg) var(--padding-xl); gap: var(--gap-md); }
+.dashboard-overview .lms-activity { padding: var(--padding-xl); gap: var(--gap-lg); flex: 1 1 auto; }
+.dashboard-overview .upcoming { padding: var(--padding-xl); gap: var(--gap-lg); flex: 1 1 auto; }
+.dashboard-overview .enrollment-line .lms-card__content { display: flex; flex-direction: column; gap: var(--gap-md); }
+@media (max-width: 1279px) {
+  .dashboard-overview { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- Tips list ---------- */
@@ -173,13 +121,14 @@
   transition: background-color var(--motion-duration-fast) var(--motion-easing);
 }
 .upload:hover,
-.upload--drag { background: var(--surface-brand-subtle-default); }
+.upload--drag { background: var(--surface-brand-subtle-hover); }
 .upload:focus-within { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
 .upload__input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .upload__icon { width: var(--icon-size-lg); height: var(--icon-size-lg); color: var(--icon-brand); }
 .upload__title { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-semibold); color: var(--text-brand); }
 .upload__hint { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-secondary); }
-.upload--error { border-color: var(--border-error); background: var(--surface-error-soft-default); }
+.upload--error,
+.upload--error:hover { border-color: var(--border-error); background: var(--surface-error-soft-default); }
 .upload--error .upload__icon, .upload--error .upload__title { color: var(--text-error); }
 .upload--error .upload__hint { color: var(--text-error); }
 .upload--busy { cursor: progress; }
@@ -205,17 +154,29 @@
 .course-header__description { font-size: var(--size-sm); line-height: var(--leading-2); color: var(--text-secondary); }
 .meta-list { display: flex; flex-wrap: wrap; gap: var(--gap-lg); }
 .meta-list__item { display: inline-flex; align-items: center; gap: var(--gap-xs); font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
-.meta-list__item svg { width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--icon-secondary); }
+.meta-list__item svg { width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--icon-primary); }
 
-.checklist { display: flex; flex-direction: column; gap: var(--gap-md); }
-.checklist__item { display: flex; flex-direction: column; gap: var(--gap-2xs); }
-.checklist__fix {
-  display: inline-flex; align-items: center; gap: var(--gap-2xs);
-  margin-left: calc(var(--space-5) + var(--gap-sm));
-  padding: 0; border: 0; background: none; cursor: pointer;
-  color: var(--text-brand); font-size: var(--size-xs); line-height: var(--leading-1); font-weight: var(--weight-medium);
-  text-decoration: underline; text-underline-offset: var(--spacing-0-5);
+.checklist { display: flex; flex-direction: column; gap: var(--gap-2xs); margin: 0 calc(var(--padding-sm) * -1); padding: 0; list-style: none; }
+.checklist__item {
+  position: relative;
+  display: flex; align-items: flex-start; gap: var(--gap-sm);
+  width: 100%;
+  padding: var(--padding-sm);
+  border: 0; border-radius: var(--radius-md);
+  background: none; color: inherit; font: inherit; text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing);
 }
+.checklist__item:hover { background: var(--surface-secondary-hover); }
+.checklist__item:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
+.checklist__icon { flex: none; width: var(--icon-size-md); height: var(--icon-size-md); }
+.checklist__item--done .checklist__icon { color: var(--icon-success); }
+.checklist__item--todo .checklist__icon { color: var(--icon-primary); }
+.checklist__text { display: flex; flex: 1 1 auto; min-width: 0; flex-direction: column; gap: var(--gap-2xs); }
+.checklist__label { font-size: var(--size-sm); line-height: var(--leading-2); color: var(--text-primary); }
+.checklist__hint { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
+.checklist__item--todo .checklist__hint { color: var(--text-brand); font-weight: var(--weight-medium); }
+.checklist__chevron { flex: none; align-self: center; width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--icon-primary); }
 .status-row {
   display: flex; align-items: center; gap: var(--gap-md);
   padding: var(--padding-md);
@@ -250,7 +211,7 @@
   display: inline-flex; align-items: center; gap: var(--gap-sm); align-self: center;
   padding: var(--padding-sm) var(--padding-lg);
   border-radius: var(--radius-full);
-  background: var(--surface-secondary-default); color: var(--icon-secondary);
+  background: var(--surface-secondary-default); color: var(--icon-primary);
 }
 .status-change svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 .success__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-md); }
@@ -272,7 +233,6 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 1279px) {
   .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dashboard-row--insights, .dashboard-row--activity { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 1023px) {
   .wizard-grid { grid-template-columns: minmax(0, 1fr); }
@@ -284,10 +244,48 @@
 @media (max-width: 767px) {
   .stat { padding: var(--padding-md) var(--padding-lg); gap: var(--gap-sm); }
   .stat__value { font-size: var(--size-2xl); line-height: var(--leading-6); }
-  .dashboard-grid .lms-card:not(.lms-activity), .dashboard-grid .lms-activity { padding: var(--padding-lg); }
+  .dashboard-overview .lms-card, .dashboard-overview .lms-activity, .dashboard-overview .upcoming { padding: var(--padding-lg); }
   .field-row { grid-template-columns: minmax(0, 1fr); }
   .course-header { flex-direction: column; align-items: stretch; }
   .course-header .lms-course-cover--preview { width: 100%; }
   .course-header__title { font-size: var(--size-xl); line-height: var(--leading-5); }
   .success__actions { grid-template-columns: 1fr; }
 }
+
+/* ---------- Session content (Figma v3 Add session › File upload + File item) ---------- */
+.field { display: flex; flex-direction: column; gap: var(--gap-xs); min-width: 0; }
+.field__label { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-medium); color: var(--input-label-text); }
+.upload--compact { min-height: auto; padding: var(--padding-md); }
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  padding: var(--padding-sm) var(--padding-md);
+  border: var(--border-width-default) solid var(--border-secondary);
+  border-radius: var(--radius-md);
+  background: var(--background-primary);
+  min-width: 0;
+}
+.file-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  color: var(--icon-brand);
+}
+.file-item__icon svg { width: 100%; height: 100%; }
+.file-item__text { display: flex; flex-direction: column; gap: var(--gap-xs); flex: 1 1 auto; min-width: 0; }
+.file-item__name { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-medium); color: var(--text-primary); }
+.file-item__meta { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
+.file-item__meta { display: inline-flex; align-items: center; gap: var(--gap-xs); flex-wrap: wrap; }
+.file-item__meta svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+.file-item--uploading { align-items: flex-start; }
+.file-item__status { display: inline-flex; align-items: center; gap: var(--gap-2xs); flex: none; font-size: var(--size-xs); line-height: var(--leading-1); font-weight: var(--weight-medium); color: var(--text-success); }
+.file-item__status svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+.file-preview { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; margin-top: var(--gap-sm); border-radius: var(--radius-md); background: var(--background-inverse); }
+.file-preview__link { display: inline-flex; align-items: center; gap: var(--gap-2xs); margin-top: var(--gap-xs); }
+.file-preview__link svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+.upload__browse { text-decoration: underline; }
+.upload__switch { position: relative; z-index: 1; padding: 0; border: 0; background: none; color: var(--text-brand); font: inherit; font-weight: var(--weight-semibold); text-decoration: underline; cursor: pointer; }

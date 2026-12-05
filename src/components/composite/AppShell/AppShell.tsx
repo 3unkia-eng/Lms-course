@@ -4,7 +4,8 @@ import { ChevronLeft } from '../../icons';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { usePrototype } from '../../../data/prototype';
 import { useToast } from '../../../app/toast';
-import { Alert, Avatar, Button, Dialog } from '../../core';
+import { Alert, Avatar, Button, Dialog, type Crumb } from '../../core';
+import { PageHeader } from '../PageHeader/PageHeader';
 import { Sidebar } from '../Sidebar/Sidebar';
 import { Topbar } from '../Topbar/Topbar';
 import './AppShell.css';
@@ -27,10 +28,16 @@ export interface AppShellProps {
   children: ReactNode;
   /** Centered narrow content (Publish success) */
   narrow?: boolean;
+  /** Page header breadcrumb (Figma: Home > … > current page). Defaults to Home > title. */
+  breadcrumb?: Crumb[];
+  /** Page header actions (right side), e.g. New course */
+  actions?: ReactNode;
+  /** Intercepts breadcrumb, sidebar and mobile back links (return false to cancel), e.g. leave-confirmation inside the wizard */
+  onNavigate?: (to: string) => boolean | void;
 }
 
 export function AppShell({
-  title, subtitle, mobileTitle, mobileSubtitle, status, showSearch = true, back, children, narrow,
+  title, subtitle, mobileTitle, mobileSubtitle, status, showSearch = true, back, children, narrow, breadcrumb, actions, onNavigate,
 }: AppShellProps) {
   const [drawer, setDrawer] = useState(false);
   const { settings, set } = usePrototype();
@@ -53,7 +60,7 @@ export function AppShell({
 
   return (
     <div className="app-shell">
-      <div className="app-shell__sidebar"><Sidebar /></div>
+      <div className="app-shell__sidebar"><Sidebar guard={onNavigate} /></div>
 
       {drawer && (
         <div className="app-shell__drawer" role="dialog" aria-modal="true" aria-label="Main menu">
@@ -62,19 +69,19 @@ export function AppShell({
             <button type="button" className="app-shell__drawer-close" aria-label="Close menu" onClick={() => setDrawer(false)}>
               <X aria-hidden />
             </button>
-            <Sidebar onNavigate={() => setDrawer(false)} />
+            <Sidebar onNavigate={() => setDrawer(false)} guard={onNavigate} />
           </div>
         </div>
       )}
 
       <div className="app-shell__main">
         <div className="app-shell__topbar">
-          <Topbar title={title} subtitle={subtitle} status={status} showSearch={showSearch} />
+          <Topbar showSearch={showSearch} />
         </div>
 
         <header className="app-shell__mobile-header">
           {back ? (
-            <Link to={back} className="app-shell__mobile-btn" aria-label="Back"><ChevronLeft aria-hidden /></Link>
+            <Link to={back} className="app-shell__mobile-btn" aria-label="Back" onClick={(e) => { if (onNavigate?.(back) === false) e.preventDefault(); }}><ChevronLeft aria-hidden /></Link>
           ) : (
             <button type="button" className="app-shell__mobile-btn" aria-label="Open menu" onClick={() => setDrawer(true)}>
               <Menu aria-hidden />
@@ -90,6 +97,16 @@ export function AppShell({
         </header>
 
         <main className={narrow ? 'app-shell__content app-shell__content--narrow' : 'app-shell__content'} id="main">
+          <div className="app-shell__page-header">
+            <PageHeader
+              title={title}
+              breadcrumb={breadcrumb ?? [{ label: 'Home', to: '/' }, { label: title }]}
+              description={subtitle}
+              status={status}
+              actions={actions}
+              onNavigate={onNavigate}
+            />
+          </div>
           {settings.offline && (
             <Alert
               tone="warning"

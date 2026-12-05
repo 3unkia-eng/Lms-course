@@ -175,13 +175,14 @@ export default function CourseDetails() {
             <Input
               ref={priceRef}
               label="Price"
+              prefix="$"
               value={course.isFree ? '' : course.price}
               onChange={(v) => { update({ price: v.replace(/[^0-9.]/g, '') }); setPriceError(undefined); }}
-              placeholder={course.isFree ? '$0.00' : 'e.g. 49'}
+              placeholder={course.isFree ? '0' : '49'}
               disabled={course.isFree}
               inputMode="decimal"
               error={priceError}
-              helper={course.isFree ? 'Turn off Free course to set a price' : 'Price in USD'}
+              helper={course.isFree ? 'Turn off Free course to set a price' : undefined}
             />
           </Card>
         </div>

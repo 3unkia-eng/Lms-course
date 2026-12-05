@@ -10,18 +10,20 @@
 .app-shell__content {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-xl);
+  gap: var(--gap-lg); /* Figma Content: gap/lg between Page header, Stepper and cards */
   flex: 1 1 auto;
   padding: var(--layout-content-padding);
 }
 .app-shell__content--narrow { align-items: center; }
+.app-shell__content--narrow > .app-shell__page-header { align-self: stretch; }
 .app-shell__mobile-header { display: none; }
 .app-shell__drawer { display: none; }
 
 /* ---------- Below 1024: no sidebar (agent.md Sidebar limits) ---------- */
 @media (max-width: 1023px) {
   .app-shell__sidebar,
-  .app-shell__topbar { display: none; }
+  .app-shell__topbar,
+  .app-shell__page-header { display: none; }
   .app-shell__mobile-header {
     position: sticky;
     top: 0;

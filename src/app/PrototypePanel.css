@@ -45,7 +45,7 @@
   box-shadow: var(--shadow-overlay);
 }
 .proto-panel__header { display: flex; align-items: center; justify-content: space-between; font-size: var(--size-sm); line-height: var(--leading-2); }
-.proto-panel__close { display: inline-flex; padding: var(--padding-xs); border: 0; background: none; color: var(--icon-secondary); cursor: pointer; }
+.proto-panel__close { display: inline-flex; padding: var(--padding-xs); border: 0; background: none; color: var(--icon-primary); cursor: pointer; }
 .proto-panel__group { display: flex; flex-direction: column; gap: var(--gap-sm); margin: 0; padding: 0; border: 0; }
 .proto-panel__group legend { margin-bottom: var(--gap-xs); color: var(--text-secondary); font-weight: var(--weight-semibold); text-transform: uppercase; }
 .proto-panel__field { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-sm); }

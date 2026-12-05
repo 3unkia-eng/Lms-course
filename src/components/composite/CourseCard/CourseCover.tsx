@@ -18,20 +18,25 @@ const ICONS: Record<CoverIcon, IconComponent> = {
   book: BookOpen,
 };
 
-/** Cover images from the Figma "Courses" screen (Course card › Cover image fill), keyed by course id. */
+/**
+ * Vector cover illustrations from Figma (Course illustration 1185:8729, purple blob style), keyed by
+ * course id / title slug. Exported as-is from the Course card › Cover slots on page 🟣 dashboard (239:1782).
+ */
 const FIGMA_COVERS: Record<string, string> = Object.fromEntries(
-  Object.entries(import.meta.glob('../../../assets/course-covers/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>)
-    .map(([path, url]) => [path.split('/').pop()!.replace('.webp', ''), url]),
+  Object.entries(import.meta.glob('../../../assets/course-illustrations/*.svg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>)
+    .map(([path, url]) => [path.split('/').pop()!.replace('.svg', ''), url]),
 );
+/** Figma uses the "Introduction to UI Design" illustration for the course made in the create flow. */
+const DEFAULT_COVER = 'introduction-to-ui-design';
 
 /** The cover the course really has: its upload, else the Figma cover for a sample course (by id or title). */
 export function coverImage(course: Course): string | undefined {
   return course.cover?.url ?? FIGMA_COVERS[course.id] ?? (course.title ? FIGMA_COVERS[slugify(course.title)] : undefined);
 }
 
-/** What a card shows: the course's cover, else the default 3D illustration (same style as the Figma covers). */
+/** What a card shows: the course's cover, else the default blob illustration. */
 export function displayCover(course: Course): string | undefined {
-  return coverImage(course) ?? FIGMA_COVERS.default;
+  return coverImage(course) ?? FIGMA_COVERS[DEFAULT_COVER];
 }
 
 /** Courses list (Figma Step 02): only the upload or the course's own Figma image, never a generated cover. */

@@ -1,0 +1,29 @@
+/* Upcoming sessions (Figma Card/Upcoming sessions): rows on gap/lg, Session row padding md/lg, radius Session row/radius. */
+.upcoming__list { display: flex; flex-direction: column; gap: var(--gap-lg); margin: 0; padding: 0; list-style: none; }
+.upcoming__row {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  padding: var(--padding-md) var(--padding-lg);
+  border: var(--border-width-default) solid var(--border-secondary);
+  border-radius: var(--session-row-radius);
+  background: var(--surface-primary-default);
+}
+.upcoming__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--spacing-8);
+  height: var(--spacing-8);
+  border-radius: var(--session-row-radius);
+  background: var(--stat-card-icon-background);
+  color: var(--session-row-index-text);
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  font-weight: var(--weight-semibold);
+}
+.upcoming__text { display: flex; flex-direction: column; gap: var(--gap-2xs); flex: 1 1 auto; min-width: 0; }
+.upcoming__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-semibold); color: var(--text-primary); }
+.upcoming__meta { display: flex; align-items: center; gap: var(--gap-xs); min-width: 0; font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); white-space: nowrap; }
+.upcoming__meta svg { flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--icon-primary); }

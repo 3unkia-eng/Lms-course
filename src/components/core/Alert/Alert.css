@@ -21,6 +21,6 @@
 .lms-alert__title { color: var(--text-primary); font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-semibold); }
 .lms-alert__description { color: var(--text-secondary); font-size: var(--size-sm); line-height: var(--leading-2); }
 .lms-alert__close {
-  display: inline-flex; flex: none; padding: 0; border: 0; background: none; color: var(--icon-secondary); cursor: pointer;
+  display: inline-flex; flex: none; padding: 0; border: 0; background: none; color: var(--icon-primary); cursor: pointer;
 }
 .lms-alert__close svg { width: var(--icon-size-md); height: var(--icon-size-md); }

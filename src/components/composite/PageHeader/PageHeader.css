@@ -1,0 +1,15 @@
+/* Page header (Figma 887:9082): SPACE_BETWEEN / CENTER. Heading gap/xs: Breadcrumb (padding-bottom padding/sm)
+   + Description sm text/secondary. Actions gap/sm. */
+.lms-page-header { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-lg); }
+.lms-page-header__heading { display: flex; flex-direction: column; gap: var(--gap-xs); flex: 1 1 auto; min-width: 0; }
+.lms-page-header__heading .lms-breadcrumb { padding-bottom: var(--padding-sm); }
+.lms-page-header__description {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-sm);
+  color: var(--text-secondary);
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+}
+.lms-page-header__actions { display: flex; align-items: center; gap: var(--gap-sm); flex: none; }

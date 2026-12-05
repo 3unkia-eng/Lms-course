@@ -21,5 +21,5 @@
   padding: 0; border: 0; background: none; cursor: pointer;
   color: var(--text-brand); font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-semibold);
 }
-.lms-toast__close { display: inline-flex; padding: 0; border: 0; background: none; color: var(--icon-secondary); cursor: pointer; }
+.lms-toast__close { display: inline-flex; padding: 0; border: 0; background: none; color: var(--icon-primary); cursor: pointer; }
 .lms-toast__close svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }

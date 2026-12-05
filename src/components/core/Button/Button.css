@@ -174,3 +174,8 @@
   animation: lms-spin 0.9s linear infinite;
 }
 @keyframes lms-spin { to { transform: rotate(360deg); } }
+
+/* Subtle (Figma Button Appearance=subtle): no fill, no border until hover. Step 03 "Cancel". */
+.lms-button--subtle-neutral { --lms-button-ring: var(--button-neutral-focus-border); background: transparent; border-color: transparent; color: var(--button-subtle-neutral-foreground); }
+.lms-button--subtle-neutral:hover:not(:disabled) { background: var(--button-outlined-neutral-hover-background); }
+.lms-button--subtle-neutral:active:not(:disabled) { background: var(--button-subtle-neutral-pressed-background); }
