@@ -11,7 +11,9 @@
   min-width: 0;
 }
 .lms-course-card--link { transition: border-color var(--motion-duration-fast) var(--motion-easing); }
-.lms-course-card--link:hover { border-color: var(--border-primary-hover); }
+/* Hover = soft brand like inputs (Sani 2026-12-06), keyboard focus = border/focus */
+.lms-course-card--link:hover { border-color: var(--border-brand); }
+.lms-course-card--link:focus-visible { border-color: var(--border-focus); outline: var(--border-width-default) solid var(--border-focus); }
 .lms-course-card--link:hover .lms-course-card__title { color: var(--text-brand); }
 .lms-course-card__cover { position: relative; border-bottom: var(--border-width-default) solid var(--border-secondary); }
 .lms-course-card__badge { position: absolute; top: var(--padding-md); left: var(--padding-md); }
