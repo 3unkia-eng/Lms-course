@@ -4,6 +4,18 @@
   gap: var(--gap-md);
   margin-top: auto;
 }
+/* Desktop: the step's main action stays in view while long forms scroll (Sani 2026-12-06: Continue was below the fold) */
+@media (min-width: 1024px) {
+  .lms-action-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--layer-sticky);
+    margin: auto calc(var(--layout-content-padding) * -1) calc(var(--layout-content-padding) * -1);
+    padding: var(--padding-lg) var(--layout-content-padding);
+    border-top: var(--border-width-default) solid var(--border-secondary);
+    background: var(--surface-primary-default);
+  }
+}
 .lms-action-bar__start { display: flex; gap: var(--gap-md); }
 .lms-action-bar__note {
   flex: 1 1 auto;

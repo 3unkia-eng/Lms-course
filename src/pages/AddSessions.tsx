@@ -159,7 +159,8 @@ export default function AddSessions() {
       toast.show({ tone: 'success', message: `“${data.title}” updated` });
     } else {
       addSession(course.id, data);
-      toast.show({ tone: 'success', message: `Session ${count + 1} added` });
+      // The form stays open for the next session; the toast also offers the next step (Sani 2026-12-06).
+      toast.show({ tone: 'success', message: `Session ${count + 1} added. Add another or continue to preview.`, actionLabel: 'Continue', onAction: () => goTo('preview'), duration: 6000 });
     }
     update({}); // trigger autosave indicator
     resetForm();
