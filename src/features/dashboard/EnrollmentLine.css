@@ -1,4 +1,6 @@
 /* Enrollment activity · Line chart (Figma 1010:12748). Tokens: Line chart/* component tokens. */
+.lms-card.enrollment-line { gap: var(--gap-xl); } /* more air between the summary row (range select) and the chart (Sani 2026-12-06) */
+.enrollment-line .line-chart { padding-top: var(--padding-md); } /* top gridline and the "60" label no longer touch the select */
 .enrollment-line__summary { display: flex; align-items: flex-start; gap: var(--gap-md); }
 .enrollment-line__total { display: flex; flex-direction: column; gap: var(--gap-2xs); flex: 1 1 auto; min-width: 0; white-space: nowrap; }
 .enrollment-line__value { font-size: var(--size-2xl); line-height: var(--leading-4); font-weight: var(--weight-semibold); color: var(--text-primary); }
