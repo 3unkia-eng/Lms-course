@@ -202,13 +202,14 @@ URL presets for test scripts: `?scenario=offline`, `loading`, `load-error`, `ses
 
 | Where | URL | Updates when | Config |
 |---|---|---|---|
-| Vercel (primary) | the project's `*.vercel.app` URL | every push to `main` (Production); every PR gets its own Preview URL | `vercel.json` |
+| Vercel (primary) | https://lms-course-rho.vercel.app | **only on a manual deploy** (auto Git deploys are paused, see below) | `vercel.json` |
 | GitHub Pages (backup mirror) | https://3unkia-eng.github.io/Lms-course/ | every push to `main` | `.github/workflows/pages.yml` |
 
+- **Auto deploys are paused** (`"git": { "deploymentEnabled": false }` in `vercel.json`) so development does not use up Vercel's monthly deploy limit. Pushes and PRs no longer build on Vercel; check changes on localhost (`npm run dev`, or `python3 -m http.server` in `public/` for the docs). To publish when you want: Vercel → Project → Deployments → **Create Deployment** → branch `main` (builds the latest `main` as Production). To turn auto deploys back on, delete the `git` block from `vercel.json` in a PR. Do not remove the block without Sani's OK.
 - `base: './'` in `vite.config.ts` plus `HashRouter` make the same build work on both hosts. Do not change one without the other.
 - `vercel.json` runs `npm run lint:tokens && npm run build`, so a hardcoded value or a hand-edited token fails the Vercel deploy too. The rewrite to `index.html` keeps deep links working if the app ever moves to `BrowserRouter`.
 - **Secrets never go in code.** Add them in Vercel → Project → Settings → Environment Variables. Only `VITE_*` variables reach the browser, and they are public. See `.env.example`.
-- Always pull `main` before you start a task, and never push straight to `main`: a merge to `main` is a production deploy.
+- Always pull `main` before you start a task, and never push straight to `main`: a merge to `main` updates GitHub Pages (and Vercel production, once auto deploys are back on).
 - Rollback: Vercel → Deployments → pick the last good one → Promote to Production (instant). Or `git revert` the bad commit on a branch and merge.
 - Backups: the code lives in three places (GitHub, Vercel's immutable deployments, GitHub Pages). Design tokens live in Figma (version history) and in `tokens/tokens.json`. Participant data is only in each browser's `localStorage`, so there is nothing server-side to back up.
 
