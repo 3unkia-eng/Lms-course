@@ -1,3 +1,4 @@
+import { usePrototype, type ThemeMode } from '../data/prototype';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AppShell } from '../components/composite';
@@ -11,8 +12,8 @@ import './pages-extra.css';
  * Profile & settings (opened from Sidebar › Open profile and the account menu). Tabs: Profile,
  * Notifications, Payouts. `?tab=` picks the tab. Saving shows a toast; data is not persisted.
  */
-type Tab = 'profile' | 'notifications' | 'payouts';
-const TABS: Tab[] = ['profile', 'notifications', 'payouts'];
+type Tab = 'profile' | 'notifications' | 'payouts' | 'appearance';
+const TABS: Tab[] = ['profile', 'notifications', 'payouts', 'appearance'];
 
 const NOTIFY = [
   { key: 'enroll', title: 'New enrollments', desc: 'When a student joins one of your courses' },
@@ -24,6 +25,7 @@ const NOTIFY = [
 
 export default function Settings() {
   const toast = useToast();
+  const { settings, set } = usePrototype();
   const [params, setParams] = useSearchParams();
   const tab = (TABS.includes(params.get('tab') as Tab) ? params.get('tab') : 'profile') as Tab;
   const setTab = (t: Tab) => setParams(t === 'profile' ? {} : { tab: t }, { replace: true });
@@ -43,13 +45,13 @@ export default function Settings() {
   const save = (what: string) => toast.show({ tone: 'success', message: `${what} saved.` });
 
   return (
-    <AppShell title="Profile & settings" subtitle="Your public profile, notifications and payouts." breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Settings' }]}>
+    <AppShell title="Profile & settings" subtitle="Your public profile, notifications, payouts and appearance." breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Settings' }]}>
       <Tabs<Tab>
         label="Settings sections"
         value={tab}
         onChange={setTab}
         panelId="settings-panel"
-        items={[{ value: 'profile', label: 'Profile' }, { value: 'notifications', label: 'Notifications' }, { value: 'payouts', label: 'Payouts' }]}
+        items={[{ value: 'profile', label: 'Profile' }, { value: 'notifications', label: 'Notifications' }, { value: 'payouts', label: 'Payouts' }, { value: 'appearance', label: 'Appearance' }]}
       />
       <div id="settings-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="settings-card">
         {tab === 'profile' && (
@@ -89,6 +91,19 @@ export default function Settings() {
                   />
                 </div>
               ))}
+            </div>
+          </Card>
+        )}
+        {tab === 'appearance' && (
+          <Card title="Appearance" description="Choose how Academy looks on this device. It is remembered next time you open it.">
+            <div className="stack">
+              <Input
+                label="Theme"
+                value={settings.themeMode}
+                onChange={(v) => set({ themeMode: v as ThemeMode })}
+                options={[{ value: 'system', label: 'System (follow my device)' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]}
+                helper={settings.themeMode === 'system' ? `Your device is using ${settings.theme} mode right now.` : undefined}
+              />
             </div>
           </Card>
         )}
