@@ -71,6 +71,8 @@
 .lms-course-cover--empty { flex-direction: column; gap: var(--gap-xs); background: var(--surface-secondary-default); color: var(--icon-secondary); }
 .lms-course-cover__empty-label { color: var(--text-tertiary); font-size: var(--size-xs); line-height: var(--leading-1); font-weight: var(--weight-medium); }
 .lms-course-cover__image { width: 100%; height: 100%; object-fit: cover; }
+.lms-course-cover__illustration { display: block; background: var(--illustration-surface); }
+.lms-course-cover__illustration svg { display: block; width: 100%; height: 100%; }
 
 /* Stretched title link: the whole card is clickable, the action menu sits above it. */
 .lms-course-card__link { color: inherit; text-decoration: none; }

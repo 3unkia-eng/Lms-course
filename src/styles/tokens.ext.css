@@ -86,9 +86,18 @@
 
   /* Icons: one stroke weight for every icon (Figma Hugeicons · Stroke Rounded 1.5) */
   --icon-stroke-width: 1.5;
+
+  /* Illustrations (Figma ✨ Semantic color illustration/*, 2026-12-06). Move to tokens.css on next Figma sync. */
+  --illustration-surface: var(--colors-white);
+  --illustration-line: var(--colors-black);
+  --illustration-accent: var(--brand-300);
 }
 
 [data-theme="dark"] {
+  --illustration-surface: var(--neutral-900);
+  --illustration-line: var(--brand-100);
+  --illustration-accent: var(--brand-400);
+  --illustration-blob: var(--brand-900); /* Figma 2026-12-06: dark was brand/800 */
   --shadow-overlay: 0 var(--spacing-2) var(--spacing-6) color-mix(in srgb, var(--colors-black) 60%, transparent);
 }
 

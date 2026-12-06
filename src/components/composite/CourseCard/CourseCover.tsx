@@ -27,6 +27,24 @@ const FIGMA_COVERS: Record<string, string> = Object.fromEntries(
     .map(([path, url]) => [path.split('/').pop()!.replace('.svg', ''), url]),
 );
 
+/**
+ * The same SVGs as markup, keyed by URL, so they render inline and their fills follow the
+ * illustration tokens (var(--illustration-surface|blob|accent|line)) in light and dark mode.
+ */
+const FIGMA_COVER_MARKUP: Record<string, string> = Object.fromEntries(
+  Object.entries(import.meta.glob('../../../assets/course-illustrations/*.svg', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>)
+    .map(([path, markup]) => [FIGMA_COVERS[path.split('/').pop()!.replace('.svg', '')], markup]),
+);
+
+/** A cover picture: Figma covers render inline so their colours follow the theme, uploads stay <img>. */
+export function CoverArt({ src, alt = '', className }: { src: string; alt?: string; className?: string }) {
+  const markup = FIGMA_COVER_MARKUP[src];
+  if (markup) {
+    return <span role={alt ? 'img' : undefined} aria-label={alt || undefined} className={cx('lms-course-cover__illustration', className)} dangerouslySetInnerHTML={{ __html: markup }} />;
+  }
+  return <img src={src} alt={alt} className={className} />;
+}
+
 /** The cover the course really has: its upload, else the Figma cover for a sample course (by id or title). */
 export function coverImage(course: Course): string | undefined {
   return course.cover?.url ?? FIGMA_COVERS[course.id] ?? (course.title ? FIGMA_COVERS[slugify(course.title)] : undefined);
@@ -58,7 +76,7 @@ export function CourseCover({ course, size = 'card', list = false, className }: 
   return (
     <div className={cx('lms-course-cover', `lms-course-cover--${size}`, className)}>
       {src ? (
-        <img src={src} alt="" className="lms-course-cover__image" />
+        <CoverArt src={src} className="lms-course-cover__image" />
       ) : (
         <Icon className="lms-course-cover__icon" aria-hidden />
       )}

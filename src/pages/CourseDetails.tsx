@@ -2,7 +2,7 @@ import { useRef, useState, type DragEvent } from 'react';
 import { Loader2, TriangleAlert } from 'lucide-react';
 import { ImageUp, Layers } from '../components/icons';
 import { ActionBar } from '../components/composite';
-import { coverImage } from '../components/composite/CourseCard/CourseCover';
+import { CoverArt, coverImage } from '../components/composite/CourseCard/CourseCover';
 import { coverToDataUrl } from '../lib/coverImage';
 import { Button, Card, Input, Toggle } from '../components/core';
 import { usePrototype, wait } from '../data/prototype';
@@ -93,7 +93,7 @@ export default function CourseDetails() {
             {course.cover && upload.state === 'idle' ? (
               <div className="upload-preview">
                 {coverImage(course) ? (
-                  <img src={coverImage(course)} alt="Course cover preview" />
+                  <CoverArt src={coverImage(course)!} alt="Course cover preview" />
                 ) : (
                   <div className="upload-preview__placeholder"><Layers aria-hidden /></div>
                 )}

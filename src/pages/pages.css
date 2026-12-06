@@ -133,7 +133,8 @@
 .upload--error .upload__hint { color: var(--file-upload-error-text); }
 .upload--busy { cursor: progress; }
 .upload-preview { position: relative; overflow: hidden; border-radius: var(--radius-md); border: var(--border-width-default) solid var(--border-secondary); }
-.upload-preview img { width: 100%; height: var(--course-card-cover-height); object-fit: cover; }
+.upload-preview img, .upload-preview .lms-course-cover__illustration { display: block; width: 100%; height: var(--course-card-cover-height); object-fit: cover; }
+.upload-preview .lms-course-cover__illustration svg { display: block; width: 100%; height: 100%; }
 .upload-preview__placeholder {
   display: flex; align-items: center; justify-content: center;
   height: var(--course-card-cover-height);
