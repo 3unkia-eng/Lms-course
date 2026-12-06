@@ -180,4 +180,4 @@
 .lms-button--ghost-neutral:hover:not(:disabled) { background: var(--button-ghost-neutral-hover-background); }
 .lms-button--ghost-neutral:active:not(:disabled) { background: var(--button-subtle-neutral-pressed-background); }
 /* Outlined neutral: gray at rest, brand border on hover, focus border when pressed (Figma 2026-12-06) */
-.lms-button--outlined-neutral:active:not(:disabled) { border-color: var(--border-focus); }
+

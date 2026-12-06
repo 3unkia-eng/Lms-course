@@ -13,7 +13,7 @@
   transition: background-color var(--motion-duration-fast) var(--motion-easing);
 }
 .lms-icon-button:hover:not(:disabled) { background: var(--icon-button-hover-background); border-color: var(--icon-button-hover-border); }
-.lms-icon-button:active:not(:disabled) { background: var(--icon-button-pressed-background); border-color: var(--border-focus); }
+.lms-icon-button:active:not(:disabled) { background: var(--icon-button-pressed-background); }
 /* Focus ring (Figma boolean Focus ring): Icon button/focus/border at 50%, 2px gap, radius/lg */
 .lms-icon-button:focus-visible { outline: none; }
 .lms-icon-button::after {
