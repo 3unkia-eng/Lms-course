@@ -12,7 +12,7 @@
 }
 .lms-activity__table th {
   padding: var(--padding-sm);
-  background: var(--table-header-background);
+  background: var(--surface-brand-subtle-default);
   color: var(--text-primary);
   font-size: var(--size-xs);
   line-height: var(--leading-1);
@@ -34,3 +34,9 @@
 }
 .lms-activity__learner { display: inline-flex; align-items: center; gap: var(--gap-sm); font-weight: var(--weight-medium); }
 
+
+/* Mobile (Figma Table header/row Show course=false, Show progress=false): Learner + Status only */
+@media (max-width: 767px) {
+  .lms-activity__table { min-width: 0; }
+  .lms-activity__table .lms-activity__optional { display: none; }
+}

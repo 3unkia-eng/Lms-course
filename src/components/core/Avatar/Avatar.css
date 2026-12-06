@@ -4,11 +4,12 @@
   justify-content: center;
   flex: none;
   border-radius: var(--avatar-radius);
-  background: var(--avatar-background);
-  color: var(--avatar-text);
+  background: var(--surface-brand-subtle-default);
+  color: var(--text-brand);
   font-size: var(--size-xs);
   line-height: var(--leading-1);
   font-weight: var(--weight-medium);
 }
 .lms-avatar--sm { width: var(--spacing-8);  height: var(--spacing-8); }
 .lms-avatar--md { width: var(--spacing-10); height: var(--spacing-10); }
+.lms-avatar--lg { width: calc(var(--control-height) + var(--spacing-0-5)); height: calc(var(--control-height) + var(--spacing-0-5)); font-size: var(--size-base); line-height: var(--leading-3); } /* Figma Avatar lg 46 */

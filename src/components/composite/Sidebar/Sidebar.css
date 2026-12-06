@@ -6,7 +6,7 @@
   height: 100%;
   padding: var(--padding-xl) var(--padding-lg);
   border-right: var(--border-width-default) solid var(--border-secondary);
-  background: var(--sidebar-background);
+  background: var(--surface-brand-soft-default);
 }
 .lms-sidebar__logo { display: flex; align-items: center; gap: var(--gap-sm); padding: 0 var(--padding-md); }
 .lms-sidebar__logo-mark {
@@ -16,8 +16,8 @@
   width: var(--spacing-8);
   height: var(--spacing-8);
   border-radius: var(--radius-md);
-  background: var(--sidebar-logo-background);
-  color: var(--sidebar-logo-icon);
+  background: var(--surface-brand-medium-default);
+  color: var(--icon-inverse);
 }
 .lms-sidebar__logo-mark svg { width: var(--icon-size-md); height: var(--icon-size-md); }
 .lms-sidebar__logo-text {

@@ -1,21 +1,23 @@
 import type { ReactNode } from 'react';
 import { Banknote, BookOpen, GraduationCap, PlayCircle, Plus, Users } from '../components/icons';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ActionBar, ActivityTable, AppShell } from '../components/composite';
 import type { ActivityRow } from '../components/composite/ActivityTable/ActivityTable';
 import { Button, Card, EmptyState } from '../components/core';
 import { useStore } from '../data/store';
 import type { Course } from '../data/types';
-import { CourseCompletion } from '../features/dashboard/CourseCompletion';
-import { EnrollmentChart } from '../features/dashboard/EnrollmentChart';
-import { LearnerActivity } from '../features/dashboard/LearnerActivity';
+import { CompletionGauge } from '../features/dashboard/CompletionGauge';
+import { EnrollmentLine } from '../features/dashboard/EnrollmentLine';
+import { UpcomingSessions } from '../features/dashboard/UpcomingSessions';
 import './pages.css';
+import './pages-extra.css';
 
 /**
- * 01 · Dashboard (Figma 250:1946) + State · Dashboard · New instructor.
- * Layout and sizes follow the Figma frame exactly (1440 × 1024: nothing scrolls). On shorter
- * desktop screens every element stays and the charts scale down within their Figma maximums
- * so the whole dashboard still fits the first view. Courses live only on the Courses page.
+ * 01 · Dashboard (Figma "Dashboard v2 · Upcoming sessions" 1010:12748 on page 🟣 dashboard 239:1782)
+ * + State · Dashboard · New instructor (263:4114).
+ * Page header (Home > Dashboard, New course), 4 Stat cards, then Overview: main column (Enrollment
+ * activity line chart, Recent activity table) and side column 360 (Course completion gauge, Upcoming sessions).
+ * Figures are the Figma sample numbers. Courses live only on the Courses page.
  */
 export function courseLink(c: Course) {
   return c.status === 'draft' ? `/courses/${c.id}/${c.lastStep}` : `/courses/${c.id}`;
@@ -30,10 +32,10 @@ export function useStartCourse() {
   };
 }
 
-/** Stat card (Figma Stat Card 144:147): Label + Icon box on top, Value 30/40 bold, Trend (+n success, "this month" tertiary). */
-function Stat({ title, value, icon, trend, caption }: { title: string; value: string; icon: ReactNode; trend?: string; caption: string }) {
-  return (
-    <section className="stat" aria-label={title}>
+/** Stat card (Figma Stat card): Label + Icon box on top, Value 3xl, Trend (+n delta, caption tertiary). With `to` the whole card is a link. */
+export function Stat({ title, value, icon, trend, caption, to }: { title: string; value: string; icon: ReactNode; trend?: string; caption: string; to?: string }) {
+  const body = (
+    <>
       <div className="stat__top">
         <h3 className="stat__label">{title}</h3>
         <span className="stat__icon" aria-hidden>{icon}</span>
@@ -43,27 +45,33 @@ function Stat({ title, value, icon, trend, caption }: { title: string; value: st
         {trend && <strong className="stat__trend-value">{trend}</strong>}
         <span className="stat__trend-caption">{caption}</span>
       </span>
-    </section>
+    </>
+  );
+  return to ? (
+    <Link to={to} className="stat" aria-label={`${title}: ${value}`}>{body}</Link>
+  ) : (
+    <section className="stat" aria-label={title}>{body}</section>
   );
 }
 
-// Figma Recent activity rows (Activity table 659:6120), names as written in the design.
+// Figma Recent activity rows (Dashboard v2). Names are proper nouns, so they are capitalised.
 const ACTIVITY: ActivityRow[] = [
-  { learner: 'kimiya kalhor', course: 'Design Systems 101', progress: 100, lastActive: 'Nov 23', status: 'completed' },
-  { learner: 'sheida bakhshi', course: 'UX Research Basics', progress: 64, lastActive: 'Nov 23', status: 'in-progress' },
-  { learner: 'neda maleki', course: 'Design Systems 101', progress: 0, lastActive: 'Nov 22', status: 'enrolled' },
-  { learner: 'ali parsa', course: 'UX Research Basics', progress: 88, lastActive: 'Nov 22', status: 'in-progress' },
+  { learner: 'Kimiya Kalhor', course: 'Design Systems 101', progress: 100, lastActive: 'Nov 23', status: 'completed' },
+  { learner: 'Sheida Bakhshi', course: 'UX Research Basics', progress: 64, lastActive: 'Nov 23', status: 'in-progress' },
+  { learner: 'Ali Parsa', course: 'Design Systems 101', progress: 100, lastActive: 'Nov 22', status: 'completed' },
+  { learner: 'Neda Maleki', course: 'Design Systems 101', progress: 0, lastActive: 'Nov 22', status: 'enrolled' },
 ];
 
 export default function Dashboard() {
   const { courses } = useStore();
   const start = useStartCourse();
-  const students = courses.reduce((s, c) => s + c.students, 0);
-  const sessions = courses.reduce((s, c) => s + c.sessions.length, 0);
-  const isNew = courses.length === 0;
+  const live = courses.filter((c) => c.status !== 'archived');
+  const isNew = live.length === 0;
+  const published = live.filter((c) => c.status === 'published').length;
+  const sessions = live.reduce((n, c) => n + c.sessions.length, 0);
 
   const createButton = (full = false) => (
-    <Button leadingIcon={<Plus />} onClick={start} fullWidth={full}>Create course</Button>
+    <Button leadingIcon={<Plus />} onClick={start} fullWidth={full}>{isNew ? 'Create course' : 'New course'}</Button>
   );
 
   return (
@@ -71,13 +79,14 @@ export default function Dashboard() {
       title="Dashboard"
       subtitle={isNew ? 'Welcome, Sanaz. Let’s set up your first course.' : 'Welcome back, Sanaz. Here’s how your courses are doing.'}
       mobileTitle="Dashboard"
+      actions={createButton()}
     >
       <section className="stats-grid" aria-label="Overview">
         {/* Stats with no data show "—" and a caption, never "0 $" alone (UX doc §9) */}
-        <Stat title="Total courses" icon={<BookOpen />} value={isNew ? '—' : String(courses.length)} trend={isNew ? undefined : '+2'} caption={isNew ? 'No courses yet' : 'this month'} />
-        <Stat title="Active students" icon={<Users />} value={isNew ? '—' : students.toLocaleString('en-US')} trend={isNew ? undefined : '+86'} caption={isNew ? 'No data yet' : 'this month'} />
-        <Stat title="Total sessions" icon={<PlayCircle />} value={isNew ? '—' : String(sessions)} trend={isNew ? undefined : '+14'} caption={isNew ? 'No sessions yet' : 'this month'} />
-        <Stat title="Earnings" icon={<Banknote />} value={isNew ? '—' : '$8,420'} trend={isNew ? undefined : '+12%'} caption={isNew ? 'No earnings yet' : 'this month'} />
+        <Stat title="Total courses" to={isNew ? undefined : '/courses'} icon={<BookOpen />} value={isNew ? '—' : String(live.length)} caption={isNew ? 'No courses yet' : `${published} published · ${live.length - published} ${live.length - published === 1 ? 'draft' : 'drafts'}`} />
+        <Stat title="Active students" to={isNew ? undefined : '/students'} icon={<Users />} value={isNew ? '—' : '1,248'} trend={isNew ? undefined : '+86'} caption={isNew ? 'No data yet' : 'vs. last 30 days'} />
+        <Stat title="Total sessions" to={isNew ? undefined : '/courses'} icon={<PlayCircle />} value={isNew ? '—' : String(sessions)} caption={isNew ? 'No sessions yet' : 'Across all courses'} />
+        <Stat title="Earnings" to={isNew ? undefined : '/earnings'} icon={<Banknote />} value={isNew ? '—' : '$8,420'} trend={isNew ? undefined : '+12%'} caption={isNew ? 'No earnings yet' : 'vs. last 30 days'} />
       </section>
 
       {isNew ? (
@@ -90,15 +99,15 @@ export default function Dashboard() {
           />
         </Card>
       ) : (
-        <div className="dashboard-grid">
-          {/* Figma: Insights row (Enrollment fills, Course completion 360) and Activity row (Learner activity 360, table fills) */}
-          <div className="dashboard-row dashboard-row--insights">
-            <EnrollmentChart />
-            <CourseCompletion />
+        <div className="dashboard-overview">
+          {/* Figma Overview: Main column (fills) and Side column (360) on gap/lg */}
+          <div className="dashboard-overview__main">
+            <EnrollmentLine />
+            <ActivityTable rows={ACTIVITY} action={<Link className="link-aside" to="/students">View all</Link>} />
           </div>
-          <div className="dashboard-row dashboard-row--activity">
-            <LearnerActivity />
-            <ActivityTable rows={ACTIVITY} />
+          <div className="dashboard-overview__side">
+            <CompletionGauge value={72} target={80} />
+            <UpcomingSessions />
           </div>
         </div>
       )}

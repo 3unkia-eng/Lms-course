@@ -1,6 +1,6 @@
 import { BarChart3, ChevronRight, BookOpen, Banknote, GraduationCap, LayoutGrid, MessageCircle, Users } from '../../icons';
 import type { ReactNode } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Avatar, NavItem } from '../../core';
 import './Sidebar.css';
 
@@ -15,6 +15,8 @@ export interface SidebarProps {
   onNavigate?: () => void;
   /** Figma `Active item`. Defaults to the page that matches the route. */
   activeItem?: SidebarItem;
+  /** Intercepts navigation (return false to stay), e.g. the leave-confirmation inside the course wizard */
+  guard?: (to: string) => boolean | void;
 }
 
 export type SidebarItem = 'Dashboard' | 'Courses' | 'Students' | 'Messages' | 'Analytics' | 'Earnings';
@@ -28,8 +30,9 @@ const NAV: { to: string; label: SidebarItem; icon: ReactNode; end?: boolean }[] 
   { to: '/earnings', label: 'Earnings', icon: <Banknote /> },
 ];
 
-export function Sidebar({ userName = 'Sanaz Kiani', userRole = 'Instructor', onNavigate, activeItem }: SidebarProps) {
+export function Sidebar({ userName = 'Sanaz Kiani', userRole = 'Instructor', onNavigate, activeItem, guard }: SidebarProps) {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const fromRoute = (to: string) => (to === '/' ? pathname === '/' : pathname.startsWith(to));
   return (
     <aside className="lms-sidebar">
@@ -44,6 +47,7 @@ export function Sidebar({ userName = 'Sanaz Kiani', userRole = 'Instructor', onN
               <NavItem
                 {...item}
                 active={activeItem ? activeItem === item.label : fromRoute(item.to)}
+                onClick={(e) => { if (guard?.(item.to) === false) e.preventDefault(); }}
               />
             </li>
           ))}
@@ -56,7 +60,7 @@ export function Sidebar({ userName = 'Sanaz Kiani', userRole = 'Instructor', onN
           <span className="lms-sidebar__user-role">{userRole}</span>
         </div>
         {/* Figma User › "Open profile" (icon/arrow-right-01). Settings live in the profile. */}
-        <button type="button" className="lms-sidebar__settings" aria-label="Open profile">
+        <button type="button" className="lms-sidebar__settings" aria-label="Open profile" onClick={() => { onNavigate?.(); if (guard?.('/settings') !== false) navigate('/settings'); }}>
           <ChevronRight aria-hidden />
         </button>
       </div>

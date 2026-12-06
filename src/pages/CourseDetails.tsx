@@ -1,12 +1,12 @@
 import { useRef, useState, type DragEvent } from 'react';
 import { Loader2, TriangleAlert } from 'lucide-react';
-import { ImageUp, Layers, ChevronLeft } from '../components/icons';
+import { ImageUp, Layers } from '../components/icons';
 import { ActionBar } from '../components/composite';
-import { coverImage } from '../components/composite/CourseCard/CourseCover';
+import { CoverArt, coverImage } from '../components/composite/CourseCard/CourseCover';
 import { coverToDataUrl } from '../lib/coverImage';
 import { Button, Card, Input, Toggle } from '../components/core';
 import { usePrototype, wait } from '../data/prototype';
-import { COVER_MAX_MB, COVER_TYPES, DESCRIPTION_MAX, DESCRIPTION_MIN, validateDetails } from '../data/rules';
+import { COVER_MAX_MB, COVER_TYPES, DESCRIPTION_MAX, validateDetails } from '../data/rules';
 import { useToast } from '../app/toast';
 import { useWizard } from '../features/wizard/useWizard';
 import { WizardFrame } from '../features/wizard/WizardFrame';
@@ -64,11 +64,6 @@ export default function CourseDetails() {
     goTo('sessions');
   };
 
-  const descLen = course.description.trim().length;
-  const descHelper =
-    descLen > 0 && descLen < DESCRIPTION_MIN
-      ? `${course.description.length} / ${DESCRIPTION_MAX} characters · ${DESCRIPTION_MIN - descLen} more needed to publish`
-      : `${course.description.length} / ${DESCRIPTION_MAX} characters`;
 
   return (
     <WizardFrame step="details" course={course} save={save} goTo={goTo} back={`/courses/${course.id}/basic`}>
@@ -81,7 +76,6 @@ export default function CourseDetails() {
             onChange={(v) => update({ description: v })}
             placeholder="What is this course about, and who is it for?"
             maxLength={DESCRIPTION_MAX}
-            helper={descHelper}
           />
           <Input
             label="What students will learn"
@@ -99,7 +93,7 @@ export default function CourseDetails() {
             {course.cover && upload.state === 'idle' ? (
               <div className="upload-preview">
                 {coverImage(course) ? (
-                  <img src={coverImage(course)} alt="Course cover preview" />
+                  <CoverArt src={coverImage(course)!} alt="Course cover preview" />
                 ) : (
                   <div className="upload-preview__placeholder"><Layers aria-hidden /></div>
                 )}
@@ -175,20 +169,21 @@ export default function CourseDetails() {
             <Input
               ref={priceRef}
               label="Price"
+              prefix="$"
               value={course.isFree ? '' : course.price}
               onChange={(v) => { update({ price: v.replace(/[^0-9.]/g, '') }); setPriceError(undefined); }}
-              placeholder={course.isFree ? '$0.00' : 'e.g. 49'}
+              placeholder={course.isFree ? '0' : '49'}
               disabled={course.isFree}
               inputMode="decimal"
               error={priceError}
-              helper={course.isFree ? 'Turn off Free course to set a price' : 'Price in USD'}
+              helper={course.isFree ? 'Turn off Free course to set a price' : undefined}
             />
           </Card>
         </div>
       </div>
 
       <ActionBar
-        start={<Button appearance="outlined" intent="neutral" leadingIcon={<ChevronLeft />} onClick={() => goTo('basic')} className="only-desktop">Back</Button>}
+        start={<Button appearance="ghost" intent="neutral" onClick={() => goTo('basic')}>Back</Button>}
         end={
           <>
             <Button

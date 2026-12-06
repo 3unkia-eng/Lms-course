@@ -9,7 +9,7 @@ import './Button.css';
  * Appearance × Intent × Size mirror the Figma variants. hover, pressed and
  * focus are CSS states; disabled and loading are functional states (props).
  */
-export type ButtonAppearance = 'filled' | 'outlined';
+export type ButtonAppearance = 'filled' | 'outlined' | 'ghost';
 export type ButtonIntent = 'brand' | 'neutral' | 'danger' | 'warning' | 'info' | 'success';
 export type ButtonSize = 'md' | 'sm';
 

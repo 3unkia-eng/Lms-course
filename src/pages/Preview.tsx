@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
 import { Info } from 'lucide-react';
-import { BookOpen, Clock, Globe, GraduationCap, Rocket } from '../components/icons';
+import { BookOpen, CheckCircle2, ChevronRight, CircleEmpty, Clock, Eye, Globe, GraduationCap, Rocket } from '../components/icons';
 import { useNavigate } from 'react-router-dom';
 import { ActionBar, CourseCard, CourseCover, SessionRow } from '../components/composite';
-import { Badge, Button, Card, Checkbox } from '../components/core';
+import { Badge, Button, Card } from '../components/core';
 import { wait } from '../data/prototype';
 import { useStore } from '../data/store';
 import type { Course } from '../data/types';
@@ -63,9 +63,13 @@ export default function Preview() {
   if (!course) return <WizardFrame step="preview" course={course} save={save} goTo={goTo} back="/courses">{null}</WizardFrame>;
 
   const checks = publishChecklist(course);
-  const firstUnmet = checks.find((c) => !c.ok);
-  const reason = settings.offline ? 'You’re offline. Connect to publish.' : firstUnmet?.fix;
+  const unmet = checks.filter((c) => !c.ok);
+  const reason = settings.offline
+    ? 'You’re offline. Connect to publish.'
+    : unmet.length > 1 ? `Finish ${unmet.length} items in the checklist to publish.` : unmet[0]?.fix;
   const canPublish = !reason;
+  // Bug #8: a live course is never published twice. Its edits already autosave to the live page.
+  const isLive = course.status === 'published';
 
   const publish = async () => {
     // F5: idempotent; a double click doesn't publish twice
@@ -86,17 +90,28 @@ export default function Preview() {
 
   const checklistCard = (
     <Card
-      title="Ready to publish?"
-      description={canPublish ? 'Everything looks good. Check the list before going live.' : `${checks.filter((c) => !c.ok).length} item${checks.filter((c) => !c.ok).length === 1 ? '' : 's'} left before you can publish.`}
+      title={isLive ? 'Your course is live' : 'Ready to publish?'}
+      description={isLive ? 'Changes save automatically and enrolled students see them right away.' : canPublish ? 'Everything looks good. Check the list before going live.' : `${checks.filter((c) => !c.ok).length} item${checks.filter((c) => !c.ok).length === 1 ? '' : 's'} left before you can publish.`}
       as="aside"
     >
+      {/* Status list, not checkboxes: the system ticks items itself. Each row opens the step that fixes it. */}
       <ul className="checklist" aria-label="Publish checklist">
         {checks.map((c) => (
-          <li key={c.key} className="checklist__item">
-            <Checkbox checked={c.ok} readOnly label={<>{c.label}<span className="visually-hidden">{c.ok ? ' (done)' : ' (not done)'}</span></>} />
-            {!c.ok && (
-              <button type="button" className="checklist__fix" onClick={() => goTo(c.step)}>{c.fix}</button>
-            )}
+          <li key={c.key}>
+            <button
+              type="button"
+              className={`checklist__item ${c.ok ? 'checklist__item--done' : 'checklist__item--todo'}`}
+              onClick={() => goTo(c.step)}
+            >
+              {c.ok
+                ? <CheckCircle2 className="checklist__icon" aria-hidden />
+                : <CircleEmpty className="checklist__icon" aria-hidden />}
+              <span className="checklist__text">
+                <span className="checklist__label">{c.label}<span className="visually-hidden">{c.ok ? ', done' : ', to do'}</span></span>
+                <span className="checklist__hint">{c.ok ? 'Done' : c.fix}</span>
+              </span>
+              <ChevronRight className="checklist__chevron" aria-hidden />
+            </button>
           </li>
         ))}
       </ul>
@@ -105,6 +120,10 @@ export default function Preview() {
         <Badge status={course.status}>{STATUS_LABEL[course.status]}</Badge>
       </div>
       <div className="publish-actions only-desktop">
+        {isLive ? (
+          <Button fullWidth leadingIcon={<Eye />} onClick={() => navigate(`/courses/${course.id}`)}>View course</Button>
+        ) : (
+          <>
         {reason && (
           <p className="publish-reason" id="publish-reason"><Info aria-hidden className="lms-button__icon" />{reason}</p>
         )}
@@ -118,7 +137,9 @@ export default function Preview() {
         >
           {publishing ? 'Publishing…' : 'Publish course'}
         </Button>
-        <Button fullWidth appearance="outlined" intent="neutral" onClick={() => goTo('sessions')}>Back to edit</Button>
+          </>
+        )}
+        <Button fullWidth appearance="ghost" intent="neutral" onClick={() => goTo('sessions')}>Back to edit</Button>
       </div>
     </Card>
   );
@@ -136,9 +157,11 @@ export default function Preview() {
 
       <ActionBar
         className="only-mobile"
-        note={reason}
-        start={<Button appearance="outlined" intent="neutral" onClick={() => goTo('sessions')}>Back</Button>}
-        end={<Button loading={publishing} disabled={!canPublish} onClick={publish}>{publishing ? 'Publishing…' : 'Publish course'}</Button>}
+        note={isLive ? undefined : reason}
+        start={<Button appearance="ghost" intent="neutral" onClick={() => goTo('sessions')}>Back</Button>}
+        end={isLive
+          ? <Button leadingIcon={<Eye />} onClick={() => navigate(`/courses/${course.id}`)}>View course</Button>
+          : <Button leadingIcon={<Rocket />} loading={publishing} disabled={!canPublish} onClick={publish}>{publishing ? 'Publishing…' : 'Publish course'}</Button>}
       />
     </WizardFrame>
   );

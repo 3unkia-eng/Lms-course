@@ -1,5 +1,5 @@
-import { forwardRef, useId, type ReactNode } from 'react';
-import { ChevronDown } from '../../icons';
+import { forwardRef, useCallback, useId, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { ChevronDown, Close } from '../../icons';
 import { cx } from '../../../lib/cx';
 import './Input.css';
 
@@ -20,18 +20,22 @@ export interface InputProps {
   helper?: ReactNode;
   /** Error message; switches to the Error state and replaces the helper */
   error?: string;
-  /** Shows "n / max characters" as helper when no error */
+  /** Silent limit: typing stops at max, no counter or error (Sani 2026-12-06) */
   maxLength?: number;
   multiline?: boolean;
   /** Renders a select (Figma: Trailing icon = chevron-down) */
   options?: Option[];
   leadingIcon?: ReactNode;
+  /** Fixed text before the value, e.g. "$" for a price (Figma Input › Show prefix). Not part of the value. */
+  prefix?: string;
   disabled?: boolean;
   readOnly?: boolean;
   required?: boolean;
   /** Visually hide the label (it stays for screen readers) */
   hideLabel?: boolean;
-  type?: 'text' | 'number' | 'search' | 'url';
+  type?: 'text' | 'number' | 'search' | 'url' | 'date' | 'time';
+  /** Earliest value for date inputs */
+  min?: string;
   inputMode?: 'text' | 'decimal' | 'numeric';
   trailing?: ReactNode;
   id?: string;
@@ -43,16 +47,29 @@ export interface InputProps {
 export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement, InputProps>(
   function Input(
     {
-      label, value, onChange, placeholder, helper, error, maxLength, multiline, options, leadingIcon,
-      disabled, readOnly, required, hideLabel, type = 'text', inputMode, trailing, id, name, className, autoFocus,
+      label, value, onChange, placeholder, helper, error, maxLength, multiline, options, leadingIcon, prefix,
+      disabled, readOnly, required, hideLabel, type = 'text', inputMode, trailing, id, name, className, autoFocus, min,
     },
     ref,
   ) {
     const autoId = useId();
+    const own = useRef<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement | null>(null);
+    const setRef = useCallback((el: HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement | null) => {
+      own.current = el;
+      if (typeof ref === 'function') ref(el);
+      else if (ref) ref.current = el;
+    }, [ref]);
+    // Multiline grows with its text (no drag handle): reset, then fit the content.
+    useLayoutEffect(() => {
+      const el = own.current;
+      if (!multiline || !el) return;
+      el.style.height = 'auto';
+      el.style.height = `${el.scrollHeight}px`;
+    }, [multiline, value]);
+    const clear = () => { onChange(''); own.current?.focus(); };
     const fieldId = id ?? `input-${autoId}`;
     const helperId = `${fieldId}-helper`;
-    const counter = maxLength !== undefined ? `${value.length} / ${maxLength} characters` : undefined;
-    const helperText = error ?? helper ?? counter;
+    const helperText = error ?? helper;
     const shared = {
       id: fieldId,
       name,
@@ -61,6 +78,8 @@ export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSel
       readOnly,
       required,
       autoFocus,
+      // The browser's saved-value suggestions paint the field blue and don't fit course content.
+      autoComplete: 'off',
       'aria-invalid': error ? true : undefined,
       'aria-describedby': helperText ? helperId : undefined,
       className: 'lms-input__control',
@@ -81,15 +100,16 @@ export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSel
         </label>
         <div className="lms-input__field">
           {leadingIcon && <span className="lms-input__icon" aria-hidden>{leadingIcon}</span>}
+          {prefix && !options && <span className="lms-input__prefix" aria-hidden>{prefix}</span>}
           {options ? (
-            <select {...shared} ref={ref} onChange={(e) => onChange(e.target.value)}>
+            <select {...shared} ref={setRef} onChange={(e) => onChange(e.target.value)}>
               {placeholder && <option value="" disabled>{placeholder}</option>}
               {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
             </select>
           ) : multiline ? (
             <textarea
               {...shared}
-              ref={ref}
+              ref={setRef}
               placeholder={placeholder}
               maxLength={maxLength}
               rows={4}
@@ -98,13 +118,19 @@ export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSel
           ) : (
             <input
               {...shared}
-              ref={ref}
+              ref={setRef}
               type={type}
+              min={min}
               inputMode={inputMode}
               placeholder={placeholder}
               maxLength={maxLength}
               onChange={(e) => onChange(e.target.value)}
             />
+          )}
+          {type === 'search' && value && !disabled && !readOnly && (
+            <button type="button" className="lms-input__clear" aria-label={`Clear ${label.toLowerCase()}`} onClick={clear}>
+              <Close aria-hidden />
+            </button>
           )}
           {options && <ChevronDown className="lms-input__icon lms-input__chevron" aria-hidden />}
           {trailing}

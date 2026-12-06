@@ -1,0 +1,118 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { MessageSquare, Send } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { ChevronLeft, Search } from '../components/icons';
+import { AppShell } from '../components/composite';
+import { Avatar, Button, EmptyState, IconButton, Input } from '../components/core';
+import { CONVERSATIONS, STUDENTS, type Conversation } from '../data/mock';
+import { useToast } from '../app/toast';
+import './pages.css';
+import './pages-extra.css';
+
+/**
+ * Messages: conversation list (search, unread count) + thread (bubbles, composer). Sending adds the message
+ * locally. `?to=<student id>` opens (or starts) the conversation with that student.
+ * Below 1024 the list and the thread show one at a time.
+ */
+export default function Messages() {
+  const toast = useToast();
+  const [params, setParams] = useSearchParams();
+  const [convos, setConvos] = useState<Conversation[]>(CONVERSATIONS);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [q, setQ] = useState('');
+  const [draft, setDraft] = useState('');
+  const endRef = useRef<HTMLDivElement>(null);
+
+  // Open the conversation from ?to=
+  useEffect(() => {
+    const to = params.get('to');
+    if (!to) return;
+    const student = STUDENTS.find((s) => s.id === to);
+    if (!student) return;
+    setConvos((l) => {
+      if (l.some((c) => c.name === student.name)) return l;
+      return [{ id: `c-${student.id}`, name: student.name, course: student.course, unread: 0, messages: [] }, ...l];
+    });
+    const existing = CONVERSATIONS.find((c) => c.name === student.name);
+    setActiveId(existing ? existing.id : `c-${student.id}`);
+    setParams({}, { replace: true });
+  }, [params, setParams]);
+
+  const active = convos.find((c) => c.id === activeId) ?? null;
+  useEffect(() => {
+    if (active?.unread) setConvos((l) => l.map((c) => (c.id === active.id ? { ...c, unread: 0 } : c)));
+    endRef.current?.scrollIntoView({ block: 'end' });
+  }, [active?.id, active?.messages.length]);
+
+  const list = useMemo(() => convos.filter((c) => !q || `${c.name} ${c.course}`.toLowerCase().includes(q.toLowerCase())), [convos, q]);
+  const unread = convos.reduce((s, c) => s + c.unread, 0);
+
+  const send = () => {
+    const text = draft.trim();
+    if (!text || !active) return;
+    setConvos((l) => l.map((c) => (c.id === active.id ? { ...c, messages: [...c.messages, { id: `m${Date.now()}`, from: 'me', text, time: 'Now' }] } : c)));
+    setDraft('');
+    toast.show({ tone: 'success', message: `Message sent to ${active.name}.` });
+  };
+
+  return (
+    <AppShell title="Messages" subtitle={unread ? `${unread} unread ${unread === 1 ? 'message' : 'messages'} from your students.` : 'Questions and notes from your students.'}>
+      <div className={active ? 'inbox inbox--thread-open' : 'inbox'}>
+        <aside className="inbox__list" aria-label="Conversations">
+          <div className="inbox__search">
+            <Input label="Search conversations" hideLabel type="search" value={q} onChange={setQ} placeholder="Search conversations" leadingIcon={<Search />} />
+          </div>
+          <ul className="inbox__items">
+            {list.map((c) => {
+              const last = c.messages[c.messages.length - 1];
+              return (
+                <li key={c.id}>
+                  <button type="button" className={c.unread ? 'inbox__item inbox__item--unread' : 'inbox__item'} aria-current={c.id === activeId} onClick={() => setActiveId(c.id)}>
+                    <Avatar name={c.name} size="sm" />
+                    <span className="inbox__item-text">
+                      <span className="inbox__item-top"><span className="inbox__name">{c.name}</span><span className="inbox__time">{last?.time ?? 'New'}</span></span>
+                      <span className="inbox__preview">{last ? `${last.from === 'me' ? 'You: ' : ''}${last.text}` : c.course}</span>
+                    </span>
+                    {c.unread > 0 && <span className="inbox__count" aria-label={`${c.unread} unread`}>{c.unread}</span>}
+                  </button>
+                </li>
+              );
+            })}
+            {list.length === 0 && <li className="inbox__preview" style={{ padding: 'var(--padding-md)' }}>No conversations match “{q}”.</li>}
+          </ul>
+        </aside>
+
+        <section className="thread" aria-label={active ? `Conversation with ${active.name}` : 'Conversation'}>
+          {active ? (
+            <>
+              <header className="thread__header">
+                <IconButton className="thread__back" appearance="ghost" label="Back to conversations" icon={<ChevronLeft />} onClick={() => setActiveId(null)} />
+                <Avatar name={active.name} />
+                <span className="person__text">
+                  <span className="inbox__name">{active.name}</span>
+                  <span className="person__meta">{active.course}</span>
+                </span>
+              </header>
+              <div className="thread__messages" aria-live="polite">
+                {active.messages.length === 0 && <p className="person__meta">Start the conversation with {active.name}.</p>}
+                {active.messages.map((m) => (
+                  <div key={m.id} className={`bubble bubble--${m.from}`}>
+                    <span className="bubble__text">{m.text}</span>
+                    <span className="bubble__time">{m.time}</span>
+                  </div>
+                ))}
+                <div ref={endRef} />
+              </div>
+              <form className="thread__composer" onSubmit={(e) => { e.preventDefault(); send(); }}>
+                <Input label="Message" hideLabel value={draft} onChange={setDraft} placeholder={`Write to ${active.name}…`} />
+                <Button type="submit" leadingIcon={<Send />} disabled={!draft.trim()}>Send</Button>
+              </form>
+            </>
+          ) : (
+            <EmptyState icon={<MessageSquare />} title="Select a conversation" description="Pick a student on the left to read and reply." />
+          )}
+        </section>
+      </div>
+    </AppShell>
+  );
+}

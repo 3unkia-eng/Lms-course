@@ -13,15 +13,17 @@ export interface StepperProps {
   current: number;
   /** Highest step the user may jump to (steps after it stay upcoming) */
   onStepClick?: (index: number) => void;
+  /** 1-based steps already passed that still miss something for publishing (bug #7) */
+  attention?: number[];
 }
 
-export function Stepper({ steps, current, onStepClick }: StepperProps) {
+export function Stepper({ steps, current, onStepClick, attention = [] }: StepperProps) {
   return (
     <nav className="lms-stepper" aria-label="Course setup progress">
       <ol className="lms-stepper__list">
         {steps.map((s, i) => {
           const index = i + 1;
-          const state = index < current ? 'completed' : index === current ? 'current' : 'upcoming';
+          const state = index < current ? (attention.includes(index) ? 'attention' : 'completed') : index === current ? 'current' : 'upcoming';
           return (
             <Fragment key={s.title}>
               {i > 0 && (

@@ -1,12 +1,11 @@
-import type { Course, CourseStatus } from './types';
+import type { Course, CourseStatus, Session } from './types';
 
 /** Business rules from the UX strategy doc (section 10, acceptance criteria). */
-export const TITLE_MIN = 5;
+/** Silent limits: the field just stops taking characters (Sani 2026-12-06: no character-count rules). */
 export const TITLE_MAX = 80;
 export const SUBTITLE_MAX = 120;
-export const DESCRIPTION_MIN = 100;
 export const DESCRIPTION_MAX = 500;
-export const MIN_SESSIONS = 3;
+export const MIN_SESSIONS = 1; // Sani 2026-12-06: single-session courses are valid
 export const COVER_MAX_MB = 5;
 export const COVER_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 
@@ -14,8 +13,7 @@ export type BasicErrors = Partial<Record<'title' | 'category' | 'level', string>
 
 export function validateBasic(c: Course): BasicErrors {
   const errors: BasicErrors = {};
-  const len = c.title.trim().length;
-  if (len < TITLE_MIN || len > TITLE_MAX) errors.title = `Course title must be ${TITLE_MIN}–${TITLE_MAX} characters`;
+  if (!c.title.trim()) errors.title = 'Give your course a title';
   if (!c.category) errors.category = 'Choose a category to continue';
   if (!c.level) errors.level = 'Choose a level to continue';
   return errors;
@@ -49,18 +47,27 @@ export function publishChecklist(c: Course): CheckItem[] {
       fix: 'Complete the basic info',
       step: 'basic',
     },
+    // Two items, so a missing description isn't hidden behind a missing cover.
     {
-      key: 'details',
-      label: 'Description and cover image',
-      ok: c.description.trim().length >= DESCRIPTION_MIN && !!c.cover,
-      fix: !c.cover ? 'Add a cover image' : `Write a description of at least ${DESCRIPTION_MIN} characters`,
+      key: 'description',
+      label: 'Course description',
+      // Sani 2026-12-06: no character minimum, the description just can't be empty.
+      ok: c.description.trim().length > 0,
+      fix: 'Write a course description',
+      step: 'details',
+    },
+    {
+      key: 'cover',
+      label: 'Cover image',
+      ok: !!c.cover,
+      fix: 'Add a cover image',
       step: 'details',
     },
     {
       key: 'sessions',
-      label: `At least ${MIN_SESSIONS} sessions`,
+      label: 'At least 1 session',
       ok: missing === 0,
-      fix: `Add ${missing} more session${missing === 1 ? '' : 's'} to publish`,
+      fix: 'Add a session to publish',
       step: 'sessions',
     },
     {
@@ -101,4 +108,48 @@ export function formatMinutes(min: number) {
   const h = Math.floor(min / 60);
   const m = min % 60;
   return m ? `${h} h ${m} min` : `${h} h`;
+}
+
+/** Session content (Figma v3 Add session › File upload): video for Video sessions, PDF for Article sessions */
+export const SESSION_FILE_MAX_GB = 2;
+export const SESSION_FILE_RULES = {
+  video: { accept: 'video/*,.mp4,.mov,.m4v,.webm', exts: ['mp4', 'mov', 'm4v', 'webm'], hint: `MP4, MOV or WebM, up to ${SESSION_FILE_MAX_GB} GB` },
+  article: { accept: 'application/pdf,.pdf', exts: ['pdf'], hint: `PDF, up to ${SESSION_FILE_MAX_GB} GB` },
+} as const;
+/** Reading time used to estimate an article's duration from its PDF pages */
+export const MINUTES_PER_PAGE = 2;
+/** Planned length of a live session and the estimate for a quiz (no field to type them) */
+export const LIVE_MINUTES = 60;
+export const QUIZ_MINUTES = 10;
+
+/** 12:30 or 1:05:09 */
+export function formatClock(totalSeconds: number) {
+  const t = Math.max(0, Math.round(totalSeconds));
+  const h = Math.floor(t / 3600);
+  const m = Math.floor((t % 3600) / 60);
+  const sec = String(t % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
+}
+
+/** "Dec 12 · 18:00" */
+export function formatStart(startsAt: string) {
+  const d = new Date(startsAt);
+  if (Number.isNaN(d.getTime())) return 'Date not set';
+  const day = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  return `${day} · ${time}`;
+}
+
+/** The length shown next to a session, by type: video clock time, PDF pages + reading time, live start, quiz estimate */
+export function sessionLength(s: Session) {
+  if (s.type === 'video') return formatClock(s.file?.seconds ?? s.duration * 60);
+  if (s.type === 'article') return s.file?.pages ? `${s.file.pages} ${s.file.pages === 1 ? 'page' : 'pages'} · ${s.duration} min read` : `${s.duration} min read`;
+  if (s.type === 'live') return s.startsAt ? formatStart(s.startsAt) : `${s.duration} min`;
+  return `about ${s.duration} min`;
+}
+
+export function formatBytes(n: number) {
+  if (n >= 1024 ** 3) return `${(n / 1024 ** 3).toFixed(1)} GB`;
+  if (n >= 1024 ** 2) return `${(n / 1024 ** 2).toFixed(1)} MB`;
+  return `${Math.max(1, Math.round(n / 1024))} KB`;
 }

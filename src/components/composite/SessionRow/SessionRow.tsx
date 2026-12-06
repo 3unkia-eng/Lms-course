@@ -1,7 +1,8 @@
 import { ArrowDown, ArrowUp, FileText, HelpCircle, Radio } from 'lucide-react';
-import { GripVertical, Pencil, Trash2, Video } from '../../icons';
+import { Pencil, Trash2, Video } from '../../icons';
 import type { Session, SessionType } from '../../../data/types';
 import { SESSION_TYPES } from '../../../data/types';
+import { sessionLength } from '../../../data/rules';
 import { cx } from '../../../lib/cx';
 import { Badge, IconButton } from '../../core';
 import './SessionRow.css';
@@ -31,7 +32,6 @@ export function SessionRow({ session, index, total, editable = false, selected, 
   const n = index + 1;
   return (
     <li className={cx('lms-session-row', selected && 'lms-session-row--selected')}>
-      {editable && <GripVertical className="lms-session-row__handle" aria-hidden />}
       <span className="lms-session-row__index" aria-hidden>{String(n).padStart(2, '0')}</span>
       <div className="lms-session-row__text">
         <span className="lms-session-row__title" title={session.title}>
@@ -39,7 +39,7 @@ export function SessionRow({ session, index, total, editable = false, selected, 
           {session.title}
         </span>
         <span className="lms-session-row__meta">
-          <Icon aria-hidden /> {typeLabel} · {session.duration} min
+          <Icon aria-hidden /> {typeLabel} · {sessionLength(session)}
         </span>
       </div>
       {session.freePreview && <Badge status="info">Free preview</Badge>}

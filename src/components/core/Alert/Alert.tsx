@@ -28,7 +28,7 @@ export function Alert({ tone = 'info', title, description, action, onClose, clas
       <span className="lms-alert__icon" aria-hidden>{toneIcon[tone]}</span>
       <div className="lms-alert__text">
         <p className="lms-alert__title">{title}</p>
-        {description && <p className="lms-alert__description">{description}</p>}
+        {description && <div className="lms-alert__description">{description}</div>}
       </div>
       {action}
       {onClose && (
