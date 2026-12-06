@@ -1,5 +1,5 @@
 import type { ComponentType, SVGProps } from 'react';
-import { Lightbulb, Palette, Sparkles, Type } from 'lucide-react';
+import { ImagePlus, Lightbulb, Palette, Sparkles, Type } from 'lucide-react';
 import { BookOpen, Layers, PlayCircle } from '../../icons';
 import type { CoverIcon, Course } from '../../../data/types';
 import { cx } from '../../../lib/cx';
@@ -26,17 +26,10 @@ const FIGMA_COVERS: Record<string, string> = Object.fromEntries(
   Object.entries(import.meta.glob('../../../assets/course-illustrations/*.svg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>)
     .map(([path, url]) => [path.split('/').pop()!.replace('.svg', ''), url]),
 );
-/** Figma uses the "Introduction to UI Design" illustration for the course made in the create flow. */
-const DEFAULT_COVER = 'introduction-to-ui-design';
 
 /** The cover the course really has: its upload, else the Figma cover for a sample course (by id or title). */
 export function coverImage(course: Course): string | undefined {
   return course.cover?.url ?? FIGMA_COVERS[course.id] ?? (course.title ? FIGMA_COVERS[slugify(course.title)] : undefined);
-}
-
-/** What a card shows: the course's cover, else the default blob illustration. */
-export function displayCover(course: Course): string | undefined {
-  return coverImage(course) ?? FIGMA_COVERS[DEFAULT_COVER];
 }
 
 /** Courses list (Figma Step 02): only the upload or the course's own Figma image, never a generated cover. */
@@ -50,8 +43,18 @@ export function listCover(course: Course): string | undefined {
  * On the Courses list (`list`) only the upload or the Figma image is shown, otherwise the icon.
  */
 export function CourseCover({ course, size = 'card', list = false, className }: { course: Course; size?: 'card' | 'preview'; list?: boolean; className?: string }) {
-  const src = list ? listCover(course) : displayCover(course);
+  const src = list ? listCover(course) : coverImage(course);
   const Icon = ICONS[course.coverIcon] ?? Layers;
+  // Bug #6: in the create flow a course without a cover shows an honest empty slot, never a sample picture,
+  // so the preview matches the "Add a cover image" checklist item.
+  if (!src && !list) {
+    return (
+      <div className={cx('lms-course-cover', 'lms-course-cover--empty', `lms-course-cover--${size}`, className)}>
+        <ImagePlus className="lms-course-cover__icon" aria-hidden />
+        <span className="lms-course-cover__empty-label">No cover yet</span>
+      </div>
+    );
+  }
   return (
     <div className={cx('lms-course-cover', `lms-course-cover--${size}`, className)}>
       {src ? (

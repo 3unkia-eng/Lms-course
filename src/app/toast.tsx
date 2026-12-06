@@ -1,4 +1,5 @@
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Toast, type ToastProps } from '../components/core/Toast/Toast';
 import './toast.css';
 
@@ -11,16 +12,24 @@ const ToastContext = createContext<ToastValue | null>(null);
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<ToastInput | null>(null);
   const timer = useRef<number | undefined>(undefined);
+  const shownAt = useRef(0);
+  const { pathname } = useLocation();
   const dismiss = useCallback(() => {
     window.clearTimeout(timer.current);
     setToast(null);
   }, []);
   const show = useCallback((t: ToastInput) => {
     window.clearTimeout(timer.current);
+    shownAt.current = Date.now();
     setToast(t);
     // Error toasts with an action stay until dismissed.
     if (!(t.tone === 'error' && t.onAction)) timer.current = window.setTimeout(() => setToast(null), t.duration ?? 4000);
   }, []);
+  // A toast belongs to the page it was shown on: moving to another page closes it (bug #14).
+  // Toasts shown while navigating (e.g. "Draft saved" on leaving the wizard) are kept.
+  useEffect(() => {
+    if (Date.now() - shownAt.current > 500) dismiss();
+  }, [pathname, dismiss]);
   const value = useMemo(() => ({ show, dismiss }), [show, dismiss]);
   return (
     <ToastContext.Provider value={value}>

@@ -193,7 +193,7 @@
   --icon-inverse: var(--colors-white);
   --text-disabled: var(--neutral-400);
   --background-overlay: #0f121a7a;
-  --border-focus: var(--brand-600);
+  --border-focus: var(--brand-400);
   --text-warning-inverse: var(--colors-amber-950);
   --background-inverse: var(--neutral-900);
   --text-tertiary: var(--neutral-500);
@@ -278,7 +278,7 @@
   --button-outlined-brand-border: var(--border-brand);
   --button-subtle-brand-hover-background: var(--surface-brand-subtle-default);
   --button-outlined-neutral-default-border: var(--border-secondary);
-  --button-outlined-neutral-hover-border: var(--border-primary-hover);
+  --button-outlined-neutral-hover-border: var(--border-brand);
   --button-subtle-neutral-foreground: var(--text-primary);
   --button-outlined-neutral-hover-background: var(--surface-primary-hover);
   --button-disabled-background: var(--surface-disabled);
@@ -408,7 +408,7 @@
   --icon-button-disabled-background: var(--surface-secondary-default);
   --icon-button-disabled-icon-foreground: var(--text-disabled);
   --checkbox-checked-hover-background: var(--surface-brand-medium-hover);
-  --checkbox-unchecked-hover-border: var(--border-primary-hover);
+  --checkbox-unchecked-hover-border: var(--border-brand);
   --checkbox-disabled-background: var(--surface-secondary-hover);
   --checkbox-disabled-border: var(--border-secondary);
   --checkbox-disabled-icon-foreground: var(--text-disabled);
@@ -416,7 +416,7 @@
   --toggle-thumb-disabled-background: var(--surface-secondary-default);
   --tab-hover-background: var(--surface-primary-hover);
   --tab-hover-text: var(--text-primary);
-  --input-hover-border: var(--border-primary-hover);
+  --input-hover-border: var(--border-brand);
   --button-neutral-focus-border: var(--text-secondary);
   --button-danger-focus-border: var(--surface-error-medium-default);
   --button-warning-focus-border: var(--surface-warning-medium-default);
@@ -445,7 +445,7 @@
   --radio-checked-pressed-background: var(--surface-brand-medium-pressed);
   --radio-unchecked-background: var(--background-primary);
   --radio-unchecked-border: var(--border-primary-default);
-  --radio-unchecked-hover-border: var(--border-primary-hover);
+  --radio-unchecked-hover-border: var(--border-brand);
   --radio-unchecked-pressed-background: var(--surface-secondary-default);
   --radio-unchecked-pressed-border: var(--border-focus);
   --radio-dot-background: var(--icon-inverse);
@@ -495,7 +495,7 @@
   --file-upload-background: var(--background-primary);
   --file-upload-border: var(--border-primary-default);
   --file-upload-hover-background: var(--surface-primary-hover);
-  --file-upload-hover-border: var(--border-primary-hover);
+  --file-upload-hover-border: var(--border-brand);
   --file-upload-drag-over-background: var(--surface-brand-subtle-default);
   --file-upload-drag-over-border: var(--border-focus);
   --file-upload-error-border: var(--border-error);
@@ -523,12 +523,12 @@
   --modal-radius: var(--radius-lg);
   --stat-card-delta-text: var(--text-success);
   --input-disabled-border: var(--border-primary-default);
-  --icon-button-hover-border: var(--border-primary-hover);
+  --icon-button-hover-border: var(--border-brand);
   --icon-button-disabled-border: var(--border-primary-default);
   --avatar-sm-size: var(--spacing-8);
   --avatar-md-size: var(--spacing-10);
   --avatar-lg-size: 46px;
-  --chip-unselected-hover-border: var(--border-primary-hover);
+  --chip-unselected-hover-border: var(--border-brand);
   /* ✨ Layout · level: semantic · mode: default */
   --breakpoint-md: 768px;
   --breakpoint-lg: 1280px;
@@ -625,7 +625,7 @@
   --icon-inverse: var(--colors-black);
   --text-disabled: var(--neutral-500);
   --background-overlay: #000000a3;
-  --border-focus: var(--brand-300);
+  --border-focus: var(--brand-400);
   --background-inverse: var(--neutral-100);
   --text-tertiary: var(--neutral-400);
   --illustration-blob: var(--brand-800);

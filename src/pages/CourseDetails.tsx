@@ -6,7 +6,7 @@ import { coverImage } from '../components/composite/CourseCard/CourseCover';
 import { coverToDataUrl } from '../lib/coverImage';
 import { Button, Card, Input, Toggle } from '../components/core';
 import { usePrototype, wait } from '../data/prototype';
-import { COVER_MAX_MB, COVER_TYPES, DESCRIPTION_MAX, DESCRIPTION_MIN, validateDetails } from '../data/rules';
+import { COVER_MAX_MB, COVER_TYPES, DESCRIPTION_MAX, validateDetails } from '../data/rules';
 import { useToast } from '../app/toast';
 import { useWizard } from '../features/wizard/useWizard';
 import { WizardFrame } from '../features/wizard/WizardFrame';
@@ -64,11 +64,7 @@ export default function CourseDetails() {
     goTo('sessions');
   };
 
-  const descLen = course.description.trim().length;
-  const descHelper =
-    descLen > 0 && descLen < DESCRIPTION_MIN
-      ? `${course.description.length} / ${DESCRIPTION_MAX} characters · ${DESCRIPTION_MIN - descLen} more needed to publish`
-      : `${course.description.length} / ${DESCRIPTION_MAX} characters`;
+  const descHelper = `${course.description.length} / ${DESCRIPTION_MAX} characters`;
 
   return (
     <WizardFrame step="details" course={course} save={save} goTo={goTo} back={`/courses/${course.id}/basic`}>

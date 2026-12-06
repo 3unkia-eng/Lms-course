@@ -63,6 +63,8 @@ export default function Courses() {
     draft: courses.filter((c) => c.status === 'draft').length,
     archived: courses.filter((c) => c.status === 'archived').length,
   };
+  // Loading / load error: the counts aren't known yet, so the tabs show none (bug #16)
+  const ready = state === 'ready';
   const list = courses
     .filter((c) => tab === 'all' || c.status === tab)
     .filter((c) => !q || c.title.toLowerCase().includes(q))
@@ -135,10 +137,10 @@ export default function Courses() {
           onChange={setTab}
           panelId="courses-panel"
           items={[
-            { value: 'published', label: 'Published', count: counts.published },
-            { value: 'draft', label: 'Drafts', count: counts.draft },
-            { value: 'all', label: 'All', count: counts.all },
-            ...(counts.archived || tab === 'archived' ? [{ value: 'archived' as Tab, label: 'Archived', count: counts.archived }] : []),
+            { value: 'published', label: 'Published', count: ready ? counts.published : undefined },
+            { value: 'draft', label: 'Drafts', count: ready ? counts.draft : undefined },
+            { value: 'all', label: 'All', count: ready ? counts.all : undefined },
+            ...(counts.archived || tab === 'archived' ? [{ value: 'archived' as Tab, label: 'Archived', count: ready ? counts.archived : undefined }] : []),
           ]}
         />
       </div>

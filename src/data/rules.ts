@@ -4,7 +4,6 @@ import type { Course, CourseStatus, Session } from './types';
 export const TITLE_MIN = 5;
 export const TITLE_MAX = 80;
 export const SUBTITLE_MAX = 120;
-export const DESCRIPTION_MIN = 100;
 export const DESCRIPTION_MAX = 500;
 export const MIN_SESSIONS = 1; // Sani 2026-12-06: single-session courses are valid
 export const COVER_MAX_MB = 5;
@@ -49,11 +48,20 @@ export function publishChecklist(c: Course): CheckItem[] {
       fix: 'Complete the basic info',
       step: 'basic',
     },
+    // Two items, so a missing description isn't hidden behind a missing cover.
     {
-      key: 'details',
-      label: 'Description and cover image',
-      ok: c.description.trim().length >= DESCRIPTION_MIN && !!c.cover,
-      fix: !c.cover ? 'Add a cover image' : `Write a description of at least ${DESCRIPTION_MIN} characters`,
+      key: 'description',
+      label: 'Course description',
+      // Sani 2026-12-06: no character minimum, the description just can't be empty.
+      ok: c.description.trim().length > 0,
+      fix: 'Write a course description',
+      step: 'details',
+    },
+    {
+      key: 'cover',
+      label: 'Cover image',
+      ok: !!c.cover,
+      fix: 'Add a cover image',
       step: 'details',
     },
     {

@@ -7,6 +7,7 @@ import { AppShell, Stepper } from '../../components/composite';
 import { Button, ButtonLink, Dialog, EmptyState } from '../../components/core';
 import { useStore } from '../../data/store';
 import { useToast } from '../../app/toast';
+import { publishChecklist } from '../../data/rules';
 import { SaveIndicator, stepSubtitle, type SaveState } from './useWizard';
 
 /** Page frame shared by the 4 wizard steps: shell, title, Stepper, footer. */
@@ -78,7 +79,12 @@ export function WizardFrame({ step, course, save, goTo, back, children }: Wizard
       onNavigate={guard}
     >
       <div className="only-desktop">
-        <Stepper steps={STEPS} current={index} onStepClick={(i) => goTo(STEPS[i - 1].key)} />
+        <Stepper
+          steps={STEPS}
+          current={index}
+          attention={publishChecklist(course).filter((c) => !c.ok).map((c) => STEPS.findIndex((s) => s.key === c.step) + 1)}
+          onStepClick={(i) => goTo(STEPS[i - 1].key)}
+        />
       </div>
       {children}
       <Dialog

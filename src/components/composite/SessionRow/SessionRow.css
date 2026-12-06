@@ -45,10 +45,7 @@
 .lms-session-row__meta svg { width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--icon-primary); }
 .lms-session-row__actions { display: flex; align-items: center; gap: var(--gap-2xs); flex: none; }
 /* Move buttons appear on keyboard focus/hover so the row stays close to Figma */
-.lms-session-row__move { opacity: 0; }
-.lms-session-row:hover .lms-session-row__move,
-.lms-session-row:focus-within .lms-session-row__move { opacity: 1; }
-@media (hover: none) { .lms-session-row__move { opacity: 1; } }
+/* Reorder arrows always visible (bug #12): no fake drag handle, the copy says "Use the arrows". */
 
 /* Narrow screens: actions move to their own line so the title keeps its width */
 @media (max-width: 767px) {
@@ -59,5 +56,4 @@
     padding-top: var(--padding-xs);
     border-top: var(--border-width-default) solid var(--border-secondary);
   }
-  .lms-session-row__move { opacity: 1; }
 }

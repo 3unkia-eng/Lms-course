@@ -65,7 +65,10 @@ const ACTIVITY: ActivityRow[] = [
 export default function Dashboard() {
   const { courses } = useStore();
   const start = useStartCourse();
-  const isNew = courses.length === 0;
+  const live = courses.filter((c) => c.status !== 'archived');
+  const isNew = live.length === 0;
+  const published = live.filter((c) => c.status === 'published').length;
+  const sessions = live.reduce((n, c) => n + c.sessions.length, 0);
 
   const createButton = (full = false) => (
     <Button leadingIcon={<Plus />} onClick={start} fullWidth={full}>{isNew ? 'Create course' : 'New course'}</Button>
@@ -80,9 +83,9 @@ export default function Dashboard() {
     >
       <section className="stats-grid" aria-label="Overview">
         {/* Stats with no data show "—" and a caption, never "0 $" alone (UX doc §9) */}
-        <Stat title="Total courses" to={isNew ? undefined : '/courses'} icon={<BookOpen />} value={isNew ? '—' : '12'} trend={isNew ? undefined : '+2'} caption={isNew ? 'No courses yet' : 'vs. last 30 days'} />
+        <Stat title="Total courses" to={isNew ? undefined : '/courses'} icon={<BookOpen />} value={isNew ? '—' : String(live.length)} caption={isNew ? 'No courses yet' : `${published} published · ${live.length - published} ${live.length - published === 1 ? 'draft' : 'drafts'}`} />
         <Stat title="Active students" to={isNew ? undefined : '/students'} icon={<Users />} value={isNew ? '—' : '1,248'} trend={isNew ? undefined : '+86'} caption={isNew ? 'No data yet' : 'vs. last 30 days'} />
-        <Stat title="Total sessions" to={isNew ? undefined : '/courses'} icon={<PlayCircle />} value={isNew ? '—' : '86'} trend={isNew ? undefined : '+14'} caption={isNew ? 'No sessions yet' : 'vs. last 30 days'} />
+        <Stat title="Total sessions" to={isNew ? undefined : '/courses'} icon={<PlayCircle />} value={isNew ? '—' : String(sessions)} caption={isNew ? 'No sessions yet' : 'Across all courses'} />
         <Stat title="Earnings" to={isNew ? undefined : '/earnings'} icon={<Banknote />} value={isNew ? '—' : '$8,420'} trend={isNew ? undefined : '+12%'} caption={isNew ? 'No earnings yet' : 'vs. last 30 days'} />
       </section>
 
