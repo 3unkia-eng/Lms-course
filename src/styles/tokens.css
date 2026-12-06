@@ -626,6 +626,7 @@
   --text-disabled: var(--neutral-500);
   --background-overlay: #000000a3;
   --border-focus: var(--brand-400);
+  --border-brand: var(--brand-600);
   --background-inverse: var(--neutral-100);
   --text-tertiary: var(--neutral-400);
   --illustration-blob: var(--brand-800);
