@@ -128,7 +128,7 @@ export default function CreateCourse() {
         start={<Button appearance="ghost" intent="neutral" onClick={onCancel}>Cancel</Button>}
         end={
           <>
-            <Button appearance="outlined" onClick={onSaveDraft}>Save as draft</Button>
+            <Button appearance="outlined" intent="neutral" onClick={onSaveDraft}>Save as draft</Button>
             <Button onClick={onContinue}>Continue</Button>
           </>
         }

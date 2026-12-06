@@ -9,7 +9,7 @@ import './PrototypePanel.css';
 /**
  * Moderator panel (not part of the product UI). Switch design-system modes
  * and simulate the UI states / edge cases from the UX doc during a test.
- * Hidden with `?panel=off` so participants don't see it.
+ * Hidden unless the URL has `?panel=on` (the public site shows no prototype UI; light/dark lives in Settings).
  */
 export function PrototypePanel() {
   const { settings, set, resetSettings } = usePrototype();
@@ -17,7 +17,7 @@ export function PrototypePanel() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const hidden = new URLSearchParams(window.location.search).get('panel') === 'off';
+  const hidden = new URLSearchParams(window.location.search || window.location.hash.split('?')[1] || '').get('panel') !== 'on';
   if (hidden) return null;
 
   const courseId = pathname.match(/^\/courses\/([^/]+)\/(basic|details|sessions|preview)/)?.[1];

@@ -207,7 +207,7 @@ export default function AddSessions() {
               icon={<ListVideo />}
               title="No sessions yet"
               description="Add your first session so students know what to expect. One is enough to publish."
-              action={<Button leadingIcon={<Plus />} appearance="outlined" onClick={focusForm}>Add your first session</Button>}
+              action={<Button leadingIcon={<Plus />} appearance="outlined" intent="neutral" onClick={focusForm}>Add your first session</Button>}
             />
           ) : (
             <>
@@ -226,7 +226,7 @@ export default function AddSessions() {
                   />
                 ))}
               </ol>
-              <Button appearance="outlined" leadingIcon={<Plus />} fullWidth className="add-session" onClick={() => { setEditing(null); resetForm(); focusForm(); }}>
+              <Button appearance="outlined" intent="neutral" leadingIcon={<Plus />} fullWidth className="add-session" onClick={() => { setEditing(null); resetForm(); focusForm(); }}>
                 Add session
               </Button>
             </>
@@ -379,7 +379,7 @@ export default function AddSessions() {
         note={count === 0 ? 'Add at least 1 session to continue' : undefined}
         end={
           <>
-            <Button appearance="outlined" onClick={() => toast.show({ tone: settings.offline ? 'info' : 'success', message: settings.offline ? 'Saved on this device' : 'Draft saved' })}>
+            <Button appearance="outlined" intent="neutral" onClick={() => toast.show({ tone: settings.offline ? 'info' : 'success', message: settings.offline ? 'Saved on this device' : 'Draft saved' })}>
               Save as draft
             </Button>
             <Button disabled={count === 0} onClick={() => goTo('preview')}>Continue to preview</Button>

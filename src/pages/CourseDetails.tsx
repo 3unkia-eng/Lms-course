@@ -188,6 +188,7 @@ export default function CourseDetails() {
           <>
             <Button
               appearance="outlined"
+              intent="neutral"
               onClick={() => toast.show({ tone: settings.offline ? 'info' : 'success', message: settings.offline ? 'Saved on this device. It will sync when you’re online.' : 'Draft saved' })}
             >
               Save as draft

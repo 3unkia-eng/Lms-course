@@ -7,7 +7,12 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
  */
 export type ListState = 'ready' | 'loading' | 'error';
 
+export type ThemeMode = 'light' | 'dark' | 'system';
+
 export interface PrototypeSettings {
+  /** What the person chose in Settings › Appearance */
+  themeMode: ThemeMode;
+  /** The theme actually applied (follows the OS when themeMode is 'system') */
   theme: 'light' | 'dark';
   brand: 'default' | 'red-brand';
   radius: 'default' | 'none-radius';
@@ -23,6 +28,7 @@ export interface PrototypeSettings {
 }
 
 const DEFAULTS: PrototypeSettings = {
+  themeMode: 'system',
   theme: 'light',
   brand: 'default',
   radius: 'default',
@@ -57,12 +63,14 @@ function initial(): PrototypeSettings {
   }
   const prefersDark = typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches;
   const base: PrototypeSettings = { ...DEFAULTS, theme: prefersDark ? 'dark' : 'light', ...saved };
+  if (base.themeMode === 'system') base.theme = prefersDark ? 'dark' : 'light';
+  else if (saved.themeMode === undefined) base.themeMode = saved.theme ?? 'system'; // settings saved before Appearance existed
   // URL params win (HashRouter: read from both search and hash).
   const params = new URLSearchParams(window.location.search || window.location.hash.split('?')[1] || '');
   const scenario = params.get('scenario');
   if (scenario && SCENARIOS[scenario]) Object.assign(base, SCENARIOS[scenario]);
   const theme = params.get('theme');
-  if (theme === 'dark' || theme === 'light') base.theme = theme;
+  if (theme === 'dark' || theme === 'light') { base.theme = theme; base.themeMode = theme; }
   return base;
 }
 
@@ -93,6 +101,19 @@ export function PrototypeProvider({ children }: { children: ReactNode }) {
     }
   }, [settings]);
 
+  // "System" follows the OS and reacts when it changes.
+  useEffect(() => {
+    if (settings.themeMode !== 'system') {
+      if (settings.theme !== settings.themeMode) setSettings((s) => ({ ...s, theme: s.themeMode as 'light' | 'dark' }));
+      return;
+    }
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => setSettings((s) => (s.theme === (mq.matches ? 'dark' : 'light') ? s : { ...s, theme: mq.matches ? 'dark' : 'light' }));
+    apply();
+    mq.addEventListener('change', apply);
+    return () => mq.removeEventListener('change', apply);
+  }, [settings.themeMode]);
+
   const set = useCallback((patch: Partial<PrototypeSettings>) => setSettings((s) => ({ ...s, ...patch })), []);
 
   // Real network loss drives the same offline state as the panel toggle, so the
@@ -108,7 +129,7 @@ export function PrototypeProvider({ children }: { children: ReactNode }) {
       window.removeEventListener('online', goOnline);
     };
   }, [set]);
-  const resetSettings = useCallback(() => setSettings((s) => ({ ...DEFAULTS, theme: s.theme })), []);
+  const resetSettings = useCallback(() => setSettings((s) => ({ ...DEFAULTS, theme: s.theme, themeMode: s.themeMode })), []);
   const value = useMemo(() => ({ settings, set, resetSettings }), [settings, set, resetSettings]);
   return <PrototypeContext.Provider value={value}>{children}</PrototypeContext.Provider>;
 }
