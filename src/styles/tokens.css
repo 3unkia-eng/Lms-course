@@ -567,7 +567,7 @@
   --background-brand: var(--brand-400);
   --border-primary-default: var(--neutral-700);
   --border-primary-hover: var(--neutral-600);
-  --border-secondary: var(--neutral-800);
+  --border-secondary: var(--neutral-700);
   --border-error: var(--colors-coral-400);
   --border-success: var(--colors-jade-400);
   --border-warning: var(--colors-amber-400);
