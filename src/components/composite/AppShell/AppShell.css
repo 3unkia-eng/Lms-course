@@ -1,4 +1,4 @@
-.app-shell { display: flex; min-height: 100vh; background: var(--background-primary); }
+.app-shell { display: flex; min-height: 100vh; background: var(--surface-primary-default); /* Figma Main: white in light, topbar colour in dark */ }
 .app-shell__sidebar {
   position: sticky;
   top: 0;
