@@ -20,7 +20,7 @@ export interface InputProps {
   helper?: ReactNode;
   /** Error message; switches to the Error state and replaces the helper */
   error?: string;
-  /** Shows "n / max characters" as helper when no error */
+  /** Silent limit: typing stops at max, no counter or error (Sani 2026-12-06) */
   maxLength?: number;
   multiline?: boolean;
   /** Renders a select (Figma: Trailing icon = chevron-down) */
@@ -69,8 +69,7 @@ export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSel
     const clear = () => { onChange(''); own.current?.focus(); };
     const fieldId = id ?? `input-${autoId}`;
     const helperId = `${fieldId}-helper`;
-    const counter = maxLength !== undefined ? `${value.length} / ${maxLength} characters` : undefined;
-    const helperText = error ?? helper ?? counter;
+    const helperText = error ?? helper;
     const shared = {
       id: fieldId,
       name,

@@ -64,7 +64,6 @@ export default function CourseDetails() {
     goTo('sessions');
   };
 
-  const descHelper = `${course.description.length} / ${DESCRIPTION_MAX} characters`;
 
   return (
     <WizardFrame step="details" course={course} save={save} goTo={goTo} back={`/courses/${course.id}/basic`}>
@@ -77,7 +76,6 @@ export default function CourseDetails() {
             onChange={(v) => update({ description: v })}
             placeholder="What is this course about, and who is it for?"
             maxLength={DESCRIPTION_MAX}
-            helper={descHelper}
           />
           <Input
             label="What students will learn"

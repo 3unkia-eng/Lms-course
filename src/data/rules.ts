@@ -1,7 +1,7 @@
 import type { Course, CourseStatus, Session } from './types';
 
 /** Business rules from the UX strategy doc (section 10, acceptance criteria). */
-export const TITLE_MIN = 5;
+/** Silent limits: the field just stops taking characters (Sani 2026-12-06: no character-count rules). */
 export const TITLE_MAX = 80;
 export const SUBTITLE_MAX = 120;
 export const DESCRIPTION_MAX = 500;
@@ -13,8 +13,7 @@ export type BasicErrors = Partial<Record<'title' | 'category' | 'level', string>
 
 export function validateBasic(c: Course): BasicErrors {
   const errors: BasicErrors = {};
-  const len = c.title.trim().length;
-  if (len < TITLE_MIN || len > TITLE_MAX) errors.title = `Course title must be ${TITLE_MIN}–${TITLE_MAX} characters`;
+  if (!c.title.trim()) errors.title = 'Give your course a title';
   if (!c.category) errors.category = 'Choose a category to continue';
   if (!c.level) errors.level = 'Choose a level to continue';
   return errors;
