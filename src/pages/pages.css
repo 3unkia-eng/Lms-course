@@ -56,8 +56,8 @@
   width: var(--spacing-10);
   height: var(--spacing-10);
   border-radius: var(--radius-md);
-  background: var(--stat-card-icon-background);
-  color: var(--stat-card-icon-foreground);
+  background: var(--surface-brand-soft-default);
+  color: var(--icon-brand);
 }
 .stat__icon svg { width: var(--icon-size-md); height: var(--icon-size-md); }
 .stat__value { font-size: var(--size-3xl); line-height: var(--leading-6); font-weight: var(--weight-semibold); color: var(--text-primary); }
@@ -113,31 +113,31 @@
   gap: var(--gap-xs);
   min-height: calc(var(--space-32) + var(--spacing-2-5));
   padding: var(--padding-lg);
-  border: var(--border-width-default) dashed var(--border-brand);
-  border-radius: var(--radius-md);
-  background: var(--surface-brand-subtle-default);
+  border: var(--border-width-default) dashed var(--file-upload-border);
+  border-radius: var(--file-upload-radius);
+  background: var(--file-upload-background);
   text-align: center;
   cursor: pointer;
   transition: background-color var(--motion-duration-fast) var(--motion-easing);
 }
-.upload:hover,
-.upload--drag { background: var(--surface-brand-subtle-hover); }
-.upload:focus-within { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
+.upload:hover { background: var(--file-upload-hover-background); border-color: var(--file-upload-hover-border); }
+.upload--drag,
+.upload--drag:hover { background: var(--file-upload-drag-over-background); border-color: var(--file-upload-drag-over-border); }
+.upload:focus-within { border-color: var(--border-focus); outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
 .upload__input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.upload__icon { width: var(--icon-size-lg); height: var(--icon-size-lg); color: var(--icon-brand); }
-.upload__title { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-semibold); color: var(--text-brand); }
-.upload__hint { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-secondary); }
+.upload__icon { width: var(--icon-size-lg); height: var(--icon-size-lg); color: var(--file-upload-icon-foreground); }
+.upload__title { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-semibold); color: var(--file-upload-title-text); }
+.upload__hint { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--file-upload-helper-text); }
 .upload--error,
-.upload--error:hover { border-color: var(--border-error); background: var(--surface-error-soft-default); }
-.upload--error .upload__icon, .upload--error .upload__title { color: var(--text-error); }
-.upload--error .upload__hint { color: var(--text-error); }
+.upload--error:hover { border-color: var(--file-upload-error-border); background: var(--file-upload-background); }
+.upload--error .upload__hint { color: var(--file-upload-error-text); }
 .upload--busy { cursor: progress; }
 .upload-preview { position: relative; overflow: hidden; border-radius: var(--radius-md); border: var(--border-width-default) solid var(--border-secondary); }
 .upload-preview img { width: 100%; height: var(--course-card-cover-height); object-fit: cover; }
 .upload-preview__placeholder {
   display: flex; align-items: center; justify-content: center;
   height: var(--course-card-cover-height);
-  background: var(--background-primary); color: var(--course-card-cover-icon);
+  background: var(--background-primary); color: var(--icon-brand);
 }
 .upload-preview__placeholder svg { width: var(--icon-size-lg); height: var(--icon-size-lg); }
 .upload-preview__bar { display: flex; align-items: center; gap: var(--gap-sm); padding: var(--padding-sm) var(--padding-md); }
@@ -254,7 +254,7 @@
 
 /* ---------- Session content (Figma v3 Add session › File upload + File item) ---------- */
 .field { display: flex; flex-direction: column; gap: var(--gap-xs); min-width: 0; }
-.field__label { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-medium); color: var(--input-label-text); }
+.field__label { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-medium); color: var(--text-primary); }
 .upload--compact { min-height: auto; padding: var(--padding-md); }
 .file-item {
   display: flex;
@@ -287,5 +287,5 @@
 .file-preview { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; margin-top: var(--gap-sm); border-radius: var(--radius-md); background: var(--background-inverse); }
 .file-preview__link { display: inline-flex; align-items: center; gap: var(--gap-2xs); margin-top: var(--gap-xs); }
 .file-preview__link svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
-.upload__browse { text-decoration: underline; }
+.upload__browse { color: var(--text-brand); text-decoration: underline; }
 .upload__switch { position: relative; z-index: 1; padding: 0; border: 0; background: none; color: var(--text-brand); font: inherit; font-weight: var(--weight-semibold); text-decoration: underline; cursor: pointer; }

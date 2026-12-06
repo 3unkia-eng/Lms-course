@@ -1,34 +1,34 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Menu, X } from 'lucide-react';
-import { ChevronLeft } from '../../icons';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { X } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { usePrototype } from '../../../data/prototype';
 import { useToast } from '../../../app/toast';
-import { Alert, Avatar, Button, Dialog, type Crumb } from '../../core';
+import { Alert, Button, Dialog, type Crumb } from '../../core';
 import { PageHeader } from '../PageHeader/PageHeader';
 import { Sidebar } from '../Sidebar/Sidebar';
 import { Topbar } from '../Topbar/Topbar';
 import './AppShell.css';
 
 /**
- * App shell: Sidebar + Topbar on desktop (Figma 1440 frames), mobile header
- * + drawer below 1024 (Figma 📱 Mobile · 375). Also hosts the global edge
+ * App shell: Sidebar + Topbar on desktop (Figma 1440 frames); below 1024 the same Topbar with a menu
+ * button that opens the drawer (Figma 📱 768 / 375). The breadcrumb lives in the Topbar (2026-12-06). Also hosts the global edge
  * cases: offline banner (U3) and session-expired dialog (U4).
  */
 export interface AppShellProps {
   title: string;
   subtitle?: ReactNode;
-  /** Shorter title for the mobile header */
+  /** @deprecated The mobile Topbar shows the last breadcrumb item (Figma 2026-12-06). Kept so callers compile. */
   mobileTitle?: string;
+  /** Page header description below 1024 (defaults to subtitle) */
   mobileSubtitle?: string;
   status?: ReactNode;
   showSearch?: boolean;
-  /** Mobile header back target. Without it the header shows a menu button. */
+  /** @deprecated Mobile now uses the menu button + in-page Back buttons (Figma 2026-12-06). Kept so callers compile. */
   back?: string;
   children: ReactNode;
   /** Centered narrow content (Publish success) */
   narrow?: boolean;
-  /** Page header breadcrumb (Figma: Home > … > current page). Defaults to Home > title. */
+  /** Topbar breadcrumb (Figma: Home > … > current page). Defaults to Home > title. */
   breadcrumb?: Crumb[];
   /** Page header actions (right side), e.g. New course */
   actions?: ReactNode;
@@ -37,7 +37,7 @@ export interface AppShellProps {
 }
 
 export function AppShell({
-  title, subtitle, mobileTitle, mobileSubtitle, status, showSearch = true, back, children, narrow, breadcrumb, actions, onNavigate,
+  title, subtitle, mobileSubtitle, status, showSearch = true, children, narrow, breadcrumb, actions, onNavigate,
 }: AppShellProps) {
   const [drawer, setDrawer] = useState(false);
   const { settings, set } = usePrototype();
@@ -58,6 +58,7 @@ export function AppShell({
     setWasOffline(settings.offline);
   }, [settings.offline]);
 
+  const crumbs = breadcrumb ?? [{ label: 'Home', to: '/' }, { label: title }];
   return (
     <div className="app-shell">
       <div className="app-shell__sidebar"><Sidebar guard={onNavigate} /></div>
@@ -76,35 +77,17 @@ export function AppShell({
 
       <div className="app-shell__main">
         <div className="app-shell__topbar">
-          <Topbar showSearch={showSearch} />
+          <Topbar showSearch={showSearch} breadcrumb={crumbs} onNavigate={onNavigate} onMenu={() => setDrawer(true)} />
         </div>
 
-        <header className="app-shell__mobile-header">
-          {back ? (
-            <Link to={back} className="app-shell__mobile-btn" aria-label="Back" onClick={(e) => { if (onNavigate?.(back) === false) e.preventDefault(); }}><ChevronLeft aria-hidden /></Link>
-          ) : (
-            <button type="button" className="app-shell__mobile-btn" aria-label="Open menu" onClick={() => setDrawer(true)}>
-              <Menu aria-hidden />
-            </button>
-          )}
-          <div className="app-shell__mobile-heading">
-            <h1 className="app-shell__mobile-title">{mobileTitle ?? title}</h1>
-            {(mobileSubtitle || status) && (
-              <p className="app-shell__mobile-subtitle">{mobileSubtitle}{status}</p>
-            )}
-          </div>
-          <Avatar name="Sanaz Kiani" size="sm" />
-        </header>
-
         <main className={narrow ? 'app-shell__content app-shell__content--narrow' : 'app-shell__content'} id="main">
+          <h1 className="visually-hidden">{title}</h1>
           <div className="app-shell__page-header">
             <PageHeader
-              title={title}
-              breadcrumb={breadcrumb ?? [{ label: 'Home', to: '/' }, { label: title }]}
               description={subtitle}
+              mobileDescription={mobileSubtitle}
               status={status}
               actions={actions}
-              onNavigate={onNavigate}
             />
           </div>
           {settings.offline && (

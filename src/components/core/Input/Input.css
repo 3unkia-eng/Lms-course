@@ -1,6 +1,6 @@
 .lms-input { display: flex; flex-direction: column; gap: var(--gap-xs); min-width: 0; }
 .lms-input__label {
-  color: var(--input-label-text);
+  color: var(--text-primary);
   font-size: var(--size-sm);
   line-height: var(--leading-2);
   font-weight: var(--weight-medium);
@@ -35,13 +35,24 @@
   line-height: var(--leading-2);
 }
 .lms-input__control::placeholder { color: var(--input-placeholder-text); }
+/* Browser autofill / suggestion preview paints the field light blue: keep the token background and value colour instead. */
+.lms-input__control:-webkit-autofill,
+.lms-input__control:-webkit-autofill:hover,
+.lms-input__control:-webkit-autofill:focus,
+.lms-input__control:autofill {
+  -webkit-box-shadow: 0 0 0 100vmax var(--input-default-background) inset;
+  box-shadow: 0 0 0 100vmax var(--input-default-background) inset;
+  -webkit-text-fill-color: var(--input-value-text);
+  caret-color: var(--input-value-text);
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
 select.lms-input__control { appearance: none; cursor: pointer; padding-right: var(--spacing-6); }
 select.lms-input__control:invalid,
 select.lms-input__control option[value=""] { color: var(--input-placeholder-text); }
 /* Multiline grows with its text (Input.tsx), so no native drag handle in the corner. */
 textarea.lms-input__control { min-height: var(--control-multiline-height); resize: none; overflow: hidden; }
 .lms-input--multiline .lms-input__field { align-items: flex-start; }
-.lms-input__icon { display: inline-flex; color: var(--input-icon); flex: none; }
+.lms-input__icon { display: inline-flex; color: var(--input-icon-foreground); flex: none; }
 .lms-input__icon svg,
 svg.lms-input__icon { width: var(--icon-size-md); height: var(--icon-size-md); }
 .lms-input__chevron { position: absolute; right: var(--padding-md); pointer-events: none; }
@@ -62,7 +73,7 @@ svg.lms-input__icon { width: var(--icon-size-md); height: var(--icon-size-md); }
 .lms-input--disabled .lms-input__control { color: var(--input-disabled-foreground); cursor: not-allowed; }
 .lms-input__control[readonly] { cursor: text; }
 /* Prefix (Figma Input › Show prefix): fixed unit before the value, e.g. "$". Screen readers get it from the label. */
-.lms-input__prefix { flex: none; color: var(--input-icon); font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-medium); }
+.lms-input__prefix { flex: none; color: var(--input-icon-foreground); font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-medium); }
 .lms-input__field:has(.lms-input__prefix) { gap: var(--gap-xs); }
 .lms-input__field:has(:disabled) .lms-input__prefix { color: var(--input-placeholder-text); }
 /* Search: our own clear button (Close icon, Input/icon colour) instead of the browser's blue one */
@@ -71,7 +82,7 @@ svg.lms-input__icon { width: var(--icon-size-md); height: var(--icon-size-md); }
 .lms-input__clear {
   display: inline-flex; flex: none; align-items: center; justify-content: center;
   padding: 0; border: 0; border-radius: var(--radius-full); background: none;
-  color: var(--input-icon); cursor: pointer;
+  color: var(--input-icon-foreground); cursor: pointer;
 }
 .lms-input__clear svg { width: var(--icon-size-md); height: var(--icon-size-md); }
 .lms-input__clear:hover { color: var(--icon-primary); }

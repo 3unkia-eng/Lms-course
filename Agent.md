@@ -160,7 +160,7 @@ themselves with container query units (`pages.css`). Under 960 tall the spacing 
 | No sessions (empty) | New course, step 3 | `AddSessions.tsx` |
 | Delete session + Undo | Trash icon | `AddSessions.tsx` |
 | Session expired dialog (U4) | Panel → Session expired | `AppShell` |
-| Publish disabled with reason (U6) | Fewer than 3 sessions, missing cover, etc. | `Preview.tsx` |
+| Publish disabled with reason (U6) | No sessions, missing cover, etc. | `Preview.tsx` |
 | Publish failed toast + Retry (U5) | Panel → Publish fails | `Preview.tsx` |
 | Double-click publish (idempotent) | Click twice | `Preview.tsx` |
 | Mobile 375 (sticky action bar, header back) | Resize below 1024 | `AppShell`, `ActionBar`, pages.css |

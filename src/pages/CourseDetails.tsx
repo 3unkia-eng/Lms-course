@@ -1,6 +1,6 @@
 import { useRef, useState, type DragEvent } from 'react';
 import { Loader2, TriangleAlert } from 'lucide-react';
-import { ImageUp, Layers, ChevronLeft } from '../components/icons';
+import { ImageUp, Layers } from '../components/icons';
 import { ActionBar } from '../components/composite';
 import { coverImage } from '../components/composite/CourseCard/CourseCover';
 import { coverToDataUrl } from '../lib/coverImage';
@@ -189,7 +189,7 @@ export default function CourseDetails() {
       </div>
 
       <ActionBar
-        start={<Button appearance="outlined" intent="neutral" leadingIcon={<ChevronLeft />} onClick={() => goTo('basic')} className="only-desktop">Back</Button>}
+        start={<Button appearance="ghost" intent="neutral" onClick={() => goTo('basic')}>Back</Button>}
         end={
           <>
             <Button

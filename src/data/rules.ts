@@ -6,7 +6,7 @@ export const TITLE_MAX = 80;
 export const SUBTITLE_MAX = 120;
 export const DESCRIPTION_MIN = 100;
 export const DESCRIPTION_MAX = 500;
-export const MIN_SESSIONS = 3;
+export const MIN_SESSIONS = 1; // Sani 2026-12-06: single-session courses are valid
 export const COVER_MAX_MB = 5;
 export const COVER_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 
@@ -58,9 +58,9 @@ export function publishChecklist(c: Course): CheckItem[] {
     },
     {
       key: 'sessions',
-      label: `At least ${MIN_SESSIONS} sessions`,
+      label: 'At least 1 session',
       ok: missing === 0,
-      fix: `Add ${missing} more session${missing === 1 ? '' : 's'} to publish`,
+      fix: 'Add a session to publish',
       step: 'sessions',
     },
     {

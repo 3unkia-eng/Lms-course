@@ -4,9 +4,9 @@
   height: var(--spacing-1-5);
   overflow: hidden;
   border-radius: var(--progress-bar-radius);
-  background: var(--progress-bar-track-background);
+  background: var(--surface-secondary-hover);
 }
-.lms-progress__indicator { display: block; height: 100%; border-radius: var(--progress-bar-radius); background: var(--progress-bar-indicator-background); }
+.lms-progress__indicator { display: block; height: 100%; border-radius: var(--progress-bar-radius); background: var(--background-brand); }
 /* Label is fixed width and right-aligned so tracks line up whatever the % (Figma). */
 .lms-progress__label {
   flex: none;

@@ -17,8 +17,8 @@
   width: var(--spacing-8);
   height: var(--spacing-8);
   border-radius: var(--session-row-radius);
-  background: var(--stat-card-icon-background);
-  color: var(--session-row-index-text);
+  background: var(--surface-brand-soft-default);
+  color: var(--text-brand);
   font-size: var(--size-sm);
   line-height: var(--leading-2);
   font-weight: var(--weight-semibold);

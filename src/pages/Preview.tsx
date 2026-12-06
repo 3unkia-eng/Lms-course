@@ -129,7 +129,7 @@ export default function Preview() {
         >
           {publishing ? 'Publishing…' : 'Publish course'}
         </Button>
-        <Button fullWidth appearance="outlined" intent="neutral" onClick={() => goTo('sessions')}>Back to edit</Button>
+        <Button fullWidth appearance="ghost" intent="neutral" onClick={() => goTo('sessions')}>Back to edit</Button>
       </div>
     </Card>
   );
@@ -148,7 +148,7 @@ export default function Preview() {
       <ActionBar
         className="only-mobile"
         note={reason}
-        start={<Button appearance="outlined" intent="neutral" onClick={() => goTo('sessions')}>Back</Button>}
+        start={<Button appearance="ghost" intent="neutral" onClick={() => goTo('sessions')}>Back</Button>}
         end={<Button loading={publishing} disabled={!canPublish} onClick={publish}>{publishing ? 'Publishing…' : 'Publish course'}</Button>}
       />
     </WizardFrame>

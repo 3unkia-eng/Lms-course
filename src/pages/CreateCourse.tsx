@@ -125,7 +125,7 @@ export default function CreateCourse() {
 
       <ActionBar
         hideStartOnMobile
-        start={<Button appearance="subtle" intent="neutral" onClick={onCancel}>Cancel</Button>}
+        start={<Button appearance="ghost" intent="neutral" onClick={onCancel}>Cancel</Button>}
         end={
           <>
             <Button appearance="outlined" onClick={onSaveDraft}>Save as draft</Button>
@@ -143,7 +143,7 @@ export default function CreateCourse() {
           <>
             <Button fullWidth onClick={() => { setLeaving(false); toast.show({ tone: 'success', message: 'Draft saved. Find it under Courses → Drafts.' }); navigate('/courses?tab=draft'); }}>Save draft and leave</Button>
             <Button fullWidth appearance="outlined" intent="danger" onClick={() => { removeCourse(course.id); setLeaving(false); navigate('/courses'); }}>Discard course</Button>
-            <Button fullWidth appearance="outlined" intent="neutral" onClick={() => setLeaving(false)}>Keep editing</Button>
+            <Button fullWidth appearance="ghost" intent="neutral" onClick={() => setLeaving(false)}>Keep editing</Button>
           </>
         }
       >

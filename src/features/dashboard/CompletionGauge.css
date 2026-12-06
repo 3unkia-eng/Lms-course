@@ -3,12 +3,12 @@
 .seg-gauge { position: relative; display: flex; flex-direction: column; align-items: center; margin: 0; width: calc(var(--space-64) + var(--spacing-6)); max-width: 100%; }
 .seg-gauge__arc { display: block; width: 100%; height: auto; overflow: visible; }
 .seg-gauge__segment {
-  stroke: var(--gauge-track-background);
+  stroke: var(--surface-tertiary-default);
   stroke-width: var(--gauge-segment-width);
   stroke-linecap: round;
 }
 .seg-gauge__segment--on { transition: stroke var(--motion-duration-base) var(--motion-easing); }
-.seg-gauge.is-visible .seg-gauge__segment--on { stroke: var(--gauge-indicator-background); }
+.seg-gauge.is-visible .seg-gauge__segment--on { stroke: var(--background-brand); }
 .seg-gauge__label { position: absolute; bottom: 0; left: 50%; display: flex; flex-direction: column; align-items: center; gap: var(--gap-2xs); transform: translateX(-50%); text-align: center; white-space: nowrap; }
 .seg-gauge__value { font-size: var(--size-3xl); line-height: var(--leading-5); font-weight: var(--weight-semibold); color: var(--text-primary); }
 .seg-gauge__caption { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }

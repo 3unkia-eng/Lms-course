@@ -35,7 +35,7 @@ export function WizardFrame({ step, course, save, goTo, back, children }: Wizard
           icon={<FileQuestion />}
           title="We couldn't find this course"
           description="It may have been deleted, or the link is wrong."
-          action={<ButtonLink to="/courses" appearance="outlined" intent="neutral">Back to courses</ButtonLink>}
+          action={<ButtonLink to="/courses" appearance="ghost" intent="neutral">Back to courses</ButtonLink>}
         />
       </AppShell>
     );
@@ -89,7 +89,7 @@ export function WizardFrame({ step, course, save, goTo, back, children }: Wizard
           <>
             <Button fullWidth onClick={() => leave(false)}>Save draft and leave</Button>
             <Button fullWidth appearance="outlined" intent="danger" onClick={() => leave(true)}>Discard course</Button>
-            <Button fullWidth appearance="outlined" intent="neutral" onClick={() => setPending(null)}>Keep editing</Button>
+            <Button fullWidth appearance="ghost" intent="neutral" onClick={() => setPending(null)}>Keep editing</Button>
           </>
         }
       >

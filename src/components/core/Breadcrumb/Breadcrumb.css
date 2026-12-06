@@ -20,4 +20,4 @@ a.lms-breadcrumb__link:focus-visible { outline: var(--border-width-thick) solid 
 .lms-breadcrumb__current { color: var(--breadcrumb-current-foreground); font-weight: var(--weight-medium); }
 .lms-breadcrumb__label { overflow: hidden; text-overflow: ellipsis; }
 .lms-breadcrumb__icon, .lms-breadcrumb__separator { flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); }
-.lms-breadcrumb__separator { color: var(--breadcrumb-separator); }
+.lms-breadcrumb__separator { color: var(--icon-secondary); }

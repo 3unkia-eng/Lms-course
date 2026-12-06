@@ -145,7 +145,7 @@ export default function Students() {
               toast.show({ tone: 'success', message: `${removing!.name} was removed from ${removing!.course}.` });
               setRemoving(null);
             }}>Remove</Button>
-            <Button fullWidth appearance="outlined" intent="neutral" onClick={() => setRemoving(null)}>Cancel</Button>
+            <Button fullWidth appearance="ghost" intent="neutral" onClick={() => setRemoving(null)}>Cancel</Button>
           </>
         }
       >

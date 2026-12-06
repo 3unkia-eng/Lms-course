@@ -1,30 +1,32 @@
 import type { ReactNode } from 'react';
-import { Breadcrumb, type Crumb } from '../../core';
 import './PageHeader.css';
 
 /**
- * Page header (Composite · Figma 887:9082, "Default dashboard header"): Heading (Breadcrumb + Description)
- * and Actions on the right. Every screen uses this one header (Sani, 2026-12-02).
- * The page title is the last breadcrumb item, so the <h1> is visually hidden.
+ * Page header (Composite · Figma 887:9082, "Default dashboard header"): Description (+ save status) and
+ * Actions on the right. Show breadcrumb=false on every screen since 2026-12-06: the Breadcrumb lives in the
+ * Topbar; AppShell renders the page title as a visually hidden <h1>. Below 1024 the actions move to each page's ActionBar.
  */
 export interface PageHeaderProps {
-  title: string;
-  breadcrumb: Crumb[];
   description?: ReactNode;
+  /** Shorter description below 1024, e.g. "Step 3 of 4 · Sessions" */
+  mobileDescription?: ReactNode;
   status?: ReactNode;
   actions?: ReactNode;
-  onNavigate?: (to: string) => boolean | void;
 }
 
-export function PageHeader({ title, breadcrumb, description, status, actions, onNavigate }: PageHeaderProps) {
+export function PageHeader({ description, mobileDescription, status, actions }: PageHeaderProps) {
+  const both = mobileDescription !== undefined && mobileDescription !== description;
   return (
     <header className="lms-page-header">
       <div className="lms-page-header__heading">
-        <Breadcrumb items={breadcrumb} onNavigate={onNavigate} />
-        <h1 className="visually-hidden">{title}</h1>
-        {(description || status) && (
+        {(description || mobileDescription || status) && (
           <p className="lms-page-header__description">
-            {description}
+            {both ? (
+              <>
+                {description && <span className="only-desktop">{description}</span>}
+                <span className="only-mobile">{mobileDescription}</span>
+              </>
+            ) : description}
             {status}
           </p>
         )}

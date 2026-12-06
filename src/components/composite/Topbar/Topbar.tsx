@@ -1,23 +1,28 @@
-import { useState } from 'react';
-import { Bell, Search } from '../../icons';
-import { CircleHelp, LogOut, Settings, User } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Bell, Close as MenuClose, Search } from '../../icons';
+import { CircleHelp, LogOut, Menu as MenuIcon, Settings, User } from 'lucide-react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { Avatar, IconButton, Input, Menu } from '../../core';
+import { Avatar, Breadcrumb, IconButton, Input, Menu, type Crumb } from '../../core';
 import { useNotifications } from '../../../data/notifications';
 import { useToast } from '../../../app/toast';
 import './Topbar.css';
 
 /**
- * Topbar (Composite · Figma 248:1857). Show search=true, heading=false on every screen: the page title
- * lives in the Page header (breadcrumb). Search sits on the right (Leading primaryAxisAlignItems=MAX).
- * Notifications opens a Menu with the latest notifications; the Avatar opens the account Menu.
- * Page actions never go here.
+ * Topbar (Composite · Figma 248:1857). Show breadcrumb=true on every screen (2026-12-06): the Breadcrumb sits
+ * on the left, search on the right, then Notifications and the account Avatar. Below 1024 (Show menu,
+ * Show search button) a menu button opens the drawer and search collapses into an icon button.
+ * Below 768 the breadcrumb shows the current page only, truncated. Page actions never go here.
  */
 export interface TopbarProps {
   showSearch?: boolean;
+  breadcrumb?: Crumb[];
+  /** Intercepts breadcrumb links (return false to cancel), e.g. leave-confirmation inside the wizard */
+  onNavigate?: (to: string) => boolean | void;
+  /** Opens the navigation drawer (shown below 1024) */
+  onMenu?: () => void;
 }
 
-export function Topbar({ showSearch = true }: TopbarProps) {
+export function Topbar({ showSearch = true, breadcrumb, onNavigate, onMenu }: TopbarProps) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [params, setParams] = useSearchParams();
@@ -33,22 +38,44 @@ export function Topbar({ showSearch = true }: TopbarProps) {
   };
   const toast = useToast();
   const { items, unread, markRead, markAllRead } = useNotifications();
+  // Small screens: the search icon button swaps the breadcrumb for the search field.
+  const [searching, setSearching] = useState(false);
+  const searchRef = useRef<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement>(null);
+  useEffect(() => setSearching(false), [pathname]);
+  useEffect(() => { if (searching) searchRef.current?.focus(); }, [searching]);
   return (
-    <header className="lms-topbar">
+    <header className={searching ? 'lms-topbar lms-topbar--searching' : 'lms-topbar'}>
+      {onMenu && (
+        <span className="lms-topbar__menu">
+          <IconButton appearance="ghost" label="Open menu" icon={<MenuIcon />} onClick={onMenu} />
+        </span>
+      )}
       <div className="lms-topbar__leading">
-        {showSearch && (
-          <form
-            role="search"
-            className="lms-topbar__search"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (!onCourses) { navigate(q ? `/courses?q=${encodeURIComponent(q)}` : '/courses'); setTyped(''); }
-            }}
-          >
-            <Input label="Search courses" hideLabel type="search" value={q} onChange={setQ} placeholder="Search courses…" leadingIcon={<Search />} />
-          </form>
-        )}
+        {breadcrumb && <Breadcrumb items={breadcrumb} onNavigate={onNavigate} />}
       </div>
+      {showSearch && (
+        <form
+          role="search"
+          className="lms-topbar__search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!onCourses) { navigate(q ? `/courses?q=${encodeURIComponent(q)}` : '/courses'); setTyped(''); }
+          }}
+          onBlur={(e) => { if (!q && !e.currentTarget.contains(e.relatedTarget as Node | null)) setSearching(false); }}
+        >
+          <Input label="Search courses" hideLabel type="search" value={q} onChange={setQ} placeholder="Search courses…" leadingIcon={<Search />} ref={searchRef} />
+        </form>
+      )}
+      {showSearch && (
+        <span className="lms-topbar__search-btn">
+          <IconButton
+            appearance="ghost"
+            label={searching ? 'Close search' : 'Search courses'}
+            icon={searching ? <MenuClose /> : <Search />}
+            onClick={() => setSearching((v) => !v)}
+          />
+        </span>
+      )}
       <Menu
         label="Notifications"
         wide

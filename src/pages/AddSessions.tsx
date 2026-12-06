@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { CircleCheck, ExternalLink, RefreshCw, FileText, ListVideo, Loader2, TriangleAlert, Upload as UploadIcon, X } from 'lucide-react';
-import { Calendar, Clock, Plus, ChevronLeft, Trash2, Video } from '../components/icons';
+import { Calendar, Clock, Plus, Trash2, Video } from '../components/icons';
 import { ActionBar, SessionRow } from '../components/composite';
 import { Button, Card, EmptyState, IconButton, Input, ProgressBar, Toggle } from '../components/core';
 import { useStore } from '../data/store';
 import { SESSION_TYPES, type Session, type SessionFile, type SessionType } from '../data/types';
-import { LIVE_MINUTES, MIN_SESSIONS, MINUTES_PER_PAGE, QUIZ_MINUTES, SESSION_FILE_MAX_GB, SESSION_FILE_RULES, formatBytes, formatClock, formatMinutes, totalMinutes } from '../data/rules';
+import { LIVE_MINUTES, MINUTES_PER_PAGE, QUIZ_MINUTES, SESSION_FILE_MAX_GB, SESSION_FILE_RULES, formatBytes, formatClock, formatMinutes, totalMinutes } from '../data/rules';
 import { pdfPages, videoSeconds } from '../lib/mediaDuration';
 import { usePrototype, wait } from '../data/prototype';
 import { useToast } from '../app/toast';
@@ -190,8 +190,6 @@ export default function AddSessions() {
     });
   };
 
-  const missing = Math.max(0, MIN_SESSIONS - count);
-
   return (
     <WizardFrame step="sessions" course={course} save={save} goTo={goTo} back={`/courses/${course.id}/details`}>
       <div className="wizard-grid">
@@ -199,7 +197,7 @@ export default function AddSessions() {
           title="Sessions"
           description={
             count === 0
-              ? `0 sessions. Add at least ${MIN_SESSIONS} to publish.`
+              ? '0 sessions. Add at least 1 to publish.'
               : `${count} ${count === 1 ? 'session' : 'sessions'} · ${formatMinutes(totalMinutes(course))} total. Use the arrows to reorder.`
           }
         >
@@ -207,7 +205,7 @@ export default function AddSessions() {
             <EmptyState
               icon={<ListVideo />}
               title="No sessions yet"
-              description={`Add at least ${MIN_SESSIONS} sessions so students know what to expect.`}
+              description="Add your first session so students know what to expect. One is enough to publish."
               action={<Button leadingIcon={<Plus />} appearance="outlined" onClick={focusForm}>Add your first session</Button>}
             />
           ) : (
@@ -367,7 +365,7 @@ export default function AddSessions() {
               {editing ? 'Save changes' : 'Save session'}
             </Button>
             {editing && (
-              <Button appearance="outlined" intent="neutral" fullWidth onClick={() => { setEditing(null); resetForm(); setErrors({}); }}>
+              <Button appearance="ghost" intent="neutral" fullWidth onClick={() => { setEditing(null); resetForm(); setErrors({}); }}>
                 Cancel editing
               </Button>
             )}
@@ -376,8 +374,8 @@ export default function AddSessions() {
       </div>
 
       <ActionBar
-        start={<Button appearance="outlined" intent="neutral" leadingIcon={<ChevronLeft />} onClick={() => goTo('details')} className="only-desktop">Back</Button>}
-        note={count === 0 ? 'Add at least 1 session to continue' : missing > 0 ? `${missing} more ${missing === 1 ? 'session' : 'sessions'} needed to publish` : undefined}
+        start={<Button appearance="ghost" intent="neutral" onClick={() => goTo('details')}>Back</Button>}
+        note={count === 0 ? 'Add at least 1 session to continue' : undefined}
         end={
           <>
             <Button appearance="outlined" onClick={() => toast.show({ tone: settings.offline ? 'info' : 'success', message: settings.offline ? 'Saved on this device' : 'Draft saved' })}>

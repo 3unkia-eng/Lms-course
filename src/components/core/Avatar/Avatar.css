@@ -4,8 +4,8 @@
   justify-content: center;
   flex: none;
   border-radius: var(--avatar-radius);
-  background: var(--avatar-background);
-  color: var(--avatar-text);
+  background: var(--surface-brand-subtle-default);
+  color: var(--text-brand);
   font-size: var(--size-xs);
   line-height: var(--leading-1);
   font-weight: var(--weight-medium);

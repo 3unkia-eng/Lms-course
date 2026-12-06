@@ -163,7 +163,7 @@ export default function Courses() {
         actions={
           <>
             <Button fullWidth intent="danger" onClick={() => { removeCourse(deleting!.id); toast.show({ tone: 'success', message: `“${deleting!.title}” deleted.` }); setDeleting(null); }}>Delete course</Button>
-            <Button fullWidth appearance="outlined" intent="neutral" onClick={() => setDeleting(null)}>Cancel</Button>
+            <Button fullWidth appearance="ghost" intent="neutral" onClick={() => setDeleting(null)}>Cancel</Button>
           </>
         }
       >

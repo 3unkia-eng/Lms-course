@@ -170,12 +170,14 @@
   margin: auto;
   width: var(--icon-size-md);
   height: var(--icon-size-md);
-  color: var(--spinner-foreground);
+  color: var(--icon-primary);
   animation: lms-spin 0.9s linear infinite;
 }
 @keyframes lms-spin { to { transform: rotate(360deg); } }
 
-/* Subtle (Figma Button Appearance=subtle): no fill, no border until hover. Step 03 "Cancel". */
-.lms-button--subtle-neutral { --lms-button-ring: var(--button-neutral-focus-border); background: transparent; border-color: transparent; color: var(--button-subtle-neutral-foreground); }
-.lms-button--subtle-neutral:hover:not(:disabled) { background: var(--button-outlined-neutral-hover-background); }
-.lms-button--subtle-neutral:active:not(:disabled) { background: var(--button-subtle-neutral-pressed-background); }
+/* Ghost (Figma Button Appearance=ghost): no fill, no border; light gray on hover. Every Cancel / Back action. */
+.lms-button--ghost-neutral { --lms-button-ring: var(--button-neutral-focus-border); background: transparent; border-color: transparent; color: var(--button-subtle-neutral-foreground); }
+.lms-button--ghost-neutral:hover:not(:disabled) { background: var(--button-ghost-neutral-hover-background); }
+.lms-button--ghost-neutral:active:not(:disabled) { background: var(--button-subtle-neutral-pressed-background); }
+/* Outlined neutral: gray at rest, brand border on hover, focus border when pressed (Figma 2026-12-06) */
+.lms-button--outlined-neutral:active:not(:disabled) { border-color: var(--border-focus); }

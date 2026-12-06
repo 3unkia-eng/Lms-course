@@ -79,6 +79,8 @@ export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSel
       readOnly,
       required,
       autoFocus,
+      // The browser's saved-value suggestions paint the field blue and don't fit course content.
+      autoComplete: 'off',
       'aria-invalid': error ? true : undefined,
       'aria-describedby': helperText ? helperId : undefined,
       className: 'lms-input__control',

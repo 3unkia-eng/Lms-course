@@ -24,18 +24,18 @@
 .line-chart__area { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
 .line-chart__canvas { position: relative; flex: 1 1 auto; min-height: 0; }
 .line-chart__canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.line-chart__grid { stroke: var(--line-chart-guide-border); stroke-width: var(--border-width-default); }
+.line-chart__grid { stroke: var(--border-primary-default); stroke-width: var(--border-width-default); }
 .line-chart__fill { fill: url(#line-chart-fade); }
-.line-chart__fade-top { stop-color: var(--line-chart-area-background); }
-.line-chart__fade-bottom { stop-color: var(--line-chart-area-background); stop-opacity: 0; }
-.line-chart__line { fill: none; stroke: var(--line-chart-line-border); stroke-width: var(--line-chart-line-width); stroke-linecap: round; stroke-linejoin: round; }
-.line-chart__guide { stroke: var(--line-chart-guide-border); stroke-width: var(--border-width-default); stroke-dasharray: 4 4; }
+.line-chart__fade-top { stop-color: var(--surface-brand-subtle-default); }
+.line-chart__fade-bottom { stop-color: var(--surface-brand-subtle-default); stop-opacity: 0; }
+.line-chart__line { fill: none; stroke: var(--border-brand); stroke-width: var(--line-chart-line-width); stroke-linecap: round; stroke-linejoin: round; }
+.line-chart__guide { stroke: var(--border-primary-default); stroke-width: var(--border-width-default); stroke-dasharray: 4 4; }
 .line-chart__point {
   position: absolute;
   width: var(--line-chart-point-size);
   height: var(--line-chart-point-size);
   border-radius: var(--radius-full);
-  background: var(--line-chart-point-background);
+  background: var(--background-brand);
   box-shadow: 0 0 0 var(--border-width-thick) var(--surface-primary-default);
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -44,8 +44,8 @@
   position: absolute;
   padding: var(--padding-xs) var(--padding-sm);
   border-radius: var(--tooltip-radius);
-  background: var(--tooltip-background);
-  color: var(--tooltip-foreground);
+  background: var(--background-inverse);
+  color: var(--text-inverse);
   font-size: var(--size-xs);
   line-height: var(--leading-1);
   white-space: nowrap;

@@ -18,8 +18,8 @@
   width: var(--spacing-8);
   height: var(--spacing-8);
   border-radius: var(--radius-md);
-  background: var(--session-row-index-background);
-  color: var(--session-row-index-text);
+  background: var(--surface-brand-subtle-default);
+  color: var(--text-brand);
   font-size: var(--size-sm);
   line-height: var(--leading-2);
   font-weight: var(--weight-semibold);
