@@ -35,7 +35,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 /** 05 · Add Sessions, step 3 (Figma 252:2712) + Empty / Session expired states */
 export default function AddSessions() {
   const { course, save, goTo, update, settings } = useWizard('sessions');
-  const { addSession, updateSession, removeSession, moveSession, updateCourse } = useStore();
+  const { addSession, updateSession, removeSession, moveSession, reorderSession, updateCourse } = useStore();
   const toast = useToast();
   const [draft, setDraft] = useState<Draft>(EMPTY);
   const [editing, setEditing] = useState<string | null>(null);
@@ -199,7 +199,7 @@ export default function AddSessions() {
           description={
             count === 0
               ? '0 sessions. Add at least 1 to publish.'
-              : `${count} ${count === 1 ? 'session' : 'sessions'} · ${formatMinutes(totalMinutes(course))} total. Use the arrows to reorder.`
+              : `${count} ${count === 1 ? 'session' : 'sessions'} · ${formatMinutes(totalMinutes(course))} total. Drag the handle to reorder.`
           }
         >
           {count === 0 ? (
@@ -223,6 +223,7 @@ export default function AddSessions() {
                     onEdit={() => onEdit(s)}
                     onDelete={() => onDelete(s, i)}
                     onMove={(dir) => moveSession(course.id, s.id, dir)}
+                    onReorder={(to) => reorderSession(course.id, s.id, to)}
                   />
                 ))}
               </ol>
