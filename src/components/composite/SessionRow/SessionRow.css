@@ -9,7 +9,18 @@
   background: var(--surface-primary-default);
 }
 .lms-session-row--selected { border-color: var(--border-brand); }
-.lms-session-row__handle { width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--icon-primary); flex: none; }
+.lms-session-row__handle {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: var(--spacing-8); height: var(--spacing-8); padding: 0;
+  border: 0; border-radius: var(--radius-md); background: transparent;
+  color: var(--icon-primary); cursor: grab;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.lms-session-row__handle svg { width: var(--icon-size-md); height: var(--icon-size-md); }
+.lms-session-row__handle:hover { background: var(--surface-secondary-default); }
+.lms-session-row__handle:focus-visible { outline: var(--focus-ring-width) solid var(--border-focus); outline-offset: 0; }
+.lms-session-row--dragging { border-color: var(--border-brand); box-shadow: var(--shadow-overlay); cursor: grabbing; }
+.lms-session-row--dragging .lms-session-row__handle { cursor: grabbing; }
 .lms-session-row__index {
   display: inline-flex;
   align-items: center;
@@ -45,7 +56,6 @@
 .lms-session-row__meta svg { width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--icon-primary); }
 .lms-session-row__actions { display: flex; align-items: center; gap: var(--gap-2xs); flex: none; }
 /* Move buttons appear on keyboard focus/hover so the row stays close to Figma */
-/* Reorder arrows always visible (bug #12): no fake drag handle, the copy says "Use the arrows". */
 
 /* Narrow screens: actions move to their own line so the title keeps its width */
 @media (max-width: 767px) {
