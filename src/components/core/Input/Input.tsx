@@ -1,5 +1,6 @@
 import { forwardRef, useCallback, useId, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { ChevronDown, Close } from '../../icons';
+import { Select } from '../Select/Select';
 import { cx } from '../../../lib/cx';
 import './Input.css';
 
@@ -102,10 +103,17 @@ export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSel
           {leadingIcon && <span className="lms-input__icon" aria-hidden>{leadingIcon}</span>}
           {prefix && !options && <span className="lms-input__prefix" aria-hidden>{prefix}</span>}
           {options ? (
-            <select {...shared} ref={setRef} onChange={(e) => onChange(e.target.value)}>
-              {placeholder && <option value="" disabled>{placeholder}</option>}
-              {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-            </select>
+            <Select
+              ref={setRef as unknown as React.Ref<HTMLButtonElement>}
+              id={fieldId}
+              value={value}
+              options={options}
+              onChange={onChange}
+              placeholder={placeholder}
+              disabled={disabled}
+              invalid={!!error}
+              describedBy={helperText ? helperId : undefined}
+            />
           ) : multiline ? (
             <textarea
               {...shared}

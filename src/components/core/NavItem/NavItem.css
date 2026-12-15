@@ -11,12 +11,12 @@
   line-height: var(--leading-2);
   font-weight: var(--weight-medium);
   text-decoration: none;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing), color var(--motion-duration-fast) var(--motion-easing);
 }
 .lms-nav-item:hover { background: var(--nav-item-hover-background); }
 .lms-nav-item--active,
 .lms-nav-item--active:hover { background: var(--nav-item-active-background); color: var(--nav-item-active-foreground); font-weight: var(--weight-semibold); }
-/* Figma Sidebar "Active item": the active row is the white card, 48 tall (others hug at 36). */
-.lms-nav-item--active { height: var(--space-12); }
+/* Figma 2026-12-15: all nav items share one height, active included. */
 .lms-nav-item__icon { display: inline-flex; }
 .lms-nav-item__icon svg { width: var(--icon-size-md); height: var(--icon-size-md); }
 .lms-nav-item__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

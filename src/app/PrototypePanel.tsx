@@ -1,3 +1,4 @@
+import { Select } from '../components/core/Select/Select';
 import { useState } from 'react';
 import { FlaskConical, Moon, Sun, X } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -53,42 +54,28 @@ export function PrototypePanel() {
 
           <fieldset className="proto-panel__group">
             <legend>Design system modes</legend>
-            <label className="proto-panel__field">Theme
-              <select value={settings.theme} onChange={(e) => set({ theme: e.target.value as PrototypeSettings['theme'] })}>
-                <option value="light">Light</option><option value="dark">Dark</option>
-              </select>
-            </label>
-            <label className="proto-panel__field">Brand
-              <select value={settings.brand} onChange={(e) => set({ brand: e.target.value as PrototypeSettings['brand'] })}>
-                <option value="default">Default</option><option value="red-brand">Red brand</option>
-              </select>
-            </label>
-            <label className="proto-panel__field">Radius
-              <select value={settings.radius} onChange={(e) => set({ radius: e.target.value as PrototypeSettings['radius'] })}>
-                <option value="default">Default</option><option value="none-radius">None radius</option>
-              </select>
-            </label>
-            <label className="proto-panel__field">Font
-              <select value={settings.font} onChange={(e) => set({ font: e.target.value as PrototypeSettings['font'] })}>
-                <option value="default">Inter</option><option value="new-font">New font (mono)</option>
-              </select>
-            </label>
+            <div className="proto-panel__field"><span id="pp-theme">Theme</span>
+              <Select id="pp-theme-s" labelledBy="pp-theme" value={String(settings.theme)} options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} onChange={(v) => set({ theme: v as PrototypeSettings['theme'] })} />
+            </div>
+            <div className="proto-panel__field"><span id="pp-brand">Brand</span>
+              <Select id="pp-brand-s" labelledBy="pp-brand" value={String(settings.brand)} options={[{ value: 'default', label: 'Default' }, { value: 'red-brand', label: 'Red brand' }]} onChange={(v) => set({ brand: v as PrototypeSettings['brand'] })} />
+            </div>
+            <div className="proto-panel__field"><span id="pp-radius">Radius</span>
+              <Select id="pp-radius-s" labelledBy="pp-radius" value={String(settings.radius)} options={[{ value: 'default', label: 'Default' }, { value: 'none-radius', label: 'None radius' }]} onChange={(v) => set({ radius: v as PrototypeSettings['radius'] })} />
+            </div>
+            <div className="proto-panel__field"><span id="pp-font">Font</span>
+              <Select id="pp-font-s" labelledBy="pp-font" value={String(settings.font)} options={[{ value: 'default', label: 'Inter' }, { value: 'new-font', label: 'New font (mono)' }]} onChange={(v) => set({ font: v as PrototypeSettings['font'] })} />
+            </div>
           </fieldset>
 
           <fieldset className="proto-panel__group">
             <legend>States &amp; edge cases</legend>
-            <label className="proto-panel__field">Course list
-              <select value={settings.listState} onChange={(e) => set({ listState: e.target.value as PrototypeSettings['listState'] })}>
-                <option value="ready">Loads normally</option>
-                <option value="loading">Stays loading</option>
-                <option value="error">Fails first time</option>
-              </select>
-            </label>
-            <label className="proto-panel__field">Latency
-              <select value={settings.latency} onChange={(e) => set({ latency: Number(e.target.value) })}>
-                <option value={0}>None</option><option value={700}>Normal</option><option value={2500}>Slow</option>
-              </select>
-            </label>
+            <div className="proto-panel__field"><span id="pp-course-list">Course list</span>
+              <Select id="pp-course-list-s" labelledBy="pp-course-list" value={String(settings.listState)} options={[{ value: 'ready', label: 'Loads normally' }, { value: 'loading', label: 'Stays loading' }, { value: 'error', label: 'Fails first time' }]} onChange={(v) => set({ listState: v as PrototypeSettings['listState'] })} />
+            </div>
+            <div className="proto-panel__field"><span id="pp-latency">Latency</span>
+              <Select id="pp-latency-s" labelledBy="pp-latency" value={String(settings.latency)} options={[{ value: '0', label: 'None' }, { value: '700', label: 'Normal' }, { value: '2500', label: 'Slow' }]} onChange={(v) => set({ latency: Number(v) })} />
+            </div>
             {toggle('offline', 'Offline')}
             {toggle('sessionExpired', 'Session expired')}
             {toggle('publishFails', 'Publish fails')}

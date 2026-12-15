@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bell, Close as MenuClose, Search } from '../../icons';
-import { CircleHelp, LogOut, Menu as MenuIcon, Moon, Settings, Sun, User } from 'lucide-react';
+import { CircleHelp, LogOut, Menu as MenuIcon, Settings, User } from 'lucide-react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Avatar, Breadcrumb, IconButton, Input, Menu, type Crumb } from '../../core';
 import { useNotifications } from '../../../data/notifications';
-import { usePrototype } from '../../../data/prototype';
 import { useToast } from '../../../app/toast';
 import './Topbar.css';
 
@@ -38,7 +37,6 @@ export function Topbar({ showSearch = true, breadcrumb, onNavigate, onMenu }: To
     setParams(next, { replace: true });
   };
   const toast = useToast();
-  const { settings, set } = usePrototype();
   const { items, unread, markRead, markAllRead } = useNotifications();
   // Small screens: the search icon button swaps the breadcrumb for the search field.
   const [searching, setSearching] = useState(false);
@@ -78,12 +76,6 @@ export function Topbar({ showSearch = true, breadcrumb, onNavigate, onMenu }: To
           />
         </span>
       )}
-      {/* Light / dark switch next to Notifications (Sani 2026-12-06). Picking it overrides "System" in Settings › Appearance. */}
-      <IconButton
-        label={settings.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-        icon={settings.theme === 'dark' ? <Sun /> : <Moon />}
-        onClick={() => set({ themeMode: settings.theme === 'dark' ? 'light' : 'dark' })}
-      />
       <Menu
         label="Notifications"
         wide
