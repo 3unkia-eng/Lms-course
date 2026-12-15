@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
-import { CircleCheck, ExternalLink, RefreshCw, FileText, ListVideo, Loader2, TriangleAlert, Upload as UploadIcon, X } from 'lucide-react';
+import { CircleCheck, CircleHelp, Radio, ExternalLink, RefreshCw, FileText, ListVideo, Loader2, TriangleAlert, Upload as UploadIcon, X } from 'lucide-react';
 import { Calendar, Clock, Plus, Trash2, Video } from '../components/icons';
 import { ActionBar, SessionRow } from '../components/composite';
-import { Button, Card, EmptyState, IconButton, Input, ProgressBar, Toggle } from '../components/core';
+import { Button, Card, ChoiceGroup, EmptyState, IconButton, Input, ProgressBar, Toggle } from '../components/core';
 import { useStore } from '../data/store';
-import { SESSION_TYPES, type Session, type SessionFile, type SessionType } from '../data/types';
+import { type Session, type SessionFile, type SessionType } from '../data/types';
 import { LIVE_MINUTES, MINUTES_PER_PAGE, QUIZ_MINUTES, SESSION_FILE_MAX_GB, SESSION_FILE_RULES, formatBytes, formatClock, formatMinutes, totalMinutes } from '../data/rules';
 import { pdfPages, videoSeconds } from '../lib/mediaDuration';
 import { usePrototype, wait } from '../data/prototype';
@@ -33,6 +33,13 @@ const hasContent = (t: SessionType): t is 'video' | 'article' => t === 'video' |
 const today = () => new Date().toISOString().slice(0, 10);
 
 /** 05 · Add Sessions, step 3 (Figma 252:2712) + Empty / Session expired states */
+const SESSION_CHOICES = [
+  { value: 'video' as const, title: 'Video', description: 'Recorded lesson', icon: <Video /> },
+  { value: 'article' as const, title: 'Article', description: 'Read and learn', icon: <FileText /> },
+  { value: 'quiz' as const, title: 'Quiz', description: 'Test knowledge', icon: <CircleHelp /> },
+  { value: 'live' as const, title: 'Live session', description: 'Teach in real time', icon: <Radio /> },
+];
+
 export default function AddSessions() {
   const { course, save, goTo, update, settings } = useWizard('sessions');
   const { addSession, updateSession, removeSession, moveSession, updateCourse } = useStore();
@@ -240,9 +247,10 @@ export default function AddSessions() {
         >
           <form className="stack gap-lg" onSubmit={(e) => { e.preventDefault(); onSave(); }} noValidate>
             <Input ref={titleRef} label="Session title" value={draft.title} onChange={(v) => { setDraft({ ...draft, title: v }); if (v.trim()) setErrors((x) => ({ ...x, title: undefined })); }} placeholder="e.g. Color in interfaces" error={errors.title} required />
-            <Input
-              label="Type"
+            <ChoiceGroup
+              label="Session type"
               value={draft.type}
+              options={SESSION_CHOICES}
               onChange={(v) => {
                 const type = v as SessionType;
                 // A video can't stay attached to an article (and the other way round)
@@ -251,7 +259,6 @@ export default function AddSessions() {
                 setUpload({ state: 'idle' });
                 setErrors((x) => ({ title: x.title }));
               }}
-              options={SESSION_TYPES}
             />
             {hasContent(draft.type) && (
               <div className="field">

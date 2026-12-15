@@ -24,3 +24,5 @@ export { Menu } from './Menu/Menu';
 export type { MenuItem } from './Menu/Menu';
 export { Select } from './Select/Select';
 export { ListInput } from './ListInput/ListInput';
+export { ChoiceGroup } from './ChoiceCard/ChoiceCard';
+export type { ChoiceOption } from './ChoiceCard/ChoiceCard';
