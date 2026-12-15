@@ -12,3 +12,13 @@
 .lms-dialog__title { font-size: var(--size-base); line-height: var(--leading-3); font-weight: var(--weight-semibold); }
 .lms-dialog__content { color: var(--text-secondary); font-size: var(--size-sm); line-height: var(--leading-2); }
 .lms-dialog__actions { display: flex; flex-direction: column; gap: var(--gap-sm); margin-top: var(--gap-xl); }
+
+/* Soft open: fade + small scale; close reverses (reduced motion: durations are 0). */
+.lms-dialog[open] { animation: lms-dialog-in var(--motion-duration-overlay) var(--motion-easing) both; }
+.lms-dialog[open]::backdrop { animation: lms-fade-in var(--motion-duration-overlay) var(--motion-easing) both; }
+.lms-dialog[data-closing] { animation: lms-dialog-out var(--motion-duration-overlay) var(--motion-easing-exit) both; }
+.lms-dialog[data-closing]::backdrop { animation: lms-fade-out var(--motion-duration-overlay) var(--motion-easing-exit) both; }
+@keyframes lms-dialog-in { from { opacity: 0; transform: translateY(var(--motion-offset-enter)) scale(var(--motion-scale-enter)); } to { opacity: 1; transform: none; } }
+@keyframes lms-dialog-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(var(--motion-offset-enter)) scale(var(--motion-scale-enter)); } }
+@keyframes lms-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lms-fade-out { from { opacity: 1; } to { opacity: 0; } }

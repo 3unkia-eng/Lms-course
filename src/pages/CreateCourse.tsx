@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { CheckCircle2 } from '../components/icons';
 import { useNavigate } from 'react-router-dom';
 import { ActionBar } from '../components/composite';
-import { Alert, Button, Card, Dialog, Input } from '../components/core';
+import { Alert, Button, Card, Dialog, Input, ListInput } from '../components/core';
 import { useStore } from '../data/store';
 import { CATEGORIES, LANGUAGES, LEVELS } from '../data/types';
 import { SUBTITLE_MAX, TITLE_MAX, validateBasic, type BasicErrors } from '../data/rules';
@@ -109,7 +109,7 @@ export default function CreateCourse() {
           </div>
           <div className="field-row">
             <Input label="Language" value={course.language} onChange={set('language')} options={opts(LANGUAGES)} />
-            <Input label="Tags" value={course.tags} onChange={set('tags')} placeholder="UI, Figma, Visual design" helper="Separate tags with commas" />
+            <ListInput variant="chips" label="Tags" value={course.tags} onChange={set('tags')} placeholder="Type a tag and press Enter" helper="Press Enter to add. 3–5 tags work best." max={8} />
           </div>
           <Input label="Subtitle (optional)" value={course.subtitle} onChange={set('subtitle')} placeholder="A short one-line summary of your course" maxLength={SUBTITLE_MAX} />
         </Card>

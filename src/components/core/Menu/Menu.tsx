@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../../lib/cx';
+import { usePresence } from '../../../lib/usePresence';
 import './Menu.css';
 
 /**
@@ -36,6 +37,7 @@ export interface MenuProps {
 
 export function Menu({ trigger, items, label, align = 'end', header, footer, className, wide }: MenuProps) {
   const [open, setOpen] = useState(false);
+  const { mounted, state } = usePresence(open);
   const id = useId();
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -87,8 +89,8 @@ export function Menu({ trigger, items, label, align = 'end', header, footer, cla
         'aria-expanded': open,
         'aria-controls': id,
       })}
-      {open && (
-        <div className={cx('lms-menu__popover', `lms-menu__popover--${align}`, wide && 'lms-menu__popover--wide')} onKeyDown={onMenuKey}>
+      {mounted && (
+        <div data-state={state} className={cx('lms-menu__popover', `lms-menu__popover--${align}`, wide && 'lms-menu__popover--wide')} onKeyDown={onMenuKey}>
           {header && <div className="lms-menu__header">{header}</div>}
           <ul id={id} role="menu" aria-label={label} className="lms-menu__list">
             {items.map((it, i) => (

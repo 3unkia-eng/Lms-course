@@ -49,13 +49,16 @@
 .proto-panel__group { display: flex; flex-direction: column; gap: var(--gap-sm); margin: 0; padding: 0; border: 0; }
 .proto-panel__group legend { margin-bottom: var(--gap-xs); color: var(--text-secondary); font-weight: var(--weight-semibold); text-transform: uppercase; }
 .proto-panel__field { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-sm); }
-.proto-panel__field select {
+.proto-panel__field .lms-select { position: relative; flex: 0 0 var(--space-40); }
+.proto-panel__field .lms-select__button {
   padding: var(--padding-xs) var(--padding-sm);
   border: var(--border-width-default) solid var(--border-primary-default);
   border-radius: var(--radius-xs);
   background: var(--background-primary);
+  color: var(--text-primary);
   font-size: var(--size-xs);
 }
+.proto-panel__field .lms-select__list { top: calc(100% + var(--spacing-1)); }
 .proto-panel__check { display: flex; align-items: center; gap: var(--gap-sm); cursor: pointer; }
 .proto-panel__check input { accent-color: var(--surface-brand-medium-default); }
 .proto-panel__btn {

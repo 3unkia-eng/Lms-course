@@ -1,0 +1,39 @@
+.lms-list-input { display: flex; flex-direction: column; gap: var(--gap-xs); min-width: 0; }
+.lms-list-input__items { display: flex; margin: 0; padding: 0; list-style: none; }
+.lms-list-input__items--chips { flex-wrap: wrap; gap: var(--gap-sm); }
+.lms-list-input__items--list { flex-direction: column; gap: var(--gap-xs); }
+.lms-list-input__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-xs);
+  animation: lms-chip-in var(--motion-duration-base) var(--motion-easing) both;
+}
+.lms-list-input__items--chips .lms-list-input__item {
+  padding: var(--padding-xs) var(--padding-sm) var(--padding-xs) var(--padding-md);
+  border: var(--border-width-default) solid var(--chip-selected-border);
+  border-radius: var(--radius-full);
+  background: var(--chip-selected-background);
+  color: var(--chip-selected-foreground);
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+}
+.lms-list-input__items--list .lms-list-input__item {
+  justify-content: space-between;
+  padding: var(--padding-sm) var(--padding-md);
+  border: var(--border-width-default) solid var(--border-secondary);
+  border-radius: var(--input-radius);
+  background: var(--surface-secondary-default);
+  color: var(--text-primary);
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+}
+.lms-list-input__text { min-width: 0; overflow-wrap: anywhere; }
+.lms-list-input__remove {
+  display: inline-flex; flex: none; padding: 0; border: 0; border-radius: var(--radius-full);
+  background: none; color: inherit; cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing);
+}
+.lms-list-input__remove svg { width: var(--icon-size-md); height: var(--icon-size-md); }
+.lms-list-input__remove:hover { background: var(--chip-selected-hover-background); }
+.lms-list-input__remove:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
+@keyframes lms-chip-in { from { opacity: 0; transform: scale(var(--motion-scale-enter)); } to { opacity: 1; transform: none; } }
