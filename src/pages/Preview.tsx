@@ -3,7 +3,7 @@ import { Info } from 'lucide-react';
 import { BookOpen, CheckCircle2, ChevronRight, CircleEmpty, Clock, Eye, Globe, GraduationCap, Rocket } from '../components/icons';
 import { useNavigate } from 'react-router-dom';
 import { ActionBar, CourseCard, CourseCover, SessionRow } from '../components/composite';
-import { Badge, Button, Card } from '../components/core';
+import { Badge, Button, Card, Dialog } from '../components/core';
 import { wait } from '../data/prototype';
 import { useStore } from '../data/store';
 import type { Course } from '../data/types';
@@ -58,6 +58,7 @@ export default function Preview() {
   const toast = useToast();
   const navigate = useNavigate();
   const [publishing, setPublishing] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const inFlight = useRef(false);
 
   if (!course) return <WizardFrame step="preview" course={course} save={save} goTo={goTo} back="/courses">{null}</WizardFrame>;
@@ -74,6 +75,7 @@ export default function Preview() {
   const publish = async () => {
     // F5: idempotent; a double click doesn't publish twice
     if (inFlight.current || !canPublish) return;
+    setConfirming(false);
     inFlight.current = true;
     setPublishing(true);
     await wait(settings.latency + 600);
@@ -133,7 +135,7 @@ export default function Preview() {
           loading={publishing}
           disabled={!canPublish}
           aria-describedby={reason ? 'publish-reason' : undefined}
-          onClick={publish}
+          onClick={() => setConfirming(true)}
         >
           {publishing ? 'Publishing…' : 'Publish course'}
         </Button>
@@ -161,8 +163,21 @@ export default function Preview() {
         start={<Button appearance="ghost" intent="neutral" onClick={() => goTo('sessions')}>Back</Button>}
         end={isLive
           ? <Button leadingIcon={<Eye />} onClick={() => navigate(`/courses/${course.id}`)}>View course</Button>
-          : <Button leadingIcon={<Rocket />} loading={publishing} disabled={!canPublish} onClick={publish}>{publishing ? 'Publishing…' : 'Publish course'}</Button>}
+          : <Button leadingIcon={<Rocket />} loading={publishing} disabled={!canPublish} onClick={() => setConfirming(true)}>{publishing ? 'Publishing…' : 'Publish course'}</Button>}
       />
+      <Dialog
+        open={confirming}
+        title="Publish this course?"
+        onClose={() => setConfirming(false)}
+        actions={
+          <>
+            <Button fullWidth leadingIcon={<Rocket />} onClick={publish}>Publish course</Button>
+            <Button fullWidth appearance="ghost" intent="neutral" onClick={() => setConfirming(false)}>Cancel</Button>
+          </>
+        }
+      >
+        {`“${course.title}” goes live and students can enroll right away. You can keep editing after it is published.`}
+      </Dialog>
     </WizardFrame>
   );
 }
