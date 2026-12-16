@@ -11,7 +11,7 @@ import { WizardFrame } from '../features/wizard/WizardFrame';
 import CreateCourse from './CreateCourse';
 import CourseDetails from './CourseDetails';
 import AddSessions from './AddSessions';
-import ReviewSection, { usePublish } from './Preview';
+import ReviewSection, { PublishPanel, usePublish } from './Preview';
 import './pages.css';
 
 /**
@@ -94,14 +94,15 @@ export default function CourseEditor() {
 
   return (
     <SaveSink.Provider value={setSave}>
-      <WizardFrame step="basic" activeStep={active} course={course} save={save} goTo={goTo} back="/courses">
+      <WizardFrame step="basic" activeStep={active} course={course} save={save} goTo={goTo} back="/courses" aside={course ? <PublishPanel course={course} p={p} /> : undefined}>
         {course && (
           <div className="editor">
             <CreateCourse showErrors={showErrors} />
             <CourseDetails showErrors={showErrors} />
             <AddSessions />
-            <ReviewSection course={course} p={p} />
+            <ReviewSection course={course} />
             <ActionBar
+              className="only-mobile"
               hideStartOnMobile
               start={<Button appearance="ghost" intent="neutral" onClick={onCancel}>Cancel</Button>}
               note={p.isLive ? undefined : p.reason}

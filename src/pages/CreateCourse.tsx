@@ -1,5 +1,4 @@
 import { useRef } from 'react';
-import { CheckCircle2 } from '../components/icons';
 import { Card, Input, ListInput } from '../components/core';
 import { useStore } from '../data/store';
 import { CATEGORIES, LANGUAGES, LEVELS } from '../data/types';
@@ -8,13 +7,6 @@ import { useWizard } from '../features/wizard/useWizard';
 import './pages.css';
 
 const opts = (list: string[]) => list.map((v) => ({ value: v, label: v }));
-const TIPS = [
-  'Keep the title short and specific',
-  'Choose the category students search',
-  'Match the level to your audience',
-  'Add 3–5 tags to improve discovery',
-];
-
 /** Section 1 · Basic info (Figma create-course page). Errors show after a blocked publish (`showErrors`). */
 export default function CreateCourse({ showErrors = false }: { showErrors?: boolean }) {
   const { course, update } = useWizard('basic');
@@ -57,14 +49,6 @@ export default function CreateCourse({ showErrors = false }: { showErrors?: bool
             <ListInput variant="chips" label="Tags" value={course.tags} onChange={set('tags')} placeholder="Type a tag and press Enter" helper="Press Enter to add. 3–5 tags work best." max={8} />
           </div>
           <Input label="Subtitle (optional)" value={course.subtitle} onChange={set('subtitle')} placeholder="A short one-line summary of your course" maxLength={SUBTITLE_MAX} />
-        </Card>
-
-        <Card title="Tips for a great course" description="4 quick wins before you continue" as="aside" className="only-desktop">
-          <ul className="tips">
-            {TIPS.map((t) => (
-              <li className="tip" key={t}><CheckCircle2 aria-hidden />{t}</li>
-            ))}
-          </ul>
         </Card>
       </div>
     </section>

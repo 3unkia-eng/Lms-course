@@ -14,12 +14,21 @@
 .editor { display: flex; flex-direction: column; gap: var(--layout-section-gap, var(--gap-xl)); flex: 1 1 auto; }
 .editor-section { scroll-margin-top: calc(var(--editor-sticky-top) + var(--spacing-1) * 20); }
 .editor-section .wizard-grid { align-items: start; }
-/* Sticky tabs under the Topbar, white so content scrolls beneath them */
+/* Figma 2070:15447: one main column (cards on the black page) and a sticky "Ready to publish?" aside. */
+.editor-layout { display: grid; grid-template-columns: minmax(0, 1fr) var(--layout-aside-width); gap: var(--gap-xl); align-items: start; flex: 1 1 auto; }
+.editor-layout__main { display: flex; flex-direction: column; gap: var(--gap-xl); min-width: 0; }
+.editor-layout__aside { position: sticky; top: calc(var(--editor-sticky-top) + var(--padding-xl)); }
+.editor .wizard-grid { grid-template-columns: minmax(0, 1fr); }
+.editor-section .wizard-aside { gap: var(--gap-xl); }
+/* Sticky text tabs under the Topbar; they sit on the page background, no padding, no divider */
 .editor-tabs {
   position: sticky;
   top: var(--editor-sticky-top);
   z-index: var(--layer-sticky);
-  padding-block: var(--padding-sm);
-  background: var(--surface-primary-default);
-  border-bottom: var(--border-width-default) solid var(--border-secondary);
+  padding-block: 0;
+  background: var(--background-secondary);
+}
+@media (max-width: 1023px) {
+  .editor-layout { grid-template-columns: minmax(0, 1fr); }
+  .editor-layout__aside { position: static; }
 }

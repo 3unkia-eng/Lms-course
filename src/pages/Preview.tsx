@@ -89,13 +89,13 @@ export function usePublish(course: Course | undefined) {
 }
 export type PublishState = ReturnType<typeof usePublish>;
 
-/** Section 4 · Review & publish (Figma Ready to publish card) */
-export default function ReviewSection({ course, p }: { course: Course; p: PublishState }) {
+/** Sticky aside of the one-page editor (Figma "Ready to publish?" card) */
+export function PublishPanel({ course, p }: { course: Course; p: PublishState }) {
   const { goTo } = useWizard('preview');
   const navigate = useNavigate();
   const { checks, reason, canPublish, isLive, publishing, setConfirming } = p;
 
-  const checklistCard = (
+  return (
     <Card
       title={isLive ? 'Your course is live' : 'Ready to publish?'}
       description={isLive ? 'Changes save automatically and enrolled students see them right away.' : canPublish ? 'Everything looks good. Check the list before going live.' : `${checks.filter((c) => !c.ok).length} item${checks.filter((c) => !c.ok).length === 1 ? '' : 's'} left before you can publish.`}
@@ -146,11 +146,14 @@ export default function ReviewSection({ course, p }: { course: Course; p: Publis
         </Button>
           </>
         )}
-        <Button fullWidth appearance="ghost" intent="neutral" onClick={() => goTo('basic')}>Back to edit</Button>
+        <Button fullWidth appearance="outlined" onClick={() => goTo('basic')}>Back to edit</Button>
       </div>
     </Card>
   );
+}
 
+/** Section 4 · Review & publish: course summary and curriculum (the checklist lives in PublishPanel) */
+export default function ReviewSection({ course }: { course: Course }) {
   return (
     <section id="section-preview" className="editor-section" aria-label="Review and publish">
       <div className="wizard-grid">
@@ -159,7 +162,6 @@ export default function ReviewSection({ course, p }: { course: Course; p: Publis
           <div className="only-mobile"><CourseCard course={course} meta="duration" /></div>
           <div className="only-desktop"><Curriculum course={course} /></div>
         </div>
-        {checklistCard}
       </div>
     </section>
   );

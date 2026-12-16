@@ -18,13 +18,15 @@ export interface WizardFrameProps {
   back: string;
   /** One-page editor: section currently in view (defaults to `step`) */
   activeStep?: WizardStep;
+  /** Sticky right column (Ready to publish?) */
+  aside?: ReactNode;
   children: ReactNode;
 }
 
 /** A draft with nothing typed yet is thrown away silently instead of asking. */
 const isBlank = (c: Course) => !(c.title || c.subtitle || c.category || c.level || c.tags || c.description || c.cover || c.sessions.length);
 
-export function WizardFrame({ step, course, save, goTo, back, activeStep, children }: WizardFrameProps) {
+export function WizardFrame({ step, course, save, goTo, back, activeStep, aside, children }: WizardFrameProps) {
   const navigate = useNavigate();
   const toast = useToast();
   const { removeCourse } = useStore();
@@ -76,16 +78,21 @@ export function WizardFrame({ step, course, save, goTo, back, activeStep, childr
       breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Courses', to: '/courses' }, { label: isNew ? 'New course' : course.title }]}
       onNavigate={guard}
     >
-      {/* Sticky tabs: follow the section in view, click scrolls to it */}
-      <div className="editor-tabs">
-        <Tabs<WizardStep>
-          label="Course sections"
-          items={STEPS.map((x) => ({ value: x.key, label: x.title }))}
-          value={activeStep ?? step}
-          onChange={goTo}
-        />
+      <div className="editor-layout">
+        <div className="editor-layout__main">
+          {/* Sticky tabs: follow the section in view, click scrolls to it */}
+          <div className="editor-tabs">
+            <Tabs<WizardStep>
+              label="Course sections"
+              items={STEPS.map((x) => ({ value: x.key, label: x.title }))}
+              value={activeStep ?? step}
+              onChange={goTo}
+            />
+          </div>
+          {children}
+        </div>
+        {aside && <div className="editor-layout__aside">{aside}</div>}
       </div>
-      {children}
       <Dialog
         open={!!pending}
         title="Leave without finishing?"
