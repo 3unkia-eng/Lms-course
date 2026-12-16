@@ -171,7 +171,7 @@ export default function Courses() {
               if (deleteResult === 'fails') { toast.show({ tone: 'error', message: 'Couldn’t delete the course. Nothing was removed.' }); return; }
               removeCourse(deleting!.id); toast.show({ tone: 'success', message: `“${deleting!.title}” deleted.` }); setDeleting(null);
             }}>Delete course</Button>
-            <Button fullWidth appearance="ghost" intent="neutral" onClick={() => setDeleting(null)}>Cancel</Button>
+            <Button fullWidth appearance="outlined" intent="neutral" onClick={() => setDeleting(null)}>Cancel</Button>
           </>
         }
       >

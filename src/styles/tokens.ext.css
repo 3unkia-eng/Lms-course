@@ -16,6 +16,12 @@
 [data-neutral],
 [data-radius],
 [data-font] {
+  /* Semantic accents (prototype-only; Sani asked for semantic colours, not primitives, in components) */
+  --icon-rating: var(--colors-amber-400);
+  --accent-amber: var(--colors-amber-400);
+  --accent-jade: var(--colors-jade-400);
+  --accent-coral: var(--colors-coral-400);
+
   /* Layout scale. Figma 2.0.0 deleted the unused spacing primitives above 10 (and 5, 9).
      The prototype still needs a few fixed sizes, so they are rebuilt here from spacing/1 (4px).
      Use only for fixed sizes (layout widths, illustrations), never for padding or gap. */
@@ -43,7 +49,7 @@
   --icon-size-xl: var(--spacing-10);
 
   /* Control sizes (Figma: Button 44, Input field 46, Icon button 46) */
-  --control-height: var(--space-11);
+  --control-height: var(--space-12); /* buttons, tabs and inputs share one height (Figma 48) */
   --control-height-sm: var(--space-9);
   --control-multiline-height: var(--spacing-28);
 

@@ -54,21 +54,28 @@ export default function CourseEditor() {
     return () => ro.disconnect();
   }, [course?.id]);
 
-  // Scroll-spy
+  // Scroll-spy: the active tab is the last section whose top has passed the sticky line;
+  // at the very bottom the last section wins (it is too short to reach the line on its own).
   useEffect(() => {
     if (!course) return;
-    const ids = STEPS.map((s) => `section-${s.key}`);
-    const els = ids.map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.boundingClientRect.top - a.boundingClientRect.top);
-        const hit = visible[0];
-        if (hit) setActive(hit.target.id.replace('section-', '') as WizardStep);
-      },
-      { rootMargin: '-25% 0% -65% 0%' },
-    );
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
+    const keys = STEPS.map((s) => s.key);
+    const update = () => {
+      const line = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--editor-sticky-top')) || 0) + 120;
+      let current: WizardStep = keys[0];
+      for (const k of keys) {
+        const el = document.getElementById(`section-${k}`);
+        if (el && el.getBoundingClientRect().top <= line) current = k;
+      }
+      const scroller = document.querySelector<HTMLElement>('.app-shell__content, main') ?? document.documentElement;
+      const doc = document.scrollingElement ?? document.documentElement;
+      const atEnd = [scroller, doc].some((n) => n.scrollHeight > n.clientHeight + 8 && n.scrollTop + n.clientHeight >= n.scrollHeight - 8);
+      if (atEnd) current = keys[keys.length - 1];
+      setActive(current);
+    };
+    update();
+    document.addEventListener('scroll', update, { capture: true, passive: true });
+    window.addEventListener('resize', update);
+    return () => { document.removeEventListener('scroll', update, true); window.removeEventListener('resize', update); };
   }, [course?.id]);
 
   const hasContent = !!(course && (course.title || course.category || course.level || course.subtitle || course.tags || course.description || course.cover || course.sessions.length));
@@ -114,7 +121,7 @@ export default function CourseEditor() {
             <ActionBar
               className="only-mobile"
               hideStartOnMobile
-              start={<Button appearance="ghost" intent="neutral" onClick={onCancel}>Cancel</Button>}
+              start={<Button appearance="outlined" intent="neutral" onClick={onCancel}>Cancel</Button>}
               note={p.isLive ? undefined : p.reason}
               end={
                 <>
@@ -130,7 +137,7 @@ export default function CourseEditor() {
               actions={
                 <>
                   <Button fullWidth leadingIcon={<Rocket />} onClick={p.publish}>Publish course</Button>
-                  <Button fullWidth appearance="ghost" intent="neutral" onClick={() => p.setConfirming(false)}>Cancel</Button>
+                  <Button fullWidth appearance="outlined" intent="neutral" onClick={() => p.setConfirming(false)}>Cancel</Button>
                 </>
               }
             >
@@ -144,7 +151,7 @@ export default function CourseEditor() {
                 <>
                   <Button fullWidth onClick={() => { setLeaving(false); toast.show({ tone: 'success', message: 'Draft saved. Find it under Courses → Drafts.' }); navigate('/courses?tab=draft'); }}>Save draft and leave</Button>
                   <Button fullWidth appearance="outlined" intent="danger" onClick={() => { removeCourse(course.id); setLeaving(false); navigate('/courses'); }}>Discard course</Button>
-                  <Button fullWidth appearance="ghost" intent="neutral" onClick={() => setLeaving(false)}>Keep editing</Button>
+                  <Button fullWidth appearance="outlined" intent="neutral" onClick={() => setLeaving(false)}>Keep editing</Button>
                 </>
               }
             >

@@ -41,4 +41,4 @@
 .schedule__text span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Half-hour ticks in the time axis (Figma 1676:12617) */
-.schedule__tick { position: absolute; top: 50%; width: var(--spacing-1); height: calc(var(--spacing-1) * 4); transform: translate(-50%, -50%); border-radius: var(--radius-full); background: var(--colors-amber-400); }
+.schedule__tick { position: absolute; top: 50%; width: var(--spacing-1); height: calc(var(--spacing-1) * 4); transform: translate(-50%, -50%); border-radius: var(--radius-full); background: var(--accent-amber); }

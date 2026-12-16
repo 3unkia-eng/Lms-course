@@ -376,7 +376,7 @@ export default function AddSessions() {
               {editing ? 'Save changes' : 'Save session'}
             </Button>
             {editing && (
-              <Button appearance="ghost" intent="neutral" fullWidth onClick={() => { setEditing(null); resetForm(); setErrors({}); }}>
+              <Button appearance="outlined" intent="neutral" fullWidth onClick={() => { setEditing(null); resetForm(); setErrors({}); }}>
                 Cancel editing
               </Button>
             )}

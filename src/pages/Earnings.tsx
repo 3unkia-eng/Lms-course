@@ -102,7 +102,7 @@ export default function Earnings() {
             >
               {amountError ? 'Withdraw' : `Withdraw ${money(value)}`}
             </Button>
-            <Button fullWidth appearance="ghost" intent="neutral" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button fullWidth appearance="outlined" intent="neutral" onClick={() => setOpen(false)}>Cancel</Button>
           </>
         }
       >

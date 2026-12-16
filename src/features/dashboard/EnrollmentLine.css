@@ -5,7 +5,9 @@
 .enrollment-line__total { display: flex; flex-direction: column; gap: var(--gap-2xs); flex: 1 1 auto; min-width: 0; white-space: nowrap; }
 .enrollment-line__value { font-size: var(--size-2xl); line-height: var(--leading-4); font-weight: var(--weight-semibold); color: var(--text-primary); }
 .enrollment-line__caption { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
-.enrollment-line__range { width: calc(var(--space-40) + var(--spacing-2)); flex: none; } /* Figma 168 */
+.lms-card.enrollment-line { position: relative; }
+/* Range select sits 24px from the card's top and right edge (Sani 2026-12-16) */
+.enrollment-line__range { position: absolute; top: var(--spacing-6); right: var(--spacing-6); width: calc(var(--space-40) + var(--spacing-2)); z-index: 1; } /* Figma 168 */
 
 .line-chart { display: flex; gap: var(--gap-sm); margin: 0; height: calc(var(--space-44) + var(--spacing-0-5)); } /* Figma Plot 178: canvas 154 + X axis 24 */
 .line-chart__axis {
@@ -63,9 +65,8 @@
 .line-chart__x li:first-child { transform: none; }
 @media (max-width: 767px) {
   .enrollment-line__summary { flex-wrap: wrap; }
-  .enrollment-line__range { width: 100%; }
+  .enrollment-line__range { position: static; width: 100%; }
 }
 
 @media (max-width: 767px) { .line-chart__x .line-chart__x-minor { display: none; } }
 
-.enrollment-line__range .lms-input__control { background: transparent; }
