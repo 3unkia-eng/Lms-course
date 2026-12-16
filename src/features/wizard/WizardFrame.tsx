@@ -3,12 +3,11 @@ import { FileQuestion } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import type { Course, WizardStep } from '../../data/types';
 import { STEPS } from '../../data/types';
-import { AppShell, Stepper } from '../../components/composite';
-import { Button, ButtonLink, Dialog, EmptyState } from '../../components/core';
+import { AppShell } from '../../components/composite';
+import { Button, ButtonLink, Dialog, EmptyState, Tabs } from '../../components/core';
 import { useStore } from '../../data/store';
 import { useToast } from '../../app/toast';
-import { publishChecklist } from '../../data/rules';
-import { SaveIndicator, stepSubtitle, type SaveState } from './useWizard';
+import { SaveIndicator, type SaveState } from './useWizard';
 
 /** Page frame shared by the 4 wizard steps: shell, title, Stepper, footer. */
 export interface WizardFrameProps {
@@ -43,7 +42,6 @@ export function WizardFrame({ step, course, save, goTo, back, activeStep, childr
       </AppShell>
     );
   }
-  const index = STEPS.findIndex((s) => s.key === (activeStep ?? step)) + 1;
   // Figma step 03 titles the first step "Create new course" while a draft is being set up.
   const isNew = !course.title || (step === 'basic' && course.status === 'draft');
 
@@ -72,20 +70,19 @@ export function WizardFrame({ step, course, save, goTo, back, activeStep, childr
   return (
     <AppShell
       title={isNew ? 'Create new course' : course.title}
-      subtitle={stepSubtitle(step)}
       mobileTitle={step === 'preview' ? 'Review & publish' : isNew ? 'Create new course' : course.title}
-      mobileSubtitle={`Step ${index} of ${STEPS.length} · ${STEPS[index - 1].title}`}
       status={<SaveIndicator state={save} />}
       back={back}
       breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Courses', to: '/courses' }, { label: isNew ? 'New course' : course.title }]}
       onNavigate={guard}
     >
-      <div className="only-desktop editor-stepper">
-        <Stepper
-          steps={STEPS}
-          current={index}
-          attention={publishChecklist(course).filter((c) => !c.ok).map((c) => STEPS.findIndex((s) => s.key === c.step) + 1)}
-          onStepClick={(i) => goTo(STEPS[i - 1].key)}
+      {/* Sticky tabs: follow the section in view, click scrolls to it */}
+      <div className="editor-tabs">
+        <Tabs<WizardStep>
+          label="Course sections"
+          items={STEPS.map((x) => ({ value: x.key, label: x.title }))}
+          value={activeStep ?? step}
+          onChange={goTo}
         />
       </div>
       {children}
