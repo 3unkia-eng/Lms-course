@@ -29,3 +29,5 @@
 .course-table__menu { width: var(--spacing-12); }
 .course-table__row { transition: background-color var(--motion-duration-fast) var(--motion-easing); }
 .course-table__row:hover { background: var(--surface-primary-hover); }
+.course-table td .lms-skeleton { margin-inline: auto; }
+.course-table td .course-table__cell .lms-skeleton { margin-inline: 0; }

@@ -225,7 +225,6 @@
 .copy-btn svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 
 /* ---------- Skeleton card ---------- */
-.skeleton-card { display: flex; flex-direction: column; gap: var(--gap-md); padding: var(--padding-lg); border: var(--border-width-default) solid var(--border-secondary); border-radius: var(--course-card-radius); background: var(--surface-primary-default); }
 
 /* ---------- Error summary ---------- */
 .error-summary ul { margin-top: var(--gap-2xs); display: flex; flex-direction: column; gap: var(--gap-2xs); }
