@@ -18,7 +18,6 @@
 [data-font] {
   --radius-xl: calc(var(--spacing-1) * 6); /* container radius for grouped previews (Figma theme picker) */
   /* Semantic accents (prototype-only; Sani asked for semantic colours, not primitives, in components) */
-  --icon-rating: var(--colors-amber-400);
   --accent-amber: var(--colors-amber-400);
   --accent-jade: var(--colors-jade-400);
   --accent-coral: var(--colors-coral-400);
