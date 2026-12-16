@@ -3,7 +3,7 @@ import { cx } from '../lib/cx';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AppShell } from '../components/composite';
-import { Avatar, Button, Card, Input, Tabs, Toggle } from '../components/core';
+import { Avatar, Button, Card, Input, RadioGroup, Tabs, Toggle } from '../components/core';
 import { useToast } from '../app/toast';
 import { LANGUAGES } from '../data/types';
 import './pages.css';
@@ -122,14 +122,12 @@ export default function Settings() {
             </Card>
             <Card title="Text size" description="Make text larger or smaller across the whole site.">
               <div className="stack">
-                <Tabs<TextSize>
+                <RadioGroup<TextSize>
                   label="Text size"
-                  appearance="segmented"
                   value={settings.textSize}
                   onChange={(v) => set({ textSize: v })}
-                  items={[{ value: 'small', label: 'Small' }, { value: 'default', label: 'Default' }, { value: 'large', label: 'Large' }]}
-                />
-                <div className="text-preview">
+                  options={[{ value: 'small', label: 'Small' }, { value: 'default', label: 'Default' }, { value: 'large', label: 'Large' }]}
+                />                <div className="text-preview">
                   <span className="text-preview__title">Introduction to UI Design</span>
                   <span className="settings-row__desc">This is how course titles and descriptions will look at the size you picked.</span>
                 </div>
