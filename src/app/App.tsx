@@ -6,10 +6,7 @@ import { ToastProvider } from './toast';
 import { PrototypePanel } from './PrototypePanel';
 import Dashboard from '../pages/Dashboard';
 import Courses from '../pages/Courses';
-import CreateCourse from '../pages/CreateCourse';
-import CourseDetails from '../pages/CourseDetails';
-import AddSessions from '../pages/AddSessions';
-import Preview from '../pages/Preview';
+import CourseEditor from '../pages/CourseEditor';
 import Published from '../pages/Published';
 import CourseView from '../pages/CourseView';
 import Students from '../pages/Students';
@@ -58,10 +55,11 @@ export default function App() {
               <Route path="/courses" element={<Courses />} />
               <Route path="/courses/new" element={<NewCourse />} />
               <Route path="/courses/:id" element={<CourseView />} />
-              <Route path="/courses/:id/basic" element={<CreateCourse />} />
-              <Route path="/courses/:id/details" element={<CourseDetails />} />
-              <Route path="/courses/:id/sessions" element={<AddSessions />} />
-              <Route path="/courses/:id/preview" element={<Preview />} />
+              {/* One scrolling page; the path only says which section to open first */}
+              <Route path="/courses/:id/basic" element={<CourseEditor />} />
+              <Route path="/courses/:id/details" element={<CourseEditor />} />
+              <Route path="/courses/:id/sessions" element={<CourseEditor />} />
+              <Route path="/courses/:id/preview" element={<CourseEditor />} />
               <Route path="/courses/:id/published" element={<Published />} />
               <Route path="/students" element={<Students />} />
               <Route path="/students/:id" element={<StudentDetail />} />
