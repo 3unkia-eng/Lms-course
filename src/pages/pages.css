@@ -296,3 +296,10 @@
 
 /* Figma dark: page background is black, cards and Topbar are navy */
 
+
+/* Dashboard (Figma 1010:12748): the card rows fill the page height, the last card of each column takes the rest (no empty area) */
+.dashboard-overview__main > :last-child, .dashboard-overview__side > :last-child { flex: 1 1 auto; }
+.dashboard-overview .upcoming .upcoming__list { flex: 1 1 auto; justify-content: space-evenly; gap: var(--gap-lg); }
+.dashboard-overview .upcoming .lms-card__content, .dashboard-overview .top-courses .lms-card__content { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.dashboard-overview .top-courses .course-table__wrap { flex: 1 1 auto; display: flex; }
+.dashboard-overview .top-courses .course-table { height: 100%; }
