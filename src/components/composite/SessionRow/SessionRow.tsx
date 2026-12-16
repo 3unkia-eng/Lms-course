@@ -22,6 +22,8 @@ export interface SessionRowProps {
   total: number;
   editable?: boolean;
   selected?: boolean;
+  /** Read-only rows: open the session player (Figma 1996:14395) */
+  onOpen?: () => void;
   onEdit?: () => void;
   onDelete?: () => void;
   onMove?: (dir: -1 | 1) => void;
@@ -29,7 +31,7 @@ export interface SessionRowProps {
   onReorder?: (toIndex: number) => void;
 }
 
-export function SessionRow({ session, index, total, editable = false, selected, onEdit, onDelete, onMove, onReorder }: SessionRowProps) {
+export function SessionRow({ session, index, total, editable = false, selected, onOpen, onEdit, onDelete, onMove, onReorder }: SessionRowProps) {
   const [dragging, setDragging] = useState(false);
   const rowRef = useRef<HTMLLIElement>(null);
   const cb = useRef({ onReorder, index });
@@ -77,7 +79,11 @@ export function SessionRow({ session, index, total, editable = false, selected, 
   const typeLabel = SESSION_TYPES.find((t) => t.value === session.type)?.label ?? 'Video';
   const n = index + 1;
   return (
-    <li ref={rowRef} className={cx('lms-session-row', selected && 'lms-session-row--selected', dragging && 'lms-session-row--dragging')}>
+    <li
+      ref={rowRef}
+      className={cx('lms-session-row', selected && 'lms-session-row--selected', dragging && 'lms-session-row--dragging', onOpen && 'lms-session-row--openable')}
+      {...(onOpen ? { role: 'button', tabIndex: 0, 'aria-label': `Play session ${n}: ${session.title}`, onClick: onOpen, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(); } } } : {})}
+    >
       {editable && (
         <button type="button" className="lms-session-row__handle" aria-label={`Reorder session ${n}. Drag, or use arrow up and down keys`} onPointerDown={startDrag} onKeyDown={onHandleKey}>
           <GripVertical aria-hidden />

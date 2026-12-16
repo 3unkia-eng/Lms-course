@@ -48,6 +48,7 @@ export default function Schedule() {
                   {HOURS.map((h) => (
                     <span key={h} className={h === NOW ? 'schedule__hour schedule__hour--now' : 'schedule__hour'} style={{ left: pct(h) }}>{`${h}:00`}</span>
                   ))}
+                  {HOURS.slice(0, -1).map((h) => <span key={`t${h}`} className="schedule__tick" style={{ left: pct(h + 0.5) }} aria-hidden />)}
                 </div>
               </div>
               {DAYS.map((d) => (

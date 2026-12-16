@@ -7,7 +7,7 @@ import { blankCourse, seedCourses, uid } from './seed';
  * and keep their draft (UX doc F6). Prototype only: no backend.
  */
 /** v3 (2026-11-25): everyone starts again from the six Figma courses (Step 02 · Courses, 250:2185). */
-const STORAGE_KEY = 'lms-prototype:courses:v3';
+const STORAGE_KEY = 'lms-prototype:courses:v4';
 
 type Action =
   | { type: 'set'; courses: Course[] }

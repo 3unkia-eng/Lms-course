@@ -12,7 +12,7 @@ import './CourseTable.css';
  * keeps the course Menu (Edit, Duplicate, Archive, Delete) that the card used to carry.
  */
 const SAMPLE_COMPLETION: Record<string, number> = {
-  'Design Systems 101': 100, 'UX Research Basics': 64, 'Advanced Figma Prototyping': 41, 'Color Theory Fundamentals': 88, 'Color Theory in UI': 88,
+  'Design Systems 101': 100, 'UX Research Basics': 64, 'Advanced Figma Prototyping': 41, 'Color Theory Fundamentals': 88,
 };
 
 function completion(c: Course) {

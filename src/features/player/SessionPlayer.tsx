@@ -1,0 +1,67 @@
+import { useEffect, useState } from 'react';
+import { FileText, Pause, Play, Settings, SkipBack, SkipForward, Subtitles, Volume2, Maximize, PlayCircle, Video } from 'lucide-react';
+import { Badge, Dialog } from '../../components/core';
+import { sessionLength } from '../../data/rules';
+import type { Course } from '../../data/types';
+import './SessionPlayer.css';
+
+/**
+ * Session player (Figma 12 · Play session video, 1996:14395): the video with its controls on the left and the
+ * Course sessions list on the right; the active session is highlighted. Opened from a curriculum row.
+ */
+export function SessionPlayer({ course, index, onClose, onSelect }: { course: Course; index: number | null; onClose: () => void; onSelect: (i: number) => void }) {
+  const open = index !== null;
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => { if (open) setPlaying(false); }, [index, open]);
+  const i = index ?? 0;
+  const s = course.sessions[i];
+  if (!s) return null;
+  const length = sessionLength(s);
+  const total = Math.max(s.duration, 1) * 60;
+  const elapsed = Math.round(total * 0.34);
+  const clock = (sec: number) => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+  return (
+    <Dialog open={open} wide title={s.title} subtitle={`Session ${String(i + 1).padStart(2, '0')} · ${s.type === 'video' ? 'Video' : s.type[0].toUpperCase() + s.type.slice(1)} · ${length}`} onClose={onClose}>
+      <div className="player">
+        <div className="player__main">
+          <div className="player__screen">
+            <button type="button" className="player__play" aria-label={playing ? 'Pause' : 'Play'} onClick={() => setPlaying((p) => !p)}>
+              {playing ? <Pause aria-hidden /> : <Play aria-hidden />}
+            </button>
+            <div className="player__bar" role="progressbar" aria-label="Playback position" aria-valuemin={0} aria-valuemax={100} aria-valuenow={34}>
+              <span style={{ width: '34%' }} />
+            </div>
+            <div className="player__controls">
+              <button type="button" aria-label={playing ? 'Pause' : 'Play'} onClick={() => setPlaying((p) => !p)}>{playing ? <Pause aria-hidden /> : <Play aria-hidden />}</button>
+              <button type="button" aria-label="Previous session" disabled={i === 0} onClick={() => onSelect(i - 1)}><SkipBack aria-hidden /></button>
+              <button type="button" aria-label="Next session" disabled={i === course.sessions.length - 1} onClick={() => onSelect(i + 1)}><SkipForward aria-hidden /></button>
+              <button type="button" aria-label="Volume"><Volume2 aria-hidden /></button>
+              <span className="player__time">{clock(elapsed)} / {clock(total)}</span>
+              <span className="player__spacer" />
+              <button type="button" aria-label="Captions"><Subtitles aria-hidden /></button>
+              <button type="button" aria-label="Settings"><Settings aria-hidden /></button>
+              <button type="button" aria-label="Full screen"><Maximize aria-hidden /></button>
+            </div>
+          </div>
+          <div className="player__meta"><Badge status="neutral">{s.type === 'video' ? 'Video' : s.type}</Badge><span>{length}</span></div>
+        </div>
+        <aside className="player__list" aria-label="Course sessions">
+          <h3>Course sessions</h3>
+          <ol>
+            {course.sessions.map((x, k) => (
+              <li key={x.id}>
+                <button type="button" className={k === i ? 'is-active' : undefined} aria-current={k === i} onClick={() => onSelect(k)}>
+                  <span className="player__num">{String(k + 1).padStart(2, '0')}</span>
+                  <span className="player__text">
+                    <strong>{x.title}</strong>
+                    <span>{k === i ? <PlayCircle aria-hidden /> : x.type === 'article' ? <FileText aria-hidden /> : <Video aria-hidden />} {x.type === 'video' ? 'Video' : x.type} · {sessionLength(x)}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      </div>
+    </Dialog>
+  );
+}
