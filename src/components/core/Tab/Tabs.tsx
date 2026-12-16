@@ -14,8 +14,8 @@ export interface TabsProps<T extends string> {
   onChange: (value: T) => void;
   label: string;
   panelId?: string;
-  /** 'segmented' = Figma TabsList: one bordered control, the selected tab filled */
-  appearance?: 'text' | 'segmented';
+  /** 'text' = pill on the active tab; 'plain' = label only; 'segmented' = Figma TabsList: one bordered control, the selected tab filled */
+  appearance?: 'text' | 'segmented' | 'plain';
 }
 
 export function Tabs<T extends string>({ items, value, onChange, label, panelId, appearance = 'text' }: TabsProps<T>) {
@@ -29,7 +29,7 @@ export function Tabs<T extends string>({ items, value, onChange, label, panelId,
     onChange(items[next].value);
   };
   return (
-    <div className={cx('lms-tabs', appearance === 'segmented' && 'lms-tabs--segmented')} role="tablist" aria-label={label}>
+    <div className={cx('lms-tabs', appearance === 'segmented' && 'lms-tabs--segmented', appearance === 'plain' && 'lms-tabs--plain')} role="tablist" aria-label={label}>
       {items.map((item, i) => {
         const active = item.value === value;
         return (

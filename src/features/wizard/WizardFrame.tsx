@@ -83,6 +83,7 @@ export function WizardFrame({ step, course, save, goTo, back, activeStep, aside,
           {/* Sticky tabs: follow the section in view, click scrolls to it */}
           <div className="editor-tabs">
             <Tabs<WizardStep>
+              appearance="plain"
               label="Course sections"
               items={STEPS.map((x) => ({ value: x.key, label: x.title }))}
               value={activeStep ?? step}
