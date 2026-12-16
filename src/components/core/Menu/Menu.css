@@ -45,9 +45,9 @@
 .lms-menu__item:hover:not(:disabled), .lms-menu__item:focus-visible { background: var(--menu-item-hover-background); outline: none; }
 .lms-menu__item:focus-visible { box-shadow: inset 0 0 0 var(--border-width-thick) var(--border-focus); }
 .lms-menu__item:active:not(:disabled) { background: var(--menu-item-pressed-background); }
-.lms-menu__item--danger { color: var(--menu-item-danger-foreground); }
+.lms-menu__item--danger { color: var(--text-error); }
 .lms-menu__item--danger:hover:not(:disabled), .lms-menu__item--danger:focus-visible { background: var(--menu-item-danger-hover-background); }
-.lms-menu__item:disabled { color: var(--menu-item-disabled-foreground); cursor: not-allowed; }
+.lms-menu__item:disabled { color: var(--text-disabled); cursor: not-allowed; }
 .lms-menu__icon { display: inline-flex; flex: none; color: inherit; }
 .lms-menu__icon svg { width: var(--icon-size-md); height: var(--icon-size-md); }
 .lms-menu__text { display: flex; flex-direction: column; gap: var(--gap-2xs); flex: 1 1 auto; min-width: 0; }

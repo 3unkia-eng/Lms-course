@@ -14,7 +14,7 @@
   text-decoration: none;
   white-space: nowrap;
 }
-.lms-breadcrumb__link { color: var(--breadcrumb-default-foreground); }
+.lms-breadcrumb__link { color: var(--text-secondary); }
 a.lms-breadcrumb__link:hover { color: var(--breadcrumb-hover-foreground); }
 a.lms-breadcrumb__link:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
 .lms-breadcrumb__current { color: var(--breadcrumb-current-foreground); font-weight: var(--weight-medium); }

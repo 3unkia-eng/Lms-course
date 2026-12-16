@@ -26,9 +26,9 @@
   justify-content: center;
   width: var(--spacing-8);
   height: var(--spacing-8);
-  border: var(--border-width-default) solid var(--icon-button-border);
+  border: var(--border-width-default) solid var(--border-primary);
   border-radius: var(--radius-md);
-  background: var(--icon-button-default-background);
+  background: var(--background-primary);
   color: var(--icon-button-icon-foreground);
 }
 .lms-course-card__action svg { width: var(--icon-size-md); height: var(--icon-size-md); }

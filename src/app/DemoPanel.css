@@ -17,7 +17,7 @@
   gap: var(--gap-xs);
   height: var(--control-height-sm);
   padding: 0 var(--padding-md);
-  border: var(--border-width-default) solid var(--border-primary-default);
+  border: var(--border-width-default) solid var(--border-primary);
   border-radius: var(--radius-full);
   background: var(--surface-primary-default);
   color: var(--text-primary);
@@ -52,7 +52,7 @@
 .demo-panel__field .lms-select { position: relative; flex: 0 0 var(--space-40); }
 .demo-panel__field .lms-select__button {
   padding: var(--padding-xs) var(--padding-sm);
-  border: var(--border-width-default) solid var(--border-primary-default);
+  border: var(--border-width-default) solid var(--border-primary);
   border-radius: var(--radius-xs);
   background: var(--background-primary);
   color: var(--text-primary);
@@ -121,7 +121,7 @@
 .demo-panel__chips { display: flex; flex-wrap: wrap; gap: var(--gap-sm); }
 .demo-panel__chip {
   padding: var(--padding-xs) var(--padding-md);
-  border: var(--border-width-default) solid var(--border-primary-default);
+  border: var(--border-width-default) solid var(--border-primary);
   border-radius: var(--radius-full);
   background: var(--surface-primary-default);
   color: var(--text-primary);

@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--gap-xs);
-  height: var(--control-height);
+  height: var(--button-height);
   padding: var(--button-md-padding-vertical) var(--button-md-padding-horizontal);
   border: var(--border-width-default) solid transparent;
   border-radius: var(--button-radius);
@@ -20,7 +20,7 @@
     border-color var(--motion-duration-fast) var(--motion-easing);
 }
 .lms-button--sm {
-  height: var(--control-height-sm);
+  height: var(--button-height);
   padding: var(--button-sm-padding-vertical) var(--button-sm-padding-horizontal);
 }
 .lms-button__label { overflow: hidden; text-overflow: ellipsis; }
@@ -47,7 +47,7 @@
 .lms-button--outlined-brand { --lms-button-ring: var(--button-brand-focus-border); }
 .lms-button--filled-brand {
   background: var(--button-filled-brand-default-background);
-  color: var(--button-filled-foreground);
+  color: var(--text-inverse);
 }
 .lms-button--filled-brand:hover:not(:disabled) { background: var(--button-filled-brand-hover-background); }
 .lms-button--filled-brand:active:not(:disabled) { background: var(--button-filled-brand-pressed-background); }
@@ -63,7 +63,7 @@
 .lms-button--outlined-danger { --lms-button-ring: var(--button-danger-focus-border); }
 .lms-button--filled-danger {
   background: var(--button-filled-danger-default-background);
-  color: var(--button-filled-foreground);
+  color: var(--text-inverse);
 }
 .lms-button--filled-danger:hover:not(:disabled) { background: var(--button-filled-danger-hover-background); }
 .lms-button--filled-danger:active:not(:disabled) { background: var(--button-filled-danger-pressed-background); }
@@ -71,7 +71,7 @@
 .lms-button--outlined-warning { --lms-button-ring: var(--button-warning-focus-border); }
 .lms-button--filled-warning {
   background: var(--button-filled-warning-default-background);
-  color: var(--button-filled-warning-foreground);
+  color: var(--text-warning-inverse);
 }
 .lms-button--filled-warning:hover:not(:disabled) { background: var(--button-filled-warning-hover-background); }
 .lms-button--filled-warning:active:not(:disabled) { background: var(--button-filled-warning-pressed-background); }
@@ -79,7 +79,7 @@
 .lms-button--outlined-info { --lms-button-ring: var(--button-info-focus-border); }
 .lms-button--filled-info {
   background: var(--button-filled-info-default-background);
-  color: var(--button-filled-foreground);
+  color: var(--text-inverse);
 }
 .lms-button--filled-info:hover:not(:disabled) { background: var(--button-filled-info-hover-background); }
 .lms-button--filled-info:active:not(:disabled) { background: var(--button-filled-info-pressed-background); }
@@ -87,14 +87,14 @@
 .lms-button--outlined-success { --lms-button-ring: var(--button-success-focus-border); }
 .lms-button--filled-success {
   background: var(--button-filled-success-default-background);
-  color: var(--button-filled-foreground);
+  color: var(--text-inverse);
 }
 .lms-button--filled-success:hover:not(:disabled) { background: var(--button-filled-success-hover-background); }
 .lms-button--filled-success:active:not(:disabled) { background: var(--button-filled-success-pressed-background); }
 .lms-button--outlined-brand {
   background: var(--background-primary);
   border-color: var(--button-outlined-brand-border);
-  color: var(--button-subtle-brand-foreground);
+  color: var(--text-brand);
 }
 .lms-button--outlined-brand:hover:not(:disabled) {
   background: var(--button-subtle-brand-hover-background);
@@ -103,18 +103,18 @@
 .lms-button--outlined-brand:active:not(:disabled) { background: var(--button-subtle-brand-pressed-background); }
 .lms-button--outlined-neutral {
   background: var(--background-primary);
-  border-color: var(--button-outlined-neutral-default-border);
+  border-color: var(--border-primary);
   color: var(--button-subtle-neutral-foreground);
 }
 .lms-button--outlined-neutral:hover:not(:disabled) {
   background: var(--button-outlined-neutral-hover-background);
-  border-color: var(--button-outlined-neutral-hover-border);
+  border-color: var(--border-brand);
 }
 .lms-button--outlined-neutral:active:not(:disabled) { background: var(--button-subtle-neutral-pressed-background); }
 .lms-button--outlined-danger {
   background: var(--background-primary);
   border-color: var(--button-outlined-danger-border);
-  color: var(--button-subtle-danger-foreground);
+  color: var(--text-error);
 }
 .lms-button--outlined-danger:hover:not(:disabled) {
   background: var(--button-subtle-danger-hover-background);
@@ -124,7 +124,7 @@
 .lms-button--outlined-warning {
   background: var(--background-primary);
   border-color: var(--button-outlined-warning-border);
-  color: var(--button-subtle-warning-foreground);
+  color: var(--text-warning);
 }
 .lms-button--outlined-warning:hover:not(:disabled) {
   background: var(--button-subtle-warning-hover-background);
@@ -134,7 +134,7 @@
 .lms-button--outlined-info {
   background: var(--background-primary);
   border-color: var(--button-outlined-info-border);
-  color: var(--button-subtle-info-foreground);
+  color: var(--text-info);
 }
 .lms-button--outlined-info:hover:not(:disabled) {
   background: var(--button-subtle-info-hover-background);
@@ -144,7 +144,7 @@
 .lms-button--outlined-success {
   background: var(--background-primary);
   border-color: var(--button-outlined-success-border);
-  color: var(--button-subtle-success-foreground);
+  color: var(--text-success);
 }
 .lms-button--outlined-success:hover:not(:disabled) {
   background: var(--button-subtle-success-hover-background);
@@ -155,8 +155,8 @@
 /* Functional state: disabled (all appearances and intents) */
 .lms-button:disabled {
   background: var(--button-disabled-background);
-  border-color: var(--button-disabled-border);
-  color: var(--button-disabled-foreground);
+  border-color: var(--border-primary);
+  color: var(--text-disabled);
   cursor: not-allowed;
 }
 
