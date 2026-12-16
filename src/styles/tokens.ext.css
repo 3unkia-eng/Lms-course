@@ -77,10 +77,10 @@
   /* Motion (no Figma tokens yet) */
   --motion-duration-fast: 120ms;
   --motion-duration-base: 200ms;
-  --motion-duration-overlay: 180ms; /* menus, selects, dialogs */
+  --motion-duration-overlay: 220ms; /* menus, selects, dialogs */
   --motion-easing: cubic-bezier(0.2, 0, 0, 1);
   --motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
-  --motion-scale-enter: 0.96;
+  --motion-scale-enter: 0.98;
   --motion-offset-enter: var(--spacing-1);
 
   /* Stacking */
