@@ -22,4 +22,4 @@
 .lms-choice--selected .lms-choice__icon { background: var(--surface-brand-medium-default, var(--surface-brand-soft-default)); }
 .lms-choice__icon svg { width: var(--icon-size-md); height: var(--icon-size-md); }
 .lms-choice__title { font-size: var(--size-base); line-height: var(--leading-3); font-weight: var(--weight-semibold); }
-.lms-choice__description { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* Figma shows the title only; the description stays for screen readers */
+.lms-choice__description { display: none; } /* Figma shows the title only; the card keeps aria-checked and the title as its name */
