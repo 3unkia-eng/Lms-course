@@ -128,7 +128,7 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .rating svg { width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--text-warning); fill: currentColor; }
 
 /* ---------- Settings & notifications ---------- */
-.settings-card { max-width: calc(var(--space-96) * 2); }
+.settings-card { max-width: none; } /* Figma Appearance fills the content width */
 .settings-row { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-lg); padding: var(--padding-md) 0; border-bottom: var(--border-width-default) solid var(--border-secondary); }
 .settings-row:last-child { border-bottom: 0; }
 .settings-row__text { display: flex; flex-direction: column; gap: var(--gap-2xs); min-width: 0; }
@@ -205,7 +205,6 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .dashboard-overview .data-table { min-width: 0; }
 
 /* Settings › Appearance (Figma 2123:15438): cards use two thirds of the width, theme cards carry a radio, preview card is tonal */
-.settings-appearance { max-width: calc(var(--spacing-1) * 192); }
 .text-preview { background: var(--surface-secondary-default); border: 0; }
 .earnings-payouts .data-table td { padding-block: var(--padding-lg); } /* Figma payout rows ~50px */
 .earnings-payouts .data-table th { padding-block: var(--padding-lg); }
@@ -218,7 +217,7 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .theme-tile:hover:not(.theme-tile--selected) .theme-tile__label { color: var(--text-primary); }
 .theme-tile:focus-visible { outline: none; }
 .theme-tile:focus-visible .theme-tile__preview { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
-.theme-tile__preview { display: flex; width: 100%; aspect-ratio: 16 / 10; padding: var(--padding-md); border-radius: var(--radius-xl); border: var(--border-width-thick) solid transparent; background: var(--neutral-50); transition: border-color var(--motion-duration-fast) var(--motion-easing); }
+.theme-tile__preview { display: flex; width: 100%; height: calc(var(--spacing-1) * 45); padding: var(--padding-md); border-radius: var(--radius-xl); border: var(--border-width-thick) solid transparent; background: var(--neutral-50); transition: border-color var(--motion-duration-fast) var(--motion-easing); }
 .theme-tile--selected .theme-tile__preview { border-color: var(--border-brand); }
 .theme-tile__card { position: relative; flex: 1; display: flex; flex-direction: column; gap: var(--gap-xs); padding: var(--padding-md); border-radius: var(--radius-lg); border: var(--border-width-default) solid var(--border-primary); background: var(--colors-white); }
 .theme-tile__card i { display: block; height: var(--spacing-1); border-radius: var(--radius-full); background: var(--neutral-500); }
@@ -230,3 +229,5 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .theme-tile__preview--system { background: linear-gradient(to bottom right, var(--neutral-50) 50%, var(--colors-black) 50%); }
 .theme-tile__preview--system .theme-tile__card { background: linear-gradient(to bottom right, var(--colors-white) 50%, var(--neutral-900) 50%); border-color: var(--neutral-700); }
 @media (max-width: 767px) { .theme-picker { gap: var(--gap-md); padding: var(--padding-md); } }
+.settings-card .lms-card { gap: var(--gap-xl); } /* Figma Settings cards: 24px between header and content */
+.theme-tile__label { font-size: var(--size-base); line-height: var(--leading-3); } /* Figma theme labels are 16px */

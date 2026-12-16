@@ -49,7 +49,7 @@ export default function Settings() {
   const save = (what: string) => toast.show({ tone: 'success', message: `${what} saved.` });
 
   return (
-    <AppShell title="Profile & settings" subtitle="Your public profile, notifications, payouts and appearance." breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Settings' }]}>
+    <AppShell title="Profile & settings" breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Settings' }]}>
       <Tabs<Tab>
         label="Settings sections"
         value={tab}
@@ -100,7 +100,7 @@ export default function Settings() {
         )}
         {tab === 'appearance' && (
           <div className="stack settings-appearance">
-            <Card title="Theme" description="Choose how Academy looks. System follows your device setting.">
+            <Card title="Theme">
               <div className="theme-picker" role="radiogroup" aria-label="Theme">
                 {THEMES.map((t) => (
                   <button
@@ -113,26 +113,23 @@ export default function Settings() {
                   >
                     <span className={cx('theme-tile__preview', `theme-tile__preview--${t.value}`)} aria-hidden>
                       <span className="theme-tile__card">
-                        <i /><i /><b />
+                        <i /><i />
                       </span>
                     </span>
                     <span className="theme-tile__label">{t.label}</span>
                   </button>
                 ))}
               </div>
-              {settings.themeMode === 'system' && <p className="settings-row__desc">Your device is using {settings.theme} mode right now.</p>}
+              <p className="settings-row__desc">Your device is using {window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'} mode right now.</p>
             </Card>
-            <Card title="Text size" description="Make text larger or smaller across the whole site.">
+            <Card title="Text size">
               <div className="stack">
                 <RadioGroup<TextSize>
                   label="Text size"
                   value={settings.textSize}
                   onChange={(v) => set({ textSize: v })}
                   options={[{ value: 'small', label: 'Small' }, { value: 'default', label: 'Default' }, { value: 'large', label: 'Large' }]}
-                />                <div className="text-preview">
-                  <span className="text-preview__title">Introduction to UI Design</span>
-                  <span className="settings-row__desc">This is how course titles and descriptions will look at the size you picked.</span>
-                </div>
+                />
               </div>
             </Card>
             <Card title="Display" description="Fine-tune how much is shown and how it moves.">
