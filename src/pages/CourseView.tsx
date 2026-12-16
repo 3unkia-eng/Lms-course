@@ -23,7 +23,7 @@ export default function CourseView() {
       breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Courses', to: '/courses' }, { label: course.title }]}
       actions={<Button appearance="outlined" intent="neutral" leadingIcon={<Pencil />} onClick={() => navigate(`/courses/${course.id}/basic`)}>Edit course</Button>}
     >
-      <DemoRegion id="course.content" group="Course page" label="Course page" emptyTitle="No sessions yet" emptyDescription="Add sessions so students can start learning." emptyAction={{ label: 'Add sessions', to: `/courses/${course.id}/sessions`, brand: true }} errorTitle="We couldn’t load this course">
+      <DemoRegion id="course.content" skeletonKind="course" group="Course page" label="Course page" emptyTitle="No sessions yet" emptyDescription="Add sessions so students can start learning." emptyAction={{ label: 'Add sessions', to: `/courses/${course.id}/sessions`, brand: true }} errorTitle="We couldn’t load this course">
         <CourseHeader course={course} />
         <Curriculum course={course} />
       </DemoRegion>

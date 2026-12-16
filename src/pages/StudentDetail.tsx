@@ -28,7 +28,7 @@ export default function StudentDetail() {
       breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Students', to: '/students' }, { label: s.name }]}
       actions={<Button leadingIcon={<Mail />} onClick={() => navigate(`/messages?to=${s.id}`)}>Send message</Button>}
     >
-      <DemoRegion id="student.content" group="Student" label="Student profile" states={['loading', 'error']} errorTitle="We couldn’t load this student">
+      <DemoRegion id="student.content" skeletonKind="student" group="Student" label="Student profile" states={['loading', 'error']} errorTitle="We couldn’t load this student">
       <div className="split">
         <div className="stack">
           <Card title="Enrolled courses" description={`${courses.length} ${courses.length === 1 ? 'course' : 'courses'}`}>

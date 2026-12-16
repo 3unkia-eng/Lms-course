@@ -65,7 +65,7 @@ export default function Messages() {
 
   return (
     <AppShell title="Messages">
-      <DemoRegion id="messages.inbox" group="Messages" label="Conversations" emptyTitle="No conversations yet" emptyDescription="When a student writes to you, the conversation shows up here." errorTitle="We couldn’t load your messages">
+      <DemoRegion id="messages.inbox" skeletonKind="messages" group="Messages" label="Conversations" emptyTitle="No conversations yet" emptyDescription="When a student writes to you, the conversation shows up here." errorTitle="We couldn’t load your messages">
       <div className={active ? 'inbox inbox--thread-open' : 'inbox'}>
         <aside className="inbox__list" aria-label="Conversations">
           <div className="inbox__search">

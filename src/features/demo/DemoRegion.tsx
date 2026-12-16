@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Card, EmptyState, Skeleton, type EmptyIllustration } from '../../components/core';
 import { useDemoActions, useDemoControl, type DemoOption } from '../../data/demo';
 import { usePrototype } from '../../data/prototype';
+import { PageSkeleton, type SkeletonKind } from '../skeletons/PageSkeleton';
 
 export type RegionState = 'loading' | 'empty' | 'error';
 
@@ -31,6 +32,8 @@ export interface DemoRegionProps {
   errorTitle?: string;
   /** What "loading" looks like; a generic skeleton card is used when missing */
   skeleton?: ReactNode;
+  /** Page skeleton layout (Figma: State · <Page> · Loading) used while this region loads */
+  skeletonKind?: SkeletonKind;
   children: ReactNode;
 }
 
@@ -49,7 +52,7 @@ function GenericSkeleton({ label }: { label: string }) {
   );
 }
 
-export function DemoRegion({ id, group, label, gaps = [], states = ['loading', 'empty', 'error'], empty, emptyTitle, emptyDescription, emptyIllustration = 'empty', emptyAction, errorTitle, skeleton, children }: DemoRegionProps) {
+export function DemoRegion({ id, group, label, gaps = [], states = ['loading', 'empty', 'error'], empty, emptyTitle, emptyDescription, emptyIllustration = 'empty', emptyAction, errorTitle, skeleton, skeletonKind, children }: DemoRegionProps) {
   const navigate = useNavigate();
   const { settings } = usePrototype();
   const { setValue } = useDemoActions();
@@ -75,7 +78,7 @@ export function DemoRegion({ id, group, label, gaps = [], states = ['loading', '
   };
 
   let content: ReactNode = children;
-  if (value === 'loading' || retrying) content = skeleton ?? <GenericSkeleton label={label} />;
+  if (value === 'loading' || retrying) content = skeleton ?? (skeletonKind ? <PageSkeleton kind={skeletonKind} /> : <GenericSkeleton label={label} />);
   else if (value === 'empty') {
     content = empty ?? (
       <Card>

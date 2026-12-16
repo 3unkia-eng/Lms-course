@@ -34,7 +34,7 @@ export default function Analytics() {
         onChange={setPeriod}
         items={[{ value: '7', label: 'Last 7 days' }, { value: '30', label: 'Last 30 days' }, { value: '365', label: 'Last 12 months' }]}
       />
-      <DemoRegion id="analytics.content" group="Analytics" label="Analytics" emptyIllustration="first" emptyTitle="No data to show yet" emptyDescription="Analytics fill in once students enroll in your courses and start watching." emptyAction={{ label: 'View courses', to: '/courses' }} errorTitle="We couldn’t load your analytics">
+      <DemoRegion id="analytics.content" skeletonKind="analytics" group="Analytics" label="Analytics" emptyIllustration="first" emptyTitle="No data to show yet" emptyDescription="Analytics fill in once students enroll in your courses and start watching." emptyAction={{ label: 'View courses', to: '/courses' }} errorTitle="We couldn’t load your analytics">
       <section className="stats-grid" aria-label="Analytics overview">
         <Stat title="New enrollments" icon={<Users />} value={f.enroll} trend={f.d1} caption={f.caption} />
         <Stat title="Watch time" icon={<Clock />} value={f.watch} trend={f.d2} caption={f.caption} />

@@ -111,7 +111,7 @@ export default function Dashboard() {
       mobileTitle="Dashboard"
       actions={createButton()}
     >
-      <DemoRegion id="dashboard.content" group="Dashboard" label="Overview" errorTitle="We couldn’t load your overview" empty={overview(true)}>
+      <DemoRegion id="dashboard.content" skeletonKind="dashboard" group="Dashboard" label="Overview" errorTitle="We couldn’t load your overview" empty={overview(true)}>
         {overview(isNew)}
       </DemoRegion>
 

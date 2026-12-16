@@ -7,6 +7,7 @@ import { useToast } from '../app/toast';
 import { PAYOUTS, type Payout, type PayoutStatus } from '../data/mock';
 import { DailyEarnings, RevenueBreakdown } from '../features/earnings/EarningsCharts';
 import { useStartCourse } from './Dashboard';
+import { Chart, SkCard, SkHead, SkStats, SkTable } from '../features/skeletons/PageSkeleton';
 import './pages.css';
 import './pages-extra.css';
 import { DemoRegion } from '../features/demo/DemoRegion';
@@ -46,14 +47,14 @@ export default function Earnings() {
       title="Earnings"
       actions={<Button leadingIcon={<Plus />} onClick={start}>New course</Button>}
     >
-      <DemoRegion id="earnings.charts" group="Earnings" label="Earnings charts" states={['loading', 'error']} errorTitle="We couldn’t load your earnings">
+      <DemoRegion id="earnings.charts" skeleton={<><SkStats n={3} /><Chart /></>} group="Earnings" label="Earnings charts" states={['loading', 'error']} errorTitle="We couldn’t load your earnings">
       <div className="split split--even earnings-top">
         <DailyEarnings />
         <RevenueBreakdown />
       </div>
       </DemoRegion>
 
-      <DemoRegion id="earnings.payouts" group="Earnings" label="Payouts" emptyIllustration="first" emptyTitle="No payouts yet" emptyDescription="Your first payout appears here after your first sale." errorTitle="We couldn’t load your payouts">
+      <DemoRegion id="earnings.payouts" skeleton={<SkCard><SkHead /><SkTable rows={5} cols={5} lead={false} /></SkCard>} group="Earnings" label="Payouts" emptyIllustration="first" emptyTitle="No payouts yet" emptyDescription="Your first payout appears here after your first sale." errorTitle="We couldn’t load your payouts">
       <Card title="Payouts" description="Paid to your account every 2 weeks." headerAside={<Button size="sm" appearance="outlined" intent="neutral" leadingIcon={<Wallet />} onClick={() => { setAmount(String(available)); setOpen(true); }} disabled={available <= 0}>Withdraw</Button>}>
         <div className="data-table-wrap earnings-payouts">
           <table className="data-table">

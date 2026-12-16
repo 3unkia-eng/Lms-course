@@ -25,4 +25,4 @@ Designed today: page loading skeletons (all pages), Courses list (loading, error
 
 Sani asked for the missing states to be designed first. They now live in the Figma section "🚦 Missing states · demo gaps (to review)" (node 2258:17816, dashboard page). The code matches: Empty state illustrations (empty / error / first), 404 and "not found" pages, autosave "Changes not saved" Alert, "Video can't be played" in the session player, and error / empty states for Dashboard, Students, Student, Messages, Analytics, Earnings, Notifications, Schedule and Course page. Error toasts exist for delete / remove / withdraw / send / save failures. The "No Figma design" flag was removed from those options.
 
-Still generic: the per-region loading state (a plain skeleton card) has no dedicated Figma design.
+Loading skeletons per page are designed too (Figma frames "State · <Page> · Loading", row at the bottom of section 2258:17816: Dashboard, Students, Student, Messages, Analytics, Earnings, Notifications, Schedule, Course page) and each region's Loading option now shows the matching skeleton.
