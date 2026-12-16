@@ -5,14 +5,14 @@
   justify-content: center;
   flex: none;
   padding: var(--padding-md);
-  border: var(--border-width-default) solid var(--icon-button-border);
+  border: var(--border-width-default) solid var(--border-primary);
   border-radius: var(--radius-md);
-  background: var(--icon-button-default-background);
+  background: var(--background-primary);
   color: var(--icon-button-icon-foreground);
   cursor: pointer;
   transition: background-color var(--motion-duration-fast) var(--motion-easing);
 }
-.lms-icon-button:hover:not(:disabled) { background: var(--icon-button-hover-background); border-color: var(--icon-button-hover-border); }
+.lms-icon-button:hover:not(:disabled) { background: var(--icon-button-hover-background); border-color: var(--border-brand); }
 .lms-icon-button:active:not(:disabled) { background: var(--icon-button-pressed-background); }
 /* Focus ring (Figma boolean Focus ring): Icon button/focus/border at 50%, 2px gap, radius/lg */
 .lms-icon-button:focus-visible { outline: none; }
@@ -32,7 +32,7 @@
   background: transparent;
   color: var(--icon-primary);
 }
-.lms-icon-button:disabled { background: var(--icon-button-disabled-background); color: var(--icon-button-disabled-icon-foreground); cursor: not-allowed; }
+.lms-icon-button:disabled { background: var(--icon-button-disabled-background); color: var(--text-disabled); cursor: not-allowed; }
 .lms-icon-button--ghost:disabled { background: transparent; }
 .lms-icon-button__icon { display: inline-flex; }
 .lms-icon-button__icon svg { width: var(--icon-size-md); height: var(--icon-size-md); }

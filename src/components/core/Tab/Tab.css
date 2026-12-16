@@ -1,33 +1,33 @@
 .lms-tabs { display: flex; gap: var(--gap-xl); overflow-x: auto; scrollbar-width: none; }
 .lms-tab {
-  height: var(--control-height-sm);
+  height: var(--tab-height);
   padding: var(--padding-sm) var(--padding-md);
   border: 0;
   border-radius: var(--tab-radius);
   background: transparent;
-  color: var(--tab-default-text);
+  color: var(--text-secondary);
   font-size: var(--size-sm);
   line-height: var(--leading-2);
   font-weight: var(--weight-medium);
   white-space: nowrap;
   cursor: pointer;
 }
-.lms-tab:hover:not(.lms-tab--active) { background: var(--tab-hover-background); color: var(--tab-hover-text); }
-.lms-tab--active { background: var(--tab-active-background); color: var(--tab-active-text); }
+.lms-tab:hover:not(.lms-tab--active) { background: var(--tab-hover-background); color: var(--text-primary); }
+.lms-tab--active { background: var(--tab-active-background); color: var(--text-brand); }
 .lms-tab:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
 
 /* Segmented (Figma TabsList): bordered track, selected tab filled with brand */
 .lms-tabs--segmented { display: inline-flex; gap: 0; padding: 0; border: 0; border-radius: var(--radius-md); background: var(--surface-primary-default); }
-.lms-tabs--segmented .lms-tab { height: var(--control-height); min-width: calc(var(--spacing-1) * 24); padding-inline: var(--padding-xl); border-radius: var(--radius-md); transition: background-color var(--motion-duration-fast) var(--motion-easing), color var(--motion-duration-fast) var(--motion-easing); }
+.lms-tabs--segmented .lms-tab { height: var(--tab-height); min-width: calc(var(--spacing-1) * 24); padding-inline: var(--padding-xl); border-radius: var(--radius-md); transition: background-color var(--motion-duration-fast) var(--motion-easing), color var(--motion-duration-fast) var(--motion-easing); }
 .lms-tabs--segmented .lms-tab--active { background: var(--surface-brand-medium-default); color: var(--text-inverse); }
 
 /* Text tabs: no padding around the row (first tab flush with content edge); the active tab is a soft brand pill */
 .lms-tabs:not(.lms-tabs--segmented):not(.lms-tabs--plain) { gap: var(--gap-xs); }
-.lms-tabs:not(.lms-tabs--segmented):not(.lms-tabs--plain) .lms-tab { height: var(--control-height); border-radius: var(--radius-lg); background: transparent; }
+.lms-tabs:not(.lms-tabs--segmented):not(.lms-tabs--plain) .lms-tab { height: var(--tab-height); border-radius: var(--radius-lg); background: transparent; }
 .lms-tabs:not(.lms-tabs--segmented):not(.lms-tabs--plain) .lms-tab--active { background: var(--surface-brand-soft-default); color: var(--text-brand); }
 
 /* Plain: label only, no pill, no inner padding */
 .lms-tabs--plain { gap: var(--spacing-1-5); } /* Figma 2070: tab labels sit 12px inside, 30px apart */
 .lms-tabs--plain .lms-tab--active { color: var(--text-brand); }
-.lms-tabs--plain .lms-tab { padding-inline: var(--padding-md); border-radius: 0; background: transparent; height: var(--control-height); }
+.lms-tabs--plain .lms-tab { padding-inline: var(--padding-md); border-radius: 0; background: transparent; height: var(--tab-height); }
 .lms-tabs--plain .lms-tab--active { background: transparent; }

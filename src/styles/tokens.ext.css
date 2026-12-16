@@ -18,7 +18,6 @@
 [data-font] {
   --radius-xl: calc(var(--spacing-1) * 6); /* container radius for grouped previews (Figma theme picker) */
   /* Semantic accents (prototype-only; Sani asked for semantic colours, not primitives, in components) */
-  --icon-rating: var(--colors-amber-400);
   --accent-amber: var(--colors-amber-400);
   --accent-jade: var(--colors-jade-400);
   --accent-coral: var(--colors-coral-400);
@@ -52,6 +51,9 @@
   /* Control sizes (Figma: Button 44, Input field 46, Icon button 46) */
   --control-height: var(--space-12); /* buttons, tabs and inputs share one height (Figma 48) */
   --control-height-sm: var(--space-9);
+  /* Button and Tab height: 48 for every size (sm Button too) */
+  --button-height: var(--space-12);
+  --tab-height: var(--space-12);
   --control-multiline-height: var(--spacing-28);
 
   /* Layout (Figma frame 1440: Sidebar 264, content padding 24, aside 360) */

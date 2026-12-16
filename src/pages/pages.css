@@ -62,7 +62,7 @@
 .stat__icon svg { width: var(--icon-size-md); height: var(--icon-size-md); }
 .stat__value { font-size: var(--size-3xl); line-height: var(--leading-6); font-weight: var(--weight-semibold); color: var(--text-primary); }
 .stat__trend { display: flex; align-items: center; gap: var(--gap-2xs); font-size: var(--size-xs); line-height: var(--leading-1); white-space: nowrap; }
-.stat__trend-value { font-weight: var(--weight-semibold); color: var(--stat-card-delta-text); }
+.stat__trend-value { font-weight: var(--weight-semibold); color: var(--text-success); }
 .stat__trend-caption { color: var(--text-tertiary); }
 
 /* ---------- Dashboard v2 (Figma 1010:12748) ----------
@@ -130,7 +130,7 @@
 .upload__hint { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--file-upload-helper-text); }
 .upload--error,
 .upload--error:hover { border-color: var(--file-upload-error-border); background: var(--file-upload-background); }
-.upload--error .upload__hint { color: var(--file-upload-error-text); }
+.upload--error .upload__hint { color: var(--text-error); }
 .upload--busy { cursor: progress; }
 .upload-preview { position: relative; overflow: hidden; border-radius: var(--radius-md); border: var(--border-width-default) solid var(--border-secondary); }
 .upload-preview img, .upload-preview .lms-course-cover__illustration { display: block; width: 100%; height: var(--course-card-cover-height); object-fit: cover; }
