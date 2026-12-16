@@ -112,3 +112,14 @@
     --motion-duration-overlay: 0ms;
   }
 }
+
+/* Settings › Appearance › Display (prototype-only) */
+:root[data-reduce-motion='on'] {
+  --motion-duration-fast: 0ms;
+  --motion-duration-base: 0ms;
+  --motion-duration-overlay: 0ms;
+}
+:root[data-text-size='small'] body { zoom: 0.92; }
+:root[data-text-size='large'] body { zoom: 1.12; }
+:root[data-compact='on'] .course-table td,
+:root[data-compact='on'] .activity-table__row { padding-block: var(--padding-xs); }

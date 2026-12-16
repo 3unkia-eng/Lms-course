@@ -14,6 +14,10 @@ export interface PrototypeSettings {
   themeMode: ThemeMode;
   /** The theme actually applied (follows the OS when themeMode is 'system') */
   theme: 'light' | 'dark';
+  /** Settings › Appearance › Display */
+  textSize: 'small' | 'default' | 'large';
+  reduceMotion: boolean;
+  compactLists: boolean;
   brand: 'default' | 'red-brand';
   radius: 'default' | 'none-radius';
   font: 'default' | 'new-font';
@@ -30,6 +34,9 @@ export interface PrototypeSettings {
 const DEFAULTS: PrototypeSettings = {
   themeMode: 'dark',
   theme: 'dark',
+  textSize: 'default',
+  reduceMotion: false,
+  compactLists: false,
   brand: 'default',
   radius: 'default',
   font: 'default',
@@ -92,6 +99,9 @@ export function PrototypeProvider({ children }: { children: ReactNode }) {
     const attr = (name: string, value: string, off: string) =>
       value === off ? root.removeAttribute(name) : root.setAttribute(name, value);
     attr('data-theme', settings.theme, 'light');
+    attr('data-text-size', settings.textSize, 'default');
+    attr('data-reduce-motion', settings.reduceMotion ? 'on' : 'off', 'off');
+    attr('data-compact', settings.compactLists ? 'on' : 'off', 'off');
     attr('data-brand', settings.brand, 'default');
     attr('data-radius', settings.radius, 'default');
     attr('data-font', settings.font, 'default');
