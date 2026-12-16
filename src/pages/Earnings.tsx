@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { Wallet } from 'lucide-react';
-import { Plus } from '../components/icons';
 import { AppShell } from '../components/composite';
 import { Badge, Button, Card, Dialog, Input } from '../components/core';
 import { useToast } from '../app/toast';
 import { PAYOUTS, type Payout, type PayoutStatus } from '../data/mock';
 import { DailyEarnings, RevenueBreakdown } from '../features/earnings/EarningsCharts';
-import { useStartCourse } from './Dashboard';
 import './pages.css';
 import './pages-extra.css';
 
@@ -23,7 +21,6 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 export default function Earnings() {
   const toast = useToast();
-  const start = useStartCourse();
   const [payouts, setPayouts] = useState<Payout[]>(PAYOUTS);
   const [available, setAvailable] = useState(640);
   const [open, setOpen] = useState(false);
@@ -39,16 +36,13 @@ export default function Earnings() {
         : undefined;
 
   return (
-    <AppShell
-      title="Earnings"
-      actions={<Button leadingIcon={<Plus />} onClick={start}>New course</Button>}
-    >
+    <AppShell title="Earnings">
       <div className="split split--even earnings-top">
         <DailyEarnings />
         <RevenueBreakdown />
       </div>
 
-      <Card title="Payouts" description="Paid to your account every 2 weeks." headerAside={<Button size="sm" appearance="outlined" intent="neutral" leadingIcon={<Wallet />} onClick={() => { setAmount(String(available)); setOpen(true); }} disabled={available <= 0}>Withdraw</Button>}>
+      <Card title="Payouts" headerAside={<Button size="sm" appearance="outlined" intent="neutral" leadingIcon={<Wallet />} onClick={() => { setAmount(String(available)); setOpen(true); }} disabled={available <= 0}>Withdraw</Button>}>
         <div className="data-table-wrap earnings-payouts">
           <table className="data-table">
             <thead>
@@ -61,7 +55,7 @@ export default function Earnings() {
               </tr>
             </thead>
             <tbody>
-              {payouts.map((p) => (
+              {payouts.slice(0, 4).map((p) => (
                 <tr key={p.id}>
                   <td className="person__name">{p.id}</td>
                   <td className="data-table__muted data-table__optional">{p.date}</td>
