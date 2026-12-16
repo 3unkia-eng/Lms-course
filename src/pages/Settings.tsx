@@ -101,20 +101,22 @@ export default function Settings() {
         {tab === 'appearance' && (
           <div className="stack settings-appearance">
             <Card title="Theme" description="Choose how Academy looks. System follows your device setting.">
-              <div className="theme-grid" role="radiogroup" aria-label="Theme">
+              <div className="theme-picker" role="radiogroup" aria-label="Theme">
                 {THEMES.map((t) => (
                   <button
                     key={t.value}
                     type="button"
                     role="radio"
                     aria-checked={settings.themeMode === t.value}
-                    className={cx('theme-card', settings.themeMode === t.value && 'theme-card--selected')}
+                    className={cx('theme-tile', settings.themeMode === t.value && 'theme-tile--selected')}
                     onClick={() => set({ themeMode: t.value })}
                   >
-                    <span className={cx('theme-card__preview', `theme-card__preview--${t.value}`)} aria-hidden>
-                      <span className="theme-card__side" /><span className="theme-card__main"><i /><i /></span>
+                    <span className={cx('theme-tile__preview', `theme-tile__preview--${t.value}`)} aria-hidden>
+                      <span className="theme-tile__card">
+                        <i /><i /><b />
+                      </span>
                     </span>
-                    <span className="theme-card__row"><span className="theme-card__radio" aria-hidden /><span className="theme-card__label">{t.label}</span></span>
+                    <span className="theme-tile__label">{t.label}</span>
                   </button>
                 ))}
               </div>
