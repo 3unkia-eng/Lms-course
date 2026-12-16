@@ -297,7 +297,6 @@
   --nav-item-active-foreground: var(--text-brand);
   --nav-item-icon: var(--nav-item-default-foreground);
   --nav-item-radius: var(--radius-md);
-  --icon-button-default-background: var(--background-primary);
   --icon-button-hover-background: var(--surface-primary-hover);
   --icon-button-icon-foreground: var(--icon-primary);
   --toggle-track-on-background: var(--surface-brand-medium-default);
@@ -421,7 +420,6 @@
   --radio-disabled-border: var(--border-secondary);
   --radio-disabled-dot-background: var(--text-disabled);
   --radio-radius: var(--radius-full);
-  --chip-unselected-background: var(--background-primary);
   --chip-unselected-border: var(--border-primary);
   --chip-unselected-foreground: var(--text-primary);
   --chip-unselected-hover-background: var(--surface-primary-hover);
