@@ -12,8 +12,14 @@
 
 /* One-page course editor: sections stack, the Stepper sticks under the Topbar (offset measured in CourseEditor). */
 .editor { display: flex; flex-direction: column; gap: var(--layout-section-gap, var(--gap-xl)); flex: 1 1 auto; }
-.editor-section { scroll-margin-top: calc(var(--editor-sticky-top) + var(--spacing-1) * 28); }
+.editor-section { scroll-margin-top: calc(var(--editor-sticky-top) + var(--spacing-1) * 20); }
 .editor-section .wizard-grid { align-items: start; }
-@media (min-width: 1024px) {
-  .editor-stepper { position: sticky; top: var(--editor-sticky-top); z-index: var(--layer-sticky); background: var(--surface-primary-default); padding-block: var(--padding-sm); }
+/* Sticky tabs under the Topbar, white so content scrolls beneath them */
+.editor-tabs {
+  position: sticky;
+  top: var(--editor-sticky-top);
+  z-index: var(--layer-sticky);
+  padding-block: var(--padding-sm);
+  background: var(--surface-primary-default);
+  border-bottom: var(--border-width-default) solid var(--border-secondary);
 }
