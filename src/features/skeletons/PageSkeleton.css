@@ -1,0 +1,23 @@
+.page-skeleton { display: flex; flex-direction: column; gap: var(--gap-lg); flex: 1 1 auto; min-width: 0; }
+.sk-card { display: flex; flex-direction: column; gap: var(--gap-lg); padding: var(--padding-xl); }
+.sk-card--grow { flex: 1 1 auto; }
+.sk-card--narrow { align-items: center; width: 100%; max-width: calc(var(--space-96) + var(--space-52)); }
+.sk-head { display: flex; flex-direction: column; gap: var(--gap-sm); }
+.sk-tabs { display: flex; gap: var(--gap-xl); }
+.sk-tabs--segmented { gap: 0; width: fit-content; border-radius: var(--radius-md); overflow: hidden; }
+.sk-filters { display: flex; justify-content: space-between; align-items: center; gap: var(--gap-lg); }
+.sk-table { display: flex; flex-direction: column; }
+.sk-table__row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: minmax(0, 2fr); align-items: center; gap: var(--gap-lg); padding-block: var(--padding-lg); border-bottom: var(--border-width-default) solid var(--border-secondary); }
+.sk-table__row:last-child { border-bottom: 0; }
+.sk-table__cell { display: flex; align-items: center; gap: var(--gap-md); }
+.sk-rows { display: flex; flex-direction: column; gap: var(--gap-lg); }
+.sk-rows__item { display: flex; align-items: center; gap: var(--gap-md); }
+.sk-rows__text { display: flex; flex-direction: column; gap: var(--gap-sm); flex: 1 1 auto; }
+.sk-grid-7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--gap-sm); }
+.sk-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-lg); }
+.sk-hero { display: flex; gap: var(--gap-xl); }
+.sk-hero__text { display: flex; flex-direction: column; gap: var(--gap-md); flex: 1 1 auto; justify-content: center; }
+.sk-inbox { display: grid; grid-template-columns: calc(var(--space-80) + var(--spacing-10)) minmax(0, 1fr); flex: 1 1 auto; border-radius: var(--card-radius); background: var(--surface-primary-default); overflow: hidden; }
+.sk-inbox__list, .sk-inbox__thread { display: flex; flex-direction: column; gap: var(--gap-lg); padding: var(--padding-lg); }
+.sk-inbox__list { border-right: var(--border-width-default) solid var(--border-secondary); }
+@media (max-width: 1023px) { .sk-form, .sk-inbox { grid-template-columns: minmax(0, 1fr); } }

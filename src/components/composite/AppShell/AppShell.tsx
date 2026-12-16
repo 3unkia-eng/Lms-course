@@ -7,6 +7,7 @@ import { Alert, Button, Dialog, type Crumb } from '../../core';
 import { PageHeader } from '../PageHeader/PageHeader';
 import { Sidebar } from '../Sidebar/Sidebar';
 import { Topbar } from '../Topbar/Topbar';
+import { PageSkeleton, skeletonFor, usePageLoading } from '../../../features/skeletons/PageSkeleton';
 import './AppShell.css';
 
 /**
@@ -60,6 +61,8 @@ export function AppShell({
     setWasOffline(settings.offline);
   }, [settings.offline]);
 
+  const skKind = skeletonFor(pathname);
+  const loading = usePageLoading(skKind);
   const crumbs = breadcrumb ?? [{ label: 'Home', to: '/' }, { label: title }];
   return (
     <div className="app-shell">
@@ -100,7 +103,7 @@ export function AppShell({
               description="Changes are saved on this device and will sync when you're back online."
             />
           )}
-          {children}
+          {loading && skKind ? <PageSkeleton kind={skKind} /> : children}
         </main>
       </div>
 
