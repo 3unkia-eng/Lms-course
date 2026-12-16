@@ -67,3 +67,5 @@
 }
 
 @media (max-width: 767px) { .line-chart__x .line-chart__x-minor { display: none; } }
+
+.enrollment-line__range .lms-input__control { background: transparent; }

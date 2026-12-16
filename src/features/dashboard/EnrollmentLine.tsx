@@ -14,7 +14,7 @@ const TICKS = [60, 45, 30, 15, 0];
 const MAX = TICKS[0];
 const LABEL_DAYS = [1, 6, 11, 16, 21, 26];
 const RANGES = [
-  { value: '30', label: 'Last 30 days' },
+  { value: '30', label: 'This Year' },
   { value: '7', label: 'Last 7 days' },
 ];
 // SVG user units of the plot (the SVG stretches to the card, strokes stay 2px via vector-effect)
@@ -32,7 +32,6 @@ export function EnrollmentLine({ range: fixed }: { range?: '7' | '30' } = {}) {
   const y = (v: number) => H - (v / MAX) * H;
   const line = data.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
   const area = `${line} L${W} ${H} L0 ${H} Z`;
-  const rangeLabel = RANGES.find((r) => r.value === range)!.label;
   // Figma summary value for 30 days; the 7-day view sums the shown days.
   const total = range === '30' ? 1124 : data.reduce((s, v) => s + v, 0);
 
@@ -41,11 +40,11 @@ export function EnrollmentLine({ range: fixed }: { range?: '7' | '30' } = {}) {
       <div className="enrollment-line__summary">
         <div className="enrollment-line__total">
           <span className="enrollment-line__value">{total.toLocaleString('en-US')}</span>
-          <span className="enrollment-line__caption">New enrollments · {rangeLabel.toLowerCase()}</span>
+          <span className="enrollment-line__caption">New enrollments · {range === '30' ? 'last 30 days' : 'last 7 days'}</span>
         </div>
         {!fixed && <Input label="Time range" hideLabel value={range} onChange={(v) => { setRange(v); setActive(null); }} options={RANGES} className="enrollment-line__range" />}
       </div>
-      <figure className="line-chart" aria-label={`New enrollments per day, ${rangeLabel.toLowerCase()}`}>
+      <figure className="line-chart" aria-label={`New enrollments per day, ${range === '30' ? 'last 30 days' : 'last 7 days'}`}>
         <ol className="line-chart__axis" aria-hidden>
           {TICKS.map((t) => <li key={t}>{t}</li>)}
         </ol>

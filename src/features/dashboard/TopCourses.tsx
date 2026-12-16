@@ -22,7 +22,7 @@ export function TopCourses() {
               <th scope="col" className="course-table__course">Course</th>
               <th scope="col">Students</th>
               <th scope="col" className="course-table__completion">Completion</th>
-              <th scope="col">Rating</th>
+              <th scope="col">Monthly growth</th>
             </tr>
           </thead>
           <tbody>

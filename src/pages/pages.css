@@ -293,3 +293,9 @@
 
 .toolbar--between { justify-content: space-between; }
 .toolbar--between > .lms-tabs { flex: 0 1 auto; }
+
+/* Figma dark: page background is black, cards and Topbar are navy */
+[data-theme='dark'] .app-shell__main { background: var(--background-secondary); }
+[data-theme='dark'] .stat { border-color: transparent; }
+.dashboard-overview__main > :last-child, .dashboard-overview__side > :last-child { flex: 1 1 auto; }
+[data-theme='dark'] .lms-card, [data-theme='dark'] .upcoming { border-color: transparent; }

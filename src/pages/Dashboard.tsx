@@ -69,7 +69,8 @@ export default function Dashboard() {
   return (
     <AppShell
       title={isNew ? 'Welcome, Sanaz.' : 'Welcome back, Sanaz.'}
-      subtitle={isNew ? 'Let’s set up your first course.' : 'Here’s how your courses are doing.'}
+      subtitle={isNew ? 'Let’s set up your first course.' : undefined}
+      showTitle
       mobileTitle="Dashboard"
       actions={createButton()}
     >

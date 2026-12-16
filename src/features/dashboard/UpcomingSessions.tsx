@@ -3,25 +3,26 @@ import { Calendar } from '../../components/icons';
 import './UpcomingSessions.css';
 
 /**
- * Upcoming sessions (Figma Dashboard v2 1010:12748, Card/Upcoming sessions): "Next 7 days", three
- * Session rows (Index box 32 on Stat card/icon background, title sm/semibold, Calendar icon + date meta).
+ * Upcoming sessions (Figma Dashboard v2 1010:12748): rows of time,
+ * a coloured bar, then the date (Calendar icon) above the session title.
  */
 const UPCOMING = [
-  { index: 2, title: 'Live Q&A · Design Systems 101', meta: 'Tue, Dec 2 · 6:00 pm · 45 min' },
-  { index: 4, title: 'Workshop · UX Research Basics', meta: 'Thu, Dec 4 · 7:30 pm · 60 min' },
-  { index: 6, title: 'Portfolio review · Cohort 3', meta: 'Sat, Dec 6 · 5:00 pm · 30 min' },
-];
+  { time: '08:00', date: 'Sat, Dec 8', title: 'Portfolio review · Cohort 3', tone: 'amber' },
+  { time: '08:00', date: 'Wed, Dec 8', title: 'Workshop · UX Research Basics', tone: 'jade' },
+  { time: '02:00', date: 'Tue, Dec 2', title: 'Live Q&A · Design Systems 101', tone: 'coral' },
+] as const;
 
 export function UpcomingSessions() {
   return (
-    <Card title="Upcoming sessions" description="Next 7 days" className="upcoming" headingLevel={2}>
+    <Card title="Upcoming sessions" className="upcoming" headingLevel={2}>
       <ul className="upcoming__list">
         {UPCOMING.map((s) => (
           <li key={s.title} className="upcoming__row">
-            <span className="upcoming__index" aria-hidden>{s.index}</span>
+            <span className="upcoming__time">{s.time}</span>
+            <span className={`upcoming__bar upcoming__bar--${s.tone}`} aria-hidden />
             <div className="upcoming__text">
+              <span className="upcoming__meta"><Calendar aria-hidden />{s.date}</span>
               <span className="upcoming__title" title={s.title}>{s.title}</span>
-              <span className="upcoming__meta"><Calendar aria-hidden />{s.meta}</span>
             </div>
           </li>
         ))}

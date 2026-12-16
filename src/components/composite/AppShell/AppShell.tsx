@@ -17,6 +17,8 @@ import './AppShell.css';
 export interface AppShellProps {
   title: string;
   subtitle?: ReactNode;
+  /** Show the title as a visible heading in the page header (Dashboard) */
+  showTitle?: boolean;
   /** @deprecated The mobile Topbar shows the last breadcrumb item (Figma 2026-12-06). Kept so callers compile. */
   mobileTitle?: string;
   /** Page header description below 1024 (defaults to subtitle) */
@@ -37,7 +39,7 @@ export interface AppShellProps {
 }
 
 export function AppShell({
-  title, subtitle, mobileSubtitle, status, showSearch = true, children, narrow, breadcrumb, actions, onNavigate,
+  title, subtitle, showTitle, mobileSubtitle, status, showSearch = true, children, narrow, breadcrumb, actions, onNavigate,
 }: AppShellProps) {
   const [drawer, setDrawer] = useState(false);
   const { settings, set } = usePrototype();
@@ -84,6 +86,7 @@ export function AppShell({
           <h1 className="visually-hidden">{title}</h1>
           <div className="app-shell__page-header">
             <PageHeader
+              heading={showTitle ? title : undefined}
               description={subtitle}
               mobileDescription={mobileSubtitle}
               status={status}
