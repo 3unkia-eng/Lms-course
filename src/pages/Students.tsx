@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
-import { Download, Mail, MoreVertical, UserMinus, UserRound, Users as UsersIcon } from 'lucide-react';
+import { Mail, MoreVertical, UserMinus, UserRound, Users as UsersIcon } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, Users, CheckCircle2, Clock } from '../components/icons';
 import { AppShell } from '../components/composite';
-import { Avatar, Badge, Button, Card, Dialog, EmptyState, IconButton, Input, Menu, ProgressBar, Tabs } from '../components/core';
+import { Avatar, Badge, Button, Dialog, EmptyState, IconButton, Input, Menu, Tabs } from '../components/core';
 import { useToast } from '../app/toast';
 import { STUDENTS, type Student, type StudentStatus } from '../data/mock';
 import { Stat } from './Dashboard';
@@ -12,7 +12,7 @@ import './pages-extra.css';
 
 /**
  * Students (not in Figma yet; built from the design system: Page header, Stat card, Tabs, Input,
- * Table header/row tokens, Avatar, Progress bar, Badge, Menu, Dialog). Row → student profile.
+ * Table header/row tokens, Avatar, Badge, Menu, Dialog. No Progress column (Figma 1795:18674)). Row → student profile.
  */
 type Filter = 'all' | StudentStatus;
 const STATUS: Record<StudentStatus, { badge: 'info' | 'published' | 'neutral'; label: string }> = {
@@ -47,8 +47,6 @@ export default function Students() {
   return (
     <AppShell
       title="Students"
-      subtitle="Everyone enrolled in your courses."
-      actions={<Button appearance="outlined" intent="neutral" leadingIcon={<Download />} onClick={() => toast.show({ tone: 'success', message: `Exported ${list.length} students as CSV.` })}>Export CSV</Button>}
     >
       <section className="stats-grid" aria-label="Students overview">
         <Stat title="Total students" icon={<Users />} value="1,248" trend="+86" caption="vs. last 30 days" />
@@ -57,7 +55,7 @@ export default function Students() {
         <Stat title="Avg. watch time" icon={<Clock />} value="3h 12m" trend="+8%" caption="per student" />
       </section>
 
-      <Card>
+      <div className="students-page">
         <div className="stack">
           <div className="filters">
             <Tabs<Filter>
@@ -65,11 +63,12 @@ export default function Students() {
               value={filter}
               onChange={setFilter}
               panelId="students-panel"
+              appearance="segmented"
               items={[
-                { value: 'all', label: 'All', count: count('all') },
-                { value: 'active', label: 'Active', count: count('active') },
-                { value: 'completed', label: 'Completed', count: count('completed') },
-                { value: 'inactive', label: 'Inactive', count: count('inactive') },
+                { value: 'all', label: `All (${count('all')})` },
+                { value: 'active', label: `Active (${count('active')})` },
+                { value: 'completed', label: `Completed (${count('completed')})` },
+                { value: 'inactive', label: `Inactive (${count('inactive')})` },
               ]}
             />
             <Input className="filters__field" label="Search students" hideLabel type="search" value={q} onChange={setQ} placeholder="Search by name or email" leadingIcon={<Search />} />
@@ -91,7 +90,6 @@ export default function Students() {
                     <tr>
                       <th scope="col">Student</th>
                       <th scope="col" className="data-table__optional">Course</th>
-                      <th scope="col" className="data-table__optional">Progress</th>
                       <th scope="col" className="data-table__optional">Last active</th>
                       <th scope="col">Status</th>
                       <th scope="col"><span className="visually-hidden">Actions</span></th>
@@ -105,12 +103,10 @@ export default function Students() {
                             <Avatar name={s.name} size="sm" />
                             <span className="person__text">
                               <Link className="person__name" to={`/students/${s.id}`}>{s.name}</Link>
-                              <span className="person__meta">{s.email}</span>
                             </span>
                           </span>
                         </td>
                         <td className="data-table__optional">{s.course}</td>
-                        <td className="data-table__optional"><ProgressBar value={s.progress} label={`${s.name} progress`} /></td>
                         <td className="data-table__muted data-table__optional">{s.lastActive}</td>
                         <td><StatusBadge status={s.status} /></td>
                         <td className="data-table__num">
@@ -132,7 +128,7 @@ export default function Students() {
             )}
           </div>
         </div>
-      </Card>
+      </div>
 
       <Dialog
         open={!!removing}
