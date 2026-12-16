@@ -1,6 +1,6 @@
 /* Top courses (Figma 1010:12748): the table sits in a bordered, rounded frame; filled amber stars. */
 .top-courses__rating { display: inline-flex; align-items: center; gap: var(--gap-xs); }
-.top-courses__rating svg { width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--colors-amber-400); fill: var(--colors-amber-400); }
+.top-courses__rating svg { width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--icon-rating); fill: var(--icon-rating); }
 .top-courses .course-table { min-width: 0; }
 .top-courses .course-table th.course-table__course { width: 40%; }
 .top-courses .course-table__wrap { border: var(--border-width-default) solid var(--border-secondary); border-radius: var(--radius-lg); background: transparent; }
