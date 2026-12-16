@@ -3,7 +3,7 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { color-scheme: light; }
+html { color-scheme: light; scrollbar-gutter: stable; background: var(--background-secondary); }
 html[data-theme="dark"] { color-scheme: dark; }
 
 body {

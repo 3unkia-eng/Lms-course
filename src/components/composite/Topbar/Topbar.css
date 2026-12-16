@@ -14,7 +14,8 @@
 .lms-topbar__menu,
 .lms-topbar__search-btn { display: none; flex: none; }
 /* Figma Topbar › Notifications: round, same border as the search field */
-.lms-topbar .lms-icon-button { border-radius: var(--avatar-radius); }
+.lms-topbar .lms-icon-button { border: 0; border-radius: var(--avatar-radius); background: transparent; } /* Notifications: no border (Sani 2026-12-16) */
+.lms-topbar .lms-icon-button:hover { background: var(--surface-primary-hover); }
 .lms-topbar__avatar-btn { display: inline-flex; padding: 0; border: 0; border-radius: var(--avatar-radius); background: transparent; cursor: pointer; }
 .lms-topbar__avatar-btn:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
 .lms-topbar__menu-header { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-md); }

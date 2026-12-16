@@ -62,7 +62,12 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
   }, [open]);
 
   useEffect(() => {
-    if (open) list.current?.children[active]?.scrollIntoView({ block: 'nearest' });
+    // Scroll only the list itself: scrollIntoView could also scroll the page and make it jump while the list opens.
+    const ul = list.current;
+    const el = ul?.children[active] as HTMLElement | undefined;
+    if (!open || !ul || !el) return;
+    if (el.offsetTop < ul.scrollTop) ul.scrollTop = el.offsetTop;
+    else if (el.offsetTop + el.offsetHeight > ul.scrollTop + ul.clientHeight) ul.scrollTop = el.offsetTop + el.offsetHeight - ul.clientHeight;
   }, [active, open]);
 
   const onKey = (e: KeyboardEvent) => {

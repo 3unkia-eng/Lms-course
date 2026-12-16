@@ -1,4 +1,4 @@
-.lms-tabs { display: flex; gap: var(--gap-xs); overflow-x: auto; scrollbar-width: none; }
+.lms-tabs { display: flex; gap: var(--gap-xl); overflow-x: auto; scrollbar-width: none; }
 .lms-tab {
   height: var(--control-height-sm);
   padding: var(--padding-sm) var(--padding-md);
@@ -20,3 +20,6 @@
 .lms-tabs--segmented { display: inline-flex; gap: 0; padding: var(--padding-xs); border: var(--border-width-default) solid var(--border-secondary); border-radius: var(--radius-md); background: var(--surface-primary-default); }
 .lms-tabs--segmented .lms-tab { min-width: calc(var(--spacing-1) * 24); padding-inline: var(--padding-xl); transition: background-color var(--motion-duration-fast) var(--motion-easing), color var(--motion-duration-fast) var(--motion-easing); }
 .lms-tabs--segmented .lms-tab--active { background: var(--surface-brand-medium-default); color: var(--text-inverse); }
+
+/* Text tabs have no padding (Sani 2026-12-16): the label sits flush with the content edge */
+.lms-tabs:not(.lms-tabs--segmented) .lms-tab { padding-inline: 0; border-radius: 0; background: transparent; }

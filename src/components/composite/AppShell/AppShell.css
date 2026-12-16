@@ -5,7 +5,7 @@
   height: 100vh;
   flex: none;
 }
-.app-shell__main { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+.app-shell__main { background: var(--background-secondary); display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
 .app-shell__topbar { position: sticky; top: 0; z-index: var(--layer-sticky); }
 .app-shell__content {
   display: flex;

@@ -42,7 +42,7 @@
   gap: var(--gap-sm);
   min-width: 0;
   padding: var(--padding-lg);
-  border: var(--border-width-default) solid var(--border-secondary);
+  border: 0;
   border-radius: var(--stat-card-radius);
   background: var(--surface-primary-default);
 }
@@ -72,9 +72,9 @@
 .stats-grid { gap: var(--gap-lg); }
 .dashboard-overview { display: grid; grid-template-columns: minmax(0, 1fr) var(--layout-aside-width); gap: var(--gap-lg); flex: 1 1 auto; }
 .dashboard-overview__main, .dashboard-overview__side { display: flex; flex-direction: column; gap: var(--gap-lg); min-width: 0; }
-.dashboard-overview .lms-card { padding: var(--padding-lg) var(--padding-xl); gap: var(--gap-md); }
+.dashboard-overview .lms-card { padding: var(--padding-xl); gap: var(--gap-md); }
 .dashboard-overview .lms-activity { padding: var(--padding-xl); gap: var(--gap-lg); flex: 1 1 auto; }
-.dashboard-overview .upcoming { padding: var(--padding-xl); gap: var(--gap-lg); flex: 1 1 auto; }
+.dashboard-overview .upcoming { padding: var(--padding-xl); gap: var(--gap-lg); }
 .dashboard-overview .enrollment-line .lms-card__content { display: flex; flex-direction: column; gap: var(--gap-md); }
 @media (max-width: 1279px) {
   .dashboard-overview { grid-template-columns: minmax(0, 1fr); }
@@ -295,7 +295,4 @@
 .toolbar--between > .lms-tabs { flex: 0 1 auto; }
 
 /* Figma dark: page background is black, cards and Topbar are navy */
-[data-theme='dark'] .app-shell__main { background: var(--background-secondary); }
-[data-theme='dark'] .stat { border-color: transparent; }
-.dashboard-overview__main > :last-child, .dashboard-overview__side > :last-child { flex: 1 1 auto; }
-[data-theme='dark'] .lms-card, [data-theme='dark'] .upcoming { border-color: transparent; }
+

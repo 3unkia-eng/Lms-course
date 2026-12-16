@@ -128,7 +128,7 @@
   --neutral-900: var(--colors-gray-900);
   /* ✨ Semantic color · level: semantic · mode: light */
   --background-primary: var(--colors-white);
-  --background-secondary: var(--neutral-100);
+  --background-secondary: var(--neutral-50);
   --background-tertiary: var(--neutral-200);
   --background-brand: var(--brand-500);
   --border-primary-default: var(--neutral-300);
