@@ -187,3 +187,13 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .text-preview { display: flex; flex-direction: column; gap: var(--gap-xs); padding: var(--padding-lg); border: var(--border-width-default) solid var(--border-secondary); border-radius: var(--radius-lg); background: var(--background-secondary); }
 .text-preview__title { font-size: var(--size-lg); font-weight: var(--weight-semibold); color: var(--text-primary); }
 @media (max-width: 640px) { .theme-grid { grid-template-columns: 1fr; } }
+
+/* Students (Figma 1795:18674): the table sits on the page, centred columns after the student name */
+.students-page .data-table th:not(:first-child), .students-page .data-table td:not(:first-child) { text-align: center; }
+.students-page .data-table th:last-child, .students-page .data-table td:last-child { width: var(--spacing-12); }
+.students-page .filters > .lms-tabs { flex: 0 0 auto; }
+.students-page .filters { justify-content: space-between; }
+.students-page .data-table-wrap { background: var(--surface-primary-default); border-radius: var(--card-radius); }
+.students-page .data-table th { padding-block: var(--padding-lg); }
+.students-page .data-table th:first-child { border-top-left-radius: var(--card-radius); }
+.students-page .data-table th:last-child { border-top-right-radius: var(--card-radius); }
