@@ -214,3 +214,11 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .dashboard-overview .data-table td, .dashboard-overview .data-table th { padding-inline: var(--padding-sm); }
 .dashboard-overview .data-table th:first-child, .dashboard-overview .data-table td:first-child { padding-inline-start: var(--padding-md); }
 .dashboard-overview .data-table { min-width: 0; }
+
+/* Settings › Appearance (Figma 2123:15438): cards use two thirds of the width, theme cards carry a radio, preview card is tonal */
+.settings-appearance { max-width: calc(var(--spacing-1) * 192); }
+.theme-card__row { display: flex; align-items: center; gap: var(--gap-sm); }
+.theme-card__radio { flex: none; width: var(--spacing-4); height: var(--spacing-4); border: var(--border-width-default) solid var(--border-primary-default); border-radius: var(--radius-full); }
+.theme-card--selected { background: var(--surface-brand-subtle-default); border-width: var(--border-width-default); }
+.theme-card--selected .theme-card__radio { border-color: var(--border-brand); border-width: var(--border-width-thick); background: radial-gradient(circle, var(--background-brand) 40%, transparent 45%); }
+.text-preview { background: var(--surface-secondary-default); border: 0; }

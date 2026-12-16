@@ -99,8 +99,8 @@ export default function Settings() {
           </Card>
         )}
         {tab === 'appearance' && (
-          <div className="stack">
-            <Card title="Theme" description="Choose how Academy looks on this device.">
+          <div className="stack settings-appearance">
+            <Card title="Theme" description="Choose how Academy looks. System follows your device setting.">
               <div className="theme-grid" role="radiogroup" aria-label="Theme">
                 {THEMES.map((t) => (
                   <button
@@ -114,13 +114,13 @@ export default function Settings() {
                     <span className={cx('theme-card__preview', `theme-card__preview--${t.value}`)} aria-hidden>
                       <span className="theme-card__side" /><span className="theme-card__main"><i /><i /></span>
                     </span>
-                    <span className="theme-card__label">{t.label}</span>
+                    <span className="theme-card__row"><span className="theme-card__radio" aria-hidden /><span className="theme-card__label">{t.label}</span></span>
                   </button>
                 ))}
               </div>
               {settings.themeMode === 'system' && <p className="settings-row__desc">Your device is using {settings.theme} mode right now.</p>}
             </Card>
-            <Card title="Text size" description="Make text smaller or larger across Academy.">
+            <Card title="Text size" description="Make text larger or smaller across the whole site.">
               <div className="stack">
                 <Tabs<TextSize>
                   label="Text size"
@@ -131,23 +131,23 @@ export default function Settings() {
                 />
                 <div className="text-preview">
                   <span className="text-preview__title">Introduction to UI Design</span>
-                  <span className="settings-row__desc">12 sessions · Beginner</span>
+                  <span className="settings-row__desc">This is how course titles and descriptions will look at the size you picked.</span>
                 </div>
               </div>
             </Card>
-            <Card title="Display" description="Fine-tune how lists and animations behave.">
+            <Card title="Display" description="Fine-tune how much is shown and how it moves.">
               <div>
                 <div className="settings-row">
                   <span className="settings-row__text">
                     <span className="settings-row__title">Reduce motion</span>
-                    <span className="settings-row__desc" id="display-motion-desc">Turn off menu, dialog and hover animations.</span>
+                    <span className="settings-row__desc" id="display-motion-desc">Limit animations and transitions</span>
                   </span>
                   <Toggle label="Reduce motion" describedBy="display-motion-desc" checked={settings.reduceMotion} onChange={(v) => set({ reduceMotion: v })} />
                 </div>
                 <div className="settings-row">
                   <span className="settings-row__text">
                     <span className="settings-row__title">Compact lists</span>
-                    <span className="settings-row__desc" id="display-compact-desc">Show more rows in tables by using less space.</span>
+                    <span className="settings-row__desc" id="display-compact-desc">Show more rows in tables and course lists</span>
                   </span>
                   <Toggle label="Compact lists" describedBy="display-compact-desc" checked={settings.compactLists} onChange={(v) => set({ compactLists: v })} />
                 </div>
