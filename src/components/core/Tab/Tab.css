@@ -21,5 +21,12 @@
 .lms-tabs--segmented .lms-tab { height: var(--control-height); min-width: calc(var(--spacing-1) * 24); padding-inline: var(--padding-xl); border-radius: var(--radius-md); transition: background-color var(--motion-duration-fast) var(--motion-easing), color var(--motion-duration-fast) var(--motion-easing); }
 .lms-tabs--segmented .lms-tab--active { background: var(--surface-brand-medium-default); color: var(--text-inverse); }
 
-/* Text tabs have no padding (Sani 2026-12-16): the label sits flush with the content edge */
-.lms-tabs:not(.lms-tabs--segmented) .lms-tab { padding-inline: 0; border-radius: 0; background: transparent; }
+/* Text tabs: no padding around the row (first tab flush with content edge); the active tab is a soft brand pill */
+.lms-tabs:not(.lms-tabs--segmented) { gap: var(--gap-xs); }
+.lms-tabs:not(.lms-tabs--segmented) .lms-tab { height: var(--control-height); border-radius: var(--radius-lg); background: transparent; }
+.lms-tabs:not(.lms-tabs--segmented) .lms-tab--active { background: var(--surface-brand-soft-default); color: var(--text-brand, var(--tab-active-text)); }
+
+/* Plain: label only, no pill, no inner padding */
+.lms-tabs--plain { gap: var(--gap-xl); }
+.lms-tabs--plain .lms-tab { padding-inline: 0; border-radius: 0; background: transparent; height: var(--control-height-sm); }
+.lms-tabs--plain .lms-tab--active { background: transparent; }

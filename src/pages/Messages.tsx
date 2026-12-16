@@ -110,8 +110,10 @@ export default function Messages() {
                 {active.messages.length === 0 && <p className="person__meta">Start the conversation with {active.name}.</p>}
                 {active.messages.map((m) => (
                   <div key={m.id} className={`bubble bubble--${m.from}`}>
-                    <span className="bubble__text">{m.text}</span>
-                    <span className="bubble__time">{m.time}</span>
+                    <span className="bubble__text">
+                      {m.text}
+                      <span className="bubble__time">{m.time}</span>
+                    </span>
                   </div>
                 ))}
                 <div ref={endRef} />

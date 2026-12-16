@@ -100,10 +100,11 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .thread__back { display: none; }
 .thread__messages { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--gap-md); padding: var(--padding-xl); overflow-y: auto; background: transparent; }
 .bubble { max-width: 70%; display: flex; flex-direction: column; gap: var(--gap-2xs); }
-.bubble__text { padding: var(--padding-sm) var(--padding-md); border-radius: var(--radius-lg); font-size: var(--size-sm); line-height: var(--leading-2); }
+.bubble__text { display: flex; flex-direction: column; gap: var(--gap-2xs); padding: var(--padding-sm) var(--padding-md); border-radius: var(--radius-lg); font-size: var(--size-sm); line-height: var(--leading-2); }
 .bubble--them { align-self: flex-start; }
 .bubble--them .bubble__text { background: var(--surface-brand-soft-default); color: var(--text-primary); border-bottom-left-radius: var(--radius-xs); }
-.bubble--me { align-self: flex-end; align-items: flex-end; }
+.bubble--me { align-self: flex-end; }
+.bubble--me .bubble__time { align-self: flex-end; }
 .bubble--me .bubble__text { background: var(--surface-secondary-default); color: var(--text-primary); border-bottom-right-radius: var(--radius-xs); }
 .bubble__time { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
 .thread__composer { display: flex; align-items: flex-end; gap: var(--gap-sm); padding: var(--padding-lg) var(--padding-xl); border-top: var(--border-width-default) solid var(--border-secondary); }
