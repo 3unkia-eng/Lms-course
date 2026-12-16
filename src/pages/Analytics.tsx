@@ -17,10 +17,10 @@ import { DemoRegion } from '../features/demo/DemoRegion';
  * line chart, Course completion gauge, Learner activity heatmap and a Course performance table.
  */
 type Period = '7' | '30' | '365';
-const FIGURES: Record<Period, { enroll: string; d1: string; watch: string; d2: string; completion: string; d3: string; rating: string; caption: string }> = {
-  '7': { enroll: '268', d1: '+12%', watch: '412h', d2: '+5%', completion: '71%', d3: '+1pt', rating: '4.8', caption: 'vs. previous 7 days' },
-  '30': { enroll: '1,124', d1: '+18%', watch: '1,860h', d2: '+9%', completion: '72%', d3: '+3pt', rating: '4.8', caption: 'vs. previous 30 days' },
-  '365': { enroll: '9,870', d1: '+64%', watch: '21,400h', d2: '+41%', completion: '69%', d3: '+6pt', rating: '4.7', caption: 'vs. previous year' },
+const FIGURES: Record<Period, { enroll: string; d1: string; watch: string; d2: string; completion: string; d3: string; rating: string; d4: string; caption: string }> = {
+  '7': { enroll: '268', d1: '+12%', watch: '412h', d2: '+5%', completion: '71%', d3: '+1pt', rating: '4.8', d4: '+0.1', caption: 'vs. previous 7 days' },
+  '30': { enroll: '1,124', d1: '+18%', watch: '1,860h', d2: '+9%', completion: '72%', d3: '+3pt', rating: '4.8', d4: '+0.2', caption: 'vs. previous 30 days' },
+  '365': { enroll: '9,870', d1: '+64%', watch: '21,400h', d2: '+41%', completion: '69%', d3: '+6pt', rating: '4.7', d4: '+0.3', caption: 'vs. previous year' },
 };
 
 export default function Analytics() {
@@ -39,7 +39,7 @@ export default function Analytics() {
         <Stat title="New enrollments" icon={<Users />} value={f.enroll} trend={f.d1} caption={f.caption} />
         <Stat title="Watch time" icon={<Clock />} value={f.watch} trend={f.d2} caption={f.caption} />
         <Stat title="Completion rate" icon={<TrendingUp />} value={f.completion} trend={f.d3} caption={f.caption} />
-        <Stat title="Avg. rating" icon={<Star />} value={f.rating} caption="" />
+        <Stat title="Avg. rating" icon={<Star />} value={f.rating} trend={f.d4} caption={f.caption} />
       </section>
       <div className="dashboard-overview">
         <div className="dashboard-overview__main">
