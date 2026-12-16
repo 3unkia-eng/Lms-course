@@ -25,14 +25,15 @@ function course(
   minutes: number,
   students: number,
   coverIcon: CoverIcon,
-  daysAgo: number,
+  updatedAt: number,
+  level = 'Beginner',
 ): Course {
   return {
     id,
     title,
     subtitle: '',
     category,
-    level: 'Beginner',
+    level,
     language: 'English',
     tags: '',
     description: `${title} teaches practical, hands-on skills with real product examples. Each lesson ends with a short exercise so you can apply it right away.`,
@@ -46,18 +47,19 @@ function course(
     status,
     students,
     lastStep: status === 'draft' ? (count ? 'sessions' : 'basic') : 'preview',
-    updatedAt: Date.now() - daysAgo * 86_400_000,
+    updatedAt,
   };
 }
 
-/** Sample data from the Figma "Courses" screen (250:2276), in its grid order (newest first). */
+/** Sample data from the Figma Courses table (1074:11338), in its order. Dates are fixed so the table reads the same every day. */
+const DAY = 86_400_000;
 export const seedCourses = (): Course[] => [
-  course('advanced-figma-prototyping', 'Advanced Figma Prototyping', 'published', 'Design', 12, 550, 342, 'play', 1),
-  course('design-systems-101', 'Design Systems 101', 'published', 'Design', 10, 465, 518, 'layers', 2),
-  course('ux-research-basics', 'UX Research Basics', 'draft', 'Research', 6, 260, 0, 'lightbulb', 3),
-  course('typography-for-screens', 'Typography for Screens', 'published', 'Design', 8, 305, 211, 'type', 5),
-  course('motion-design-essentials', 'Motion Design Essentials', 'draft', 'Animation', 0, 0, 0, 'sparkles', 8),
-  course('color-theory-in-ui', 'Color Theory in UI', 'archived', 'Design', 7, 290, 177, 'palette', 12),
+  course('design-systems-101', 'Design Systems 101', 'published', 'Design', 12, 465, 518, 'layers', Date.now() - DAY, 'Intermediate'),
+  course('ux-research-basics', 'UX Research Basics', 'published', 'Research', 8, 260, 342, 'lightbulb', new Date(2026, 11, 3).getTime()),
+  course('advanced-figma-prototyping', 'Advanced Figma Prototyping', 'published', 'Design', 6, 550, 211, 'play', new Date(2026, 11, 1).getTime(), 'Advanced'),
+  course('typography-for-screens', 'Typography for Screens', 'draft', 'Design', 3, 305, 0, 'type', new Date(2026, 10, 29).getTime()),
+  course('motion-design-essentials', 'Motion Basics', 'draft', 'Animation', 2, 120, 0, 'sparkles', new Date(2026, 10, 24).getTime()),
+  course('color-theory-in-ui', 'Color Theory Fundamentals', 'published', 'Design', 5, 290, 177, 'palette', new Date(2026, 9, 12).getTime(), 'Intermediate'),
 ];
 
 export function blankCourse(): Course {

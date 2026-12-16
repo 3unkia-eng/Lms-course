@@ -67,3 +67,7 @@
     border-top: var(--border-width-default) solid var(--border-secondary);
   }
 }
+
+.lms-session-row--openable { cursor: pointer; }
+.lms-session-row--openable:hover { background: var(--surface-primary-hover); }
+.lms-session-row--openable:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }

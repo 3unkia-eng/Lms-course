@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { X } from 'lucide-react';
 import './Dialog.css';
 
 /**
@@ -14,9 +15,13 @@ export interface DialogProps {
   actions?: ReactNode;
   onClose?: () => void;
   dismissible?: boolean;
+  /** Wide player layout (Figma 1996:14395): black surface, header with a close button */
+  wide?: boolean;
+  /** Line under the title (wide only) */
+  subtitle?: string;
 }
 
-export function Dialog({ open, title, children, actions, onClose, dismissible = true }: DialogProps) {
+export function Dialog({ open, title, children, actions, onClose, dismissible = true, wide = false, subtitle }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -35,12 +40,22 @@ export function Dialog({ open, title, children, actions, onClose, dismissible = 
   return (
     <dialog
       ref={ref}
-      className="lms-dialog"
+      className={wide ? 'lms-dialog lms-dialog--wide' : 'lms-dialog'}
       aria-labelledby="lms-dialog-title"
       onCancel={(e) => { if (!dismissible) e.preventDefault(); else onClose?.(); }}
     >
       <div className="lms-dialog__body">
-        <h2 id="lms-dialog-title" className="lms-dialog__title">{title}</h2>
+        {wide ? (
+          <div className="lms-dialog__head">
+            <div className="lms-dialog__heading">
+              <h2 id="lms-dialog-title" className="lms-dialog__title">{title}</h2>
+              {subtitle && <p className="lms-dialog__subtitle">{subtitle}</p>}
+            </div>
+            <button type="button" className="lms-dialog__close" aria-label="Close" onClick={onClose}><X aria-hidden /></button>
+          </div>
+        ) : (
+          <h2 id="lms-dialog-title" className="lms-dialog__title">{title}</h2>
+        )}
         {children && <div className="lms-dialog__content">{children}</div>}
       </div>
       {actions && <div className="lms-dialog__actions">{actions}</div>}

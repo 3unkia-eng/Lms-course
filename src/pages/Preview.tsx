@@ -9,6 +9,7 @@ import { useStore } from '../data/store';
 import type { Course } from '../data/types';
 import { STATUS_LABEL, formatMinutes, publishChecklist, totalMinutes } from '../data/rules';
 import { useToast } from '../app/toast';
+import { SessionPlayer } from '../features/player/SessionPlayer';
 import { useWizard } from '../features/wizard/useWizard';
 import './pages.css';
 
@@ -35,6 +36,7 @@ export function CourseHeader({ course }: { course: Course }) {
 }
 
 export function Curriculum({ course }: { course: Course }) {
+  const [playing, setPlaying] = useState<number | null>(null);
   return (
     <Card title="Curriculum" description="What students will see on the course page.">
       {course.sessions.length === 0 ? (
@@ -42,10 +44,11 @@ export function Curriculum({ course }: { course: Course }) {
       ) : (
         <ol className="session-list">
           {course.sessions.map((s, i) => (
-            <SessionRow key={s.id} session={s} index={i} total={course.sessions.length} />
+            <SessionRow key={s.id} session={s} index={i} total={course.sessions.length} onOpen={() => setPlaying(i)} />
           ))}
         </ol>
       )}
+      <SessionPlayer course={course} index={playing} onClose={() => setPlaying(null)} onSelect={setPlaying} />
     </Card>
   );
 }

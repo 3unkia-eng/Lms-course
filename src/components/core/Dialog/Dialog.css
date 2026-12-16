@@ -22,3 +22,15 @@
 @keyframes lms-dialog-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(var(--motion-offset-enter)) scale(var(--motion-scale-enter)); } }
 @keyframes lms-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lms-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* Player layout */
+.lms-dialog--wide { width: min(calc(var(--spacing-1) * 260), calc(100vw - var(--spacing-8))); background: var(--background-primary); }
+.lms-dialog--wide .lms-dialog__body { gap: var(--gap-lg); }
+.lms-dialog__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--gap-lg); }
+.lms-dialog__heading { display: flex; flex-direction: column; gap: var(--gap-xs); }
+.lms-dialog--wide .lms-dialog__title { font-size: var(--size-lg); line-height: var(--leading-4); }
+.lms-dialog__subtitle { margin: 0; color: var(--text-primary); font-size: var(--size-sm); line-height: var(--leading-2); }
+.lms-dialog__close { display: inline-flex; align-items: center; justify-content: center; width: var(--spacing-10); height: var(--spacing-10); border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-primary); cursor: pointer; }
+.lms-dialog__close:hover { background: var(--surface-primary-hover); }
+.lms-dialog__close:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
+.lms-dialog__close svg { width: var(--icon-size-md); height: var(--icon-size-md); }

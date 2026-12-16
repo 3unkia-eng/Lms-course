@@ -8,7 +8,7 @@
   color: var(--text-primary);
 }
 .course-table th {
-  padding: var(--padding-lg) var(--padding-lg);
+  padding: var(--padding-xl) var(--padding-lg);
   background: var(--surface-brand-subtle-default);
   font-weight: var(--weight-semibold);
   text-align: center;
@@ -26,7 +26,10 @@
 .course-table__link:hover { text-decoration: underline; }
 .course-table__link:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-xs); }
 .course-table__completion { width: 20%; }
-.course-table__menu { width: var(--spacing-12); }
+.course-table__menu { width: var(--spacing-10); padding-inline: var(--padding-xs); }
+/* Figma Courses has no actions column: the menu shows only on row hover / focus */
+.course-table__menu .lms-icon-button { width: var(--spacing-8); height: var(--spacing-8); opacity: 0; transition: opacity var(--motion-duration-fast) var(--motion-easing); }
+.course-table__row:hover .course-table__menu .lms-icon-button, .course-table__row:focus-within .course-table__menu .lms-icon-button, .course-table__menu .lms-icon-button[aria-expanded='true'] { opacity: 1; }
 .course-table__row { transition: background-color var(--motion-duration-fast) var(--motion-easing); }
 .course-table__row:hover { background: var(--surface-primary-hover); }
 .course-table td .lms-skeleton { margin-inline: auto; }
