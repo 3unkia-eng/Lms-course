@@ -6,7 +6,7 @@
   height: 100%;
   padding: var(--padding-xl) var(--padding-lg);
   border-right: var(--border-width-default) solid var(--border-secondary);
-  background: var(--surface-brand-soft-default);
+  background: var(--surface-primary-default); /* Figma 2026-12: neutral sidebar, active item = brand soft */
 }
 .lms-sidebar__logo { display: flex; align-items: center; gap: var(--gap-sm); padding: 0 var(--padding-md); }
 .lms-sidebar__logo-mark {

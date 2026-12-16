@@ -9,6 +9,7 @@ import Courses from '../pages/Courses';
 import CourseEditor from '../pages/CourseEditor';
 import Published from '../pages/Published';
 import CourseView from '../pages/CourseView';
+import Schedule from '../pages/Schedule';
 import Students from '../pages/Students';
 import StudentDetail from '../pages/StudentDetail';
 import Messages from '../pages/Messages';
@@ -61,6 +62,7 @@ export default function App() {
               <Route path="/courses/:id/sessions" element={<CourseEditor />} />
               <Route path="/courses/:id/preview" element={<CourseEditor />} />
               <Route path="/courses/:id/published" element={<Published />} />
+              <Route path="/schedule" element={<Schedule />} />
               <Route path="/students" element={<Students />} />
               <Route path="/students/:id" element={<StudentDetail />} />
               <Route path="/messages" element={<Messages />} />

@@ -15,3 +15,8 @@
 .lms-tab:hover:not(.lms-tab--active) { background: var(--tab-hover-background); color: var(--tab-hover-text); }
 .lms-tab--active { background: var(--tab-active-background); color: var(--tab-active-text); }
 .lms-tab:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
+
+/* Segmented (Figma TabsList): bordered track, selected tab filled with brand */
+.lms-tabs--segmented { display: inline-flex; gap: 0; padding: var(--padding-xs); border: var(--border-width-default) solid var(--border-secondary); border-radius: var(--radius-md); background: var(--surface-primary-default); }
+.lms-tabs--segmented .lms-tab { min-width: calc(var(--spacing-1) * 24); padding-inline: var(--padding-xl); transition: background-color var(--motion-duration-fast) var(--motion-easing), color var(--motion-duration-fast) var(--motion-easing); }
+.lms-tabs--segmented .lms-tab--active { background: var(--surface-brand-medium-default); color: var(--text-inverse); }

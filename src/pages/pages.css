@@ -290,3 +290,6 @@
 .file-preview__link svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 .upload__browse { color: var(--text-brand); text-decoration: underline; }
 .upload__switch { position: relative; z-index: 1; padding: 0; border: 0; background: none; color: var(--text-brand); font: inherit; font-weight: var(--weight-semibold); text-decoration: underline; cursor: pointer; }
+
+.toolbar--between { justify-content: space-between; }
+.toolbar--between > .lms-tabs { flex: 0 1 auto; }

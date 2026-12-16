@@ -1,4 +1,4 @@
-import { BarChart3, ChevronRight, BookOpen, Banknote, GraduationCap, LayoutGrid, MessageCircle, Users } from '../../icons';
+import { BarChart3, Calendar, ChevronRight, BookOpen, Banknote, GraduationCap, LayoutGrid, MessageCircle, Users } from '../../icons';
 import type { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Avatar, NavItem } from '../../core';
@@ -19,11 +19,12 @@ export interface SidebarProps {
   guard?: (to: string) => boolean | void;
 }
 
-export type SidebarItem = 'Dashboard' | 'Courses' | 'Students' | 'Messages' | 'Analytics' | 'Earnings';
+export type SidebarItem = 'Dashboard' | 'Courses' | 'Schedule' | 'Students' | 'Messages' | 'Analytics' | 'Earnings';
 
 const NAV: { to: string; label: SidebarItem; icon: ReactNode; end?: boolean }[] = [
   { to: '/', label: 'Dashboard', icon: <LayoutGrid />, end: true },
   { to: '/courses', label: 'Courses', icon: <BookOpen /> },
+  { to: '/schedule', label: 'Schedule', icon: <Calendar /> },
   { to: '/students', label: 'Students', icon: <Users /> },
   { to: '/messages', label: 'Messages', icon: <MessageCircle /> },
   { to: '/analytics', label: 'Analytics', icon: <BarChart3 /> },
