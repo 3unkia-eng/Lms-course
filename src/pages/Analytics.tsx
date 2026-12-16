@@ -4,7 +4,7 @@ import { Clock, Users } from '../components/icons';
 import { AppShell } from '../components/composite';
 import { Card, ProgressBar, Tabs } from '../components/core';
 import { COURSE_STATS } from '../data/mock';
-import { CompletionGauge } from '../features/dashboard/CompletionGauge';
+import { AudienceCard } from '../features/dashboard/AudienceCard';
 import { EnrollmentLine } from '../features/dashboard/EnrollmentLine';
 import { LearnerActivity } from '../features/dashboard/LearnerActivity';
 import { Stat } from './Dashboard';
@@ -37,11 +37,11 @@ export default function Analytics() {
         <Stat title="New enrollments" icon={<Users />} value={f.enroll} trend={f.d1} caption={f.caption} />
         <Stat title="Watch time" icon={<Clock />} value={f.watch} trend={f.d2} caption={f.caption} />
         <Stat title="Completion rate" icon={<TrendingUp />} value={f.completion} trend={f.d3} caption={f.caption} />
-        <Stat title="Avg. rating" icon={<Star />} value={f.rating} caption="from 1,032 reviews" />
+        <Stat title="Avg. rating" icon={<Star />} value={f.rating} caption="" />
       </section>
       <div className="dashboard-overview">
         <div className="dashboard-overview__main">
-          <EnrollmentLine range={period === '7' ? '7' : '30'} />
+          <EnrollmentLine />
           <Card title="Course performance" description="Sorted by revenue">
             <div className="data-table-wrap">
               <table className="data-table">
@@ -70,8 +70,8 @@ export default function Analytics() {
           </Card>
         </div>
         <div className="dashboard-overview__side">
-          <CompletionGauge value={Number.parseInt(f.completion, 10)} target={80} hideDetails />
-          <LearnerActivity />
+          <LearnerActivity periods />
+          <AudienceCard />
         </div>
       </div>
     </AppShell>

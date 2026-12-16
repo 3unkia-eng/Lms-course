@@ -1,0 +1,33 @@
+.earn-chart { padding: var(--padding-xl); gap: var(--gap-lg); }
+.earn-area { display: flex; gap: var(--gap-md); margin: 0; }
+.earn-area__axis { display: flex; flex-direction: column; justify-content: space-between; margin: 0; padding: 0; list-style: none; font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); text-align: right; width: var(--spacing-10); transform: translateY(calc(var(--leading-1) / -2)); height: calc(var(--spacing-1) * 62); }
+.earn-area__plot { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+.earn-area__canvas { position: relative; height: calc(var(--spacing-1) * 62); }
+.earn-area__canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.earn-area__grid { stroke: var(--border-primary-default); stroke-width: var(--border-width-default); }
+.earn-area__fill { fill: url(#earn-fade); }
+.earn-area__fade-top { stop-color: var(--surface-brand-medium-default); stop-opacity: 0.6; }
+.earn-area__fade-bottom { stop-color: var(--surface-brand-medium-default); stop-opacity: 0; }
+.earn-area__line { fill: none; stroke: var(--border-brand); stroke-width: var(--line-chart-line-width); stroke-linecap: round; stroke-linejoin: round; }
+.earn-area__band { position: absolute; top: 0; bottom: 0; width: var(--spacing-8); transform: translateX(-50%); border-radius: var(--radius-full); background: var(--surface-brand-subtle-default); opacity: 0.6; pointer-events: none; }
+.earn-area__point { position: absolute; width: var(--line-chart-point-size); height: var(--line-chart-point-size); transform: translate(-50%, -50%); border-radius: var(--radius-full); background: var(--text-inverse); pointer-events: none; }
+.earn-area__tip { position: absolute; transform: translate(-50%, calc(-100% - var(--spacing-2))); padding: var(--padding-xs) var(--padding-sm); border-radius: var(--radius-full); background: var(--text-primary); color: var(--background-primary); font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-semibold); white-space: nowrap; pointer-events: none; }
+.earn-area__days { display: flex; justify-content: space-between; margin: var(--gap-md) 0 0; padding: 0; list-style: none; }
+.earn-area__days button { min-width: var(--spacing-7); height: var(--spacing-7); padding: 0 var(--padding-xs); border: var(--border-width-default) solid transparent; border-radius: var(--radius-full); background: transparent; color: var(--text-tertiary); font: inherit; font-size: var(--size-xs); cursor: pointer; }
+.earn-area__days button:hover { color: var(--text-primary); }
+.earn-area__days button.is-active { border-color: var(--border-brand); color: var(--text-primary); }
+.earn-area__days button:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
+
+.revenue { display: flex; flex-direction: column; align-items: center; gap: var(--gap-lg); }
+.revenue__donut { position: relative; width: 100%; height: calc(var(--spacing-1) * 62); display: flex; justify-content: center; }
+.revenue__donut svg { height: 100%; width: auto; aspect-ratio: 1; }
+.revenue__callout { position: absolute; display: flex; flex-direction: column; padding: var(--padding-sm) var(--padding-md); border-radius: var(--radius-md); background: var(--background-brand); color: var(--text-inverse); font-size: var(--size-xs); line-height: var(--leading-1); white-space: nowrap; }
+.revenue__callout strong { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-semibold); }
+.revenue__callout--0 { right: 6%; top: 36%; }
+.revenue__callout--1 { left: 18%; bottom: 2%; }
+.revenue__callout--2 { left: 12%; top: 32%; }
+.revenue__callout--3 { left: 22%; top: 0; }
+.revenue__legend { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap-sm) var(--gap-lg); margin: 0; padding: 0; list-style: none; font-size: var(--size-xs); line-height: var(--leading-2); color: var(--text-secondary); }
+.revenue__legend li { display: inline-flex; align-items: center; gap: var(--gap-xs); }
+.revenue__dot { width: var(--spacing-2); height: var(--spacing-2); border-radius: var(--radius-full); }
+.revenue__chevron { color: var(--text-tertiary); }

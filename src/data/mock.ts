@@ -38,9 +38,19 @@ export interface Conversation {
   course: string;
   unread: number;
   messages: Message[];
+  /** Group conversation (cohort chat). Listed under the Groups tab, not All. */
+  group?: boolean;
 }
 
 export const CONVERSATIONS: Conversation[] = [
+  {
+    id: 'g1', name: 'Portfolio review · Cohort 3', course: '24 students', unread: 1, group: true,
+    messages: [{ id: 'm1', from: 'them', text: 'Reminder: portfolio review starts Saturday at 10:00.', time: 'Sat' }],
+  },
+  {
+    id: 'g2', name: 'UX Research Q&A', course: '18 students', unread: 0, group: true,
+    messages: [{ id: 'm1', from: 'me', text: 'Questions for Tuesday go in this thread.', time: 'Dec 2' }],
+  },
   {
     id: 'c1', name: 'Sheida Bakhshi', course: 'UX Research Basics', unread: 2,
     messages: [

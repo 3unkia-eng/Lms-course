@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Download, Wallet } from 'lucide-react';
-import { Banknote, Calendar, BarChart3 } from '../components/icons';
+import { Wallet } from 'lucide-react';
+import { Plus } from '../components/icons';
 import { AppShell } from '../components/composite';
-import { Badge, Button, Card, Dialog, IconButton, Input, ProgressBar } from '../components/core';
+import { Badge, Button, Card, Dialog, Input } from '../components/core';
 import { useToast } from '../app/toast';
-import { COURSE_STATS, MONTHLY_EARNINGS, PAYOUTS, type Payout, type PayoutStatus } from '../data/mock';
-import { Stat } from './Dashboard';
+import { PAYOUTS, type Payout, type PayoutStatus } from '../data/mock';
+import { DailyEarnings, RevenueBreakdown } from '../features/earnings/EarningsCharts';
+import { useStartCourse } from './Dashboard';
 import './pages.css';
 import './pages-extra.css';
 
@@ -22,14 +23,13 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 export default function Earnings() {
   const toast = useToast();
+  const start = useStartCourse();
   const [payouts, setPayouts] = useState<Payout[]>(PAYOUTS);
   const [available, setAvailable] = useState(640);
   const [open, setOpen] = useState(false);
   const [amount, setAmount] = useState('640');
   const [method, setMethod] = useState('Bank · 4021');
-  const max = Math.max(...MONTHLY_EARNINGS.map((m) => m.value));
-  const totalRevenue = COURSE_STATS.reduce((s, c) => s + c.revenue, 0);
-  const value = Number(amount);
+    const value = Number(amount);
   const amountError = !amount
     ? 'Enter an amount'
     : Number.isNaN(value) || value <= 0
@@ -41,42 +41,15 @@ export default function Earnings() {
   return (
     <AppShell
       title="Earnings"
-      subtitle="Revenue from your courses and your payouts."
-      actions={<Button leadingIcon={<Wallet />} onClick={() => { setAmount(String(available)); setOpen(true); }} disabled={available <= 0}>Withdraw</Button>}
+      actions={<Button leadingIcon={<Plus />} onClick={start}>New course</Button>}
     >
-      <section className="stats-grid" aria-label="Earnings overview">
-        <Stat title="Total earnings" icon={<Banknote />} value="$8,420" trend="+12%" caption="vs. last 30 days" />
-        <Stat title="This month" icon={<BarChart3 />} value="$1,860" trend="+$320" caption="vs. last month" />
-        <Stat title="Available to withdraw" icon={<Wallet />} value={money(available)} caption="after the refund window" />
-        <Stat title="Next payout" icon={<Calendar />} value="Dec 15" caption="automatic, every 2 weeks" />
-      </section>
-
-      <div className="split split--even">
-        <Card title="Earnings per month" description="Last 6 months">
-          <ol className="bars" aria-label="Earnings per month">
-            {MONTHLY_EARNINGS.map((m, i) => (
-              <li key={m.label} className={i === MONTHLY_EARNINGS.length - 1 ? 'is-current' : undefined}>
-                <span className="bars__value"><span className="visually-hidden">{m.label}: {money(m.value)}</span><span className="bars__full" aria-hidden>{money(m.value)}</span><span className="bars__short" aria-hidden>${(m.value / 1000).toFixed(1)}k</span></span>
-                <span className="bars__bar" style={{ height: `${(m.value / max) * 75}%` }} aria-hidden />
-                <span className="bars__label" aria-hidden>{m.label}</span>
-              </li>
-            ))}
-          </ol>
-        </Card>
-        <Card title="Revenue by course" description={`${money(totalRevenue)} in total`}>
-          <ul className="share">
-            {COURSE_STATS.map((c) => (
-              <li key={c.course}>
-                <span className="share__top"><span className="share__name">{c.course}</span><span className="share__value">{money(c.revenue)}</span></span>
-                <ProgressBar value={Math.round((c.revenue / totalRevenue) * 100)} label={`${c.course} share of revenue`} />
-              </li>
-            ))}
-          </ul>
-        </Card>
+      <div className="split split--even earnings-top">
+        <DailyEarnings />
+        <RevenueBreakdown />
       </div>
 
-      <Card title="Payouts" description="Paid to your account every 2 weeks.">
-        <div className="data-table-wrap">
+      <Card title="Payouts" description="Paid to your account every 2 weeks." headerAside={<Button size="sm" appearance="outlined" intent="neutral" leadingIcon={<Wallet />} onClick={() => { setAmount(String(available)); setOpen(true); }} disabled={available <= 0}>Withdraw</Button>}>
+        <div className="data-table-wrap earnings-payouts">
           <table className="data-table">
             <thead>
               <tr>
@@ -85,7 +58,6 @@ export default function Earnings() {
                 <th scope="col" className="data-table__optional">Method</th>
                 <th scope="col">Status</th>
                 <th scope="col" className="data-table__num">Amount</th>
-                <th scope="col"><span className="visually-hidden">Invoice</span></th>
               </tr>
             </thead>
             <tbody>
@@ -96,9 +68,6 @@ export default function Earnings() {
                   <td className="data-table__optional">{p.method}</td>
                   <td><Badge status={PAYOUT_BADGE[p.status].status}>{PAYOUT_BADGE[p.status].label}</Badge></td>
                   <td className="data-table__num">{money(p.amount)}</td>
-                  <td className="data-table__num">
-                    <IconButton appearance="ghost" label={`Download invoice ${p.id}`} icon={<Download />} onClick={() => toast.show({ tone: 'success', message: `Invoice ${p.id} downloaded (PDF).` })} />
-                  </td>
                 </tr>
               ))}
             </tbody>
