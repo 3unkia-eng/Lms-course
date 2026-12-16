@@ -3,7 +3,7 @@ import { MessageSquare, Send } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { ChevronLeft, Search } from '../components/icons';
 import { AppShell } from '../components/composite';
-import { Avatar, Button, EmptyState, IconButton, Input, Tabs } from '../components/core';
+import { Avatar, photoFor, Button, EmptyState, IconButton, Input, Tabs } from '../components/core';
 import { CONVERSATIONS, STUDENTS, type Conversation } from '../data/mock';
 import { useToast } from '../app/toast';
 import './pages.css';
@@ -80,7 +80,7 @@ export default function Messages() {
               return (
                 <li key={c.id}>
                   <button type="button" className={c.unread ? 'inbox__item inbox__item--unread' : 'inbox__item'} aria-current={c.id === activeId} onClick={() => setActiveId(c.id)}>
-                    <Avatar name={c.name} size="sm" />
+                    <Avatar name={c.name} size="sm" src={photoFor(c.name)} />
                     <span className="inbox__item-text">
                       <span className="inbox__item-top"><span className="inbox__name">{c.name}</span><span className="inbox__time">{last?.time ?? 'New'}</span></span>
                       <span className="inbox__preview">{last ? `${last.from === 'me' ? 'You: ' : ''}${last.text}` : c.course}</span>
@@ -100,7 +100,7 @@ export default function Messages() {
             <>
               <header className="thread__header">
                 <IconButton className="thread__back" appearance="ghost" label="Back to conversations" icon={<ChevronLeft />} onClick={() => setActiveId(null)} />
-                <Avatar name={active.name} />
+                <Avatar name={active.name} src={photoFor(active.name)} />
                 <span className="person__text">
                   <span className="inbox__name">{active.name}</span>
                   <span className="person__meta">{active.course}</span>
