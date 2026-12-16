@@ -11,7 +11,7 @@ Designed today: page loading skeletons (all pages), Courses list (loading, error
 | Student detail | no activity / no courses | Load error | Student not found (silently redirects) |
 | Messages | Inbox empty is plain text, not an EmptyState | Load error | Send message fails; thread loading |
 | Analytics (numbers, chart + table, activity + audience) | New instructor with no data | Load error | Per-card loading |
-| Earnings (charts, payouts) | "No payouts yet", no earnings | Load error | Withdraw fails |
+| Earnings (charts, payouts) | "No payouts yet", no earnings | Load error | (Withdraw removed from the site) |
 | Schedule | (designed, unreachable with data) | Load error | Event detail |
 | Notifications | "No notifications at all" (only unread-empty) | Load error | Mark as read fails |
 | Settings (all 4 tabs) | n/a | n/a | Save fails (toast), avatar upload fails |

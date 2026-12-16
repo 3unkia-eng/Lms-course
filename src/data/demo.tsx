@@ -192,7 +192,7 @@ export const DEMO_TEMPLATES: DemoTemplate[] = [
   { id: 'new', label: 'New instructor', hint: 'No courses, no students, empty pages', values: allRegions('empty'), newInstructor: true },
   { id: 'loading', label: 'Everything loading', hint: 'Every section shows its loading skeleton', values: allRegions('loading') },
   { id: 'server', label: 'Server trouble', hint: 'Every section fails to load', values: allRegions('error') },
-  { id: 'actions', label: 'Actions fail', hint: 'Delete, remove, withdraw, send, save, publish and uploads fail', values: { 'courses.delete': 'fails', 'students.remove': 'fails', 'earnings.withdraw': 'fails', 'messages.send': 'fails', 'settings.save': 'fails', 'publish.result': 'fails', 'cover.upload': 'fails', 'session.upload': 'fails', 'editor.save': 'fails', 'player.video': 'fails' } },
+  { id: 'actions', label: 'Actions fail', hint: 'Delete, remove, withdraw, send, save, publish and uploads fail', values: { 'courses.delete': 'fails', 'students.remove': 'fails', 'messages.send': 'fails', 'settings.save': 'fails', 'publish.result': 'fails', 'cover.upload': 'fails', 'session.upload': 'fails', 'editor.save': 'fails', 'player.video': 'fails' } },
   { id: 'flaky', label: 'Flaky network', hint: 'Offline banner and slow responses', values: {}, app: { offline: true, latency: 2500 } },
   { id: 'expired', label: 'Session expired', hint: 'Signed-out dialog over the page', values: {}, app: { sessionExpired: true } },
 ];
