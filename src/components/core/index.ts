@@ -1,6 +1,6 @@
 export { Button, ButtonLink } from './Button/Button';
 export { Badge } from './Badge/Badge';
-export { Avatar } from './Avatar/Avatar';
+export { Avatar, photoFor } from './Avatar/Avatar';
 export { IconButton } from './IconButton/IconButton';
 export { Input } from './Input/Input';
 export { Toggle } from './Toggle/Toggle';

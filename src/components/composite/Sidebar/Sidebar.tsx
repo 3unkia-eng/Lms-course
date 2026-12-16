@@ -1,7 +1,7 @@
 import { BarChart3, Calendar, ChevronRight, BookOpen, Banknote, GraduationCap, LayoutGrid, MessageCircle, Users } from '../../icons';
 import type { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Avatar, NavItem } from '../../core';
+import { Avatar, photoFor, NavItem } from '../../core';
 import './Sidebar.css';
 
 /**
@@ -55,7 +55,7 @@ export function Sidebar({ userName = 'Sanaz Kiani', userRole = 'Instructor', onN
         </ul>
       </nav>
       <div className="lms-sidebar__user">
-        <Avatar name={userName} />
+        <Avatar name={userName} src={photoFor(userName)} />
         <div className="lms-sidebar__user-text">
           <span className="lms-sidebar__user-name">{userName}</span>
           <span className="lms-sidebar__user-role">{userRole}</span>
