@@ -3,12 +3,13 @@ import { useState } from 'react';
 import { Plus } from '../components/icons';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useToast } from '../app/toast';
-import { ActionBar, AppShell, CourseCard } from '../components/composite';
+import { ActionBar, AppShell } from '../components/composite';
 import { Button, Card, Dialog, EmptyState, Tabs, type MenuItem } from '../components/core';
 import { useStore } from '../data/store';
 import { seedCourses } from '../data/seed';
 import type { Course } from '../data/types';
 import { CourseGridError, CourseGridSkeleton } from '../features/courses/CourseGridStates';
+import { CourseTable } from '../features/courses/CourseTable';
 import { useCourseList } from '../features/courses/useCourseList';
 import { courseLink, useStartCourse } from './Dashboard';
 import './pages.css';
@@ -129,20 +130,22 @@ export default function Courses() {
   };
 
   return (
-    <AppShell title="Courses" subtitle="Create, edit and publish your courses." actions={<Button leadingIcon={<Plus />} onClick={start}>New course</Button>}>
-      <div className="toolbar">
+    <AppShell title="Courses">
+      <div className="toolbar toolbar--between">
         <Tabs<Tab>
+          appearance="segmented"
           label="Filter courses by status"
           value={tab}
           onChange={setTab}
           panelId="courses-panel"
           items={[
+            { value: 'all', label: 'All', count: ready ? counts.all : undefined },
             { value: 'published', label: 'Published', count: ready ? counts.published : undefined },
             { value: 'draft', label: 'Drafts', count: ready ? counts.draft : undefined },
-            { value: 'all', label: 'All', count: ready ? counts.all : undefined },
             ...(counts.archived || tab === 'archived' ? [{ value: 'archived' as Tab, label: 'Archived', count: ready ? counts.archived : undefined }] : []),
           ]}
         />
+        <Button leadingIcon={<Plus />} onClick={start}>New course</Button>
       </div>
 
       <div id="courses-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
@@ -150,9 +153,7 @@ export default function Courses() {
         {state === 'error' && <Card><CourseGridError onRetry={retry} /></Card>}
         {state === 'ready' && list.length === 0 && <Card>{empty()}</Card>}
         {state === 'ready' && list.length > 0 && (
-          <div className="course-grid">
-            {list.map((c) => <CourseCard key={c.id} course={c} to={courseLink(c)} actions={actionsFor(c)} />)}
-          </div>
+          <CourseTable courses={list} to={courseLink} actions={actionsFor} />
         )}
       </div>
 

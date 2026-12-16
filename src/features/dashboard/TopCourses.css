@@ -1,0 +1,4 @@
+.top-courses__rating { display: inline-flex; align-items: center; gap: var(--gap-xs); }
+.top-courses__rating svg { width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--icon-primary); }
+.top-courses .course-table { min-width: 0; }
+.top-courses .course-table th.course-table__course { width: 40%; }

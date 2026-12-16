@@ -196,6 +196,7 @@
   --border-focus: var(--brand-400);
   --text-warning-inverse: var(--colors-amber-950);
   --background-inverse: var(--neutral-900);
+  --text-quaternary: var(--neutral-700);
   --text-tertiary: var(--neutral-500);
   --illustration-blob: var(--brand-200);
   --icon-card-icon: var(--colors-indigo-900);
@@ -305,9 +306,10 @@
   --badge-radius: var(--radius-full);
   --avatar-radius: var(--radius-full);
   --nav-item-hover-background: var(--surface-primary-hover);
-  --nav-item-active-background: var(--surface-primary-default);
+  --nav-item-active-background: var(--surface-brand-soft-default);
   --nav-item-default-foreground: var(--text-secondary);
   --nav-item-active-foreground: var(--text-brand);
+  --nav-item-icon: var(--nav-item-default-foreground);
   --nav-item-radius: var(--radius-md);
   --icon-button-default-background: var(--background-primary);
   --icon-button-hover-background: var(--surface-primary-hover);
@@ -562,7 +564,7 @@
 }
 [data-theme="dark"] { /* ✨ Semantic color · mode: dark */
   --background-primary: var(--colors-black);
-  --background-secondary: var(--neutral-900);
+  --background-secondary: var(--colors-black);
   --background-tertiary: var(--neutral-800);
   --background-brand: var(--brand-400);
   --border-primary-default: var(--neutral-700);
@@ -628,6 +630,7 @@
   --border-focus: var(--brand-400);
   --border-brand: var(--brand-600);
   --background-inverse: var(--neutral-100);
+  --text-quaternary: var(--colors-white);
   --text-tertiary: var(--neutral-400);
   --illustration-blob: var(--brand-800);
   --icon-card-icon: var(--colors-indigo-300);

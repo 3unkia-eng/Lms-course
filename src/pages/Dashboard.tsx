@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 import { Banknote, BookOpen, GraduationCap, PlayCircle, Plus, Users } from '../components/icons';
 import { Link, useNavigate } from 'react-router-dom';
-import { ActionBar, ActivityTable, AppShell } from '../components/composite';
-import type { ActivityRow } from '../components/composite/ActivityTable/ActivityTable';
+import { ActionBar, AppShell } from '../components/composite';
 import { Button, Card, EmptyState } from '../components/core';
 import { useStore } from '../data/store';
 import type { Course } from '../data/types';
 import { CompletionGauge } from '../features/dashboard/CompletionGauge';
 import { EnrollmentLine } from '../features/dashboard/EnrollmentLine';
+import { TopCourses } from '../features/dashboard/TopCourses';
 import { UpcomingSessions } from '../features/dashboard/UpcomingSessions';
 import './pages.css';
 import './pages-extra.css';
@@ -54,14 +54,6 @@ export function Stat({ title, value, icon, trend, caption, to }: { title: string
   );
 }
 
-// Figma Recent activity rows (Dashboard v2). Names are proper nouns, so they are capitalised.
-const ACTIVITY: ActivityRow[] = [
-  { learner: 'Kimiya Kalhor', course: 'Design Systems 101', progress: 100, lastActive: 'Nov 23', status: 'completed' },
-  { learner: 'Sheida Bakhshi', course: 'UX Research Basics', progress: 64, lastActive: 'Nov 23', status: 'in-progress' },
-  { learner: 'Ali Parsa', course: 'Design Systems 101', progress: 100, lastActive: 'Nov 22', status: 'completed' },
-  { learner: 'Neda Maleki', course: 'Design Systems 101', progress: 0, lastActive: 'Nov 22', status: 'enrolled' },
-];
-
 export default function Dashboard() {
   const { courses } = useStore();
   const start = useStartCourse();
@@ -76,8 +68,8 @@ export default function Dashboard() {
 
   return (
     <AppShell
-      title="Dashboard"
-      subtitle={isNew ? 'Welcome, Sanaz. Let’s set up your first course.' : 'Welcome back, Sanaz. Here’s how your courses are doing.'}
+      title={isNew ? 'Welcome, Sanaz.' : 'Welcome back, Sanaz.'}
+      subtitle={isNew ? 'Let’s set up your first course.' : 'Here’s how your courses are doing.'}
       mobileTitle="Dashboard"
       actions={createButton()}
     >
@@ -103,7 +95,7 @@ export default function Dashboard() {
           {/* Figma Overview: Main column (fills) and Side column (360) on gap/lg */}
           <div className="dashboard-overview__main">
             <EnrollmentLine />
-            <ActivityTable rows={ACTIVITY} action={<Link className="link-aside" to="/students">View all</Link>} />
+            <TopCourses />
           </div>
           <div className="dashboard-overview__side">
             <CompletionGauge value={72} target={80} />

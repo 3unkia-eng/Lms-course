@@ -28,8 +28,8 @@ export interface PrototypeSettings {
 }
 
 const DEFAULTS: PrototypeSettings = {
-  themeMode: 'system',
-  theme: 'light',
+  themeMode: 'dark',
+  theme: 'dark',
   brand: 'default',
   radius: 'default',
   font: 'default',
@@ -62,8 +62,9 @@ function initial(): PrototypeSettings {
     /* ignore */
   }
   const prefersDark = typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches;
-  const base: PrototypeSettings = { ...DEFAULTS, theme: prefersDark ? 'dark' : 'light', ...saved };
+  const base: PrototypeSettings = { ...DEFAULTS, ...saved };
   if (base.themeMode === 'system') base.theme = prefersDark ? 'dark' : 'light';
+  else if (base.themeMode === 'light' || base.themeMode === 'dark') base.theme = base.themeMode;
   else if (saved.themeMode === undefined) base.themeMode = saved.theme ?? 'system'; // settings saved before Appearance existed
   // URL params win (HashRouter: read from both search and hash).
   const params = new URLSearchParams(window.location.search || window.location.hash.split('?')[1] || '');

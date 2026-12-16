@@ -14,9 +14,11 @@ export interface TabsProps<T extends string> {
   onChange: (value: T) => void;
   label: string;
   panelId?: string;
+  /** 'segmented' = Figma TabsList: one bordered control, the selected tab filled */
+  appearance?: 'text' | 'segmented';
 }
 
-export function Tabs<T extends string>({ items, value, onChange, label, panelId }: TabsProps<T>) {
+export function Tabs<T extends string>({ items, value, onChange, label, panelId, appearance = 'text' }: TabsProps<T>) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   const onKey = (e: KeyboardEvent, index: number) => {
     const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
@@ -27,7 +29,7 @@ export function Tabs<T extends string>({ items, value, onChange, label, panelId 
     onChange(items[next].value);
   };
   return (
-    <div className="lms-tabs" role="tablist" aria-label={label}>
+    <div className={cx('lms-tabs', appearance === 'segmented' && 'lms-tabs--segmented')} role="tablist" aria-label={label}>
       {items.map((item, i) => {
         const active = item.value === value;
         return (
