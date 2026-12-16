@@ -1,0 +1,57 @@
+/* Select: custom listbox, shares Menu tokens so dropdowns and menus look alike. */
+.lms-select { position: static; display: flex; flex: 1 1 auto; min-width: 0; }
+.lms-select__button {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-right: var(--spacing-6);
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lms-select__button:disabled { cursor: not-allowed; }
+.lms-select__button--placeholder { color: var(--input-placeholder-text); }
+.lms-select__list {
+  position: absolute;
+  top: calc(100% + var(--spacing-2));
+  left: 0;
+  right: 0;
+  z-index: var(--layer-overlay);
+  margin: 0;
+  padding: var(--padding-xs);
+  max-height: var(--space-80);
+  overflow-y: auto;
+  list-style: none;
+  border: var(--border-width-default) solid var(--border-secondary);
+  border-radius: var(--menu-radius);
+  background: var(--surface-primary-default);
+  box-shadow: var(--shadow-overlay);
+  transform-origin: top center;
+  animation: lms-pop-in var(--motion-duration-overlay) var(--motion-easing) both;
+}
+.lms-select__list--up { top: auto; bottom: calc(100% + var(--spacing-2)); transform-origin: bottom center; }
+.lms-select__list[data-state='closed'] { animation: lms-pop-out var(--motion-duration-overlay) var(--motion-easing-exit) both; pointer-events: none; }
+.lms-select__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-sm);
+  padding: var(--padding-sm) var(--padding-md);
+  border-radius: var(--menu-item-radius);
+  color: var(--menu-item-default-foreground);
+  font-size: var(--size-sm);
+  line-height: var(--leading-2);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing);
+}
+.lms-select__option--active { background: var(--menu-item-hover-background); }
+.lms-select__option:active { background: var(--menu-item-pressed-background); }
+.lms-select__option--selected { font-weight: var(--weight-semibold); }
+.lms-select__check { flex: none; width: var(--icon-size-md); height: var(--icon-size-md); color: var(--icon-brand, currentColor); }
+.lms-select__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* shared popover keyframes (Select, Menu) */
+@keyframes lms-pop-in { from { opacity: 0; transform: translateY(calc(var(--motion-offset-enter) * -1)) scale(var(--motion-scale-enter)); } to { opacity: 1; transform: none; } }
+@keyframes lms-pop-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(calc(var(--motion-offset-enter) * -1)) scale(var(--motion-scale-enter)); } }
+.lms-select__list--up { --motion-offset-enter: calc(var(--spacing-1) * -1); }

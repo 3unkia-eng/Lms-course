@@ -21,8 +21,16 @@ export function Dialog({ open, title, children, actions, onClose, dismissible = 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (open && !el.open) el.showModal();
-    if (!open && el.open) el.close();
+    let timer: number | undefined;
+    if (open && !el.open) { el.removeAttribute('data-closing'); el.showModal(); }
+    if (!open && el.open) {
+      // play the exit animation first, then close (reduced motion: 0ms, closes at once)
+      const raw = getComputedStyle(document.documentElement).getPropertyValue('--motion-duration-overlay').trim();
+      const ms = raw.endsWith('ms') ? parseFloat(raw) : 0;
+      if (!ms) el.close();
+      else { el.setAttribute('data-closing', ''); timer = window.setTimeout(() => { el.close(); el.removeAttribute('data-closing'); }, ms); }
+    }
+    return () => window.clearTimeout(timer);
   }, [open]);
   return (
     <dialog

@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
-import { CircleCheck, ExternalLink, RefreshCw, FileText, ListVideo, Loader2, TriangleAlert, Upload as UploadIcon, X } from 'lucide-react';
+import { CircleCheck, CircleHelp, Radio, ExternalLink, RefreshCw, FileText, ListVideo, Loader2, TriangleAlert, Upload as UploadIcon, X } from 'lucide-react';
 import { Calendar, Clock, Plus, Trash2, Video } from '../components/icons';
-import { ActionBar, SessionRow } from '../components/composite';
-import { Button, Card, EmptyState, IconButton, Input, ProgressBar, Toggle } from '../components/core';
+import { SessionRow } from '../components/composite';
+import { Button, Card, ChoiceGroup, EmptyState, IconButton, Input, ProgressBar, Toggle } from '../components/core';
 import { useStore } from '../data/store';
-import { SESSION_TYPES, type Session, type SessionFile, type SessionType } from '../data/types';
+import { type Session, type SessionFile, type SessionType } from '../data/types';
 import { LIVE_MINUTES, MINUTES_PER_PAGE, QUIZ_MINUTES, SESSION_FILE_MAX_GB, SESSION_FILE_RULES, formatBytes, formatClock, formatMinutes, totalMinutes } from '../data/rules';
 import { pdfPages, videoSeconds } from '../lib/mediaDuration';
 import { usePrototype, wait } from '../data/prototype';
 import { useToast } from '../app/toast';
 import { useWizard } from '../features/wizard/useWizard';
-import { WizardFrame } from '../features/wizard/WizardFrame';
 import './pages.css';
 
 /**
@@ -33,8 +32,15 @@ const hasContent = (t: SessionType): t is 'video' | 'article' => t === 'video' |
 const today = () => new Date().toISOString().slice(0, 10);
 
 /** 05 · Add Sessions, step 3 (Figma 252:2712) + Empty / Session expired states */
+const SESSION_CHOICES = [
+  { value: 'video' as const, title: 'Video', description: 'Recorded lesson', icon: <Video /> },
+  { value: 'article' as const, title: 'Article', description: 'Read and learn', icon: <FileText /> },
+  { value: 'quiz' as const, title: 'Quiz', description: 'Test knowledge', icon: <CircleHelp /> },
+  { value: 'live' as const, title: 'Live session', description: 'Teach in real time', icon: <Radio /> },
+];
+
 export default function AddSessions() {
-  const { course, save, goTo, update, settings } = useWizard('sessions');
+  const { course, update, goTo } = useWizard('sessions');
   const { addSession, updateSession, removeSession, moveSession, reorderSession, updateCourse } = useStore();
   const toast = useToast();
   const [draft, setDraft] = useState<Draft>(EMPTY);
@@ -61,7 +67,7 @@ export default function AddSessions() {
   const [preview, setPreview] = useState<string | null>(null);
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
-  if (!course) return <WizardFrame step="sessions" course={course} save={save} goTo={goTo} back="/courses">{null}</WizardFrame>;
+  if (!course) return null;
 
   const count = course.sessions.length;
   const resetForm = () => { uploadRun.current++; setDraft(EMPTY); setUpload({ state: 'idle' }); setPreview(null); };
@@ -160,7 +166,7 @@ export default function AddSessions() {
     } else {
       addSession(course.id, data);
       // The form stays open for the next session; the toast also offers the next step (Sani 2026-12-06).
-      toast.show({ tone: 'success', message: `Session ${count + 1} added. Add another or continue to preview.`, actionLabel: 'Continue', onAction: () => goTo('preview'), duration: 6000 });
+      toast.show({ tone: 'success', message: `Session ${count + 1} added. Add another or review and publish below.`, actionLabel: 'Review', onAction: () => goTo('preview'), duration: 6000 });
     }
     update({}); // trigger autosave indicator
     resetForm();
@@ -192,7 +198,7 @@ export default function AddSessions() {
   };
 
   return (
-    <WizardFrame step="sessions" course={course} save={save} goTo={goTo} back={`/courses/${course.id}/details`}>
+    <section id="section-sessions" className="editor-section" aria-label="Sessions">
       <div className="wizard-grid">
         <Card
           title="Sessions"
@@ -241,9 +247,10 @@ export default function AddSessions() {
         >
           <form className="stack gap-lg" onSubmit={(e) => { e.preventDefault(); onSave(); }} noValidate>
             <Input ref={titleRef} label="Session title" value={draft.title} onChange={(v) => { setDraft({ ...draft, title: v }); if (v.trim()) setErrors((x) => ({ ...x, title: undefined })); }} placeholder="e.g. Color in interfaces" error={errors.title} required />
-            <Input
-              label="Type"
+            <ChoiceGroup
+              label="Session type"
               value={draft.type}
+              options={SESSION_CHOICES}
               onChange={(v) => {
                 const type = v as SessionType;
                 // A video can't stay attached to an article (and the other way round)
@@ -252,7 +259,6 @@ export default function AddSessions() {
                 setUpload({ state: 'idle' });
                 setErrors((x) => ({ title: x.title }));
               }}
-              options={SESSION_TYPES}
             />
             {hasContent(draft.type) && (
               <div className="field">
@@ -374,19 +380,6 @@ export default function AddSessions() {
           </form>
         </Card>
       </div>
-
-      <ActionBar
-        start={<Button appearance="ghost" intent="neutral" onClick={() => goTo('details')}>Back</Button>}
-        note={count === 0 ? 'Add at least 1 session to continue' : undefined}
-        end={
-          <>
-            <Button appearance="outlined" intent="neutral" onClick={() => toast.show({ tone: settings.offline ? 'info' : 'success', message: settings.offline ? 'Saved on this device' : 'Draft saved' })}>
-              Save as draft
-            </Button>
-            <Button disabled={count === 0} onClick={() => goTo('preview')}>Continue to preview</Button>
-          </>
-        }
-      />
-    </WizardFrame>
+    </section>
   );
 }

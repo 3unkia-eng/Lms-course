@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CloudOff, Loader2 } from 'lucide-react';
 import { CheckCircle2 } from '../../components/icons';
@@ -9,6 +9,9 @@ import { usePrototype } from '../../data/prototype';
 import './wizard.css';
 
 export type SaveState = 'idle' | 'saving' | 'saved' | 'local';
+
+/** The one-page editor collects the save state of every section into one indicator. */
+export const SaveSink = createContext<((s: SaveState) => void) | null>(null);
 
 /**
  * Shared wizard logic for steps 1–4: loads the draft from the URL, writes
@@ -22,6 +25,8 @@ export function useWizard(step: WizardStep) {
   const navigate = useNavigate();
   const course = getCourse(id);
   const [save, setSave] = useState<SaveState>('idle');
+  const sink = useContext(SaveSink);
+  useEffect(() => { sink?.(save); }, [save, sink]);
   const timer = useRef<number | undefined>(undefined);
   const index = STEPS.findIndex((s) => s.key === step);
 
@@ -55,6 +60,13 @@ export function useWizard(step: WizardStep) {
       const ti = STEPS.findIndex((s) => s.key === target);
       const li = STEPS.findIndex((s) => s.key === course.lastStep);
       if (ti > li) updateCourse(course.id, { lastStep: target });
+      // One-page editor: jump to the section instead of changing page.
+      const section = document.getElementById(`section-${target}`);
+      if (section) {
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        section.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+        return;
+      }
       navigate(`/courses/${course.id}/${target}`);
       window.scrollTo({ top: 0 });
     },
