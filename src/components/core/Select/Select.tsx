@@ -46,8 +46,9 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
 
   const show = () => {
     if (disabled) return;
-    const r = btn.current?.getBoundingClientRect();
-    setUp(!!r && window.innerHeight - r.bottom < 280 && r.top > window.innerHeight - r.bottom);
+    // Always opens downward (Sani 2026-12-16); if there is no room the page scrolls it into view.
+    setUp(false);
+    window.setTimeout(() => list.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 0);
     setActive(selected >= 0 ? selected : 0);
     setOpen(true);
   };
