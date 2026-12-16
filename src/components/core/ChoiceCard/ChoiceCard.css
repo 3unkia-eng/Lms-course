@@ -3,22 +3,23 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--gap-xs);
+  align-items: center;
+  gap: var(--gap-sm);
   padding: var(--padding-lg);
   border: var(--border-width-default) solid var(--border-primary-default);
   border-radius: var(--radius-lg);
   background: var(--surface-primary-default);
   color: var(--text-primary);
   font: inherit;
-  text-align: left;
+  text-align: center;
   cursor: pointer;
   transition: background-color var(--motion-duration-fast) var(--motion-easing), border-color var(--motion-duration-fast) var(--motion-easing);
 }
 .lms-choice:hover { background: var(--surface-primary-hover); border-color: var(--border-brand); }
 .lms-choice:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
 .lms-choice--selected, .lms-choice--selected:hover { border-color: var(--border-brand); background: var(--surface-brand-soft-default); }
-.lms-choice__icon { display: inline-flex; color: var(--icon-brand); }
+.lms-choice__icon { display: inline-flex; align-items: center; justify-content: center; width: var(--spacing-10); height: var(--spacing-10); border-radius: var(--radius-full); background: var(--surface-brand-soft-default); color: var(--icon-brand); }
+.lms-choice--selected .lms-choice__icon { background: var(--surface-brand-medium-default, var(--surface-brand-soft-default)); }
 .lms-choice__icon svg { width: var(--icon-size-md); height: var(--icon-size-md); }
-.lms-choice__title { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-semibold); }
-.lms-choice__description { color: var(--text-secondary); font-size: var(--size-xs); line-height: var(--leading-1); }
+.lms-choice__title { font-size: var(--size-base); line-height: var(--leading-3); font-weight: var(--weight-semibold); }
+.lms-choice__description { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* Figma shows the title only; the description stays for screen readers */
