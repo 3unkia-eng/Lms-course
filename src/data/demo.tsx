@@ -38,6 +38,8 @@ interface Actions {
   setOpen: (open: boolean) => void;
   setOutline: (on: boolean) => void;
   reset: () => void;
+  /** Replace every control value at once (templates) */
+  replace: (values: Values) => void;
   highlight: (id: string | null) => void;
 }
 
@@ -114,6 +116,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     setOpen: (open) => setUi((u) => ({ ...u, open })),
     setOutline: (outline) => setUi((u) => ({ ...u, outline })),
     reset: () => { setValues({}); setChangedId(null); },
+    replace: (next) => { setValues(next); setChangedId(null); },
     highlight: setHoverId,
   }), [register]);
 
@@ -171,4 +174,25 @@ export function useDemoUi(): Ui {
 export const failOption = (label: string, gap = false): DemoOption[] => [
   { value: 'normal', label: 'Works' },
   { value: 'fails', label, gap },
+];
+
+/** Ready-made combinations shown as chips at the top of the panel (Figma: Demo · Panel open with templates). */
+export interface DemoTemplate {
+  id: string;
+  label: string;
+  hint: string;
+  values: Values;
+  app?: { offline?: boolean; sessionExpired?: boolean; latency?: number };
+  /** Start from an account with no courses */
+  newInstructor?: boolean;
+}
+const REGIONS = ['dashboard.content', 'students.list', 'student.content', 'messages.inbox', 'notifications.list', 'schedule.grid', 'analytics.content', 'course.content', 'earnings.charts', 'earnings.payouts'];
+const allRegions = (value: string): Values => Object.fromEntries([...REGIONS, 'courses.list'].map((id) => [id, value]));
+export const DEMO_TEMPLATES: DemoTemplate[] = [
+  { id: 'new', label: 'New instructor', hint: 'No courses, no students, empty pages', values: allRegions('empty'), newInstructor: true },
+  { id: 'loading', label: 'Everything loading', hint: 'Every section shows its loading skeleton', values: allRegions('loading') },
+  { id: 'server', label: 'Server trouble', hint: 'Every section fails to load', values: allRegions('error') },
+  { id: 'actions', label: 'Actions fail', hint: 'Delete, remove, withdraw, send, save, publish and uploads fail', values: { 'courses.delete': 'fails', 'students.remove': 'fails', 'earnings.withdraw': 'fails', 'messages.send': 'fails', 'settings.save': 'fails', 'publish.result': 'fails', 'cover.upload': 'fails', 'session.upload': 'fails', 'editor.save': 'fails', 'player.video': 'fails' } },
+  { id: 'flaky', label: 'Flaky network', hint: 'Offline banner and slow responses', values: {}, app: { offline: true, latency: 2500 } },
+  { id: 'expired', label: 'Session expired', hint: 'Signed-out dialog over the page', values: {}, app: { sessionExpired: true } },
 ];

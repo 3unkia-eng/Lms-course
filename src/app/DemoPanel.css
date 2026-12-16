@@ -1,7 +1,7 @@
 /* Moderator panel. Uses neutral semantic tokens so it follows the theme. */
 .demo-panel {
   position: fixed;
-  left: var(--padding-lg);
+  right: var(--padding-lg);
   bottom: var(--padding-lg);
   z-index: var(--layer-toast);
   display: flex;
@@ -29,7 +29,7 @@
 .demo-panel svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 .demo-panel__sheet {
   position: absolute;
-  left: 0;
+  right: 0;
   bottom: calc(var(--control-height-sm) + var(--gap-sm));
   display: flex;
   flex-direction: column;
@@ -116,3 +116,20 @@
 }
 @keyframes demo-outline-pulse { 50% { opacity: 0.55; } }
 @media (prefers-reduced-motion: reduce) { .demo-outline { animation: none; } }
+
+.demo-panel { justify-content: flex-end; }
+.demo-panel__chips { display: flex; flex-wrap: wrap; gap: var(--gap-sm); }
+.demo-panel__chip {
+  padding: var(--padding-xs) var(--padding-md);
+  border: var(--border-width-default) solid var(--border-primary-default);
+  border-radius: var(--radius-full);
+  background: var(--surface-primary-default);
+  color: var(--text-primary);
+  font-size: var(--size-xs);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+.demo-panel__chip:hover { border-color: var(--border-brand); }
+.demo-panel__chip[aria-pressed='true'] { border-color: var(--border-brand); background: var(--surface-brand-soft-default); color: var(--text-brand); }
+/* Toasts move left of the open panel so the panel never hides what a state shows */
+body.demo-open .toast-region { right: calc(var(--padding-xl) + var(--space-72) + var(--padding-lg)); }

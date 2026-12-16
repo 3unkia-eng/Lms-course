@@ -165,7 +165,7 @@ themselves with container query units (`pages.css`). Under 960 tall the spacing 
 | Double-click publish (idempotent) | Click twice | `Preview.tsx` |
 | Mobile 375 (sticky action bar, header back) | Resize below 1024 | `AppShell`, `ActionBar`, pages.css |
 
-URL presets for test scripts: `?scenario=offline`, `loading`, `load-error`, `session-expired`, `publish-fails`, `upload-fails`, or any control with `?demo=<control-id>:<value>,…`; `?panel=on` shows the Demo panel; `?theme=dark`; `?panel=off` hides the moderator panel from participants.
+URL presets for test scripts: `?scenario=offline`, `loading`, `load-error`, `session-expired`, `publish-fails`, `upload-fails`, or any control with `?demo=<control-id>:<value>,…`; `?theme=dark`; the Demo panel is a floating button at the bottom right on every screen, `?panel=off` hides it.
 
 ## 7. Git workflow
 
@@ -214,7 +214,7 @@ URL presets for test scripts: `?scenario=offline`, `loading`, `load-error`, `ses
 
 ## 11. Demo panel (standing rule from Sani, 2026-12-16)
 
-The Demo panel (`?panel=on`, `src/app/DemoPanel.tsx`) shows every state of every screen. **Whenever a section, page, dialog or state is added or changed, the demo MUST be updated in the same PR, and the new part must work in it.**
+The Demo panel (floating button bottom right, `src/app/DemoPanel.tsx`) shows every state of every screen. **Whenever a section, page, dialog or state is added or changed, the demo MUST be updated in the same PR, and the new part must work in it.**
 
 How:
 - Register states with `useDemoControl({ id, group, label, options })` (`src/data/demo.tsx`). The first option is "normal". Pass `enabled` (e.g. `open`) and `dialog: true` for dialog settings, so they exist only while the dialog is open.

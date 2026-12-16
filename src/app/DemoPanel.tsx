@@ -4,13 +4,13 @@ import { FlaskConical, Moon, ScanLine, Sun, X } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Select } from '../components/core/Select/Select';
 import { usePrototype, type PrototypeSettings } from '../data/prototype';
-import { useDemoActions, useDemoUi, useDemoValues, type DemoControlDef } from '../data/demo';
+import { DEMO_TEMPLATES, useDemoActions, useDemoUi, useDemoValues, type DemoControlDef, type DemoTemplate } from '../data/demo';
 import { useStore } from '../data/store';
 import { sampleCourse } from '../data/seed';
 import './DemoPanel.css';
 
 /**
- * Demo panel (moderator tooling, not product UI). Shown with `?panel=on`.
+ * Demo panel (moderator tooling, not product UI). Shown by default as a floating button at the bottom right; `?panel=off` hides it.
  *
  * Rules (Agent.md §11):
  *  1. It lists only what is on screen now (controls register while mounted; dialog settings exist only while the dialog is open).
@@ -130,7 +130,11 @@ export function DemoPanel() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const host = useHost();
-  const hidden = new URLSearchParams(window.location.search || window.location.hash.split('?')[1] || '').get('panel') !== 'on';
+  useEffect(() => {
+    document.body.classList.toggle('demo-open', ui.open);
+    return () => document.body.classList.remove('demo-open');
+  }, [ui.open]);
+  const hidden = new URLSearchParams(window.location.search || window.location.hash.split('?')[1] || '').get('panel') === 'off';
   if (hidden) return null;
 
   const courseId = pathname.match(/^\/courses\/([^/]+)/)?.[1];
@@ -144,6 +148,14 @@ export function DemoPanel() {
     if (!g) groups.push((g = { name: c.group, dialog: !!c.dialog, items: [] }));
     g.items.push(c);
   }
+
+  const [template, setTemplate] = useState<string | null>(null);
+  const applyTemplate = (t: DemoTemplate) => {
+    actions.replace(t.values);
+    set({ offline: !!t.app?.offline, sessionExpired: !!t.app?.sessionExpired, latency: t.app?.latency ?? 700 });
+    if (t.newInstructor) { reset(true); navigate('/'); }
+    setTemplate(t.id);
+  };
 
   const body: ReactNode = (
     <div className="demo-panel">
@@ -169,6 +181,16 @@ export function DemoPanel() {
             </label>
             <button type="button" aria-label="Close demo" className="demo-panel__close" onClick={() => actions.setOpen(false)}><X aria-hidden /></button>
           </header>
+
+          <fieldset className="demo-panel__group">
+            <legend>Templates</legend>
+            <div className="demo-panel__chips">
+              {DEMO_TEMPLATES.map((t) => (
+                <button key={t.id} type="button" className="demo-panel__chip" aria-pressed={template === t.id} title={t.hint} onClick={() => applyTemplate(t)}>{t.label}</button>
+              ))}
+            </div>
+            <p className="demo-panel__hint">{DEMO_TEMPLATES.find((t) => t.id === template)?.hint ?? 'Pick a template, then adjust the states below.'}</p>
+          </fieldset>
 
           {groups.length === 0 && <p className="demo-panel__hint">Nothing on this screen has extra states.</p>}
           {groups.map((g) => (
@@ -209,7 +231,7 @@ export function DemoPanel() {
             )}
             <button type="button" className="demo-panel__btn" onClick={() => { reset(); navigate('/'); }}>Reset sample courses</button>
             <button type="button" className="demo-panel__btn" onClick={() => { reset(true); navigate('/'); }}>New instructor (no courses)</button>
-            <button type="button" className="demo-panel__btn" onClick={() => { actions.reset(); set({ offline: false, sessionExpired: false }); }}>Reset all demo states</button>
+            <button type="button" className="demo-panel__btn" onClick={() => { actions.reset(); setTemplate(null); set({ offline: false, sessionExpired: false }); }}>Reset all demo states</button>
           </fieldset>
         </section>
       )}
