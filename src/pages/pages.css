@@ -174,7 +174,7 @@
 .checklist__item--done .checklist__icon { color: var(--icon-success); }
 .checklist__item--todo .checklist__icon { color: var(--icon-primary); }
 .checklist__text { display: flex; flex: 1 1 auto; min-width: 0; flex-direction: column; gap: var(--gap-2xs); }
-.checklist__label { font-size: var(--size-sm); line-height: var(--leading-2); color: var(--text-primary); }
+.checklist__label { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-primary); }
 .checklist__hint { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
 .checklist__item--todo .checklist__hint { color: var(--text-brand); font-weight: var(--weight-medium); }
 .checklist__chevron { flex: none; align-self: center; width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--icon-primary); }
