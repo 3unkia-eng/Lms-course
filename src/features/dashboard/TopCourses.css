@@ -5,3 +5,4 @@
 .top-courses .course-table th.course-table__course { width: 40%; }
 .top-courses .course-table__wrap { border: var(--border-width-default) solid var(--border-secondary); border-radius: var(--radius-lg); background: transparent; }
 .top-courses .course-table th { padding-block: var(--padding-md); }
+.top-courses .course-table td { padding-block: var(--spacing-2-5); } /* Figma rows are 40px */
