@@ -3,7 +3,7 @@ import { MessageSquare, Send } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { ChevronLeft, Search } from '../components/icons';
 import { AppShell } from '../components/composite';
-import { Avatar, Button, EmptyState, IconButton, Input } from '../components/core';
+import { Avatar, Button, EmptyState, IconButton, Input, Tabs } from '../components/core';
 import { CONVERSATIONS, STUDENTS, type Conversation } from '../data/mock';
 import { useToast } from '../app/toast';
 import './pages.css';
@@ -18,7 +18,8 @@ export default function Messages() {
   const toast = useToast();
   const [params, setParams] = useSearchParams();
   const [convos, setConvos] = useState<Conversation[]>(CONVERSATIONS);
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(() => (typeof window !== 'undefined' && window.innerWidth >= 1024 ? CONVERSATIONS.find((c) => !c.group)?.id ?? null : null));
+  const [filter, setFilter] = useState<'all' | 'unread' | 'groups'>('all');
   const [q, setQ] = useState('');
   const [draft, setDraft] = useState('');
   const endRef = useRef<HTMLDivElement>(null);
@@ -44,8 +45,11 @@ export default function Messages() {
     endRef.current?.scrollIntoView({ block: 'end' });
   }, [active?.id, active?.messages.length]);
 
-  const list = useMemo(() => convos.filter((c) => !q || `${c.name} ${c.course}`.toLowerCase().includes(q.toLowerCase())), [convos, q]);
+  const direct = convos.filter((c) => !c.group);
+  const groups = convos.filter((c) => c.group);
   const unread = convos.reduce((s, c) => s + c.unread, 0);
+  const pool = filter === 'groups' ? groups : filter === 'unread' ? convos.filter((c) => c.unread > 0) : direct;
+  const list = useMemo(() => pool.filter((c) => !q || `${c.name} ${c.course}`.toLowerCase().includes(q.toLowerCase())), [pool, q]);
 
   const send = () => {
     const text = draft.trim();
@@ -56,12 +60,20 @@ export default function Messages() {
   };
 
   return (
-    <AppShell title="Messages" subtitle={unread ? `${unread} unread ${unread === 1 ? 'message' : 'messages'} from your students.` : 'Questions and notes from your students.'}>
+    <AppShell title="Messages">
       <div className={active ? 'inbox inbox--thread-open' : 'inbox'}>
         <aside className="inbox__list" aria-label="Conversations">
           <div className="inbox__search">
             <Input label="Search conversations" hideLabel type="search" value={q} onChange={setQ} placeholder="Search conversations" leadingIcon={<Search />} />
           </div>
+          <div className="inbox__panel">
+          <Tabs<'all' | 'unread' | 'groups'>
+            label="Conversation filter"
+            appearance="segmented"
+            value={filter}
+            onChange={setFilter}
+            items={[{ value: 'all', label: `All (${direct.length})` }, { value: 'unread', label: `Unread (${unread})` }, { value: 'groups', label: `Groups (${groups.length})` }]}
+          />
           <ul className="inbox__items">
             {list.map((c) => {
               const last = c.messages[c.messages.length - 1];
@@ -78,8 +90,9 @@ export default function Messages() {
                 </li>
               );
             })}
-            {list.length === 0 && <li className="inbox__preview" style={{ padding: 'var(--padding-md)' }}>No conversations match “{q}”.</li>}
+            {list.length === 0 && <li className="inbox__preview inbox__empty">{q ? `No conversations match “${q}”.` : 'Nothing here yet.'}</li>}
           </ul>
+          </div>
         </aside>
 
         <section className="thread" aria-label={active ? `Conversation with ${active.name}` : 'Conversation'}>

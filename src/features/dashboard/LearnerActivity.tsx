@@ -29,10 +29,11 @@ const LEVELS: HeatmapLevel[][] = [
   [0, 1, 2, 2, 3, 2],
 ];
 
-export function LearnerActivity() {
+/** `periods` (Analytics, Figma 1811:23521) drops the card title and adds the Morning / Afternoon / Evening split under the scale. */
+export function LearnerActivity({ periods = false }: { periods?: boolean } = {}) {
   const [ref, inView] = useInView<HTMLDivElement>();
   return (
-    <Card title="Learner activity" className="learner-activity" headingLevel={2}>
+    <Card title={periods ? undefined : 'Learner activity'} className="learner-activity" headingLevel={2} aria-label={periods ? 'Learner activity' : undefined}>
       <div ref={ref} className={`activity-heatmap${inView ? ' is-visible' : ''}`}>
         <div className="activity-heatmap__grid">
         <table className="activity-heatmap__table">
@@ -76,6 +77,18 @@ export function LearnerActivity() {
           {([0, 1, 2, 3, 4] as HeatmapLevel[]).map((l) => <HeatmapCell key={l} level={l} size="sm" />)}
           <span>More</span>
         </div>
+        {periods && (
+          <div className="activity-periods">
+            <div className="activity-periods__bar" aria-hidden>
+              <span style={{ flexGrow: 12 }} /><span style={{ flexGrow: 28 }} /><span style={{ flexGrow: 60 }} />
+            </div>
+            <ul className="activity-periods__list">
+              <li><strong>12%</strong>Morning</li>
+              <li><strong>28%</strong>Afternoon</li>
+              <li><strong>60%</strong>Evening</li>
+            </ul>
+          </div>
+        )}
       </div>
     </Card>
   );
