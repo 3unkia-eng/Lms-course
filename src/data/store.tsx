@@ -48,6 +48,7 @@ interface StoreValue {
   updateSession: (id: string, sessionId: string, patch: Partial<Session>) => void;
   removeSession: (id: string, sessionId: string) => void;
   moveSession: (id: string, sessionId: string, dir: -1 | 1) => void;
+  reorderSession: (id: string, sessionId: string, toIndex: number) => void;
   reset: (empty?: boolean) => void;
 }
 
@@ -102,6 +103,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           if (i < 0 || j < 0 || j >= list.length) return list;
           const next = [...list];
           [next[i], next[j]] = [next[j], next[i]];
+          return next;
+        }),
+      reorderSession: (id, sid, to) =>
+        withSessions(id, (list) => {
+          const i = list.findIndex((s) => s.id === sid);
+          if (i < 0 || to < 0 || to >= list.length || to === i) return list;
+          const next = [...list];
+          const [item] = next.splice(i, 1);
+          next.splice(to, 0, item);
           return next;
         }),
       reset: (empty) => dispatch({ type: 'set', courses: empty ? [] : seedCourses() }),
