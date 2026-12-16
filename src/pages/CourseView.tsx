@@ -5,6 +5,7 @@ import { Button } from '../components/core';
 import { useStore } from '../data/store';
 import { CourseHeader, Curriculum } from './Preview';
 import './pages.css';
+import { DemoRegion } from '../features/demo/DemoRegion';
 
 /** Course page (read-only). Target of "View course" and published cards. */
 export default function CourseView() {
@@ -21,8 +22,10 @@ export default function CourseView() {
       breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Courses', to: '/courses' }, { label: course.title }]}
       actions={<Button appearance="outlined" intent="neutral" leadingIcon={<Pencil />} onClick={() => navigate(`/courses/${course.id}/basic`)}>Edit course</Button>}
     >
-      <CourseHeader course={course} />
-      <Curriculum course={course} />
+      <DemoRegion id="course.content" group="Course page" label="Course page" designed={[]}>
+        <CourseHeader course={course} />
+        <Curriculum course={course} />
+      </DemoRegion>
     </AppShell>
   );
 }

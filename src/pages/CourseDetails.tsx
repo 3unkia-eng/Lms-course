@@ -5,6 +5,7 @@ import { CoverArt, coverImage } from '../components/composite/CourseCard/CourseC
 import { coverToDataUrl } from '../lib/coverImage';
 import { Button, Card, Input, ListInput, Toggle } from '../components/core';
 import { wait } from '../data/prototype';
+import { useDemoControl, failOption } from '../data/demo';
 import { COVER_MAX_MB, COVER_TYPES, DESCRIPTION_MAX, validateDetails } from '../data/rules';
 import { useWizard } from '../features/wizard/useWizard';
 import './pages.css';
@@ -14,6 +15,7 @@ type Upload = { state: 'idle' } | { state: 'uploading'; name: string } | { state
 /** 04 · Course Details, step 2 (Figma 251:2638) + Upload failed / Offline states */
 export default function CourseDetails({ showErrors = false }: { showErrors?: boolean }) {
   const { course, update, settings } = useWizard('details');
+  const coverUpload = useDemoControl({ id: 'cover.upload', group: 'Course details', label: 'Cover upload', target: '#section-details', options: failOption('Fails (network error)') });
   const [upload, setUpload] = useState<Upload>({ state: 'idle' });
   const [drag, setDrag] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -34,7 +36,7 @@ export default function CourseDetails({ showErrors = false }: { showErrors?: boo
     }
     setUpload({ state: 'uploading', name: file.name });
     await wait(settings.latency + 400);
-    if (settings.uploadFails || settings.offline) {
+    if (coverUpload === 'fails' || settings.offline) {
       setUpload({ state: 'error', reason: settings.offline ? 'You’re offline. Connect to upload your cover.' : 'Check your connection and try again.' });
       return;
     }

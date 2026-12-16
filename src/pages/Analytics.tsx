@@ -10,6 +10,7 @@ import { LearnerActivity } from '../features/dashboard/LearnerActivity';
 import { Stat } from './Dashboard';
 import './pages.css';
 import './pages-extra.css';
+import { DemoRegion } from '../features/demo/DemoRegion';
 
 /**
  * Analytics (not in Figma yet; built from the dashboard parts): period Tabs, Stat cards, Enrollment activity
@@ -33,14 +34,17 @@ export default function Analytics() {
         onChange={setPeriod}
         items={[{ value: '7', label: 'Last 7 days' }, { value: '30', label: 'Last 30 days' }, { value: '365', label: 'Last 12 months' }]}
       />
+      <DemoRegion id="analytics.stats" group="Analytics" label="Analytics numbers" designed={[]}>
       <section className="stats-grid" aria-label="Analytics overview">
         <Stat title="New enrollments" icon={<Users />} value={f.enroll} trend={f.d1} caption={f.caption} />
         <Stat title="Watch time" icon={<Clock />} value={f.watch} trend={f.d2} caption={f.caption} />
         <Stat title="Completion rate" icon={<TrendingUp />} value={f.completion} trend={f.d3} caption={f.caption} />
         <Stat title="Avg. rating" icon={<Star />} value={f.rating} caption="" />
       </section>
+      </DemoRegion>
       <div className="dashboard-overview">
         <div className="dashboard-overview__main">
+          <DemoRegion id="analytics.main" group="Analytics" label="Enrollment chart and course table" designed={[]}>
           <EnrollmentLine />
           <Card title="Course performance" description="Sorted by revenue">
             <div className="data-table-wrap">
@@ -68,10 +72,13 @@ export default function Analytics() {
               </table>
             </div>
           </Card>
+          </DemoRegion>
         </div>
         <div className="dashboard-overview__side">
+          <DemoRegion id="analytics.side" group="Analytics" label="Learner activity and audience" designed={[]}>
           <LearnerActivity periods />
           <AudienceCard />
+          </DemoRegion>
         </div>
       </div>
     </AppShell>

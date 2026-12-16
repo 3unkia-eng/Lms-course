@@ -3,6 +3,7 @@ import { Banknote, BookOpen, GraduationCap, PlayCircle, Plus, Users } from '../c
 import { Link, useNavigate } from 'react-router-dom';
 import { ActionBar, AppShell } from '../components/composite';
 import { Button, Card, EmptyState } from '../components/core';
+import { DemoRegion } from '../features/demo/DemoRegion';
 import { useStore } from '../data/store';
 import type { Course } from '../data/types';
 import { CompletionGauge } from '../features/dashboard/CompletionGauge';
@@ -66,14 +67,9 @@ export default function Dashboard() {
     <Button leadingIcon={<Plus />} onClick={start} fullWidth={full}>{isNew ? 'Create course' : 'New course'}</Button>
   );
 
-  return (
-    <AppShell
-      title={isNew ? 'Welcome, Sanaz.' : 'Welcome back, Sanaz.'}
-      subtitle={isNew ? 'Let’s set up your first course.' : undefined}
-      showTitle
-      mobileTitle="Dashboard"
-      actions={createButton()}
-    >
+  /** Stats + charts. `fresh` = new instructor: stats show "—" and the first-course card replaces the charts. */
+  const overview = (isNew: boolean) => (
+    <>
       <section className="stats-grid" aria-label="Overview">
         {/* Stats with no data show "—" and a caption, never "0 $" alone (UX doc §9) */}
         <Stat title="Total courses" to={isNew ? undefined : '/courses'} icon={<BookOpen />} value={isNew ? '—' : String(live.length)} caption={isNew ? 'No courses yet' : `${published} published · ${live.length - published} ${live.length - published === 1 ? 'draft' : 'drafts'}`} />
@@ -104,6 +100,20 @@ export default function Dashboard() {
           </div>
         </div>
       )}
+    </>
+  );
+
+  return (
+    <AppShell
+      title={isNew ? 'Welcome, Sanaz.' : 'Welcome back, Sanaz.'}
+      subtitle={isNew ? 'Let’s set up your first course.' : undefined}
+      showTitle
+      mobileTitle="Dashboard"
+      actions={createButton()}
+    >
+      <DemoRegion id="dashboard.content" group="Dashboard" label="Overview" designed={['empty']} empty={overview(true)}>
+        {overview(isNew)}
+      </DemoRegion>
 
       <ActionBar className="only-mobile" end={createButton(true)} />
     </AppShell>

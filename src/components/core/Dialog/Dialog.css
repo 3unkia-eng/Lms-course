@@ -14,7 +14,7 @@
 .lms-dialog__actions { display: flex; flex-direction: column; gap: var(--gap-sm); margin-top: var(--gap-xl); }
 
 /* Soft open: fade + small scale; close reverses (reduced motion: durations are 0). */
-.lms-dialog[open] { animation: lms-dialog-in var(--motion-duration-overlay) var(--motion-easing) both; }
+.lms-dialog[open] { animation: lms-dialog-in var(--motion-duration-overlay) var(--motion-easing) backwards; }
 .lms-dialog[open]::backdrop { animation: lms-fade-in var(--motion-duration-overlay) var(--motion-easing) both; }
 .lms-dialog[data-closing] { animation: lms-dialog-out var(--motion-duration-overlay) var(--motion-easing-exit) both; }
 .lms-dialog[data-closing]::backdrop { animation: lms-fade-out var(--motion-duration-overlay) var(--motion-easing-exit) both; }

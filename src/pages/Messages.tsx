@@ -8,6 +8,8 @@ import { CONVERSATIONS, STUDENTS, type Conversation } from '../data/mock';
 import { useToast } from '../app/toast';
 import './pages.css';
 import './pages-extra.css';
+import { DemoRegion } from '../features/demo/DemoRegion';
+import { useDemoControl, failOption } from '../data/demo';
 
 /**
  * Messages: conversation list (search, unread count) + thread (bubbles, composer). Sending adds the message
@@ -51,9 +53,11 @@ export default function Messages() {
   const pool = filter === 'groups' ? groups : filter === 'unread' ? convos.filter((c) => c.unread > 0) : direct;
   const list = useMemo(() => pool.filter((c) => !q || `${c.name} ${c.course}`.toLowerCase().includes(q.toLowerCase())), [pool, q]);
 
+  const sendResult = useDemoControl({ id: 'messages.send', group: 'Messages', label: 'Sending a message', target: '.thread__composer', options: failOption('Fails (error toast)', true) }, !!active);
   const send = () => {
     const text = draft.trim();
     if (!text || !active) return;
+    if (sendResult === 'fails') { toast.show({ tone: 'error', message: 'Message not sent. Check your connection and try again.' }); return; }
     setConvos((l) => l.map((c) => (c.id === active.id ? { ...c, messages: [...c.messages, { id: `m${Date.now()}`, from: 'me', text, time: 'Now' }] } : c)));
     setDraft('');
     toast.show({ tone: 'success', message: `Message sent to ${active.name}.` });
@@ -61,6 +65,7 @@ export default function Messages() {
 
   return (
     <AppShell title="Messages">
+      <DemoRegion id="messages.inbox" group="Messages" label="Conversations" designed={[]} emptyTitle="No conversations yet">
       <div className={active ? 'inbox inbox--thread-open' : 'inbox'}>
         <aside className="inbox__list" aria-label="Conversations">
           <div className="inbox__search">
@@ -128,6 +133,7 @@ export default function Messages() {
           )}
         </section>
       </div>
+      </DemoRegion>
     </AppShell>
   );
 }

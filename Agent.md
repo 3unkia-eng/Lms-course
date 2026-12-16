@@ -71,7 +71,7 @@ src/
   main.tsx               ← imports the CSS layers in order, mounts <App/>
   app/
     App.tsx              ← routes
-    PrototypePanel.tsx   ← moderator panel (modes + simulated edge cases)
+    DemoPanel.tsx        ← Demo panel (context-aware states, focus outline); data/demo.tsx = control registry
     toast.tsx            ← toast host (one at a time)
   styles/
     tokens.css           ← GENERATED from Figma. Never edit by hand.
@@ -147,8 +147,8 @@ themselves with container query units (`pages.css`). Under 960 tall the spacing 
 
 | Case | Trigger in the prototype | Implemented in |
 |---|---|---|
-| Courses loading (skeletons) | Panel → Course list: Stays loading | `features/courses` |
-| Courses load error + Retry | Panel → Course list: Fails first time | `features/courses` |
+| Courses loading (skeletons) | Demo → Course list: Loading | `features/courses` |
+| Courses load error + Retry | Demo → Course list: Error (Retry works) | `features/courses` |
 | Empty drafts / published / search | Tabs, search | `Courses.tsx` |
 | New instructor (no courses, stats "—") | Panel → New instructor | `Dashboard.tsx` |
 | Validation errors + summary, focus first error | Continue with empty fields | `CreateCourse.tsx` |
@@ -165,7 +165,7 @@ themselves with container query units (`pages.css`). Under 960 tall the spacing 
 | Double-click publish (idempotent) | Click twice | `Preview.tsx` |
 | Mobile 375 (sticky action bar, header back) | Resize below 1024 | `AppShell`, `ActionBar`, pages.css |
 
-URL presets for test scripts: `?scenario=offline`, `loading`, `load-error`, `session-expired`, `publish-fails`, `upload-fails`; `?theme=dark`; `?panel=off` hides the moderator panel from participants.
+URL presets for test scripts: `?scenario=offline`, `loading`, `load-error`, `session-expired`, `publish-fails`, `upload-fails`, or any control with `?demo=<control-id>:<value>,…`; `?panel=on` shows the Demo panel; `?theme=dark`; `?panel=off` hides the moderator panel from participants.
 
 ## 7. Git workflow
 
@@ -212,3 +212,14 @@ URL presets for test scripts: `?scenario=offline`, `loading`, `load-error`, `ses
 - Rollback: Vercel → Deployments → pick the last good one → Promote to Production (instant). Or `git revert` the bad commit on a branch and merge.
 - Backups: the code lives in three places (GitHub, Vercel's immutable deployments, GitHub Pages). Design tokens live in Figma (version history) and in `tokens/tokens.json`. Participant data is only in each browser's `localStorage`, so there is nothing server-side to back up.
 
+## 11. Demo panel (standing rule from Sani, 2026-12-16)
+
+The Demo panel (`?panel=on`, `src/app/DemoPanel.tsx`) shows every state of every screen. **Whenever a section, page, dialog or state is added or changed, the demo MUST be updated in the same PR, and the new part must work in it.**
+
+How:
+- Register states with `useDemoControl({ id, group, label, options })` (`src/data/demo.tsx`). The first option is "normal". Pass `enabled` (e.g. `open`) and `dialog: true` for dialog settings, so they exist only while the dialog is open.
+- For a section that loads data wrap it in `<DemoRegion id group label designed={[...]} empty={…}>` (`src/features/demo/DemoRegion.tsx`): it adds Normal / Loading / Empty / Error. `designed` lists the states Figma already has; the others show a generic fallback and the panel says "No Figma design for this state yet".
+- Use `target` (CSS selector) or `data-demo-region` so the focus outline marks the changing part.
+- Update `docs/demo-state-gaps.md` for any state without a Figma design, and tell Sani.
+
+Behaviour rules (do not break): the panel lists only what is on screen now; clicks inside it never count as user clicks (menus, selects, toasts, dialogs stay as they are; focus is not moved); several states can be on at once; the focus outline is toggleable and always above all layers (the panel host moves into an open modal dialog); the panel opens and closes only when the person presses its button.

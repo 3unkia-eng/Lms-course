@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { CourseCard, CourseCover, SessionRow } from '../components/composite';
 import { Badge, Button, Card } from '../components/core';
 import { usePrototype, wait } from '../data/prototype';
+import { useDemoControl, failOption } from '../data/demo';
 import { useStore } from '../data/store';
 import type { Course } from '../data/types';
 import { STATUS_LABEL, formatMinutes, publishChecklist, totalMinutes } from '../data/rules';
@@ -56,6 +57,7 @@ export function Curriculum({ course }: { course: Course }) {
 /** Publish logic shared by the Review section and the page footer. */
 export function usePublish(course: Course | undefined) {
   const { settings } = usePrototype();
+  const publishResult = useDemoControl({ id: 'publish.result', group: 'Publish', label: 'Publish', options: failOption('Fails (error toast + Retry)') });
   const { updateCourse } = useStore();
   const toast = useToast();
   const navigate = useNavigate();
@@ -78,7 +80,7 @@ export function usePublish(course: Course | undefined) {
     inFlight.current = true;
     setPublishing(true);
     await wait(settings.latency + 600);
-    if (settings.publishFails) {
+    if (publishResult === 'fails') {
       inFlight.current = false;
       setPublishing(false);
       // U5: status stays Draft, error toast with Retry

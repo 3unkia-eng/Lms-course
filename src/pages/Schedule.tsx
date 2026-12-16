@@ -3,6 +3,7 @@ import { CalendarX2 } from 'lucide-react';
 import { AppShell } from '../components/composite';
 import { Card, EmptyState } from '../components/core';
 import './Schedule.css';
+import { DemoRegion } from '../features/demo/DemoRegion';
 
 /**
  * Schedule (Figma "Schedule" 1676:12617): a week timeline. One row per day, a time axis on top
@@ -36,6 +37,7 @@ export default function Schedule() {
   return (
     <AppShell title="Schedule" breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Schedule' }]}>
       <h2 className="schedule__title">My schedule</h2>
+      <DemoRegion id="schedule.grid" group="Schedule" label="Week schedule" designed={['empty']} empty={<Card className="schedule"><EmptyState icon={<CalendarX2 />} title="Nothing scheduled this week" description="Live sessions, workshops and exams you plan will show up here." /></Card>}>
       <Card className="schedule" aria-label="Week schedule">
         {EVENTS.length === 0 ? (
           <EmptyState icon={<CalendarX2 />} title="Nothing scheduled this week" description="Live sessions, workshops and exams you plan will show up here." />
@@ -82,6 +84,7 @@ export default function Schedule() {
           </div>
         )}
       </Card>
+      </DemoRegion>
     </AppShell>
   );
 }

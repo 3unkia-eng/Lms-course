@@ -3,7 +3,8 @@ import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-d
 import { PrototypeProvider } from '../data/prototype';
 import { StoreProvider } from '../data/store';
 import { ToastProvider } from './toast';
-import { PrototypePanel } from './PrototypePanel';
+import { DemoPanel } from './DemoPanel';
+import { DemoProvider } from '../data/demo';
 import Dashboard from '../pages/Dashboard';
 import Courses from '../pages/Courses';
 import CourseEditor from '../pages/CourseEditor';
@@ -46,6 +47,7 @@ function ScrollToTop() {
 export default function App() {
   return (
     <PrototypeProvider>
+      <DemoProvider>
       <StoreProvider>
         <HashRouter>
           <NotificationsProvider>
@@ -72,11 +74,12 @@ export default function App() {
               <Route path="/notifications" element={<Notifications />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
-            <PrototypePanel />
+            <DemoPanel />
           </ToastProvider>
           </NotificationsProvider>
         </HashRouter>
       </StoreProvider>
+      </DemoProvider>
     </PrototypeProvider>
   );
 }

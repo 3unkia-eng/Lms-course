@@ -8,6 +8,7 @@ import { useNotifications } from '../data/notifications';
 import type { NotificationKind } from '../data/mock';
 import './pages.css';
 import './pages-extra.css';
+import { DemoRegion } from '../features/demo/DemoRegion';
 
 /** All notifications (Topbar bell › View all). Tabs All / Unread, Mark all as read, rows open the related page. */
 const ICON: Record<NotificationKind, typeof Bell> = {
@@ -36,6 +37,7 @@ export default function Notifications() {
         panelId="notif-panel"
         items={[{ value: 'all', label: 'All', count: items.length }, { value: 'unread', label: 'Unread', count: unread }]}
       />
+      <DemoRegion id="notifications.list" group="Notifications" label="Notifications" designed={[]} emptyTitle="No notifications yet">
       <Card>
         <div id="notif-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
           {list.length === 0 ? (
@@ -62,6 +64,7 @@ export default function Notifications() {
           )}
         </div>
       </Card>
+      </DemoRegion>
     </AppShell>
   );
 }

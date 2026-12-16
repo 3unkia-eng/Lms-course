@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Skeleton } from '../../components/core';
 import { usePrototype } from '../../data/prototype';
+import { useDemoControl } from '../../data/demo';
 import './PageSkeleton.css';
 
 /**
@@ -33,7 +34,13 @@ let lastKind: SkeletonKind | null = null;
 /** True while the page is "loading": always with scenario=loading, otherwise a short beat when the page changes. */
 export function usePageLoading(kind: SkeletonKind | null): boolean {
   const { settings } = usePrototype();
-  const forced = settings.listState === 'loading';
+  const forced = useDemoControl({
+    id: 'page',
+    group: 'This page',
+    label: 'Whole page',
+    target: '#main',
+    options: [{ value: 'normal', label: 'Normal' }, { value: 'loading', label: 'Loading (skeleton)' }],
+  }, !!kind) === 'loading';
   const [loading, setLoading] = useState(() => !!kind && (forced || lastKind !== kind));
   useEffect(() => {
     if (!kind) return;

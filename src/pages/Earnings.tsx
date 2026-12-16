@@ -9,6 +9,8 @@ import { DailyEarnings, RevenueBreakdown } from '../features/earnings/EarningsCh
 import { useStartCourse } from './Dashboard';
 import './pages.css';
 import './pages-extra.css';
+import { DemoRegion } from '../features/demo/DemoRegion';
+import { useDemoControl, failOption } from '../data/demo';
 
 /**
  * Earnings (not in Figma yet): Stat cards, Earnings per month (columns), Revenue by course
@@ -27,6 +29,7 @@ export default function Earnings() {
   const [payouts, setPayouts] = useState<Payout[]>(PAYOUTS);
   const [available, setAvailable] = useState(640);
   const [open, setOpen] = useState(false);
+  const withdrawResult = useDemoControl({ id: 'earnings.withdraw', group: 'Withdraw earnings', label: 'Withdraw', dialog: true, target: 'dialog[open]', options: failOption('Fails', true) }, open);
   const [amount, setAmount] = useState('640');
   const [method, setMethod] = useState('Bank · 4021');
     const value = Number(amount);
@@ -43,11 +46,14 @@ export default function Earnings() {
       title="Earnings"
       actions={<Button leadingIcon={<Plus />} onClick={start}>New course</Button>}
     >
+      <DemoRegion id="earnings.charts" group="Earnings" label="Earnings charts" designed={[]}>
       <div className="split split--even earnings-top">
         <DailyEarnings />
         <RevenueBreakdown />
       </div>
+      </DemoRegion>
 
+      <DemoRegion id="earnings.payouts" group="Earnings" label="Payouts" designed={[]} emptyTitle="No payouts yet">
       <Card title="Payouts" description="Paid to your account every 2 weeks." headerAside={<Button size="sm" appearance="outlined" intent="neutral" leadingIcon={<Wallet />} onClick={() => { setAmount(String(available)); setOpen(true); }} disabled={available <= 0}>Withdraw</Button>}>
         <div className="data-table-wrap earnings-payouts">
           <table className="data-table">
@@ -74,6 +80,7 @@ export default function Earnings() {
           </table>
         </div>
       </Card>
+      </DemoRegion>
 
       <Dialog
         open={open}
@@ -85,6 +92,7 @@ export default function Earnings() {
               fullWidth
               disabled={!!amountError}
               onClick={() => {
+                if (withdrawResult === 'fails') { toast.show({ tone: 'error', message: 'Withdrawal didn’t go through. Your balance is unchanged.' }); return; }
                 setPayouts((l) => [{ id: `PO-${1043 + l.length - PAYOUTS.length}`, date: 'Today', amount: value, method, status: 'processing' }, ...l]);
                 setAvailable((a) => a - value);
                 setOpen(false);

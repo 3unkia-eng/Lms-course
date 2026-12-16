@@ -9,6 +9,8 @@ import { STUDENTS, type Student, type StudentStatus } from '../data/mock';
 import { Stat } from './Dashboard';
 import './pages.css';
 import './pages-extra.css';
+import { DemoRegion } from '../features/demo/DemoRegion';
+import { useDemoControl, failOption } from '../data/demo';
 
 /**
  * Students (not in Figma yet; built from the design system: Page header, Stat card, Tabs, Input,
@@ -34,6 +36,7 @@ export default function Students() {
   const [q, setQ] = useState('');
   const [course, setCourse] = useState('');
   const [removing, setRemoving] = useState<Student | null>(null);
+  const removeResult = useDemoControl({ id: 'students.remove', group: 'Remove student', label: 'Remove', dialog: true, target: 'dialog[open]', options: failOption('Fails', true) }, !!removing);
 
   const count = (f: Filter) => students.filter((s) => f === 'all' || s.status === f).length;
   const list = useMemo(
@@ -55,6 +58,7 @@ export default function Students() {
         <Stat title="Avg. watch time" icon={<Clock />} value="3h 12m" trend="+8%" caption="per student" />
       </section>
 
+      <DemoRegion id="students.list" group="Students" label="Students list" designed={[]} emptyTitle="No students yet">
       <div className="students-page">
         <div className="stack">
           <div className="filters">
@@ -129,6 +133,7 @@ export default function Students() {
           </div>
         </div>
       </div>
+      </DemoRegion>
 
       <Dialog
         open={!!removing}
@@ -137,6 +142,7 @@ export default function Students() {
         actions={
           <>
             <Button fullWidth intent="danger" onClick={() => {
+              if (removeResult === 'fails') { toast.show({ tone: 'error', message: 'Couldn’t remove the student. Try again.' }); return; }
               setStudents((l) => l.filter((x) => x.id !== removing!.id));
               toast.show({ tone: 'success', message: `${removing!.name} was removed from ${removing!.course}.` });
               setRemoving(null);

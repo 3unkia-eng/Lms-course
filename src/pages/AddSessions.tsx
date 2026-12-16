@@ -8,6 +8,7 @@ import { type Session, type SessionFile, type SessionType } from '../data/types'
 import { LIVE_MINUTES, MINUTES_PER_PAGE, QUIZ_MINUTES, SESSION_FILE_MAX_GB, SESSION_FILE_RULES, formatBytes, formatClock, formatMinutes, totalMinutes } from '../data/rules';
 import { pdfPages, videoSeconds } from '../lib/mediaDuration';
 import { usePrototype, wait } from '../data/prototype';
+import { useDemoActions, useDemoControl, failOption } from '../data/demo';
 import { useToast } from '../app/toast';
 import { useWizard } from '../features/wizard/useWizard';
 import './pages.css';
@@ -52,7 +53,9 @@ export default function AddSessions() {
   const minutesRef = useRef<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement>(null);
   const dropRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
-  const { settings: proto, set: setProto } = usePrototype();
+  const { settings: proto } = usePrototype();
+  const { setValue: setDemo } = useDemoActions();
+  const sessionUpload = useDemoControl({ id: 'session.upload', group: 'Sessions', label: 'Session file upload', target: '#section-sessions', options: failOption('Fails at 60%') });
   const [upload, setUpload] = useState<Upload>({ state: 'idle' });
   const [drag, setDrag] = useState(false);
   const alive = useRef(true);
@@ -100,7 +103,7 @@ export default function AddSessions() {
       if (!alive.current || run !== uploadRun.current) return;
       const progress = Math.min(100, Math.round((t / total) * 100));
       setUpload({ state: 'uploading', name: file.name, size: file.size, progress });
-      if (progress >= 60 && (proto.uploadFails || proto.offline)) {
+      if (progress >= 60 && (sessionUpload === 'fails' || proto.offline)) {
         setUpload(proto.offline
           ? { state: 'error', reason: 'You’re offline. Connect to upload this file.' }
           : { state: 'error', reason: `Upload of “${file.name}” stopped at 60%. Check your connection and try again.`, prototypeSwitch: true });
@@ -308,10 +311,10 @@ export default function AddSessions() {
                         <TriangleAlert className="upload__icon" aria-hidden />
                         <span className="upload__title">Upload failed</span>
                         <span className="upload__hint" role="alert">{upload.reason}</span>
-                        {upload.prototypeSwitch && proto.uploadFails && (
+                        {upload.prototypeSwitch && sessionUpload === 'fails' && (
                           <span className="upload__hint">
-                            This failure is simulated: “Upload fails” is on in the Prototype panel.{' '}
-                            <button type="button" className="upload__switch" onClick={(e) => { e.preventDefault(); setProto({ uploadFails: false }); setUpload({ state: 'idle' }); }}>Turn it off</button>
+                            This failure is simulated: “Session file upload: Fails” is on in the Demo panel.{' '}
+                            <button type="button" className="upload__switch" onClick={(e) => { e.preventDefault(); setDemo('session.upload', 'normal'); setUpload({ state: 'idle' }); }}>Turn it off</button>
                           </span>
                         )}
                         <span className="upload__title">Try again</span>

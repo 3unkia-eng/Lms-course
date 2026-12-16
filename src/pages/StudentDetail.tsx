@@ -6,6 +6,7 @@ import { STUDENTS } from '../data/mock';
 import { StatusBadge } from './Students';
 import './pages.css';
 import './pages-extra.css';
+import { DemoRegion } from '../features/demo/DemoRegion';
 
 /** Student profile: enrolled course progress, recent activity, and a profile card with Send message. */
 export default function StudentDetail() {
@@ -26,6 +27,7 @@ export default function StudentDetail() {
       breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Students', to: '/students' }, { label: s.name }]}
       actions={<Button leadingIcon={<Mail />} onClick={() => navigate(`/messages?to=${s.id}`)}>Send message</Button>}
     >
+      <DemoRegion id="student.content" group="Student" label="Student profile" designed={[]}>
       <div className="split">
         <div className="stack">
           <Card title="Enrolled courses" description={`${courses.length} ${courses.length === 1 ? 'course' : 'courses'}`}>
@@ -61,6 +63,7 @@ export default function StudentDetail() {
           </div>
         </Card>
       </div>
+      </DemoRegion>
     </AppShell>
   );
 }
