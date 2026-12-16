@@ -74,17 +74,17 @@ export const CONVERSATIONS: Conversation[] = [
     ],
   },
   {
-    id: 'c4', name: 'Mina Ahmadi', course: 'Typography for Screens', unread: 0,
-    messages: [
-      { id: 'm1', from: 'me', text: 'Hi Mina, the type scale worksheet is now in session 4.', time: 'Nov 28' },
-      { id: 'm2', from: 'them', text: 'Perfect, thanks!', time: 'Nov 28' },
-    ],
-  },
-  {
     id: 'c5', name: 'Laleh Moradi', course: 'UX Research Basics', unread: 0,
     messages: [
       { id: 'm1', from: 'them', text: 'Can I get an extension for the synthesis assignment?', time: 'Nov 25' },
       { id: 'm2', from: 'me', text: 'Yes, you have until next Friday.', time: 'Nov 25' },
+    ],
+  },
+  {
+    id: 'c4', name: 'Mina Ahmadi', course: 'Typography for Screens', unread: 0,
+    messages: [
+      { id: 'm1', from: 'me', text: 'Hi Mina, the type scale worksheet is now in session 4.', time: 'Nov 28' },
+      { id: 'm2', from: 'them', text: 'Perfect, thanks!', time: 'Nov 28' },
     ],
   },
 ];

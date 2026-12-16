@@ -174,7 +174,7 @@
 .checklist__item--done .checklist__icon { color: var(--icon-success); }
 .checklist__item--todo .checklist__icon { color: var(--icon-primary); }
 .checklist__text { display: flex; flex: 1 1 auto; min-width: 0; flex-direction: column; gap: var(--gap-2xs); }
-.checklist__label { font-size: var(--size-sm); line-height: var(--leading-2); color: var(--text-primary); }
+.checklist__label { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-primary); }
 .checklist__hint { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
 .checklist__item--todo .checklist__hint { color: var(--text-brand); font-weight: var(--weight-medium); }
 .checklist__chevron { flex: none; align-self: center; width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--icon-primary); }
@@ -300,5 +300,5 @@
 .dashboard-overview__main > :last-child, .dashboard-overview__side > :last-child { flex: 1 1 auto; }
 .dashboard-overview .upcoming .upcoming__list { flex: 1 1 auto; justify-content: space-evenly; gap: var(--gap-lg); }
 .dashboard-overview .upcoming .lms-card__content, .dashboard-overview .top-courses .lms-card__content { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
-.dashboard-overview .top-courses .course-table__wrap { flex: 1 1 auto; display: flex; }
-.dashboard-overview .top-courses .course-table { height: 100%; }
+.dashboard-overview .top-courses .course-table__wrap { flex: 0 0 auto; }
+.dashboard-overview .top-courses .course-table { height: auto; } /* Figma: rows stay 40px, free space sits under the table */

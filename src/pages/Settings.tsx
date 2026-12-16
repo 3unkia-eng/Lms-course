@@ -4,7 +4,7 @@ import { cx } from '../lib/cx';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AppShell } from '../components/composite';
-import { Avatar, Button, Card, Input, Tabs, Toggle } from '../components/core';
+import { Avatar, Button, Card, Input, RadioGroup, Tabs, Toggle } from '../components/core';
 import { useToast } from '../app/toast';
 import { LANGUAGES } from '../data/types';
 import './pages.css';
@@ -105,20 +105,22 @@ export default function Settings() {
         {tab === 'appearance' && (
           <div className="stack settings-appearance">
             <Card title="Theme" description="Choose how Academy looks. System follows your device setting.">
-              <div className="theme-grid" role="radiogroup" aria-label="Theme">
+              <div className="theme-picker" role="radiogroup" aria-label="Theme">
                 {THEMES.map((t) => (
                   <button
                     key={t.value}
                     type="button"
                     role="radio"
                     aria-checked={settings.themeMode === t.value}
-                    className={cx('theme-card', settings.themeMode === t.value && 'theme-card--selected')}
+                    className={cx('theme-tile', settings.themeMode === t.value && 'theme-tile--selected')}
                     onClick={() => set({ themeMode: t.value })}
                   >
-                    <span className={cx('theme-card__preview', `theme-card__preview--${t.value}`)} aria-hidden>
-                      <span className="theme-card__side" /><span className="theme-card__main"><i /><i /></span>
+                    <span className={cx('theme-tile__preview', `theme-tile__preview--${t.value}`)} aria-hidden>
+                      <span className="theme-tile__card">
+                        <i /><i /><b />
+                      </span>
                     </span>
-                    <span className="theme-card__row"><span className="theme-card__radio" aria-hidden /><span className="theme-card__label">{t.label}</span></span>
+                    <span className="theme-tile__label">{t.label}</span>
                   </button>
                 ))}
               </div>
@@ -126,14 +128,12 @@ export default function Settings() {
             </Card>
             <Card title="Text size" description="Make text larger or smaller across the whole site.">
               <div className="stack">
-                <Tabs<TextSize>
+                <RadioGroup<TextSize>
                   label="Text size"
-                  appearance="segmented"
                   value={settings.textSize}
                   onChange={(v) => set({ textSize: v })}
-                  items={[{ value: 'small', label: 'Small' }, { value: 'default', label: 'Default' }, { value: 'large', label: 'Large' }]}
-                />
-                <div className="text-preview">
+                  options={[{ value: 'small', label: 'Small' }, { value: 'default', label: 'Default' }, { value: 'large', label: 'Large' }]}
+                />                <div className="text-preview">
                   <span className="text-preview__title">Introduction to UI Design</span>
                   <span className="settings-row__desc">This is how course titles and descriptions will look at the size you picked.</span>
                 </div>
