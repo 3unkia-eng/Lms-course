@@ -1,31 +1,25 @@
 import { useRef, useState, type DragEvent } from 'react';
 import { Loader2, TriangleAlert } from 'lucide-react';
 import { ImageUp, Layers } from '../components/icons';
-import { ActionBar } from '../components/composite';
 import { CoverArt, coverImage } from '../components/composite/CourseCard/CourseCover';
 import { coverToDataUrl } from '../lib/coverImage';
 import { Button, Card, Input, ListInput, Toggle } from '../components/core';
-import { usePrototype, wait } from '../data/prototype';
+import { wait } from '../data/prototype';
 import { COVER_MAX_MB, COVER_TYPES, DESCRIPTION_MAX, validateDetails } from '../data/rules';
-import { useToast } from '../app/toast';
 import { useWizard } from '../features/wizard/useWizard';
-import { WizardFrame } from '../features/wizard/WizardFrame';
 import './pages.css';
 
 type Upload = { state: 'idle' } | { state: 'uploading'; name: string } | { state: 'error'; reason: string };
 
 /** 04 · Course Details, step 2 (Figma 251:2638) + Upload failed / Offline states */
-export default function CourseDetails() {
-  const { course, update, save, goTo, settings } = useWizard('details');
-  const { set: setPrototype } = usePrototype();
-  const toast = useToast();
+export default function CourseDetails({ showErrors = false }: { showErrors?: boolean }) {
+  const { course, update, settings } = useWizard('details');
   const [upload, setUpload] = useState<Upload>({ state: 'idle' });
   const [drag, setDrag] = useState(false);
-  const [priceError, setPriceError] = useState<string>();
   const fileRef = useRef<HTMLInputElement>(null);
   const priceRef = useRef<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement>(null);
 
-  if (!course) return <WizardFrame step="details" course={course} save={save} goTo={goTo} back="/courses">{null}</WizardFrame>;
+  if (!course) return null;
 
   const handleFile = async (file: File | undefined) => {
     if (!file) return;
@@ -54,19 +48,11 @@ export default function CourseDetails() {
     handleFile(e.dataTransfer.files?.[0]);
   };
 
-  const onContinue = () => {
-    const e = validateDetails(course);
-    setPriceError(e.price);
-    if (e.price) {
-      priceRef.current?.focus();
-      return;
-    }
-    goTo('sessions');
-  };
-
+  // Price is checked on every change in the one-page editor
+  const priceMsg = validateDetails(course).price;
 
   return (
-    <WizardFrame step="details" course={course} save={save} goTo={goTo} back={`/courses/${course.id}/basic`}>
+    <section id="section-details" className="editor-section" aria-label="Course details">
       <div className="wizard-grid">
         <Card title="Course details" description="Tell students what they will learn and why it matters.">
           <Input
@@ -163,7 +149,7 @@ export default function CourseDetails() {
                 label="Free course"
                 describedBy="free-hint"
                 checked={course.isFree}
-                onChange={(v) => { update({ isFree: v }); setPriceError(undefined); }}
+                onChange={(v) => { update({ isFree: v }); }}
               />
             </div>
             <Input
@@ -171,38 +157,16 @@ export default function CourseDetails() {
               label="Price"
               prefix="$"
               value={course.isFree ? '' : course.price}
-              onChange={(v) => { update({ price: v.replace(/[^0-9.]/g, '') }); setPriceError(undefined); }}
+              onChange={(v) => { update({ price: v.replace(/[^0-9.]/g, '') }); }}
               placeholder={course.isFree ? '0' : '49'}
               disabled={course.isFree}
               inputMode="decimal"
-              error={priceError}
+              error={showErrors ? priceMsg : undefined}
               helper={course.isFree ? 'Turn off Free course to set a price' : undefined}
             />
           </Card>
         </div>
       </div>
-
-      <ActionBar
-        start={<Button appearance="ghost" intent="neutral" onClick={() => goTo('basic')}>Back</Button>}
-        end={
-          <>
-            <Button
-              appearance="outlined"
-              intent="neutral"
-              onClick={() => toast.show({ tone: settings.offline ? 'info' : 'success', message: settings.offline ? 'Saved on this device. It will sync when you’re online.' : 'Draft saved' })}
-            >
-              Save as draft
-            </Button>
-            <Button onClick={onContinue}>Continue</Button>
-          </>
-        }
-        note={settings.offline ? (
-          <>
-            Changes will sync when you’re online.{' '}
-            <button type="button" className="copy-btn" onClick={() => setPrototype({ offline: false })}>Try again</button>
-          </>
-        ) : undefined}
-      />
-    </WizardFrame>
+    </section>
   );
 }

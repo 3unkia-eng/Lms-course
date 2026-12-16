@@ -1,0 +1,147 @@
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { Rocket } from '../components/icons';
+import { ActionBar } from '../components/composite';
+import { Button, Dialog } from '../components/core';
+import { useStore } from '../data/store';
+import { STEPS, type WizardStep } from '../data/types';
+import { useToast } from '../app/toast';
+import { SaveSink, useWizard, type SaveState } from '../features/wizard/useWizard';
+import { WizardFrame } from '../features/wizard/WizardFrame';
+import CreateCourse from './CreateCourse';
+import CourseDetails from './CourseDetails';
+import AddSessions from './AddSessions';
+import ReviewSection, { usePublish } from './Preview';
+import './pages.css';
+
+/**
+ * Create course as ONE scrolling page (Figma 2026-12-10 "one page"): Basic info, Course details,
+ * Sessions and Review & publish stack as sections. The Stepper is a sticky scroll-spy: it follows the
+ * section in view and jumps to a section on click. Publish asks for confirmation, then opens Published.
+ */
+export default function CourseEditor() {
+  const { course, goTo, settings } = useWizard('basic');
+  const { removeCourse } = useStore();
+  const toast = useToast();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const [save, setSave] = useState<SaveState>('idle');
+  const [active, setActive] = useState<WizardStep>('basic');
+  const [showErrors, setShowErrors] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const p = usePublish(course);
+
+  // Open on the section the link points to (/basic, /details, /sessions, /preview)
+  const first = pathname.split('/').pop() as WizardStep;
+  useEffect(() => {
+    if (!course || first === 'basic') return;
+    const t = window.setTimeout(() => goTo(first), 50);
+    return () => window.clearTimeout(t);
+  // Only when a different course opens.
+  }, [course?.id]);
+
+  // The Stepper sticks below the fixed Topbar: measure it instead of guessing a height.
+  useLayoutEffect(() => {
+    const topbar = document.querySelector<HTMLElement>('.app-shell__topbar');
+    const el = document.documentElement;
+    if (!topbar) return;
+    const apply = () => el.style.setProperty('--editor-sticky-top', `${topbar.offsetHeight}px`);
+    apply();
+    const ro = new ResizeObserver(apply);
+    ro.observe(topbar);
+    return () => ro.disconnect();
+  }, [course?.id]);
+
+  // Scroll-spy
+  useEffect(() => {
+    if (!course) return;
+    const ids = STEPS.map((s) => `section-${s.key}`);
+    const els = ids.map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.boundingClientRect.top - a.boundingClientRect.top);
+        const hit = visible[0];
+        if (hit) setActive(hit.target.id.replace('section-', '') as WizardStep);
+      },
+      { rootMargin: '-25% 0% -65% 0%' },
+    );
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, [course?.id]);
+
+  const hasContent = !!(course && (course.title || course.category || course.level || course.subtitle || course.tags || course.description || course.cover || course.sessions.length));
+  const onCancel = () => {
+    if (!course) return;
+    if (!hasContent) { removeCourse(course.id); navigate('/courses'); } else setLeaving(true);
+  };
+  const onSaveDraft = () => {
+    toast.show({ tone: settings.offline ? 'info' : 'success', message: settings.offline ? 'Draft saved on this device. It will sync when you’re online.' : 'Draft saved' });
+  };
+
+  /** Publish with something missing: show what, and scroll to the first missing section. */
+  const onPublish = () => {
+    if (p.isLive) { navigate(`/courses/${course!.id}`); return; }
+    if (p.reason && !settings.offline) {
+      setShowErrors(true);
+      const miss = p.checks.find((c) => !c.ok);
+      if (miss) goTo(miss.step);
+      toast.show({ tone: 'error', message: p.reason });
+      return;
+    }
+    if (p.reason) { toast.show({ tone: 'error', message: p.reason }); return; }
+    p.setConfirming(true);
+  };
+
+  return (
+    <SaveSink.Provider value={setSave}>
+      <WizardFrame step="basic" activeStep={active} course={course} save={save} goTo={goTo} back="/courses">
+        {course && (
+          <div className="editor">
+            <CreateCourse showErrors={showErrors} />
+            <CourseDetails showErrors={showErrors} />
+            <AddSessions />
+            <ReviewSection course={course} p={p} />
+            <ActionBar
+              hideStartOnMobile
+              start={<Button appearance="ghost" intent="neutral" onClick={onCancel}>Cancel</Button>}
+              note={p.isLive ? undefined : p.reason}
+              end={
+                <>
+                  <Button appearance="outlined" intent="neutral" onClick={onSaveDraft}>Save as draft</Button>
+                  <Button leadingIcon={<Rocket />} loading={p.publishing} onClick={onPublish}>{p.isLive ? 'View course' : p.publishing ? 'Publishing…' : 'Publish course'}</Button>
+                </>
+              }
+            />
+            <Dialog
+              open={p.confirming}
+              title="Publish this course?"
+              onClose={() => p.setConfirming(false)}
+              actions={
+                <>
+                  <Button fullWidth leadingIcon={<Rocket />} onClick={p.publish}>Publish course</Button>
+                  <Button fullWidth appearance="ghost" intent="neutral" onClick={() => p.setConfirming(false)}>Cancel</Button>
+                </>
+              }
+            >
+              {`“${course.title}” goes live and students can enroll right away. You can keep editing after it is published.`}
+            </Dialog>
+            <Dialog
+              open={leaving}
+              title="Leave without finishing?"
+              onClose={() => setLeaving(false)}
+              actions={
+                <>
+                  <Button fullWidth onClick={() => { setLeaving(false); toast.show({ tone: 'success', message: 'Draft saved. Find it under Courses → Drafts.' }); navigate('/courses?tab=draft'); }}>Save draft and leave</Button>
+                  <Button fullWidth appearance="outlined" intent="danger" onClick={() => { removeCourse(course.id); setLeaving(false); navigate('/courses'); }}>Discard course</Button>
+                  <Button fullWidth appearance="ghost" intent="neutral" onClick={() => setLeaving(false)}>Keep editing</Button>
+                </>
+              }
+            >
+              Your changes are saved as a draft. You can keep it and finish later, or discard this course.
+            </Dialog>
+          </div>
+        )}
+      </WizardFrame>
+    </SaveSink.Provider>
+  );
+}

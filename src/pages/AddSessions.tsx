@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { CircleCheck, CircleHelp, Radio, ExternalLink, RefreshCw, FileText, ListVideo, Loader2, TriangleAlert, Upload as UploadIcon, X } from 'lucide-react';
 import { Calendar, Clock, Plus, Trash2, Video } from '../components/icons';
-import { ActionBar, SessionRow } from '../components/composite';
+import { SessionRow } from '../components/composite';
 import { Button, Card, ChoiceGroup, EmptyState, IconButton, Input, ProgressBar, Toggle } from '../components/core';
 import { useStore } from '../data/store';
 import { type Session, type SessionFile, type SessionType } from '../data/types';
@@ -10,7 +10,6 @@ import { pdfPages, videoSeconds } from '../lib/mediaDuration';
 import { usePrototype, wait } from '../data/prototype';
 import { useToast } from '../app/toast';
 import { useWizard } from '../features/wizard/useWizard';
-import { WizardFrame } from '../features/wizard/WizardFrame';
 import './pages.css';
 
 /**
@@ -41,7 +40,7 @@ const SESSION_CHOICES = [
 ];
 
 export default function AddSessions() {
-  const { course, save, goTo, update, settings } = useWizard('sessions');
+  const { course, update, goTo } = useWizard('sessions');
   const { addSession, updateSession, removeSession, moveSession, updateCourse } = useStore();
   const toast = useToast();
   const [draft, setDraft] = useState<Draft>(EMPTY);
@@ -68,7 +67,7 @@ export default function AddSessions() {
   const [preview, setPreview] = useState<string | null>(null);
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
-  if (!course) return <WizardFrame step="sessions" course={course} save={save} goTo={goTo} back="/courses">{null}</WizardFrame>;
+  if (!course) return null;
 
   const count = course.sessions.length;
   const resetForm = () => { uploadRun.current++; setDraft(EMPTY); setUpload({ state: 'idle' }); setPreview(null); };
@@ -167,7 +166,7 @@ export default function AddSessions() {
     } else {
       addSession(course.id, data);
       // The form stays open for the next session; the toast also offers the next step (Sani 2026-12-06).
-      toast.show({ tone: 'success', message: `Session ${count + 1} added. Add another or continue to preview.`, actionLabel: 'Continue', onAction: () => goTo('preview'), duration: 6000 });
+      toast.show({ tone: 'success', message: `Session ${count + 1} added. Add another or review and publish below.`, actionLabel: 'Review', onAction: () => goTo('preview'), duration: 6000 });
     }
     update({}); // trigger autosave indicator
     resetForm();
@@ -199,7 +198,7 @@ export default function AddSessions() {
   };
 
   return (
-    <WizardFrame step="sessions" course={course} save={save} goTo={goTo} back={`/courses/${course.id}/details`}>
+    <section id="section-sessions" className="editor-section" aria-label="Sessions">
       <div className="wizard-grid">
         <Card
           title="Sessions"
@@ -380,19 +379,6 @@ export default function AddSessions() {
           </form>
         </Card>
       </div>
-
-      <ActionBar
-        start={<Button appearance="ghost" intent="neutral" onClick={() => goTo('details')}>Back</Button>}
-        note={count === 0 ? 'Add at least 1 session to continue' : undefined}
-        end={
-          <>
-            <Button appearance="outlined" intent="neutral" onClick={() => toast.show({ tone: settings.offline ? 'info' : 'success', message: settings.offline ? 'Saved on this device' : 'Draft saved' })}>
-              Save as draft
-            </Button>
-            <Button disabled={count === 0} onClick={() => goTo('preview')}>Continue to preview</Button>
-          </>
-        }
-      />
-    </WizardFrame>
+    </section>
   );
 }

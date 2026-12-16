@@ -2,15 +2,14 @@ import { useRef, useState } from 'react';
 import { Info } from 'lucide-react';
 import { BookOpen, CheckCircle2, ChevronRight, CircleEmpty, Clock, Eye, Globe, GraduationCap, Rocket } from '../components/icons';
 import { useNavigate } from 'react-router-dom';
-import { ActionBar, CourseCard, CourseCover, SessionRow } from '../components/composite';
-import { Badge, Button, Card, Dialog } from '../components/core';
-import { wait } from '../data/prototype';
+import { CourseCard, CourseCover, SessionRow } from '../components/composite';
+import { Badge, Button, Card } from '../components/core';
+import { usePrototype, wait } from '../data/prototype';
 import { useStore } from '../data/store';
 import type { Course } from '../data/types';
 import { STATUS_LABEL, formatMinutes, publishChecklist, totalMinutes } from '../data/rules';
 import { useToast } from '../app/toast';
 import { useWizard } from '../features/wizard/useWizard';
-import { WizardFrame } from '../features/wizard/WizardFrame';
 import './pages.css';
 
 export function CourseHeader({ course }: { course: Course }) {
@@ -51,30 +50,27 @@ export function Curriculum({ course }: { course: Course }) {
   );
 }
 
-/** 06 · Preview, step 4 (Figma 252:3073) + Publish disabled / Publish failed */
-export default function Preview() {
-  const { course, save, goTo, settings } = useWizard('preview');
+/** Publish logic shared by the Review section and the page footer. */
+export function usePublish(course: Course | undefined) {
+  const { settings } = usePrototype();
   const { updateCourse } = useStore();
   const toast = useToast();
   const navigate = useNavigate();
   const [publishing, setPublishing] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const inFlight = useRef(false);
-
-  if (!course) return <WizardFrame step="preview" course={course} save={save} goTo={goTo} back="/courses">{null}</WizardFrame>;
-
-  const checks = publishChecklist(course);
+  const checks = course ? publishChecklist(course) : [];
   const unmet = checks.filter((c) => !c.ok);
   const reason = settings.offline
     ? 'You’re offline. Connect to publish.'
     : unmet.length > 1 ? `Finish ${unmet.length} items in the checklist to publish.` : unmet[0]?.fix;
   const canPublish = !reason;
   // Bug #8: a live course is never published twice. Its edits already autosave to the live page.
-  const isLive = course.status === 'published';
+  const isLive = course?.status === 'published';
 
   const publish = async () => {
     // F5: idempotent; a double click doesn't publish twice
-    if (inFlight.current || !canPublish) return;
+    if (!course || inFlight.current || !canPublish) return;
     setConfirming(false);
     inFlight.current = true;
     setPublishing(true);
@@ -89,6 +85,15 @@ export default function Preview() {
     updateCourse(course.id, { status: 'published', publishedAt: Date.now(), lastStep: 'preview' });
     navigate(`/courses/${course.id}/published`);
   };
+  return { checks, reason, canPublish, isLive, publishing, confirming, setConfirming, publish };
+}
+export type PublishState = ReturnType<typeof usePublish>;
+
+/** Section 4 · Review & publish (Figma Ready to publish card) */
+export default function ReviewSection({ course, p }: { course: Course; p: PublishState }) {
+  const { goTo } = useWizard('preview');
+  const navigate = useNavigate();
+  const { checks, reason, canPublish, isLive, publishing, setConfirming } = p;
 
   const checklistCard = (
     <Card
@@ -141,13 +146,13 @@ export default function Preview() {
         </Button>
           </>
         )}
-        <Button fullWidth appearance="ghost" intent="neutral" onClick={() => goTo('sessions')}>Back to edit</Button>
+        <Button fullWidth appearance="ghost" intent="neutral" onClick={() => goTo('basic')}>Back to edit</Button>
       </div>
     </Card>
   );
 
   return (
-    <WizardFrame step="preview" course={course} save={save} goTo={goTo} back={`/courses/${course.id}/sessions`}>
+    <section id="section-preview" className="editor-section" aria-label="Review and publish">
       <div className="wizard-grid">
         <div className="stack gap-xl">
           <div className="only-desktop"><CourseHeader course={course} /></div>
@@ -156,28 +161,6 @@ export default function Preview() {
         </div>
         {checklistCard}
       </div>
-
-      <ActionBar
-        className="only-mobile"
-        note={isLive ? undefined : reason}
-        start={<Button appearance="ghost" intent="neutral" onClick={() => goTo('sessions')}>Back</Button>}
-        end={isLive
-          ? <Button leadingIcon={<Eye />} onClick={() => navigate(`/courses/${course.id}`)}>View course</Button>
-          : <Button leadingIcon={<Rocket />} loading={publishing} disabled={!canPublish} onClick={() => setConfirming(true)}>{publishing ? 'Publishing…' : 'Publish course'}</Button>}
-      />
-      <Dialog
-        open={confirming}
-        title="Publish this course?"
-        onClose={() => setConfirming(false)}
-        actions={
-          <>
-            <Button fullWidth leadingIcon={<Rocket />} onClick={publish}>Publish course</Button>
-            <Button fullWidth appearance="ghost" intent="neutral" onClick={() => setConfirming(false)}>Cancel</Button>
-          </>
-        }
-      >
-        {`“${course.title}” goes live and students can enroll right away. You can keep editing after it is published.`}
-      </Dialog>
-    </WizardFrame>
+    </section>
   );
 }

@@ -17,13 +17,15 @@ export interface WizardFrameProps {
   save: SaveState;
   goTo: (s: WizardStep) => void;
   back: string;
+  /** One-page editor: section currently in view (defaults to `step`) */
+  activeStep?: WizardStep;
   children: ReactNode;
 }
 
 /** A draft with nothing typed yet is thrown away silently instead of asking. */
 const isBlank = (c: Course) => !(c.title || c.subtitle || c.category || c.level || c.tags || c.description || c.cover || c.sessions.length);
 
-export function WizardFrame({ step, course, save, goTo, back, children }: WizardFrameProps) {
+export function WizardFrame({ step, course, save, goTo, back, activeStep, children }: WizardFrameProps) {
   const navigate = useNavigate();
   const toast = useToast();
   const { removeCourse } = useStore();
@@ -41,7 +43,7 @@ export function WizardFrame({ step, course, save, goTo, back, children }: Wizard
       </AppShell>
     );
   }
-  const index = STEPS.findIndex((s) => s.key === step) + 1;
+  const index = STEPS.findIndex((s) => s.key === (activeStep ?? step)) + 1;
   // Figma step 03 titles the first step "Create new course" while a draft is being set up.
   const isNew = !course.title || (step === 'basic' && course.status === 'draft');
 
@@ -78,7 +80,7 @@ export function WizardFrame({ step, course, save, goTo, back, children }: Wizard
       breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Courses', to: '/courses' }, { label: isNew ? 'New course' : course.title }]}
       onNavigate={guard}
     >
-      <div className="only-desktop">
+      <div className="only-desktop editor-stepper">
         <Stepper
           steps={STEPS}
           current={index}
