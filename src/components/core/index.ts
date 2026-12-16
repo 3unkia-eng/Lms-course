@@ -26,3 +26,5 @@ export { Select } from './Select/Select';
 export { ListInput } from './ListInput/ListInput';
 export { ChoiceGroup } from './ChoiceCard/ChoiceCard';
 export type { ChoiceOption } from './ChoiceCard/ChoiceCard';
+export { RadioGroup } from './Radio/Radio';
+export type { RadioOption } from './Radio/Radio';

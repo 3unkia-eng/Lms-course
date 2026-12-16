@@ -175,7 +175,7 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 
 /* Settings › Appearance */
 .theme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-lg); }
-.theme-card { display: flex; flex-direction: column; gap: var(--gap-md); padding: var(--padding-md); border: var(--border-width-default) solid var(--border-primary-default); border-radius: var(--radius-lg); background: var(--surface-primary-default); color: var(--text-primary); font: inherit; cursor: pointer; text-align: left; transition: border-color var(--motion-duration-fast) var(--motion-easing); }
+.theme-card { display: flex; flex-direction: column; gap: var(--gap-md); padding: var(--padding-md); border: var(--border-width-default) solid var(--border-primary); border-radius: var(--radius-lg); background: var(--surface-primary-default); color: var(--text-primary); font: inherit; cursor: pointer; text-align: left; transition: border-color var(--motion-duration-fast) var(--motion-easing); }
 .theme-card:hover { border-color: var(--border-brand); }
 .theme-card:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
 .theme-card--selected { border-color: var(--border-brand); border-width: var(--border-width-thick); }
@@ -219,7 +219,7 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 /* Settings › Appearance (Figma 2123:15438): cards use two thirds of the width, theme cards carry a radio, preview card is tonal */
 .settings-appearance { max-width: calc(var(--spacing-1) * 192); }
 .theme-card__row { display: flex; align-items: center; gap: var(--gap-sm); }
-.theme-card__radio { flex: none; width: var(--spacing-4); height: var(--spacing-4); border: var(--border-width-default) solid var(--border-primary-default); border-radius: var(--radius-full); }
+.theme-card__radio { flex: none; width: var(--spacing-4); height: var(--spacing-4); border: var(--border-width-default) solid var(--border-primary); border-radius: var(--radius-full); }
 .theme-card--selected { background: var(--surface-brand-subtle-default); border-width: var(--border-width-default); }
 .theme-card--selected .theme-card__radio { border-color: var(--border-brand); border-width: var(--border-width-thick); background: radial-gradient(circle, var(--background-brand) 40%, transparent 45%); }
 .text-preview { background: var(--surface-secondary-default); border: 0; }

@@ -4,7 +4,7 @@
   gap: var(--gap-sm);
   max-width: var(--layout-success-width);
   padding: var(--padding-sm) var(--padding-md);
-  border: var(--border-width-default) solid var(--border-primary-default);
+  border: var(--border-width-default) solid var(--border-primary);
   border-radius: var(--radius-md);
   background: var(--surface-primary-default);
   box-shadow: var(--shadow-overlay);

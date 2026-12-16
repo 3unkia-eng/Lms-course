@@ -5,15 +5,15 @@
   border: 0;
   border-radius: var(--tab-radius);
   background: transparent;
-  color: var(--tab-default-text);
+  color: var(--text-secondary);
   font-size: var(--size-sm);
   line-height: var(--leading-2);
   font-weight: var(--weight-medium);
   white-space: nowrap;
   cursor: pointer;
 }
-.lms-tab:hover:not(.lms-tab--active) { background: var(--tab-hover-background); color: var(--tab-hover-text); }
-.lms-tab--active { background: var(--tab-active-background); color: var(--tab-active-text); }
+.lms-tab:hover:not(.lms-tab--active) { background: var(--tab-hover-background); color: var(--text-primary); }
+.lms-tab--active { background: var(--tab-active-background); color: var(--text-brand); }
 .lms-tab:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
 
 /* Segmented (Figma TabsList): bordered track, selected tab filled with brand */
@@ -22,11 +22,12 @@
 .lms-tabs--segmented .lms-tab--active { background: var(--surface-brand-medium-default); color: var(--text-inverse); }
 
 /* Text tabs: no padding around the row (first tab flush with content edge); the active tab is a soft brand pill */
-.lms-tabs:not(.lms-tabs--segmented) { gap: var(--gap-xs); }
-.lms-tabs:not(.lms-tabs--segmented) .lms-tab { height: var(--tab-height); border-radius: var(--radius-lg); background: transparent; }
-.lms-tabs:not(.lms-tabs--segmented) .lms-tab--active { background: var(--surface-brand-soft-default); color: var(--text-brand, var(--tab-active-text)); }
+.lms-tabs:not(.lms-tabs--segmented):not(.lms-tabs--plain) { gap: var(--gap-xs); }
+.lms-tabs:not(.lms-tabs--segmented):not(.lms-tabs--plain) .lms-tab { height: var(--tab-height); border-radius: var(--radius-lg); background: transparent; }
+.lms-tabs:not(.lms-tabs--segmented):not(.lms-tabs--plain) .lms-tab--active { background: var(--surface-brand-soft-default); color: var(--text-brand); }
 
 /* Plain: label only, no pill, no inner padding */
 .lms-tabs--plain { gap: var(--gap-xl); }
+.lms-tabs--plain .lms-tab--active { color: var(--text-brand); }
 .lms-tabs--plain .lms-tab { padding-inline: 0; border-radius: 0; background: transparent; height: var(--tab-height); }
 .lms-tabs--plain .lms-tab--active { background: transparent; }

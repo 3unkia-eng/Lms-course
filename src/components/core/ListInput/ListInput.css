@@ -20,9 +20,9 @@
 .lms-list-input__items--list .lms-list-input__item {
   justify-content: space-between;
   padding: var(--padding-sm) var(--padding-md);
-  border: var(--border-width-default) solid var(--border-secondary);
+  border: var(--border-width-default) solid var(--border-primary);
   border-radius: var(--input-radius);
-  background: var(--surface-secondary-default);
+  background: var(--background-primary);
   color: var(--text-primary);
   font-size: var(--size-sm);
   line-height: var(--leading-2);
