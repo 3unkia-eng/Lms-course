@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--gap-xs);
-  height: var(--control-height);
+  height: var(--button-height);
   padding: var(--button-md-padding-vertical) var(--button-md-padding-horizontal);
   border: var(--border-width-default) solid transparent;
   border-radius: var(--button-radius);
@@ -20,7 +20,7 @@
     border-color var(--motion-duration-fast) var(--motion-easing);
 }
 .lms-button--sm {
-  height: var(--control-height-sm);
+  height: var(--button-height);
   padding: var(--button-sm-padding-vertical) var(--button-sm-padding-horizontal);
 }
 .lms-button__label { overflow: hidden; text-overflow: ellipsis; }

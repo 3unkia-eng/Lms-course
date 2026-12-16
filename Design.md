@@ -83,7 +83,9 @@ Layout tokens (proposals in `tokens.ext.css`, built from the spacing scale):
 | `--layout-success-width` | 560 | Publish success card |
 | `--layout-card-min-width` | 304 | Course grid min column (3 columns at 1128) |
 | `--control-height` | 44 | Button, Input |
-| `--control-height-sm` | 36 | Tab, Nav item |
+| `--control-height-sm` | 36 | Nav item |
+| `--button-height` | 48 | Button (all sizes) |
+| `--tab-height` | 48 | Tab (all appearances) |
 | `--icon-size-sm / md / lg / xl` | 16 / 20 / 32 / 40 | Meta / controls / covers / preview cover |
 
 ## 5. Radius and typography

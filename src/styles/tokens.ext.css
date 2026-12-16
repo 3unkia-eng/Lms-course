@@ -45,6 +45,9 @@
   /* Control sizes (Figma: Button 44, Input field 46, Icon button 46) */
   --control-height: var(--space-11);
   --control-height-sm: var(--space-9);
+  /* Button and Tab height: 48 for every size (sm Button too) */
+  --button-height: var(--space-12);
+  --tab-height: var(--space-12);
   --control-multiline-height: var(--spacing-28);
 
   /* Layout (Figma frame 1440: Sidebar 264, content padding 24, aside 360) */
