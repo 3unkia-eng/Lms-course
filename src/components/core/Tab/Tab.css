@@ -27,7 +27,7 @@
 .lms-tabs:not(.lms-tabs--segmented):not(.lms-tabs--plain) .lms-tab--active { background: var(--surface-brand-soft-default); color: var(--text-brand); }
 
 /* Plain: label only, no pill, no inner padding */
-.lms-tabs--plain { gap: var(--gap-xl); }
+.lms-tabs--plain { gap: var(--spacing-1-5); } /* Figma 2070: tab labels sit 12px inside, 30px apart */
 .lms-tabs--plain .lms-tab--active { color: var(--text-brand); }
-.lms-tabs--plain .lms-tab { padding-inline: 0; border-radius: 0; background: transparent; height: var(--tab-height); }
+.lms-tabs--plain .lms-tab { padding-inline: var(--padding-md); border-radius: 0; background: transparent; height: var(--tab-height); }
 .lms-tabs--plain .lms-tab--active { background: transparent; }
