@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { PrototypeProvider } from '../data/prototype';
 import { StoreProvider } from '../data/store';
 import { ToastProvider } from './toast';
@@ -18,6 +18,7 @@ import Analytics from '../pages/Analytics';
 import Earnings from '../pages/Earnings';
 import Settings from '../pages/Settings';
 import Notifications from '../pages/Notifications';
+import PageNotFound from '../pages/NotFound';
 import { NotificationsProvider } from '../data/notifications';
 import { useStartCourse } from '../pages/Dashboard';
 
@@ -72,7 +73,7 @@ export default function App() {
               <Route path="/earnings" element={<Earnings />} />
               <Route path="/settings" element={<Settings />} />
               <Route path="/notifications" element={<Notifications />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<PageNotFound />} />
             </Routes>
             <DemoPanel />
           </ToastProvider>

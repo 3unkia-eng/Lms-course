@@ -32,7 +32,7 @@ export default function Courses() {
   const navigate = useNavigate();
   const toast = useToast();
   const [deleting, setDeleting] = useState<Course | null>(null);
-  const deleteResult = useDemoControl({ id: 'courses.delete', group: 'Delete course', label: 'Delete', dialog: true, target: 'dialog[open]', options: failOption('Fails', true) }, !!deleting);
+  const deleteResult = useDemoControl({ id: 'courses.delete', group: 'Delete course', label: 'Delete', dialog: true, target: 'dialog[open]', options: failOption('Fails') }, !!deleting);
 
   /** Course card › Action menu */
   const actionsFor = (c: Course): MenuItem[] => [
@@ -84,7 +84,7 @@ export default function Courses() {
     if (q) {
       return (
         <EmptyState
-          icon={<SearchX />}
+          illustration="empty" icon={<SearchX />}
           title={`No courses match “${params.get('q')}”`}
           description="Check the spelling or try a shorter search."
           action={<Button appearance="outlined" intent="neutral" onClick={() => setParams({}, { replace: true })}>Clear search</Button>}
@@ -94,7 +94,7 @@ export default function Courses() {
     if (tab === 'draft') {
       return (
         <EmptyState
-          icon={<FilePlus2 />}
+          illustration="empty" icon={<FilePlus2 />}
           title="No drafts right now"
           description="Courses you start but haven’t published yet will appear here."
           action={<Button onClick={start}>Create course</Button>}
@@ -104,7 +104,7 @@ export default function Courses() {
     if (tab === 'archived') {
       return (
         <EmptyState
-          icon={<Archive />}
+          illustration="empty" icon={<Archive />}
           title="No archived courses"
           description="Archived courses are hidden from new students. Existing students keep their access."
           action={<Button appearance="outlined" intent="neutral" onClick={() => setTab('all')}>See all courses</Button>}
@@ -114,7 +114,7 @@ export default function Courses() {
     if (tab === 'published') {
       return (
         <EmptyState
-          icon={<Send />}
+          illustration="empty" icon={<Send />}
           title="Nothing published yet"
           description="Publish a draft to make it visible to students."
           action={<Button appearance="outlined" intent="neutral" onClick={() => setTab('draft')}>See drafts</Button>}
@@ -123,7 +123,7 @@ export default function Courses() {
     }
     return (
       <EmptyState
-        icon={<FilePlus2 />}
+        illustration="first" icon={<FilePlus2 />}
         title="Create your first course"
         description="Turn what you know into a course. It takes about 30 minutes to publish your first one."
         action={<Button onClick={start}>Create course</Button>}

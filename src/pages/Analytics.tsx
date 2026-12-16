@@ -34,17 +34,15 @@ export default function Analytics() {
         onChange={setPeriod}
         items={[{ value: '7', label: 'Last 7 days' }, { value: '30', label: 'Last 30 days' }, { value: '365', label: 'Last 12 months' }]}
       />
-      <DemoRegion id="analytics.stats" group="Analytics" label="Analytics numbers" designed={[]}>
+      <DemoRegion id="analytics.content" group="Analytics" label="Analytics" emptyIllustration="first" emptyTitle="No data to show yet" emptyDescription="Analytics fill in once students enroll in your courses and start watching." emptyAction={{ label: 'View courses', to: '/courses' }} errorTitle="We couldn’t load your analytics">
       <section className="stats-grid" aria-label="Analytics overview">
         <Stat title="New enrollments" icon={<Users />} value={f.enroll} trend={f.d1} caption={f.caption} />
         <Stat title="Watch time" icon={<Clock />} value={f.watch} trend={f.d2} caption={f.caption} />
         <Stat title="Completion rate" icon={<TrendingUp />} value={f.completion} trend={f.d3} caption={f.caption} />
         <Stat title="Avg. rating" icon={<Star />} value={f.rating} caption="" />
       </section>
-      </DemoRegion>
       <div className="dashboard-overview">
         <div className="dashboard-overview__main">
-          <DemoRegion id="analytics.main" group="Analytics" label="Enrollment chart and course table" designed={[]}>
           <EnrollmentLine />
           <Card title="Course performance" description="Sorted by revenue">
             <div className="data-table-wrap">
@@ -72,15 +70,13 @@ export default function Analytics() {
               </table>
             </div>
           </Card>
-          </DemoRegion>
         </div>
         <div className="dashboard-overview__side">
-          <DemoRegion id="analytics.side" group="Analytics" label="Learner activity and audience" designed={[]}>
           <LearnerActivity periods />
           <AudienceCard />
-          </DemoRegion>
         </div>
       </div>
+      </DemoRegion>
     </AppShell>
   );
 }

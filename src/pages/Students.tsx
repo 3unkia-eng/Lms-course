@@ -36,7 +36,7 @@ export default function Students() {
   const [q, setQ] = useState('');
   const [course, setCourse] = useState('');
   const [removing, setRemoving] = useState<Student | null>(null);
-  const removeResult = useDemoControl({ id: 'students.remove', group: 'Remove student', label: 'Remove', dialog: true, target: 'dialog[open]', options: failOption('Fails', true) }, !!removing);
+  const removeResult = useDemoControl({ id: 'students.remove', group: 'Remove student', label: 'Remove', dialog: true, target: 'dialog[open]', options: failOption('Fails') }, !!removing);
 
   const count = (f: Filter) => students.filter((s) => f === 'all' || s.status === f).length;
   const list = useMemo(
@@ -58,7 +58,7 @@ export default function Students() {
         <Stat title="Avg. watch time" icon={<Clock />} value="3h 12m" trend="+8%" caption="per student" />
       </section>
 
-      <DemoRegion id="students.list" group="Students" label="Students list" designed={[]} emptyTitle="No students yet">
+      <DemoRegion id="students.list" group="Students" label="Students list" emptyIllustration="first" emptyTitle="No students yet" emptyDescription="Students show up here when someone enrolls in one of your published courses." emptyAction={{ label: 'View courses', to: '/courses' }} errorTitle="We couldn’t load your students">
       <div className="students-page">
         <div className="stack">
           <div className="filters">
@@ -82,7 +82,7 @@ export default function Students() {
           <div id="students-panel" role="tabpanel" aria-labelledby={`tab-${filter}`}>
             {list.length === 0 ? (
               <EmptyState
-                icon={<Search />}
+                illustration="empty" icon={<Search />}
                 title="No students match"
                 description="Try another name, course or status."
                 action={<Button appearance="outlined" intent="neutral" onClick={() => { setQ(''); setCourse(''); setFilter('all'); }}>Clear filters</Button>}

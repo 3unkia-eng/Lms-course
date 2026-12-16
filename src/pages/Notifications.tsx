@@ -37,11 +37,11 @@ export default function Notifications() {
         panelId="notif-panel"
         items={[{ value: 'all', label: 'All', count: items.length }, { value: 'unread', label: 'Unread', count: unread }]}
       />
-      <DemoRegion id="notifications.list" group="Notifications" label="Notifications" designed={[]} emptyTitle="No notifications yet">
+      <DemoRegion id="notifications.list" group="Notifications" label="Notifications" emptyTitle="No notifications yet" emptyDescription="New enrollments, messages and payouts will show up here." errorTitle="We couldn’t load your notifications">
       <Card>
         <div id="notif-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
           {list.length === 0 ? (
-            <EmptyState icon={<BellOff />} title="No unread notifications" description="New enrollments, messages and payouts will show up here." />
+            <EmptyState illustration="empty" icon={<BellOff />} title="No unread notifications" description="New enrollments, messages and payouts will show up here." />
           ) : (
             <ul className="notif-list">
               {list.map((n) => {

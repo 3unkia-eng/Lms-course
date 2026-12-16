@@ -47,7 +47,7 @@ export default function Settings() {
 
   const nameError = name.trim() ? undefined : 'Enter your name';
   const emailError = /^\S+@\S+\.\S+$/.test(email) ? undefined : 'Enter an email like name@example.com';
-  const saveResult = useDemoControl({ id: 'settings.save', group: 'Settings', label: 'Saving changes', target: '#settings-panel', options: failOption('Fails (error toast)', true) });
+  const saveResult = useDemoControl({ id: 'settings.save', group: 'Settings', label: 'Saving changes', target: '#settings-panel', options: failOption('Fails (error toast)') });
   const save = (what: string) => (saveResult === 'fails'
     ? toast.show({ tone: 'error', message: `Couldn’t save ${what.toLowerCase()}. Try again.` })
     : toast.show({ tone: 'success', message: `${what} saved.` }));

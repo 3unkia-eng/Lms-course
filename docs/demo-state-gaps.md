@@ -20,3 +20,9 @@ Designed today: page loading skeletons (all pages), Courses list (loading, error
 | Create course editor | n/a | Autosave failed (no error state in indicator) | Session upload resume, cover wrong type is designed |
 | Play session | n/a | Video can't load / unsupported file | Buffering |
 | Any page | n/a | 404 / unknown route (redirects home) | Permission denied (403) |
+
+## Update 2026-12-16: designed in Figma and implemented
+
+Sani asked for the missing states to be designed first. They now live in the Figma section "🚦 Missing states · demo gaps (to review)" (node 2258:17816, dashboard page). The code matches: Empty state illustrations (empty / error / first), 404 and "not found" pages, autosave "Changes not saved" Alert, "Video can't be played" in the session player, and error / empty states for Dashboard, Students, Student, Messages, Analytics, Earnings, Notifications, Schedule and Course page. Error toasts exist for delete / remove / withdraw / send / save failures. The "No Figma design" flag was removed from those options.
+
+Still generic: the per-region loading state (a plain skeleton card) has no dedicated Figma design.

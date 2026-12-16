@@ -29,7 +29,7 @@ export default function Earnings() {
   const [payouts, setPayouts] = useState<Payout[]>(PAYOUTS);
   const [available, setAvailable] = useState(640);
   const [open, setOpen] = useState(false);
-  const withdrawResult = useDemoControl({ id: 'earnings.withdraw', group: 'Withdraw earnings', label: 'Withdraw', dialog: true, target: 'dialog[open]', options: failOption('Fails', true) }, open);
+  const withdrawResult = useDemoControl({ id: 'earnings.withdraw', group: 'Withdraw earnings', label: 'Withdraw', dialog: true, target: 'dialog[open]', options: failOption('Fails') }, open);
   const [amount, setAmount] = useState('640');
   const [method, setMethod] = useState('Bank · 4021');
     const value = Number(amount);
@@ -46,14 +46,14 @@ export default function Earnings() {
       title="Earnings"
       actions={<Button leadingIcon={<Plus />} onClick={start}>New course</Button>}
     >
-      <DemoRegion id="earnings.charts" group="Earnings" label="Earnings charts" designed={[]}>
+      <DemoRegion id="earnings.charts" group="Earnings" label="Earnings charts" states={['loading', 'error']} errorTitle="We couldn’t load your earnings">
       <div className="split split--even earnings-top">
         <DailyEarnings />
         <RevenueBreakdown />
       </div>
       </DemoRegion>
 
-      <DemoRegion id="earnings.payouts" group="Earnings" label="Payouts" designed={[]} emptyTitle="No payouts yet">
+      <DemoRegion id="earnings.payouts" group="Earnings" label="Payouts" emptyIllustration="first" emptyTitle="No payouts yet" emptyDescription="Your first payout appears here after your first sale." errorTitle="We couldn’t load your payouts">
       <Card title="Payouts" description="Paid to your account every 2 weeks." headerAside={<Button size="sm" appearance="outlined" intent="neutral" leadingIcon={<Wallet />} onClick={() => { setAmount(String(available)); setOpen(true); }} disabled={available <= 0}>Withdraw</Button>}>
         <div className="data-table-wrap earnings-payouts">
           <table className="data-table">

@@ -37,10 +37,10 @@ export default function Schedule() {
   return (
     <AppShell title="Schedule" breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Schedule' }]}>
       <h2 className="schedule__title">My schedule</h2>
-      <DemoRegion id="schedule.grid" group="Schedule" label="Week schedule" designed={['empty']} empty={<Card className="schedule"><EmptyState icon={<CalendarX2 />} title="Nothing scheduled this week" description="Live sessions, workshops and exams you plan will show up here." /></Card>}>
+      <DemoRegion id="schedule.grid" group="Schedule" label="Week schedule" errorTitle="We couldn’t load your schedule" empty={<Card className="schedule"><EmptyState illustration="empty" icon={<CalendarX2 />} title="Nothing scheduled this week" description="Live sessions, workshops and exams you plan will show up here." /></Card>}>
       <Card className="schedule" aria-label="Week schedule">
         {EVENTS.length === 0 ? (
-          <EmptyState icon={<CalendarX2 />} title="Nothing scheduled this week" description="Live sessions, workshops and exams you plan will show up here." />
+          <EmptyState illustration="empty" icon={<CalendarX2 />} title="Nothing scheduled this week" description="Live sessions, workshops and exams you plan will show up here." />
         ) : (
           <div className="schedule__scroll">
             <div className="schedule__grid" role="grid" aria-label="Sessions by day and time">

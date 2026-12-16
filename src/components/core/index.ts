@@ -10,7 +10,7 @@ export { NavItem } from './NavItem/NavItem';
 export { Step } from './Step/Step';
 export { Card } from './Card/Card';
 export { Skeleton } from './Skeleton/Skeleton';
-export { EmptyState } from './EmptyState/EmptyState';
+export { EmptyState, type EmptyIllustration } from './EmptyState/EmptyState';
 export { Alert } from './Alert/Alert';
 export { Toast } from './Toast/Toast';
 export { Dialog } from './Dialog/Dialog';

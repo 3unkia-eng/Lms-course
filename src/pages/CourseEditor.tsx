@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Rocket } from '../components/icons';
 import { ActionBar } from '../components/composite';
-import { Button, Dialog } from '../components/core';
+import { Alert, Button, Dialog } from '../components/core';
+import { useDemoValues } from '../data/demo';
 import { useStore } from '../data/store';
 import { STEPS, type WizardStep } from '../data/types';
 import { useToast } from '../app/toast';
@@ -21,6 +22,7 @@ import './pages.css';
  */
 export default function CourseEditor() {
   const { course, goTo, settings } = useWizard('basic');
+  const demo = useDemoValues();
   const { removeCourse } = useStore();
   const toast = useToast();
   const navigate = useNavigate();
@@ -95,6 +97,14 @@ export default function CourseEditor() {
   return (
     <SaveSink.Provider value={setSave}>
       <WizardFrame step="basic" activeStep={active} course={course} save={save} goTo={goTo} back="/courses" aside={course ? <PublishPanel course={course} p={p} /> : undefined}>
+        {save === 'error' && (
+          <Alert
+            tone="warning"
+            title="Changes not saved"
+            description="We’ll keep trying. Your edits stay on this device until the connection is back."
+            action={<Button size="sm" appearance="outlined" intent="neutral" onClick={() => { setSave('saving'); window.setTimeout(() => setSave(demo['editor.save'] === 'fails' ? 'error' : 'saved'), Math.max(settings.latency, 300)); }}>Retry</Button>}
+          />
+        )}
         {course && (
           <div className="editor">
             <CreateCourse showErrors={showErrors} />

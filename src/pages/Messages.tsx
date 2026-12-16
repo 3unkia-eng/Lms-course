@@ -53,7 +53,7 @@ export default function Messages() {
   const pool = filter === 'groups' ? groups : filter === 'unread' ? convos.filter((c) => c.unread > 0) : direct;
   const list = useMemo(() => pool.filter((c) => !q || `${c.name} ${c.course}`.toLowerCase().includes(q.toLowerCase())), [pool, q]);
 
-  const sendResult = useDemoControl({ id: 'messages.send', group: 'Messages', label: 'Sending a message', target: '.thread__composer', options: failOption('Fails (error toast)', true) }, !!active);
+  const sendResult = useDemoControl({ id: 'messages.send', group: 'Messages', label: 'Sending a message', target: '.thread__composer', options: failOption('Fails (error toast)') }, !!active);
   const send = () => {
     const text = draft.trim();
     if (!text || !active) return;
@@ -65,7 +65,7 @@ export default function Messages() {
 
   return (
     <AppShell title="Messages">
-      <DemoRegion id="messages.inbox" group="Messages" label="Conversations" designed={[]} emptyTitle="No conversations yet">
+      <DemoRegion id="messages.inbox" group="Messages" label="Conversations" emptyTitle="No conversations yet" emptyDescription="When a student writes to you, the conversation shows up here." errorTitle="We couldn’t load your messages">
       <div className={active ? 'inbox inbox--thread-open' : 'inbox'}>
         <aside className="inbox__list" aria-label="Conversations">
           <div className="inbox__search">

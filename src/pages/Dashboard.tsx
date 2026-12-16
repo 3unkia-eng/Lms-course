@@ -81,7 +81,7 @@ export default function Dashboard() {
       {isNew ? (
         <Card className="dashboard-empty">
           <EmptyState
-            icon={<GraduationCap />}
+            illustration="first" icon={<GraduationCap />}
             title="Create your first course"
             description="Turn what you know into a course. It takes about 30 minutes to publish your first one."
             action={createButton()}
@@ -111,7 +111,7 @@ export default function Dashboard() {
       mobileTitle="Dashboard"
       actions={createButton()}
     >
-      <DemoRegion id="dashboard.content" group="Dashboard" label="Overview" designed={['empty']} empty={overview(true)}>
+      <DemoRegion id="dashboard.content" group="Dashboard" label="Overview" errorTitle="We couldn’t load your overview" empty={overview(true)}>
         {overview(isNew)}
       </DemoRegion>
 
