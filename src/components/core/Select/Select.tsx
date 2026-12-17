@@ -46,9 +46,8 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
 
   const show = () => {
     if (disabled) return;
-    // Always opens downward (Sani 2026-12-16); if there is no room the page scrolls it into view.
+    // Always opens downward (Sani 2026-12-16); the list never moves the page (no scroll jump), it just fades and slides in softly.
     setUp(false);
-    window.setTimeout(() => list.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 0);
     setActive(selected >= 0 ? selected : 0);
     setOpen(true);
   };

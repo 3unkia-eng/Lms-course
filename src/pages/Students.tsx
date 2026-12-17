@@ -71,8 +71,11 @@ export default function Students() {
                 { value: 'inactive', label: `Inactive (${count('inactive')})` },
               ]}
             />
-            <Input className="filters__field" label="Search students" hideLabel type="search" value={q} onChange={setQ} placeholder="Search by name or email" leadingIcon={<Search />} />
-            <Input className="filters__field" label="Course" hideLabel value={course} onChange={setCourse} options={[{ value: '', label: 'All courses' }, ...COURSES.map((c) => ({ value: c, label: c }))]} />
+            {/* Figma: search and course filter sit together on the right, 12px apart */}
+            <div className="filters__group">
+              <Input className="filters__field" label="Search students" hideLabel type="search" value={q} onChange={setQ} placeholder="Search by name or email" leadingIcon={<Search />} />
+              <Input className="filters__field" label="Course" hideLabel value={course} onChange={setCourse} options={[{ value: '', label: 'All courses' }, ...COURSES.map((c) => ({ value: c, label: c }))]} />
+            </div>
           </div>
 
           <div id="students-panel" role="tabpanel" aria-labelledby={`tab-${filter}`}>

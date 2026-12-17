@@ -57,7 +57,7 @@ export function Stat({ title, value, icon, trend, caption, to }: { title: string
 export default function Dashboard() {
   const { courses } = useStore();
   const start = useStartCourse();
-  const live = courses.filter((c) => c.status !== 'archived');
+  const live = courses.filter((c) => c.status !== 'archived' && c.title.trim());
   const isNew = live.length === 0;
 
   const createButton = (full = false) => (
