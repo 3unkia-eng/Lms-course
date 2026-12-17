@@ -231,3 +231,5 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 @media (max-width: 767px) { .theme-picker { gap: var(--gap-md); padding: var(--padding-md); } }
 .settings-card .lms-card { gap: var(--gap-xl); } /* Figma Settings cards: 24px between header and content */
 .theme-tile__label { font-size: var(--size-base); line-height: var(--leading-3); } /* Figma theme labels are 16px */
+
+.earnings-actions { display: flex; justify-content: flex-end; }
