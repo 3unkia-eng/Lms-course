@@ -72,10 +72,18 @@
 .stats-grid { gap: var(--gap-lg); }
 .dashboard-overview { display: grid; grid-template-columns: minmax(0, 1fr) var(--layout-aside-width); gap: var(--gap-lg); flex: 1 1 auto; }
 .dashboard-overview__main, .dashboard-overview__side { display: flex; flex-direction: column; gap: var(--gap-lg); min-width: 0; }
-.dashboard-overview .lms-card { padding: var(--padding-xl); gap: var(--gap-md); }
+.dashboard-overview .lms-card { padding: var(--padding-xl); gap: var(--gap-xl); }
+/* Figma Enrollment activity and Course completion: 16 on top, 24 at the sides */
+.dashboard-overview .enrollment-line, .dashboard-overview .completion-gauge { padding-top: var(--padding-lg); }
+.dashboard-overview .enrollment-line { gap: var(--gap-md); }
 .dashboard-overview .lms-activity { padding: var(--padding-xl); gap: var(--gap-lg); flex: 1 1 auto; }
-.dashboard-overview .upcoming { padding: var(--padding-xl); gap: var(--gap-lg); }
+.dashboard-overview .upcoming { padding: var(--padding-xl); gap: var(--gap-xl); }
 .dashboard-overview .enrollment-line .lms-card__content { display: flex; flex-direction: column; gap: var(--gap-md); }
+/* Figma: the two columns share their rows, so Enrollment and Course completion (and Top courses and Upcoming sessions) are equally tall */
+@media (min-width: 1280px) {
+  .dashboard-overview { grid-template-rows: minmax(calc(var(--spacing-1) * 82), auto) minmax(calc(var(--spacing-1) * 81.75), auto); } /* Figma rows: 328 and 327 high */
+  .dashboard-overview__main, .dashboard-overview__side { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+}
 @media (max-width: 1279px) {
   .dashboard-overview { grid-template-columns: minmax(0, 1fr); }
 }

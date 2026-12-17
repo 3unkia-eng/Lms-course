@@ -1,7 +1,7 @@
 .lms-card {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-lg);
+  gap: var(--gap-xl); /* Figma Card: padding 24, gap 24 */
   padding: var(--padding-xl);
   border: 0; /* Figma 2026-12-16: cards have no border, the page behind is background/secondary */
   border-radius: var(--card-radius);

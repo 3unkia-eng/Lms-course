@@ -7,22 +7,19 @@ import { useEffect, useRef, useState } from 'react';
  */
 export function usePresence(open: boolean) {
   const [mounted, setMounted] = useState(open);
-  const [state, setState] = useState<'open' | 'closed'>(open ? 'open' : 'closed');
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => {
     window.clearTimeout(timer.current);
     if (open) {
       setMounted(true);
-      // next frame so the browser paints the "from" state first
-      const raf = requestAnimationFrame(() => setState('open'));
-      return () => cancelAnimationFrame(raf);
+      return;
     }
-    setState('closed');
     const raw = getComputedStyle(document.documentElement).getPropertyValue('--motion-duration-overlay').trim();
     const ms = raw.endsWith('ms') ? parseFloat(raw) : raw.endsWith('s') ? parseFloat(raw) * 1000 : 0;
     if (!ms) setMounted(false);
     else timer.current = window.setTimeout(() => setMounted(false), ms);
     return () => window.clearTimeout(timer.current);
   }, [open]);
-  return { mounted: open || mounted, state: open ? state : 'closed' } as const;
+  // Opening must never render data-state="closed" even for one frame: that played the exit animation first (visible flicker/jump).
+  return { mounted: open || mounted, state: open ? 'open' : 'closed' } as const;
 }

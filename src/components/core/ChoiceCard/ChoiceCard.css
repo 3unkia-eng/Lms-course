@@ -18,7 +18,7 @@
 .lms-choice:hover { background: var(--surface-primary-hover); border-color: var(--border-brand); }
 .lms-choice:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
 .lms-choice--selected, .lms-choice--selected:hover { border-color: var(--border-brand); background: var(--surface-brand-soft-default); }
-.lms-choice__icon { display: inline-flex; align-items: center; justify-content: center; width: var(--spacing-10); height: var(--spacing-10); border-radius: var(--radius-full); background: var(--surface-brand-soft-default); color: var(--text-primary); }
+.lms-choice__icon { display: inline-flex; align-items: center; justify-content: center; width: var(--spacing-10); height: var(--spacing-10); border-radius: var(--radius-full); background: var(--surface-brand-soft-default); color: var(--icon-brand); }
 .lms-choice--selected .lms-choice__icon { background: var(--surface-brand-medium-default, var(--surface-brand-soft-default)); color: var(--text-inverse); }
 .lms-choice__icon svg { width: var(--icon-size-md); height: var(--icon-size-md); }
 .lms-choice__title { font-size: var(--size-base); line-height: var(--leading-3); font-weight: var(--weight-semibold); }
