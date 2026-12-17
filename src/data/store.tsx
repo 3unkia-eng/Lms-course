@@ -44,7 +44,7 @@ interface StoreValue {
   createCourse: (initial?: Partial<Course>) => Course;
   updateCourse: (id: string, patch: Partial<Course>) => void;
   removeCourse: (id: string) => void;
-  addSession: (id: string, s: Omit<Session, 'id'>) => void;
+  addSession: (id: string, s: Omit<Session, 'id'>) => string;
   updateSession: (id: string, sessionId: string, patch: Partial<Session>) => void;
   removeSession: (id: string, sessionId: string) => void;
   moveSession: (id: string, sessionId: string, dir: -1 | 1) => void;
@@ -93,7 +93,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       createCourse,
       updateCourse,
       removeCourse,
-      addSession: (id, s) => withSessions(id, (list) => [...list, { ...s, id: uid('s') }]),
+      addSession: (id, s) => { const sid = uid('s'); withSessions(id, (list) => [...list, { ...s, id: sid }]); return sid; },
       updateSession: (id, sid, patch) => withSessions(id, (list) => list.map((s) => (s.id === sid ? { ...s, ...patch } : s))),
       removeSession: (id, sid) => withSessions(id, (list) => list.filter((s) => s.id !== sid)),
       moveSession: (id, sid, dir) =>
