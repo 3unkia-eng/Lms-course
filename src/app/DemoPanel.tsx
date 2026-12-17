@@ -10,7 +10,7 @@ import { sampleCourse } from '../data/seed';
 import './DemoPanel.css';
 
 /**
- * Demo panel (moderator tooling, not product UI). Shown by default as a floating button at the bottom right; `?panel=off` hides it.
+ * Demo panel (moderator tooling, not product UI). Hidden by default; `?panel=on` shows a floating button at the bottom right.
  *
  * Rules (Agent.md §11):
  *  1. It lists only what is on screen now (controls register while mounted; dialog settings exist only while the dialog is open).
@@ -130,11 +130,11 @@ export function DemoPanel() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const host = useHost();
+  const hidden = new URLSearchParams(window.location.search || window.location.hash.split('?')[1] || '').get('panel') !== 'on';
   useEffect(() => {
-    document.body.classList.toggle('demo-open', ui.open);
+    document.body.classList.toggle('demo-open', ui.open && !hidden);
     return () => document.body.classList.remove('demo-open');
-  }, [ui.open]);
-  const hidden = new URLSearchParams(window.location.search || window.location.hash.split('?')[1] || '').get('panel') === 'off';
+  }, [ui.open, hidden]);
   if (hidden) return null;
 
   const courseId = pathname.match(/^\/courses\/([^/]+)/)?.[1];
