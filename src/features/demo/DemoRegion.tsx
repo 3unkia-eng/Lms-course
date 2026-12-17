@@ -1,3 +1,4 @@
+import './DemoRegion.css';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Card, EmptyState, Skeleton, type EmptyIllustration } from '../../components/core';

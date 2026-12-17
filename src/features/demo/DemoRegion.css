@@ -1,0 +1,2 @@
+/* The wrapper must not take part in layout: the page keeps its own flex/grid gaps. */
+.demo-region { display: contents; }
