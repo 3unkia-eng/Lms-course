@@ -1,0 +1,24 @@
+/* Tooltip: Figma Tooltip 809:6362 (background/inverse, text/inverse, radius token, Placement=top) */
+.lms-tooltip { position: relative; display: inline-flex; border-radius: var(--tooltip-radius); }
+.lms-tooltip__body {
+  position: absolute;
+  bottom: calc(100% + var(--spacing-2));
+  left: 50%;
+  z-index: var(--layer-overlay);
+  width: max-content;
+  max-width: var(--space-80);
+  padding: var(--padding-xs) var(--padding-sm);
+  border-radius: var(--tooltip-radius);
+  background: var(--background-inverse);
+  color: var(--text-inverse);
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, var(--spacing-1));
+  transition: opacity var(--motion-duration-fast) var(--motion-easing), transform var(--motion-duration-fast) var(--motion-easing);
+}
+.lms-tooltip:hover > .lms-tooltip__body,
+.lms-tooltip:focus-visible > .lms-tooltip__body,
+.lms-tooltip:focus-within > .lms-tooltip__body { opacity: 1; transform: translate(-50%, 0); }

@@ -188,10 +188,6 @@
 }
 .status-row > span:first-child { flex: 1 1 auto; }
 .publish-actions { display: flex; flex-direction: column; gap: var(--gap-md); }
-.publish-reason {
-  display: flex; align-items: flex-start; gap: var(--gap-xs);
-  color: var(--text-warning); font-size: var(--size-xs); line-height: var(--leading-1);
-}
 
 /* ---------- Publish success ---------- */
 .success { width: 100%; max-width: var(--layout-success-width); }

@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Rocket } from '../components/icons';
 import { ActionBar } from '../components/composite';
-import { Alert, Button, Dialog } from '../components/core';
+import { Alert, Button, Dialog, Tooltip } from '../components/core';
 import { useDemoValues } from '../data/demo';
 import { useStore } from '../data/store';
 import { STEPS, type WizardStep } from '../data/types';
@@ -126,7 +126,10 @@ export default function CourseEditor() {
               end={
                 <>
                   <Button appearance="outlined" intent="neutral" onClick={onSaveDraft}>Save as draft</Button>
-                  <Button leadingIcon={<Rocket />} loading={p.publishing} onClick={onPublish}>{p.isLive ? 'View course' : p.publishing ? 'Publishing…' : 'Publish course'}</Button>
+                  {/* Disabled until the checklist is complete; the tooltip says what is missing */}
+                  <Tooltip text={!p.isLive && !p.canPublish ? p.missing : undefined} focusable>
+                    <Button leadingIcon={<Rocket />} loading={p.publishing} disabled={!p.isLive && !p.canPublish} onClick={onPublish}>{p.isLive ? 'View course' : p.publishing ? 'Publishing…' : 'Publish course'}</Button>
+                  </Tooltip>
                 </>
               }
             />

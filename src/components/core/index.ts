@@ -4,6 +4,7 @@ export { Avatar, photoFor } from './Avatar/Avatar';
 export { IconButton } from './IconButton/IconButton';
 export { Input } from './Input/Input';
 export { Toggle } from './Toggle/Toggle';
+export { Tooltip } from './Tooltip/Tooltip';
 export { Checkbox } from './Checkbox/Checkbox';
 export { Tabs } from './Tab/Tabs';
 export { NavItem } from './NavItem/NavItem';
