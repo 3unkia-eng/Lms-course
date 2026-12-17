@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react';
-import { Info } from 'lucide-react';
-import { BookOpen, CheckCircle2, ChevronRight, CircleEmpty, Clock, Eye, Globe, GraduationCap, Rocket } from '../components/icons';
+import { BookOpen, CheckCircle2, ChevronRight, CircleEmpty, Clock, Eye, Globe, GraduationCap } from '../components/icons';
 import { useNavigate } from 'react-router-dom';
 import { CourseCard, CourseCover, SessionRow } from '../components/composite';
 import { Badge, Button, Card } from '../components/core';
@@ -70,6 +69,8 @@ export function usePublish(course: Course | undefined) {
     ? 'You’re offline. Connect to publish.'
     : unmet.length > 1 ? `Finish ${unmet.length} items in the checklist to publish.` : unmet[0]?.fix;
   const canPublish = !reason;
+  /** For the Publish tooltip: what is still missing */
+  const missing = settings.offline ? reason : unmet.length ? `Still needed: ${unmet.map((c) => c.label.toLowerCase()).join(', ')}.` : undefined;
   // Bug #8: a live course is never published twice. Its edits already autosave to the live page.
   const isLive = course?.status === 'published';
 
@@ -90,7 +91,7 @@ export function usePublish(course: Course | undefined) {
     updateCourse(course.id, { status: 'published', publishedAt: Date.now(), lastStep: 'preview' });
     navigate(`/courses/${course.id}/published`);
   };
-  return { checks, reason, canPublish, isLive, publishing, confirming, setConfirming, publish };
+  return { checks, reason, missing, canPublish, isLive, publishing, confirming, setConfirming, publish };
 }
 export type PublishState = ReturnType<typeof usePublish>;
 
@@ -98,12 +99,13 @@ export type PublishState = ReturnType<typeof usePublish>;
 export function PublishPanel({ course, p }: { course: Course; p: PublishState }) {
   const { goTo } = useWizard('preview');
   const navigate = useNavigate();
-  const { checks, reason, canPublish, isLive, publishing, setConfirming } = p;
+  const { checks, canPublish, isLive } = p;
+  const done = checks.filter((c) => c.ok).length;
 
   return (
     <Card
       title={isLive ? 'Your course is live' : 'Ready to publish?'}
-      description={isLive ? 'Changes save automatically and enrolled students see them right away.' : canPublish ? 'Everything looks good. Check the list before going live.' : `${checks.filter((c) => !c.ok).length} item${checks.filter((c) => !c.ok).length === 1 ? '' : 's'} left before you can publish.`}
+      description={isLive ? 'Changes save automatically and enrolled students see them right away.' : `${done} of ${checks.length} ready${canPublish ? '. Everything looks good, publish from the bar below.' : '. Finish the rest to publish.'}`}
       as="aside"
     >
       {/* Status list, not checkboxes: the system ticks items itself. Each row opens the step that fixes it. */}
@@ -132,25 +134,16 @@ export function PublishPanel({ course, p }: { course: Course; p: PublishState })
         <Badge status={course.status}>{STATUS_LABEL[course.status]}</Badge>
       </div>
       <div className="publish-actions only-desktop">
-        {isLive ? (
-          <Button fullWidth leadingIcon={<Eye />} onClick={() => navigate(`/courses/${course.id}`)}>View course</Button>
-        ) : (
-          <>
-        {reason && (
-          <p className="publish-reason" id="publish-reason"><Info aria-hidden className="lms-button__icon" />{reason}</p>
-        )}
+        {/* Publish lives in the footer bar; the card only previews the student view */}
         <Button
           fullWidth
-          leadingIcon={<Rocket />}
-          loading={publishing}
-          disabled={!canPublish}
-          aria-describedby={reason ? 'publish-reason' : undefined}
-          onClick={() => setConfirming(true)}
+          appearance="outlined"
+          intent="neutral"
+          leadingIcon={<Eye />}
+          onClick={() => navigate(`/courses/${course.id}`)}
         >
-          {publishing ? 'Publishing…' : 'Publish course'}
+          {isLive ? 'View course' : 'Preview course'}
         </Button>
-          </>
-        )}
       </div>
     </Card>
   );
