@@ -39,7 +39,7 @@ const DEFAULTS: PrototypeSettings = {
   latency: 700,
   offline: false,
   sessionExpired: false,
-  newCourseSample: true,
+  newCourseSample: false,
 };
 
 const STORAGE_KEY = 'lms-prototype:settings:v1';

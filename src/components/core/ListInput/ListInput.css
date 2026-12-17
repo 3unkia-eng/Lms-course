@@ -33,7 +33,7 @@
   background: none; color: inherit; cursor: pointer;
   transition: background-color var(--motion-duration-fast) var(--motion-easing);
 }
-.lms-list-input__remove svg { width: var(--icon-size-md); height: var(--icon-size-md); }
+.lms-list-input__remove svg { width: var(--icon-size-close); height: var(--icon-size-close); }
 .lms-list-input__remove:hover { background: var(--chip-selected-hover-background); }
 .lms-list-input__remove:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
 @keyframes lms-chip-in { from { opacity: 0; transform: scale(var(--motion-scale-enter)); } to { opacity: 1; transform: none; } }

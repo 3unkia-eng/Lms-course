@@ -23,4 +23,4 @@
 .lms-alert__close {
   display: inline-flex; flex: none; padding: 0; border: 0; background: none; color: var(--icon-primary); cursor: pointer;
 }
-.lms-alert__close svg { width: var(--icon-size-md); height: var(--icon-size-md); }
+.lms-alert__close svg { width: var(--icon-size-close); height: var(--icon-size-close); }
