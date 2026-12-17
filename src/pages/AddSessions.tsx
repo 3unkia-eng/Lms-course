@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { CircleCheck, CircleHelp, Radio, ExternalLink, RefreshCw, FileText, ListVideo, Loader2, TriangleAlert, Upload as UploadIcon, X } from 'lucide-react';
-import { Calendar, Clock, Plus, Trash2, Video } from '../components/icons';
+import { Calendar, Clock, Trash2, Video } from '../components/icons';
 import { SessionRow } from '../components/composite';
 import { Button, Card, ChoiceGroup, EmptyState, IconButton, Input, ProgressBar } from '../components/core';
 import { mediaUrl, saveMedia } from '../data/media';
@@ -43,6 +43,7 @@ const SESSION_CHOICES = [
 
 export default function AddSessions() {
   const [showTypes, setShowTypes] = useState(false);
+  const pickRef = useRef<HTMLInputElement>(null);
   const { course, update, goTo } = useWizard('sessions');
   const { addSession, updateSession, removeSession, moveSession, reorderSession, updateCourse } = useStore();
   const toast = useToast();
@@ -166,6 +167,8 @@ export default function AddSessions() {
   const onDrop = (e: DragEvent) => { e.preventDefault(); setDrag(false); handleFile(e.dataTransfer.files?.[0]); };
   const removeFile = () => { pickedFile.current = null; setDraft((d) => ({ ...d, file: null })); setPreview(null); };
   const cancelUpload = () => { uploadRun.current++; setUpload({ state: 'idle' }); setPreview(null); toast.show({ tone: 'info', message: 'Upload cancelled.' }); };
+  /** Upload first: the entry buttons open the file chooser straight away; the title follows from the file name. */
+  const pickFile = () => { setEditing(null); resetForm(); setTimeout(() => pickRef.current?.click(), 0); };
   const focusForm = () => {
     titleRef.current?.focus();
     titleRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -240,6 +243,7 @@ export default function AddSessions() {
 
   return (
     <section id="section-sessions" className="editor-section" aria-label="Sessions">
+      <input ref={pickRef} hidden type="file" tabIndex={-1} aria-hidden accept={`${SESSION_FILE_RULES.video.accept},${SESSION_FILE_RULES.article.accept}`} onChange={(e) => { handleFile(e.target.files?.[0]); e.target.value = ''; }} />
       <div className="wizard-grid">
         <Card
           title="Sessions"
@@ -253,8 +257,8 @@ export default function AddSessions() {
             <EmptyState
               icon={<ListVideo />}
               title="No sessions yet"
-              description="Add your first session so students know what to expect. One is enough to publish."
-              action={<Button leadingIcon={<Plus />} appearance="outlined" intent="neutral" onClick={focusForm}>Add your first session</Button>}
+              description="Start with a video. We fill in the title and save the session for you. One session is enough to publish."
+              action={<Button leadingIcon={<UploadIcon />} appearance="outlined" intent="neutral" onClick={pickFile}>Upload your first video</Button>}
             />
           ) : (
             <>
@@ -275,8 +279,8 @@ export default function AddSessions() {
                   />
                 ))}
               </ol>
-              <Button appearance="outlined" intent="neutral" leadingIcon={<Plus />} fullWidth className="add-session" onClick={() => { setEditing(null); resetForm(); focusForm(); }}>
-                Add session
+              <Button appearance="outlined" intent="neutral" leadingIcon={<UploadIcon />} fullWidth className="add-session" onClick={pickFile}>
+                Upload another video
               </Button>
             </>
           )}
