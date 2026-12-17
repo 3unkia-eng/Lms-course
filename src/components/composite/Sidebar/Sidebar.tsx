@@ -20,7 +20,7 @@ export interface SidebarProps {
   guard?: (to: string) => boolean | void;
   /** Figma `Width=collapsed`: icon-only rail. Desktop only; the drawer is always expanded. */
   collapsed?: boolean;
-  /** Shows the collapse / expand toggle next to the logo (Figma Toggle). Omit in the mobile drawer. */
+  /** Shows the collapse / expand toggle on the sidebar edge under the Topbar line (Figma Toggle). Omit in the mobile drawer. */
   onToggleCollapsed?: () => void;
 }
 
@@ -49,20 +49,20 @@ export function Sidebar({ userName = 'Sanaz Kiani', userRole = 'Instructor', onN
           <span className="lms-sidebar__logo-mark" aria-hidden><GraduationCap /></span>
           <span className="lms-sidebar__logo-text">Academy</span>
         </div>
-        {onToggleCollapsed && (
-          <Tooltip text={toggleLabel} placement={collapsed ? 'end' : 'bottom'} className="lms-sidebar__toggle-tip">
-            <IconButton
-              className="lms-sidebar__toggle"
-              label={toggleLabel}
-              title={undefined}
-              aria-expanded={!collapsed}
-              aria-controls="app-sidebar"
-              icon={<ChevronLeft />}
-              onClick={onToggleCollapsed}
-            />
-          </Tooltip>
-        )}
       </div>
+      {onToggleCollapsed && (
+        <Tooltip text={toggleLabel} placement="end" className="lms-sidebar__toggle-tip">
+          <IconButton
+            className="lms-sidebar__toggle"
+            label={toggleLabel}
+            title={undefined}
+            aria-expanded={!collapsed}
+            aria-controls="app-sidebar"
+            icon={<ChevronLeft />}
+            onClick={onToggleCollapsed}
+          />
+        </Tooltip>
+      )}
       <nav className="lms-sidebar__nav" aria-label="Main" onClick={onNavigate}>
         <ul className="lms-sidebar__list">
           {NAV.map((item) => (

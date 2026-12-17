@@ -8,11 +8,12 @@
   border-right: var(--border-width-default) solid var(--border-secondary);
   background: var(--surface-primary-default); /* Figma 2026-12: neutral sidebar, active item = brand soft */
   transition: width var(--motion-duration-overlay) var(--motion-easing);
+  position: relative;
 }
 /* Figma Sidebar › Width=collapsed (2026-12-17): icon-only rail, same tokens. Width and labels animate together. */
 .lms-sidebar--collapsed { width: var(--layout-sidebar-collapsed-width); }
 .lms-sidebar__header { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-sm); padding: 0 var(--padding-md); }
-.lms-sidebar--collapsed .lms-sidebar__header { flex-direction: column; justify-content: flex-start; padding-inline: 0; }
+.lms-sidebar--collapsed .lms-sidebar__header { justify-content: center; padding-inline: 0; }
 .lms-sidebar__logo { display: flex; align-items: center; min-width: 0; }
 .lms-sidebar__logo-mark { flex: none; }
 .lms-sidebar__logo-text { margin-left: var(--gap-sm); }
@@ -87,5 +88,23 @@
   cursor: pointer;
 }
 .lms-sidebar__settings svg { width: var(--icon-size-md); height: var(--icon-size-md); }
-/* Toggle follows Figma Sidebar › Toggle: round, sits on the sidebar surface */
-.lms-sidebar__toggle.lms-icon-button { border-radius: var(--radius-full); background: var(--surface-primary-default); }
+/* Toggle (Figma Sidebar › Toggle, 2026-12-17): a small brand tab attached flat to the OUTSIDE of the sidebar's right edge,
+   rounded only on the outer corners, centred on the junction of the sidebar edge and the Topbar line. Same place expanded and collapsed. */
+.lms-sidebar .lms-sidebar__toggle-tip {
+  position: absolute;
+  top: calc(var(--layout-topbar-height) - var(--border-width-default)); /* centred on the line under the Topbar */
+  left: 100%;
+  z-index: 1;
+  transform: translateY(-50%);
+}
+.lms-sidebar__toggle.lms-icon-button {
+  width: var(--space-5);
+  height: var(--control-height-sm);
+  padding: 0;
+  border: 0;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--surface-brand-medium-default);
+  color: var(--icon-inverse);
+}
+.lms-sidebar__toggle.lms-icon-button:hover:not(:disabled) { background: var(--surface-brand-medium-hover); }
+.lms-sidebar__toggle.lms-icon-button:active:not(:disabled) { background: var(--surface-brand-medium-pressed); }
