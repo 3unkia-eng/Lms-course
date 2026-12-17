@@ -25,7 +25,7 @@
   position: sticky;
   top: var(--editor-sticky-top);
   z-index: var(--layer-sticky);
-  padding-block: 0;
+  padding-block: 0 var(--spacing-1); /* Figma: tabs end 4px above the first card */
   background: var(--background-secondary);
 }
 @media (max-width: 1023px) {

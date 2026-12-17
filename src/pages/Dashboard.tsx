@@ -112,6 +112,7 @@ export default function Dashboard() {
       title={isNew ? 'Welcome, Sanaz.' : 'Welcome back, Sanaz.'}
       subtitle={isNew ? 'Let’s set up your first course.' : undefined}
       showTitle
+      breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Dashboard' }]}
       mobileTitle="Dashboard"
       actions={createButton()}
     >

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { MessageSquare, Send } from 'lucide-react';
+import { MessageSquare } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { ChevronLeft, Search } from '../components/icons';
 import { AppShell } from '../components/composite';
@@ -125,7 +125,7 @@ export default function Messages() {
               </div>
               <form className="thread__composer" onSubmit={(e) => { e.preventDefault(); send(); }}>
                 <Input label="Message" hideLabel value={draft} onChange={setDraft} placeholder={`Write to ${active.name}…`} />
-                <Button type="submit" leadingIcon={<Send />} disabled={!draft.trim()}>Send</Button>
+                <Button type="submit">Send</Button>
               </form>
             </>
           ) : (

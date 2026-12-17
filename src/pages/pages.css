@@ -118,16 +118,16 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--gap-xs);
-  min-height: calc(var(--space-32) + var(--spacing-2-5));
-  padding: var(--padding-lg);
+  gap: var(--gap-sm);
+  padding: var(--padding-xl);
   border: var(--border-width-default) dashed var(--file-upload-border);
-  border-radius: var(--file-upload-radius);
+  border-radius: var(--radius-md); /* Figma Upload area: 12 */
   background: var(--file-upload-background);
   text-align: center;
   cursor: pointer;
   transition: background-color var(--motion-duration-fast) var(--motion-easing);
 }
+.upload--cover { background: var(--surface-brand-soft-default); border-color: var(--border-brand); } /* Figma Course cover › Upload area */
 .upload:hover { background: var(--file-upload-hover-background); border-color: var(--file-upload-hover-border); }
 .upload--drag,
 .upload--drag:hover { background: var(--file-upload-drag-over-background); border-color: var(--file-upload-drag-over-border); }
@@ -170,7 +170,7 @@
   position: relative;
   display: flex; align-items: flex-start; gap: var(--gap-sm);
   width: 100%;
-  padding: var(--padding-sm);
+  padding: calc(var(--spacing-1) * 2.75) var(--padding-sm); /* Figma row pitch 62 */
   border: 0; border-radius: var(--radius-md);
   background: none; color: inherit; font: inherit; text-align: left;
   cursor: pointer;
@@ -190,7 +190,7 @@
   display: flex; align-items: center; gap: var(--gap-md);
   padding: var(--padding-md);
   border-radius: var(--radius-md);
-  background: var(--surface-secondary-default);
+  background: var(--background-primary); /* Figma: black chip inside the card */
   color: var(--text-secondary);
   font-size: var(--size-sm); line-height: var(--leading-2);
 }
@@ -306,3 +306,15 @@
 .dashboard-overview .upcoming .lms-card__content, .dashboard-overview .top-courses .lms-card__content { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
 .dashboard-overview .top-courses .course-table__wrap { flex: 0 0 auto; }
 .dashboard-overview .top-courses .course-table { height: auto; } /* Figma: rows stay 40px, free space sits under the table */
+
+/* Analytics (Figma 1811:23521): two independent columns, cards keep their own heights (366 / 312 and 426 / 252) */
+@media (min-width: 1280px) {
+  .dashboard-overview--columns { grid-template-rows: auto; align-items: start; }
+  .dashboard-overview--columns .dashboard-overview__main,
+  .dashboard-overview--columns .dashboard-overview__side { display: flex; grid-row: auto; }
+}
+.dashboard-overview--columns .dashboard-overview__main > :last-child,
+.dashboard-overview--columns .dashboard-overview__side > :last-child { flex: 0 0 auto; }
+.dashboard-overview--columns .dashboard-overview__main > :first-child { min-height: calc(var(--spacing-1) * 91.5); }
+.dashboard-overview--columns .dashboard-overview__side > :first-child { min-height: calc(var(--spacing-1) * 106.5); }
+.dashboard-overview--columns .dashboard-overview__side > :last-child { min-height: calc(var(--spacing-1) * 63); }

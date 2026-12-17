@@ -1,15 +1,17 @@
-.schedule__title { margin: 0; color: var(--text-primary); font-size: var(--size-lg); line-height: var(--leading-4); font-weight: var(--weight-medium); }
+.schedule__title { display: flex; align-items: center; min-height: calc(var(--spacing-1) * 12); margin: 0; color: var(--text-primary); font-size: var(--size-lg); line-height: var(--leading-4); font-weight: var(--weight-medium); }
 .schedule { flex: 1 1 auto; }
 .schedule__scroll { overflow-x: auto; }
 .schedule__grid { display: flex; flex-direction: column; min-width: calc(var(--spacing-1) * 220); }
-.schedule__row { display: grid; grid-template-columns: calc(var(--spacing-1) * 30) minmax(0, 1fr); align-items: stretch; min-height: calc(var(--spacing-1) * 22); border-bottom: var(--border-width-default) solid var(--border-secondary); }
+.schedule__row { display: grid; grid-template-columns: calc(var(--spacing-1) * 5.25) minmax(0, 1fr); /* Figma: day labels overlap the start of the track */ align-items: stretch; min-height: calc(var(--spacing-1) * 21.25); border-bottom: var(--border-width-default) solid var(--border-secondary); }
 .schedule__row:last-child { border-bottom: 0; }
-.schedule__row--head { min-height: calc(var(--spacing-1) * 12); border-bottom: 0; }
+.schedule__row--head { min-height: calc(var(--spacing-1) * 6); border-bottom: 0; margin-bottom: var(--gap-xl); } /* Figma: 24 high hour row, 24 gap to the first day */
 .schedule__track { position: relative; }
 .schedule__hour { position: absolute; top: 50%; transform: translate(-50%, -50%); color: var(--text-secondary); font-size: var(--size-base); line-height: var(--leading-3); }
 .schedule__hour--now { color: var(--text-brand); font-weight: var(--weight-medium); }
-.schedule__day { display: flex; flex-direction: column; justify-content: center; padding-left: var(--padding-lg); color: var(--text-secondary); font-size: var(--size-base); line-height: var(--leading-3); }
+.schedule__day { display: flex; flex-direction: column; justify-content: center; padding-left: 0; color: var(--text-secondary); font-size: var(--size-base); line-height: var(--leading-3); }
 .schedule__day strong { font-weight: var(--weight-semibold); }
+.schedule__day { white-space: nowrap; overflow: visible; }
+.schedule__event--wide-sub .schedule__text span { font-size: var(--size-sm); line-height: var(--leading-2); }
 .schedule__day--today { color: var(--text-brand); }
 .schedule__event {
   position: absolute;
@@ -17,12 +19,12 @@
   display: flex;
   align-items: center;
   gap: var(--gap-md);
-  height: calc(var(--spacing-1) * 15);
+  height: calc(var(--spacing-1) * 14.5);
   padding: var(--padding-md) var(--padding-lg);
   border: 0;
   border-radius: var(--radius-md);
-  background: var(--surface-brand-subtle-default);
-  color: var(--text-primary);
+  background: var(--surface-brand-soft-default);
+  color: var(--text-secondary);
   font: inherit;
   text-align: left;
   transform: translateY(-50%);

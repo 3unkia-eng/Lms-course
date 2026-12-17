@@ -4,7 +4,7 @@
  * clears it first. Opening the site with `?panel=on` marks the browser as "touched by the demo".
  */
 const DIRTY = 'lms-demo:dirty';
-const CLEANED = 'lms-demo:cleaned:v1';
+const CLEANED = 'lms-demo:cleaned:v2';
 const COURSES = 'lms-prototype:courses:v4';
 const SETTINGS = 'lms-prototype:settings:v1';
 const DEMO_SETTINGS = ['offline', 'sessionExpired', 'latency', 'brand', 'radius', 'font', 'newCourseSample'];

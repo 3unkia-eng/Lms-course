@@ -66,7 +66,7 @@ export default function Schedule() {
                         type="button"
                         role="gridcell"
                         aria-pressed={selected === e.id}
-                        className={`schedule__event schedule__event--${e.tone}${selected === e.id ? ' schedule__event--selected' : ''}`}
+                        className={`schedule__event schedule__event--${e.tone}${e.title.startsWith('Workshop') ? ' schedule__event--wide-sub' : ''}${selected === e.id ? ' schedule__event--selected' : ''}`}
                         style={{ left: pct(e.start), width: `calc(${pct(e.end)} - ${pct(e.start)})` }}
                         onClick={() => setSelected(e.id)}
                       >

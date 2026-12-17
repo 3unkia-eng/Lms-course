@@ -95,6 +95,7 @@ export default function CourseDetails({ showErrors = false }: { showErrors?: boo
               <div
                 className={[
                   'upload',
+                  'upload--cover',
                   drag && 'upload--drag',
                   upload.state === 'error' && 'upload--error',
                   upload.state === 'uploading' && 'upload--busy',
@@ -119,7 +120,7 @@ export default function CourseDetails({ showErrors = false }: { showErrors?: boo
                   <>
                     <ImageUp className="upload__icon" aria-hidden />
                     <span className="upload__title">Drag & drop or browse</span>
-                    <span className="upload__hint">PNG, JPG or WebP, 1280×720, up to {COVER_MAX_MB} MB</span>
+                    <span className="upload__hint">PNG or JPG, 1280×720, up to {COVER_MAX_MB} MB</span>
                   </>
                 )}
                 <input
