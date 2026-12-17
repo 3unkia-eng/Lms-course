@@ -73,12 +73,15 @@ export default function AddSessions() {
   const uploadRun = useRef(0);
   /** Local preview of the picked file (prototype: the file never leaves the browser) */
   const [preview, setPreview] = useState<string | null>(null);
+  /** Number of the session that was just saved by itself (the form stays open on it, with its preview) */
+  const [savedAs, setSavedAs] = useState<number | null>(null);
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
+  useEffect(() => { if (upload.state === 'error') setPreview(null); }, [upload.state]);
 
   if (!course) return null;
 
   const count = course.sessions.length;
-  const resetForm = () => { uploadRun.current++; setDraft(EMPTY); setUpload({ state: 'idle' }); setPreview(null); };
+  const resetForm = () => { uploadRun.current++; setDraft(EMPTY); setUpload({ state: 'idle' }); setPreview(null); setSavedAs(null); };
 
   /** Figma v3 Add session › File upload: validate, "upload" with progress, then read the duration from the file */
   const handleFile = async (file: File | undefined) => {
@@ -102,6 +105,8 @@ export default function AddSessions() {
     const measuring = kind === 'video' ? videoSeconds(file) : pdfPages(file);
     // Paced like a real upload: about 2 s for a small file, up to 8 s for a big one, so every state is visible.
     const run = ++uploadRun.current;
+    setSavedAs(null);
+    setPreview(URL.createObjectURL(file)); // playable as soon as the file is picked, while it uploads
     const derived = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/^./, (ch) => ch.toUpperCase());
     // Title appears at once, so it can be edited while the file uploads
     if (!editingRef.current) { setDraft((d) => ({ ...d, title: d.title || derived })); setErrors((e) => ({ ...e, title: undefined })); }
@@ -125,7 +130,6 @@ export default function AddSessions() {
     const pageCount = kind === 'pdf' ? measured ?? Math.max(1, Math.round(file.size / (60 * 1024))) : undefined;
     if (run !== uploadRun.current) return;
     setUpload({ state: 'idle' });
-    setPreview(URL.createObjectURL(file));
     setDraft((d) => ({
       ...d,
       title: d.title || file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/^./, (ch) => ch.toUpperCase()),
@@ -141,9 +145,12 @@ export default function AddSessions() {
       const title = (d.title.trim() || file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/^./, (ch) => ch.toUpperCase()));
       const f: SessionFile = { name: file.name, size: file.size, kind, ...(kind === 'video' ? { seconds: measured as number } : { pages: pageCount }) };
       const duration = kind === 'video' ? Math.max(1, Math.round((measured as number) / 60)) : Math.max(1, (pageCount ?? 1) * MINUTES_PER_PAGE);
-      addSession(course.id, { title, type: sessionType, duration, freePreview: d.freePreview, file: f });
+      const sid = addSession(course.id, { title, type: sessionType, duration, freePreview: d.freePreview, file: f });
       update({});
-      resetForm();
+      // Stay on this session with its preview (like before); "Add another session" clears the form.
+      setEditing(sid);
+      setSavedAs(count + 1);
+      setDraft((x) => ({ ...x, title }));
       toast.show({ tone: 'success', message: `“${title}” added as session ${count + 1}, saved automatically.`, actionLabel: 'Review', onAction: () => goTo('preview'), duration: 6000 });
       return;
     }
@@ -151,7 +158,7 @@ export default function AddSessions() {
   };
   const onDrop = (e: DragEvent) => { e.preventDefault(); setDrag(false); handleFile(e.dataTransfer.files?.[0]); };
   const removeFile = () => { setDraft((d) => ({ ...d, file: null })); setPreview(null); };
-  const cancelUpload = () => { uploadRun.current++; setUpload({ state: 'idle' }); toast.show({ tone: 'info', message: 'Upload cancelled.' }); };
+  const cancelUpload = () => { uploadRun.current++; setUpload({ state: 'idle' }); setPreview(null); toast.show({ tone: 'info', message: 'Upload cancelled.' }); };
   const focusForm = () => {
     titleRef.current?.focus();
     titleRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -201,6 +208,7 @@ export default function AddSessions() {
 
   const onEdit = (s: Session) => {
     setEditing(s.id);
+    setSavedAs(null);
     setErrors({});
     setUpload({ state: 'idle' });
     setPreview(null);
@@ -266,8 +274,8 @@ export default function AddSessions() {
         </Card>
 
         <Card
-          title={editing ? 'Edit session' : 'New session'}
-          description={editing ? 'Update this lesson and save.' : hasContent(draft.type) ? 'Drop the file first. We fill in the title and length and save the session for you.' : 'Add a lesson to this course.'}
+          title={savedAs ? 'Session saved' : editing ? 'Edit session' : 'New session'}
+          description={savedAs ? `Saved automatically as session ${savedAs}. Change anything and press Save changes, or add another.` : editing ? 'Update this lesson and save.' : hasContent(draft.type) ? 'Drop the file first. We fill in the title and length and save the session for you.' : 'Add a lesson to this course.'}
           as="aside"
         >
           <form className="stack gap-lg" onSubmit={(e) => { e.preventDefault(); onSave(); }} noValidate>
@@ -311,6 +319,7 @@ export default function AddSessions() {
                   )}
                   </>
                 ) : upload.state === 'uploading' ? (
+                  <>
                   <div className="file-item file-item--uploading" role="status">
                     <span className="file-item__icon" aria-hidden><Loader2 className="save-indicator__spin" /></span>
                     <span className="file-item__text">
@@ -320,6 +329,10 @@ export default function AddSessions() {
                     </span>
                     <IconButton appearance="ghost" label="Cancel upload" icon={<X />} onClick={cancelUpload} />
                   </div>
+                  {preview && draft.type === 'video' && (
+                    <video className="file-preview" src={preview} controls preload="metadata" aria-label={`Preview of ${upload.name}`} />
+                  )}
+                  </>
                 ) : (
                   <label
                     className={['upload', 'upload--compact', drag && 'upload--drag', (upload.state === 'error' || errors.file) && 'upload--error'].filter(Boolean).join(' ')}
@@ -399,7 +412,7 @@ export default function AddSessions() {
             </Button>
             {editing && (
               <Button appearance="outlined" intent="neutral" fullWidth onClick={() => { setEditing(null); resetForm(); setErrors({}); }}>
-                Cancel editing
+                {savedAs ? 'Add another session' : 'Cancel editing'}
               </Button>
             )}
           </form>
