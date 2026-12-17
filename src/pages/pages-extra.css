@@ -264,3 +264,8 @@ table.data-table.analytics-table th:nth-child(4) { width: 16.8%; }
 .students-page .data-table th:nth-child(2), .students-page .data-table th:nth-child(3) { width: 25.2%; }
 .students-page .filters__group > .filters__field:first-child { width: calc(var(--spacing-1) * 48.5); }
 .students-page .filters__group > .filters__field:last-child { width: calc(var(--spacing-1) * 36.5); }
+
+/* Figma filter rows (Students, Messages): search placeholder and the course select use ONE colour, text/secondary. */
+.filters__field .lms-input__control::placeholder,
+.inbox__search .lms-input__control::placeholder { color: var(--text-secondary); }
+.filters__field .lms-select__button { color: var(--text-secondary); }
