@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Card, Input } from '../../components/core';
+import { useInView } from '../../lib/useInView';
 import './EnrollmentLine.css';
 
 /**
@@ -28,6 +29,7 @@ export function EnrollmentLine({ range: fixed }: { range?: '7' | '30' } = {}) {
   const data = DAYS.slice(-Number(range));
   const first = DAYS.length - data.length + 1;
   const [active, setActive] = useState<number | null>(null);
+  const [ref, inView] = useInView<HTMLElement>();
   const x = (i: number) => (data.length === 1 ? 0 : (i / (data.length - 1)) * W);
   const y = (v: number) => H - (v / MAX) * H;
   const line = data.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
@@ -44,7 +46,7 @@ export function EnrollmentLine({ range: fixed }: { range?: '7' | '30' } = {}) {
         </div>
         {!fixed && <Input label="Time range" hideLabel value={range} onChange={(v) => { setRange(v); setActive(null); }} options={RANGES} className="enrollment-line__range" />}
       </div>
-      <figure className="line-chart" aria-label={`New enrollments per day, ${range === '30' ? 'last 30 days' : 'last 7 days'}`}>
+      <figure ref={ref} className={`line-chart${inView ? ' is-visible' : ''}`} aria-label={`New enrollments per day, ${range === '30' ? 'last 30 days' : 'last 7 days'}`}>
         <ol className="line-chart__axis" aria-hidden>
           {TICKS.map((t) => <li key={t}>{t}</li>)}
         </ol>
@@ -58,8 +60,10 @@ export function EnrollmentLine({ range: fixed }: { range?: '7' | '30' } = {}) {
                 </linearGradient>
               </defs>
               {TICKS.map((t) => <line key={t} className="line-chart__grid" x1="0" x2={W} y1={y(t)} y2={y(t)} vectorEffect="non-scaling-stroke" />)}
-              <path className="line-chart__fill" d={area} />
+              <g key={range} className="line-chart__draw">
+                <path className="line-chart__fill" d={area} />
               <path className="line-chart__line" d={line} vectorEffect="non-scaling-stroke" />
+              </g>
               {active !== null && <line className="line-chart__guide" x1={x(active)} x2={x(active)} y1="0" y2={H} vectorEffect="non-scaling-stroke" />}
             </svg>
             {active !== null && (
