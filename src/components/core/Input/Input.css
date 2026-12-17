@@ -19,7 +19,10 @@
 }
 .lms-input__field:hover { border-color: var(--border-brand); }
 /* Figma focus: 2px Input/border/focus. Box-shadow keeps the layout still. */
-.lms-input__field:focus-within {
+/* A select keeps focus on its button after a mouse pick; the ring then shows only for keyboard focus or while open. */
+.lms-input__field:focus-within:not(:has(.lms-select__button)),
+.lms-input__field:has(.lms-select__button:focus-visible),
+.lms-input__field:has(.lms-select__button[aria-expanded='true']) {
   border-color: var(--border-focus);
   box-shadow: 0 0 0 var(--border-width-default) var(--border-focus);
 }
