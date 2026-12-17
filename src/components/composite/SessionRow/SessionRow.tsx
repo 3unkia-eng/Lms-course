@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { FileText, HelpCircle, Radio } from 'lucide-react';
+import { Eye, EyeOff, FileText, HelpCircle, Radio } from 'lucide-react';
 import { GripVertical, Pencil, Trash2, Video } from '../../icons';
 import type { Session, SessionType } from '../../../data/types';
 import { SESSION_TYPES } from '../../../data/types';
@@ -26,12 +26,13 @@ export interface SessionRowProps {
   onOpen?: () => void;
   onEdit?: () => void;
   onDelete?: () => void;
+  onTogglePreview?: () => void;
   onMove?: (dir: -1 | 1) => void;
   /** Drag: move this session to the index under the pointer */
   onReorder?: (toIndex: number) => void;
 }
 
-export function SessionRow({ session, index, total, editable = false, selected, onOpen, onEdit, onDelete, onMove, onReorder }: SessionRowProps) {
+export function SessionRow({ session, index, total, editable = false, selected, onOpen, onEdit, onDelete, onTogglePreview, onMove, onReorder }: SessionRowProps) {
   const [dragging, setDragging] = useState(false);
   const rowRef = useRef<HTMLLIElement>(null);
   const cb = useRef({ onReorder, index });
@@ -102,6 +103,7 @@ export function SessionRow({ session, index, total, editable = false, selected, 
       {session.freePreview && <Badge status="info">Free preview</Badge>}
       {editable && (
         <div className="lms-session-row__actions">
+          {onTogglePreview && <IconButton appearance="ghost" label={session.freePreview ? `Turn off free preview for session ${n}` : `Make session ${n} a free preview`} icon={session.freePreview ? <EyeOff /> : <Eye />} onClick={onTogglePreview} />}
           <IconButton appearance="ghost" label={`Edit session ${n}`} icon={<Pencil />} onClick={onEdit} />
           <IconButton appearance="ghost" label={`Delete session ${n}`} icon={<Trash2 />} onClick={onDelete} />
         </div>

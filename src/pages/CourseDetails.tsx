@@ -3,7 +3,7 @@ import { Loader2, TriangleAlert } from 'lucide-react';
 import { ImageUp, Layers } from '../components/icons';
 import { CoverArt, coverImage } from '../components/composite/CourseCard/CourseCover';
 import { coverToDataUrl } from '../lib/coverImage';
-import { Button, Card, Input, ListInput, Toggle } from '../components/core';
+import { Button, Card, Input, Toggle } from '../components/core';
 import { wait } from '../data/prototype';
 import { useDemoControl, failOption } from '../data/demo';
 import { COVER_MAX_MB, COVER_TYPES, DESCRIPTION_MAX, validateDetails } from '../data/rules';
@@ -73,7 +73,6 @@ export default function CourseDetails({ showErrors = false }: { showErrors?: boo
             placeholder="Build clean layouts with grids and spacing"
             helper="Add one outcome per line"
           />
-          <ListInput variant="list" label="Requirements" value={course.requirements} onChange={(v) => update({ requirements: v })} placeholder="No prior design experience needed" helper="Press Enter to add each requirement" />
         </Card>
 
         <div className="wizard-aside">

@@ -69,7 +69,7 @@ export function blankCourse(): Course {
     subtitle: '',
     category: '',
     level: '',
-    language: '',
+    language: 'English',
     tags: '',
     description: '',
     outcomes: '',
