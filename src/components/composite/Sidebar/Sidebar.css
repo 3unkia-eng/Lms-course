@@ -8,11 +8,12 @@
   border-right: var(--border-width-default) solid var(--border-secondary);
   background: var(--surface-primary-default); /* Figma 2026-12: neutral sidebar, active item = brand soft */
   transition: width var(--motion-duration-overlay) var(--motion-easing);
+  position: relative;
 }
 /* Figma Sidebar › Width=collapsed (2026-12-17): icon-only rail, same tokens. Width and labels animate together. */
 .lms-sidebar--collapsed { width: var(--layout-sidebar-collapsed-width); }
 .lms-sidebar__header { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-sm); padding: 0 var(--padding-md); }
-.lms-sidebar--collapsed .lms-sidebar__header { flex-direction: column; justify-content: flex-start; padding-inline: 0; }
+.lms-sidebar--collapsed .lms-sidebar__header { justify-content: center; padding-inline: 0; }
 .lms-sidebar__logo { display: flex; align-items: center; min-width: 0; }
 .lms-sidebar__logo-mark { flex: none; }
 .lms-sidebar__logo-text { margin-left: var(--gap-sm); }
@@ -87,5 +88,20 @@
   cursor: pointer;
 }
 .lms-sidebar__settings svg { width: var(--icon-size-md); height: var(--icon-size-md); }
-/* Toggle follows Figma Sidebar › Toggle: round, sits on the sidebar surface */
-.lms-sidebar__toggle.lms-icon-button { border-radius: var(--radius-full); background: var(--surface-primary-default); }
+/* Toggle (Figma Sidebar › Toggle, 2026-12-17): small rounded square centred on the sidebar's right edge, on the line under the Topbar.
+   Never inside the content, same place expanded and collapsed. */
+.lms-sidebar .lms-sidebar__toggle-tip {
+  position: absolute;
+  top: var(--layout-topbar-height);
+  right: 0;
+  z-index: 1;
+  transform: translate(50%, -50%);
+  border-radius: var(--radius-md);
+}
+.lms-sidebar__toggle.lms-icon-button {
+  width: var(--space-8);
+  height: var(--space-8);
+  padding: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-primary-default);
+}
