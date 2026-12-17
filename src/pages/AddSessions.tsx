@@ -58,6 +58,11 @@ export default function AddSessions() {
   const sessionUpload = useDemoControl({ id: 'session.upload', group: 'Sessions', label: 'Session file upload', target: '#section-sessions', options: failOption('Fails at 60%') });
   const [upload, setUpload] = useState<Upload>({ state: 'idle' });
   const [drag, setDrag] = useState(false);
+  /** Latest form values: the upload loop runs for seconds and must see what was typed meanwhile */
+  const draftRef = useRef<Draft>(EMPTY);
+  draftRef.current = draft;
+  const editingRef = useRef<string | null>(null);
+  editingRef.current = editing;
   const alive = useRef(true);
   useEffect(() => {
     // Set on mount too: React StrictMode (dev) runs this cleanup once before the real mount.
@@ -97,6 +102,9 @@ export default function AddSessions() {
     const measuring = kind === 'video' ? videoSeconds(file) : pdfPages(file);
     // Paced like a real upload: about 2 s for a small file, up to 8 s for a big one, so every state is visible.
     const run = ++uploadRun.current;
+    const derived = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/^./, (ch) => ch.toUpperCase());
+    // Title appears at once, so it can be edited while the file uploads
+    if (!editingRef.current) { setDraft((d) => ({ ...d, title: d.title || derived })); setErrors((e) => ({ ...e, title: undefined })); }
     const total = Math.min(8000, 2000 + (file.size / (50 * 1024 * 1024)) * 1000);
     const tick = 100;
     for (let t = 0; t <= total; t += tick) {
@@ -125,6 +133,20 @@ export default function AddSessions() {
       file: { name: file.name, size: file.size, kind, ...(kind === 'video' ? (measured ? { seconds: measured } : {}) : { pages: pageCount }) },
     }));
     setErrors((e) => ({ ...e, file: undefined, title: undefined }));
+    // Video-first (YouTube style): a new session is saved by itself once the file is in and its length is known.
+    // The title is whatever was typed while it uploaded, else the file name. Edits and unreadable lengths keep the manual Save.
+    const known = kind === 'pdf' || !!measured;
+    if (!editingRef.current && known) {
+      const d = draftRef.current;
+      const title = (d.title.trim() || file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/^./, (ch) => ch.toUpperCase()));
+      const f: SessionFile = { name: file.name, size: file.size, kind, ...(kind === 'video' ? { seconds: measured as number } : { pages: pageCount }) };
+      const duration = kind === 'video' ? Math.max(1, Math.round((measured as number) / 60)) : Math.max(1, (pageCount ?? 1) * MINUTES_PER_PAGE);
+      addSession(course.id, { title, type: sessionType, duration, freePreview: d.freePreview, file: f });
+      update({});
+      resetForm();
+      toast.show({ tone: 'success', message: `“${title}” added as session ${count + 1}, saved automatically.`, actionLabel: 'Review', onAction: () => goTo('preview'), duration: 6000 });
+      return;
+    }
     toast.show({ tone: 'success', message: kind === 'video' ? (measured ? `Uploaded · ${formatClock(measured)} long` : 'Uploaded. Add the length below, this browser couldn’t read it.') : `Uploaded · ${pageCount} ${pageCount === 1 ? 'page' : 'pages'}, about ${pageCount! * MINUTES_PER_PAGE} min read` });
   };
   const onDrop = (e: DragEvent) => { e.preventDefault(); setDrag(false); handleFile(e.dataTransfer.files?.[0]); };
@@ -245,11 +267,10 @@ export default function AddSessions() {
 
         <Card
           title={editing ? 'Edit session' : 'New session'}
-          description={editing ? 'Update this lesson and save.' : 'Add a lesson to this course.'}
+          description={editing ? 'Update this lesson and save.' : hasContent(draft.type) ? 'Drop the file first. We fill in the title and length and save the session for you.' : 'Add a lesson to this course.'}
           as="aside"
         >
           <form className="stack gap-lg" onSubmit={(e) => { e.preventDefault(); onSave(); }} noValidate>
-            <Input ref={titleRef} label="Session title" value={draft.title} onChange={(v) => { setDraft({ ...draft, title: v }); if (v.trim()) setErrors((x) => ({ ...x, title: undefined })); }} placeholder="e.g. Color in interfaces" error={errors.title} required />
             <ChoiceGroup
               label="Session type"
               value={draft.type}
@@ -346,6 +367,7 @@ export default function AddSessions() {
                 />
               </div>
             )}
+            <Input ref={titleRef} label="Session title" value={draft.title} onChange={(v) => { setDraft({ ...draft, title: v }); if (v.trim()) setErrors((x) => ({ ...x, title: undefined })); }} placeholder="e.g. Color in interfaces" helper={!editing && hasContent(draft.type) && (draft.file || upload.state === 'uploading') ? 'Filled in from the file name. Change it any time.' : undefined} error={errors.title} required />
             {draft.type === 'video' && draft.file && !draft.file.seconds && upload.state === 'idle' && (
               <Input
                 ref={minutesRef}
@@ -373,7 +395,7 @@ export default function AddSessions() {
               <Toggle label="Free preview" describedBy="preview-hint" checked={draft.freePreview} onChange={(v) => setDraft({ ...draft, freePreview: v })} />
             </div>
             <Button type="submit" fullWidth disabled={upload.state === 'uploading'}>
-              {editing ? 'Save changes' : 'Save session'}
+              {editing ? 'Save changes' : hasContent(draft.type) ? 'Done' : 'Save session'}
             </Button>
             {editing && (
               <Button appearance="outlined" intent="neutral" fullWidth onClick={() => { setEditing(null); resetForm(); setErrors({}); }}>
