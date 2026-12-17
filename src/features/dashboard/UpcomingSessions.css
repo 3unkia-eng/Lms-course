@@ -1,8 +1,8 @@
 /* Upcoming sessions (Figma 1010:12748): time, coloured bar, date + title; no row borders. */
-.upcoming__list { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--spacing-8); margin: 0; padding: 0; list-style: none; }
+.upcoming__list { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--spacing-8); margin: 0; padding: 0 var(--padding-lg); list-style: none; } /* Figma Session row: 16 inset */
 .upcoming__row { display: flex; align-items: center; gap: var(--gap-md); }
-.upcoming__time { flex: none; font-size: var(--size-sm); line-height: var(--leading-2); color: var(--text-primary); font-variant-numeric: tabular-nums; }
-.upcoming__bar { flex: none; align-self: stretch; width: var(--spacing-1); border-radius: var(--radius-full); }
+.upcoming__time { flex: none; width: var(--spacing-10); font-size: var(--size-sm); line-height: var(--leading-2); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.upcoming__bar { flex: none; margin-inline: calc(var(--spacing-1) * -0.5); /* Figma: 4px line centred on the 12px gap */  align-self: stretch; width: var(--spacing-1); border-radius: var(--radius-full); }
 .upcoming__bar--amber { background: var(--accent-amber); }
 .upcoming__bar--jade { background: var(--accent-jade); }
 .upcoming__bar--coral { background: var(--accent-coral); }

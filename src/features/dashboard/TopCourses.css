@@ -2,7 +2,17 @@
 .top-courses__rating { display: inline-flex; align-items: center; gap: var(--gap-xs); }
 .top-courses__rating svg { width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--surface-warning-medium-default); fill: var(--surface-warning-medium-default); }
 .top-courses .course-table { min-width: 0; }
-.top-courses .course-table th.course-table__course { width: 40%; }
+.top-courses .course-table { table-layout: fixed; } /* Figma: four equal columns (Course, Students, Completion, Rating), nothing clipped */
+.top-courses .course-table th, .top-courses .course-table td { overflow: hidden; text-overflow: ellipsis; }
+.top-courses .course-table .lms-progress { min-width: 0; }
 .top-courses .course-table__wrap { border: var(--border-width-default) solid var(--border-secondary); border-radius: var(--radius-lg); background: transparent; }
 .top-courses .course-table th { padding-block: var(--padding-md); }
 .top-courses .course-table td { padding-block: var(--spacing-2-5); } /* Figma rows are 40px */
+
+/* Courses page rules size the last column as a 1% menu column; here the last column is real content. */
+.top-courses table.course-table th:not(.course-table__course):not(:last-child),
+.top-courses table.course-table th:last-child,
+.top-courses table.course-table th.course-table__course { width: 25%; padding-inline: var(--padding-lg); }
+/* Figma: header and rows are 40 high (the Courses page sizes its own table at 56). */
+.top-courses table.course-table th, .top-courses table.course-table td { height: var(--spacing-10); padding-block: 0; }
+.top-courses .course-table__wrap { padding-bottom: 0; }
