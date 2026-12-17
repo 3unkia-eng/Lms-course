@@ -27,7 +27,9 @@ function byFigmaOrder(a: Course, b: Course) {
 }
 
 export default function Courses() {
-  const { courses: all, createCourse, updateCourse, removeCourse } = useStore();
+  const { courses: stored, createCourse, updateCourse, removeCourse } = useStore();
+  // A brand-new course has no title yet and is not listed until the author names it (no "Untitled course" row).
+  const all = stored.filter((c) => c.title.trim());
   const navigate = useNavigate();
   const toast = useToast();
   const [deleting, setDeleting] = useState<Course | null>(null);

@@ -183,7 +183,6 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 
 /* Students (Figma 1795:18674): the table sits on the page, centred columns after the student name */
 .students-page .data-table th:not(:first-child), .students-page .data-table td:not(:first-child) { text-align: center; }
-.students-page .data-table th:last-child, .students-page .data-table td:last-child { width: var(--space-12); }
 .students-page .filters > .lms-tabs { flex: 0 0 auto; }
 .students-page .filters { justify-content: space-between; }
 .students-page .data-table-wrap { background: var(--surface-primary-default); border-radius: var(--card-radius); }
@@ -231,3 +230,9 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 @media (max-width: 767px) { .theme-picker { gap: var(--gap-md); padding: var(--padding-md); } }
 .settings-card .lms-card { gap: var(--gap-xl); } /* Figma Settings cards: 24px between header and content */
 .theme-tile__label { font-size: var(--size-base); line-height: var(--leading-3); } /* Figma theme labels are 16px */
+
+.earnings-actions { display: flex; justify-content: flex-end; }
+
+.filters__group { display: flex; align-items: center; gap: var(--gap-md); margin-left: auto; }
+@media (max-width: 767px) { .filters__group { width: 100%; flex-direction: column; align-items: stretch; margin-left: 0; } }
+.filters__group > .filters__field:last-child { width: var(--space-44); }

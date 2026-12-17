@@ -29,6 +29,8 @@ export interface PrototypeSettings {
   sessionExpired: boolean;
   publishFails: boolean;
   uploadFails: boolean;
+  /** New course starts filled with the Figma sample (Introduction to UI Design, 4 sessions) instead of empty */
+  newCourseSample: boolean;
 }
 
 const DEFAULTS: PrototypeSettings = {
@@ -46,6 +48,7 @@ const DEFAULTS: PrototypeSettings = {
   sessionExpired: false,
   publishFails: false,
   uploadFails: false,
+  newCourseSample: true,
 };
 
 const STORAGE_KEY = 'lms-prototype:settings:v1';

@@ -28,10 +28,11 @@
   background: var(--background-primary);
   box-shadow: var(--shadow-overlay);
   transform-origin: top center;
-  animation: lms-pop-in var(--motion-duration-overlay) var(--motion-easing) both;
+  animation: lms-select-in var(--motion-duration-base) var(--motion-easing) both;
+  will-change: opacity, transform;
 }
 .lms-select__list--up { top: auto; bottom: calc(100% + var(--spacing-2)); transform-origin: bottom center; }
-.lms-select__list[data-state='closed'] { animation: lms-pop-out var(--motion-duration-overlay) var(--motion-easing-exit) both; pointer-events: none; }
+.lms-select__list[data-state='closed'] { animation: lms-select-out var(--motion-duration-fast) var(--motion-easing-exit) both; pointer-events: none; }
 .lms-select__option {
   display: flex;
   align-items: center;
@@ -55,3 +56,8 @@
 @keyframes lms-pop-in { from { opacity: 0; transform: translateY(calc(var(--motion-offset-enter) * -1)) scale(var(--motion-scale-enter)); } to { opacity: 1; transform: none; } }
 @keyframes lms-pop-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(calc(var(--motion-offset-enter) * -1)) scale(var(--motion-scale-enter)); } }
 .lms-select__list--up { --motion-offset-enter: calc(var(--spacing-1) * -1); }
+
+/* Select only: a calm fade with a tiny slide, no scale, so the list never looks like it jumps. */
+@keyframes lms-select-in { from { opacity: 0; transform: translateY(calc(var(--spacing-1) * -1)); } to { opacity: 1; transform: none; } }
+@keyframes lms-select-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(calc(var(--spacing-1) * -1)); } }
+.lms-select__button { transition: border-color var(--motion-duration-base) var(--motion-easing), box-shadow var(--motion-duration-base) var(--motion-easing); }

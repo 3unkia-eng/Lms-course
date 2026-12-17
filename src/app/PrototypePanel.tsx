@@ -80,6 +80,7 @@ export function PrototypePanel() {
             {toggle('sessionExpired', 'Session expired')}
             {toggle('publishFails', 'Publish fails')}
             {toggle('uploadFails', 'Cover upload fails')}
+            {toggle('newCourseSample', 'New course starts with sample data')}
           </fieldset>
 
           <fieldset className="proto-panel__group">

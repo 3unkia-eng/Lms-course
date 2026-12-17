@@ -3,6 +3,8 @@ import { Banknote, BookOpen, GraduationCap, PlayCircle, Plus, Users } from '../c
 import { Link, useNavigate } from 'react-router-dom';
 import { ActionBar, AppShell } from '../components/composite';
 import { Button, Card, EmptyState } from '../components/core';
+import { usePrototype } from '../data/prototype';
+import { sampleCourse } from '../data/seed';
 import { useStore } from '../data/store';
 import type { Course } from '../data/types';
 import { CompletionGauge } from '../features/dashboard/CompletionGauge';
@@ -24,10 +26,14 @@ export function courseLink(c: Course) {
 }
 
 export function useStartCourse() {
-  const { createCourse } = useStore();
+  const { courses, createCourse, removeCourse } = useStore();
+  const { settings } = usePrototype();
   const navigate = useNavigate();
   return () => {
-    const c = createCourse();
+    // Figma 2070:15447 shows the flow filled in, so a new course starts with that sample (Prototype panel can turn it off).
+    // Pressing New course again restarts the sample draft instead of piling up duplicates with the same title.
+    if (settings.newCourseSample) courses.filter((x) => x.status === 'draft' && x.title === sampleCourse().title).forEach((x) => removeCourse(x.id));
+    const c = createCourse(settings.newCourseSample ? sampleCourse() : undefined);
     navigate(`/courses/${c.id}/basic`);
   };
 }
@@ -57,7 +63,7 @@ export function Stat({ title, value, icon, trend, caption, to }: { title: string
 export default function Dashboard() {
   const { courses } = useStore();
   const start = useStartCourse();
-  const live = courses.filter((c) => c.status !== 'archived');
+  const live = courses.filter((c) => c.status !== 'archived' && c.title.trim());
   const isNew = live.length === 0;
 
   const createButton = (full = false) => (

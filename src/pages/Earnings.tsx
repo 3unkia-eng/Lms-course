@@ -1,5 +1,7 @@
+import { useStartCourse } from './Dashboard';
 import { AppShell } from '../components/composite';
-import { Badge, Card } from '../components/core';
+import { Plus } from '../components/icons';
+import { Badge, Button, Card } from '../components/core';
 import { PAYOUTS, type PayoutStatus } from '../data/mock';
 import { DailyEarnings, RevenueBreakdown } from '../features/earnings/EarningsCharts';
 import './pages.css';
@@ -17,14 +19,19 @@ const PAYOUT_BADGE: Record<PayoutStatus, { status: 'published' | 'draft' | 'info
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 export default function Earnings() {
+  const start = useStartCourse();
   return (
     <AppShell title="Earnings">
+      <div className="earnings-actions">
+        <Button leadingIcon={<Plus />} onClick={start}>New course</Button>
+      </div>
+
       <div className="split split--even earnings-top">
         <DailyEarnings />
         <RevenueBreakdown />
       </div>
 
-      <Card title="Payouts">
+      <Card title="Payouts" description="Paid to your account every 2 weeks.">
         <div className="data-table-wrap earnings-payouts">
           <table className="data-table">
             <thead>
