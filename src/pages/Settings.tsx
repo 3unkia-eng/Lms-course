@@ -4,7 +4,7 @@ import { cx } from '../lib/cx';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AppShell } from '../components/composite';
-import { Avatar, Button, Card, Input, RadioGroup, Tabs, Toggle } from '../components/core';
+import { Avatar, photoFor, Button, Card, Input, RadioGroup, Tabs, Toggle } from '../components/core';
 import { useToast } from '../app/toast';
 import { LANGUAGES } from '../data/types';
 import './pages.css';
@@ -66,7 +66,7 @@ export default function Settings() {
           <Card title="Profile" description="Students see this on your course pages.">
             <form className="stack" onSubmit={(e) => { e.preventDefault(); if (!nameError && !emailError) save('Profile'); }}>
               <div className="settings-avatar">
-                <Avatar name={name || 'S K'} />
+                <Avatar name={name || 'S K'} src={photoFor('Sanaz Kiani')} size="lg" />
                 <Button appearance="outlined" intent="neutral" onClick={() => toast.show({ tone: 'info', message: 'Photo upload opens your files in the real product.' })}>Change photo</Button>
               </div>
               <div className="field-row">

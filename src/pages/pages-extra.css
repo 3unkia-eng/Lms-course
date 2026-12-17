@@ -56,7 +56,7 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 
 /* ---------- Student profile ---------- */
 .profile { display: flex; flex-direction: column; align-items: center; gap: var(--gap-sm); text-align: center; }
-.profile .lms-avatar { width: var(--space-16); height: var(--space-16); font-size: var(--size-xl); line-height: var(--leading-5); }
+.profile .lms-avatar { width: var(--avatar-lg-size); height: var(--avatar-lg-size); font-size: var(--size-xl); line-height: var(--leading-5); }
 .profile__name { font-size: var(--size-lg); line-height: var(--leading-3); font-weight: var(--weight-semibold); color: var(--text-primary); text-transform: capitalize; }
 .profile__email { font-size: var(--size-sm); line-height: var(--leading-2); color: var(--text-secondary); }
 .facts { display: flex; flex-direction: column; width: 100%; margin: 0; }
@@ -128,7 +128,7 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .settings-row__title { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-medium); color: var(--text-primary); }
 .settings-row__desc { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
 .settings-avatar { display: flex; align-items: center; gap: var(--gap-lg); }
-.settings-avatar .lms-avatar { width: var(--space-16); height: var(--space-16); font-size: var(--size-xl); line-height: var(--leading-5); }
+.settings-avatar .lms-avatar { width: var(--avatar-lg-size); height: var(--avatar-lg-size); font-size: var(--size-xl); line-height: var(--leading-5); }
 .form-actions { display: flex; justify-content: flex-end; gap: var(--gap-sm); }
 .notif-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .notif { display: flex; align-items: flex-start; gap: var(--gap-md); width: 100%; padding: var(--padding-md); border: 0; border-bottom: var(--border-width-default) solid var(--border-secondary); background: transparent; font: inherit; text-align: left; cursor: pointer; }
@@ -264,3 +264,8 @@ table.data-table.analytics-table th:nth-child(4) { width: 16.8%; }
 .students-page .data-table th:nth-child(2), .students-page .data-table th:nth-child(3) { width: 25.2%; }
 .students-page .filters__group > .filters__field:first-child { width: calc(var(--spacing-1) * 48.5); }
 .students-page .filters__group > .filters__field:last-child { width: calc(var(--spacing-1) * 36.5); }
+
+/* Figma filter rows (Students, Messages): search placeholder and the course select use ONE colour, text/secondary. */
+.filters__field .lms-input__control::placeholder,
+.inbox__search .lms-input__control::placeholder { color: var(--text-secondary); }
+.filters__field .lms-select__button { color: var(--text-secondary); }
