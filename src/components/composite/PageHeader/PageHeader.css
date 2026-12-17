@@ -19,5 +19,5 @@
   .app-shell__page-header:not(:has(.lms-page-header__description:not(:empty))) { display: none; }
 }
 
-.lms-page-header__title { margin: 0; font-size: var(--size-xl); line-height: var(--leading-5); font-weight: var(--weight-medium); color: var(--text-primary); }
+.lms-page-header__title { margin: 0; font-size: var(--size-lg); line-height: var(--leading-4); font-weight: var(--weight-medium); color: var(--text-primary); }
 .app-shell__page-header:has(.lms-page-header__title) { display: block; }

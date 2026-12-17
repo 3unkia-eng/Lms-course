@@ -38,6 +38,6 @@
 .activity-periods__bar { display: flex; gap: var(--gap-xs); height: var(--spacing-1); }
 .activity-periods__bar span { flex-basis: 0; border-radius: var(--radius-full); background: var(--background-brand); }
 .activity-periods__bar span:nth-child(1) { opacity: 0.5; }
-.activity-periods__list { display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; font-size: var(--size-xs); line-height: var(--leading-2); color: var(--text-secondary); }
+.activity-periods__list { display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-secondary); }
 .activity-periods__list li { display: flex; flex-direction: column; gap: var(--gap-2xs); }
 .activity-periods__list strong { font-size: var(--size-base); line-height: var(--leading-3); font-weight: var(--weight-semibold); color: var(--text-primary); }

@@ -85,7 +85,7 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .inbox__item-text { display: flex; flex-direction: column; gap: var(--gap-2xs); flex: 1 1 auto; min-width: 0; }
 .inbox__item-top { display: flex; justify-content: space-between; gap: var(--gap-sm); }
 .inbox__name { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-semibold); color: var(--text-primary); text-transform: capitalize; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.inbox__time { flex: none; font-size: var(--size-xs); line-height: var(--leading-2); color: var(--text-tertiary); }
+.inbox__time { flex: none; font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
 .inbox__preview { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .inbox__item--unread .inbox__preview { color: var(--text-primary); font-weight: var(--weight-medium); }
 .inbox__count { align-self: center; display: inline-flex; align-items: center; justify-content: center; min-width: var(--icon-size-md); height: var(--icon-size-md); padding: 0 var(--padding-xs); border-radius: var(--radius-full); background: var(--background-brand); color: var(--text-inverse); font-size: var(--size-xs); line-height: var(--leading-1); font-weight: var(--weight-semibold); }
@@ -140,7 +140,7 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .notif__title { font-size: var(--size-sm); line-height: var(--leading-2); color: var(--text-primary); }
 .notif--unread .notif__title { font-weight: var(--weight-semibold); }
 .notif__detail { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
-.notif__time { flex: none; font-size: var(--size-xs); line-height: var(--leading-2); color: var(--text-tertiary); }
+.notif__time { flex: none; font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
 .notif__dot { flex: none; width: var(--spacing-2); height: var(--spacing-2); margin-top: var(--spacing-1-5); border-radius: var(--radius-full); background: var(--background-brand); }
 
 @media (max-width: 1279px) {
