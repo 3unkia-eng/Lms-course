@@ -1,5 +1,9 @@
 /* Heatmap cell (Figma 398:2026). md fills its grid track at 24 tall; sm is the 16 × 12 legend swatch. */
 .lms-heatmap-cell { display: block; border-radius: var(--heatmap-cell-radius); background: var(--heatmap-cell-level-0-background); }
+/* Figma: no activity = diagonal hatch */
+.lms-heatmap-cell:not(.lms-heatmap-cell--1):not(.lms-heatmap-cell--2):not(.lms-heatmap-cell--3):not(.lms-heatmap-cell--4):not(.lms-heatmap-cell--sm) {
+  background: repeating-linear-gradient(135deg, var(--border-primary) 0 var(--border-width-default), var(--heatmap-cell-level-0-background) var(--border-width-default) var(--spacing-1));
+}
 .lms-heatmap-cell--md { width: 100%; height: var(--spacing-6); }
 .lms-heatmap-cell--sm { width: var(--spacing-4); height: var(--spacing-3); flex: none; }
 .lms-heatmap-cell--1 { background: var(--heatmap-cell-level-1-background); }
