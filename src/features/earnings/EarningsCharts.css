@@ -27,7 +27,7 @@
 .revenue__callout--1 { left: 18%; bottom: 2%; }
 .revenue__callout--2 { left: 12%; top: 32%; }
 .revenue__callout--3 { left: 22%; top: 0; }
-.revenue__legend { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap-sm) var(--gap-lg); margin: 0; padding: 0; list-style: none; font-size: var(--size-xs); line-height: var(--leading-2); color: var(--text-secondary); }
+.revenue__legend { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap-sm) var(--gap-lg); margin: 0; padding: 0; list-style: none; font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-secondary); }
 .revenue__legend li { display: inline-flex; align-items: center; gap: var(--gap-xs); }
 .revenue__dot { width: var(--spacing-2); height: var(--spacing-2); border-radius: var(--radius-full); }
 .revenue__chevron { color: var(--text-tertiary); }

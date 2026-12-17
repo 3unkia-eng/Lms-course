@@ -45,7 +45,7 @@ export default function CreateCourse({ showErrors = false }: { showErrors?: bool
             <Input ref={refs.level} id="field-level" label="Level" value={course.level} onChange={set('level')} options={opts(LEVELS)} placeholder="Select a level" error={errors.level} required />
           </div>
           <div className="field-row">
-            <Input label="Language" value={course.language} onChange={set('language')} options={opts(LANGUAGES)} />
+            <Input label="Language" value={course.language} onChange={set('language')} options={opts(LANGUAGES)} placeholder="Select a language" />
             <ListInput variant="chips" label="Tags" value={course.tags} onChange={set('tags')} placeholder="Type a tag and press Enter" helper="Press Enter to add. 3–5 tags work best." max={8} />
           </div>
           <Input label="Subtitle (optional)" value={course.subtitle} onChange={set('subtitle')} placeholder="A short one-line summary of your course" maxLength={SUBTITLE_MAX} />

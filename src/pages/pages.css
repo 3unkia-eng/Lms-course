@@ -60,7 +60,7 @@
   color: var(--icon-brand);
 }
 .stat__icon svg { width: var(--icon-size-md); height: var(--icon-size-md); }
-.stat__value { font-size: var(--size-3xl); line-height: var(--leading-6); font-weight: var(--weight-semibold); color: var(--text-primary); }
+.stat__value { font-size: var(--size-3xl); line-height: var(--leading-7); font-weight: var(--weight-medium); color: var(--text-primary); }
 .stat__trend { display: flex; align-items: center; gap: var(--gap-2xs); font-size: var(--size-xs); line-height: var(--leading-1); white-space: nowrap; }
 .stat__trend-value { font-weight: var(--weight-semibold); color: var(--text-success); }
 .stat__trend-caption { color: var(--text-tertiary); }

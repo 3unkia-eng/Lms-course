@@ -60,3 +60,6 @@ svg.lucide { stroke-width: var(--icon-stroke-width); }
 /* Responsive visibility. Breakpoints: see Design.md §6 (media queries can't read CSS variables). */
 @media (max-width: 1023px) { .only-desktop { display: none !important; } }
 @media (min-width: 1024px) { .only-mobile { display: none !important; } }
+
+/* One close (X) icon size everywhere, proportional to 14px text */
+svg.lucide-x { width: var(--icon-size-close); height: var(--icon-size-close); }

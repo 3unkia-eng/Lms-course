@@ -82,6 +82,6 @@ svg.lms-input__icon { width: var(--icon-size-md); height: var(--icon-size-md); }
   padding: 0; border: 0; border-radius: var(--radius-full); background: none;
   color: var(--input-icon-foreground); cursor: pointer;
 }
-.lms-input__clear svg { width: var(--icon-size-md); height: var(--icon-size-md); }
+.lms-input__clear svg { width: var(--icon-size-close); height: var(--icon-size-close); }
 .lms-input__clear:hover { color: var(--icon-primary); }
 .lms-input__clear:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
