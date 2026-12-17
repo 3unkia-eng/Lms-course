@@ -60,7 +60,6 @@
 
   /* Layout (Figma frame 1440: Sidebar 264, content padding 24, aside 360) */
   --layout-sidebar-width: calc(var(--space-64) + var(--spacing-2));
-  --layout-topbar-height: calc(var(--padding-lg) * 2 + var(--control-height) + var(--border-width-default)); /* Topbar: 16 + 48 + 16 + 1px line */
   --layout-sidebar-collapsed-width: var(--space-20); /* Figma Sidebar Width=collapsed hugs to 80 */
   --layout-aside-width: calc(var(--space-80) + var(--spacing-10));
   --layout-dialog-width: calc(var(--space-96) + var(--spacing-8));

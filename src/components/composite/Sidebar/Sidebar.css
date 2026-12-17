@@ -88,20 +88,23 @@
   cursor: pointer;
 }
 .lms-sidebar__settings svg { width: var(--icon-size-md); height: var(--icon-size-md); }
-/* Toggle (Figma Sidebar › Toggle, 2026-12-17): small rounded square centred on the sidebar's right edge, on the line under the Topbar.
-   Never inside the content, same place expanded and collapsed. */
+/* Toggle (Figma Sidebar › Toggle, 2026-12-17): a small brand tab attached flat to the OUTSIDE of the sidebar's right edge,
+   rounded only on the outer corners, level with the logo row. Same place expanded and collapsed. */
 .lms-sidebar .lms-sidebar__toggle-tip {
   position: absolute;
-  top: var(--layout-topbar-height);
-  right: 0;
+  top: calc(var(--padding-xl) + var(--spacing-4)); /* centre of the 32px logo row */
+  left: 100%;
   z-index: 1;
-  transform: translate(50%, -50%);
-  border-radius: var(--radius-md);
+  transform: translateY(-50%);
 }
 .lms-sidebar__toggle.lms-icon-button {
-  width: var(--space-8);
-  height: var(--space-8);
+  width: var(--space-5);
+  height: var(--control-height-sm);
   padding: 0;
-  border-radius: var(--radius-md);
-  background: var(--surface-primary-default);
+  border: 0;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--surface-brand-medium-default);
+  color: var(--icon-inverse);
 }
+.lms-sidebar__toggle.lms-icon-button:hover:not(:disabled) { background: var(--surface-brand-medium-hover); }
+.lms-sidebar__toggle.lms-icon-button:active:not(:disabled) { background: var(--surface-brand-medium-pressed); }
