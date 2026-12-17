@@ -12,17 +12,9 @@
   line-height: var(--leading-2);
 }
 .data-table th {
-  padding: var(--padding-sm) var(--padding-md);
-  background: var(--surface-brand-subtle-default);
-  color: var(--text-primary);
-  font-size: var(--size-xs);
-  line-height: var(--leading-1);
-  font-weight: var(--weight-semibold);
   text-align: left;
   white-space: nowrap;
 }
-.data-table th:first-child { border-radius: var(--table-header-radius) 0 0 var(--table-header-radius); }
-.data-table th:last-child { border-radius: 0 var(--table-header-radius) var(--table-header-radius) 0; }
 .data-table td {
   padding: var(--padding-md);
   font-size: var(--size-xs); /* Figma table cells are 12px */
@@ -125,7 +117,7 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .share__name { color: var(--text-primary); font-weight: var(--weight-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .share__value { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .rating { display: inline-flex; align-items: center; gap: var(--gap-2xs); }
-.rating svg { width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--text-warning); fill: currentColor; }
+.rating svg { width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--surface-warning-medium-default); fill: currentColor; }
 
 /* ---------- Settings & notifications ---------- */
 .settings-card { max-width: none; } /* Figma Appearance fills the content width */
@@ -186,16 +178,12 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .students-page .filters > .lms-tabs { flex: 0 0 auto; }
 .students-page .filters { justify-content: space-between; }
 .students-page .data-table-wrap { background: var(--surface-primary-default); border-radius: var(--card-radius); }
-.students-page .data-table th { padding-block: var(--padding-lg); }
-.students-page .data-table th:first-child { border-top-left-radius: var(--card-radius); }
-.students-page .data-table th:last-child { border-top-right-radius: var(--card-radius); }
 
 /* Earnings (Figma 2074:38570): chart row equal height; Payouts table bordered, columns centred except Payout and Amount */
 .earnings-top { align-items: stretch; }
 .earnings-top > .lms-card { height: 100%; }
 .earnings-payouts { border: var(--border-width-default) solid var(--border-secondary); border-radius: var(--card-radius); overflow: hidden; }
 .earnings-payouts .data-table th:not(:first-child):not(:last-child), .earnings-payouts .data-table td:not(:first-child):not(:last-child) { text-align: center; }
-.earnings-payouts .data-table th { padding-block: var(--padding-lg); }
 
 /* Analytics · Course performance (Figma 1811:23521): all five columns fit the card */
 .dashboard-overview .data-table .lms-progress { min-width: var(--space-16); }
@@ -206,7 +194,6 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 /* Settings › Appearance (Figma 2123:15438): cards use two thirds of the width, theme cards carry a radio, preview card is tonal */
 .text-preview { background: var(--surface-secondary-default); border: 0; }
 .earnings-payouts .data-table td { padding-block: var(--padding-lg); } /* Figma payout rows ~50px */
-.earnings-payouts .data-table th { padding-block: var(--padding-lg); }
 
 /* Theme picker (Figma 2123:15457): one rounded container, three mini previews, centered labels; the selected tile gets a brand outline and a brand label */
 .theme-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-xl); padding: var(--padding-xl); border-radius: var(--radius-xl); background: var(--surface-secondary-default); }
@@ -231,8 +218,22 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .settings-card .lms-card { gap: var(--gap-xl); } /* Figma Settings cards: 24px between header and content */
 .theme-tile__label { font-size: var(--size-base); line-height: var(--leading-3); } /* Figma theme labels are 16px */
 
-.earnings-actions { display: flex; justify-content: flex-end; }
 
 .filters__group { display: flex; align-items: center; gap: var(--gap-md); margin-left: auto; }
 @media (max-width: 767px) { .filters__group { width: 100%; flex-direction: column; align-items: stretch; margin-left: 0; } }
 .filters__group > .filters__field:last-child { width: var(--space-44); }
+
+/* ---------- Table header (Figma Table header: 40 high, padding 8/16, 12 Medium, brand/subtle fill, 2px bottom border/primary, radius 12 top-left and 16 top-right) ---------- */
+.data-table th, .course-table th {
+  box-sizing: border-box;
+  height: var(--spacing-10);
+  padding: var(--padding-sm) var(--padding-lg);
+  background: var(--surface-brand-subtle-default);
+  border-bottom: var(--border-width-thick) solid var(--border-primary);
+  color: var(--text-primary);
+  font-size: var(--size-xs);
+  line-height: var(--leading-1);
+  font-weight: var(--weight-medium);
+}
+.data-table th:first-child, .course-table th:first-child { border-top-left-radius: var(--radius-md); }
+.data-table th:last-child, .course-table th:last-child { border-top-right-radius: var(--radius-lg); }

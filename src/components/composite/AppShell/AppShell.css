@@ -2,7 +2,9 @@
 .app-shell__sidebar {
   position: sticky;
   top: 0;
+  align-self: flex-start;
   height: 100vh;
+  height: 100dvh;
   flex: none;
 }
 .app-shell__main { background: var(--background-secondary); display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }

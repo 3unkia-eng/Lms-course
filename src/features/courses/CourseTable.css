@@ -8,9 +8,6 @@
   color: var(--text-primary);
 }
 .course-table th {
-  padding: var(--padding-xl) var(--padding-lg);
-  background: var(--surface-brand-subtle-default);
-  font-weight: var(--weight-semibold);
   text-align: center;
   white-space: nowrap;
 }

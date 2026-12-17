@@ -1,7 +1,5 @@
-import { useStartCourse } from './Dashboard';
 import { AppShell } from '../components/composite';
-import { Plus } from '../components/icons';
-import { Badge, Button, Card } from '../components/core';
+import { Badge, Card } from '../components/core';
 import { PAYOUTS, type PayoutStatus } from '../data/mock';
 import { DemoRegion } from '../features/demo/DemoRegion';
 import { Chart, SkCard, SkHead, SkStats, SkTable } from '../features/skeletons/PageSkeleton';
@@ -21,13 +19,8 @@ const PAYOUT_BADGE: Record<PayoutStatus, { status: 'published' | 'draft' | 'info
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 export default function Earnings() {
-  const start = useStartCourse();
   return (
     <AppShell title="Earnings">
-      <div className="earnings-actions">
-        <Button leadingIcon={<Plus />} onClick={start}>New course</Button>
-      </div>
-
       <DemoRegion id="earnings.charts" skeleton={<><SkStats n={3} /><Chart /></>} group="Earnings" label="Earnings charts" states={['loading', 'error']} errorTitle="We couldn’t load your earnings">
         <div className="split split--even earnings-top">
           <DailyEarnings />
