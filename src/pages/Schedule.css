@@ -1,4 +1,3 @@
-.schedule__title { display: flex; align-items: center; min-height: calc(var(--spacing-1) * 12); margin: 0; color: var(--text-primary); font-size: var(--size-lg); line-height: var(--leading-4); font-weight: var(--weight-medium); }
 .schedule { flex: 1 1 auto; }
 .schedule__scroll { overflow-x: auto; }
 .schedule__grid { display: flex; flex-direction: column; min-width: calc(var(--spacing-1) * 220); }
