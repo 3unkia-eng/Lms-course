@@ -38,6 +38,13 @@ export function Topbar({ showSearch = true, breadcrumb, onNavigate, onMenu }: To
   };
   const toast = useToast();
   const { items, unread, markRead, markAllRead } = useNotifications();
+  // New notification arrives (unread goes up): the bell shakes once.
+  const [ring, setRing] = useState(false);
+  const prevUnread = useRef(unread);
+  useEffect(() => {
+    if (unread > prevUnread.current) { setRing(false); const t = setTimeout(() => setRing(true), 0); prevUnread.current = unread; return () => clearTimeout(t); }
+    prevUnread.current = unread;
+  }, [unread]);
   // Small screens: the search icon button swaps the breadcrumb for the search field.
   const [searching, setSearching] = useState(false);
   const searchRef = useRef<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement>(null);
@@ -97,7 +104,7 @@ export function Topbar({ showSearch = true, breadcrumb, onNavigate, onMenu }: To
           </button>
         )}
         trigger={(p) => (
-          <IconButton {...p} label={unread ? `Notifications, ${unread} unread` : 'Notifications'} icon={<Bell />} indicator={unread > 0} />
+          <IconButton {...p} className={ring ? 'lms-topbar__bell lms-topbar__bell--ring' : 'lms-topbar__bell'} onAnimationEnd={() => setRing(false)} label={unread ? `Notifications, ${unread} unread` : 'Notifications'} icon={<Bell />} indicator={unread > 0} />
         )}
       />
       <Menu

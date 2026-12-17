@@ -90,6 +90,7 @@
   --motion-duration-overlay: 220ms; /* menus, selects, dialogs */
   --motion-easing: cubic-bezier(0.2, 0, 0, 1);
   --motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --bell-angle: 18deg; /* notification bell shake */
   --motion-scale-enter: 0.98;
   --motion-offset-enter: var(--spacing-1);
 

@@ -6,6 +6,7 @@ import { Select } from '../components/core/Select/Select';
 import { usePrototype, type PrototypeSettings } from '../data/prototype';
 import { DEMO_TEMPLATES, useDemoActions, useDemoUi, useDemoValues, type DemoControlDef, type DemoTemplate } from '../data/demo';
 import { useStore } from '../data/store';
+import { useNotifications } from '../data/notifications';
 import { sampleCourse } from '../data/seed';
 import './DemoPanel.css';
 
@@ -139,6 +140,7 @@ export function DemoPanel() {
   const values = useDemoValues();
   const actions = useDemoActions();
   const { reset, getCourse, updateCourse } = useStore();
+  const { receive } = useNotifications();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const host = useHost();
@@ -218,6 +220,9 @@ export function DemoPanel() {
                   <Select id={`dp-${key}-s`} labelledBy={`dp-${key}`} value={String(settings[key])} options={opts.map(([value, l]) => ({ value, label: l }))} onChange={(v) => set({ [key]: v } as Partial<PrototypeSettings>)} />
                 </div>
               ))}
+            </Section>
+            <Section title="Notifications">
+              <button type="button" className="demo-panel__btn" onClick={receive}>Send a new notification (bell shakes)</button>
             </Section>
             <Section title="Data">
               {course && <button type="button" className="demo-panel__btn" onClick={() => updateCourse(course.id, sampleCourse())}>Fill this course with sample data</button>}
