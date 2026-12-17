@@ -33,7 +33,7 @@ const LEVELS: HeatmapLevel[][] = [
 export function LearnerActivity({ periods = false }: { periods?: boolean } = {}) {
   const [ref, inView] = useInView<HTMLDivElement>();
   return (
-    <Card title={periods ? undefined : 'Learner activity'} className="learner-activity" headingLevel={2} aria-label={periods ? 'Learner activity' : undefined}>
+    <Card title="Learner activity" className="learner-activity" headingLevel={2}>
       <div ref={ref} className={`activity-heatmap${inView ? ' is-visible' : ''}`}>
         <div className="activity-heatmap__grid">
         <table className="activity-heatmap__table">
