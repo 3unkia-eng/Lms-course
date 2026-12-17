@@ -16,9 +16,9 @@
 .lms-tab--active { background: var(--tab-active-background); color: var(--text-brand); }
 .lms-tab:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
 
-/* Segmented (Figma TabsList): bordered track, selected tab filled with brand */
-.lms-tabs--segmented { display: inline-flex; gap: 0; padding: 0; border: 0; border-radius: var(--radius-md); background: var(--surface-primary-default); }
-.lms-tabs--segmented .lms-tab { height: var(--tab-height); min-width: calc(var(--spacing-1) * 24); padding-inline: var(--padding-xl); border-radius: var(--radius-md); transition: background-color var(--motion-duration-fast) var(--motion-easing), color var(--motion-duration-fast) var(--motion-easing); }
+/* Segmented (Figma TabsList 2057:11570): 1px bordered track, 2px inner padding, 4px gap; selected tab filled with brand */
+.lms-tabs--segmented { display: inline-flex; gap: var(--spacing-1); padding: var(--spacing-0-5); border: var(--border-width-default) solid var(--border-primary); border-radius: var(--radius-md); background: var(--surface-primary-default); }
+.lms-tabs--segmented .lms-tab { height: calc(var(--control-height) - var(--spacing-1-5)); min-width: calc(var(--spacing-1) * 34); padding-inline: var(--padding-xl); border-radius: var(--radius-sm); transition: background-color var(--motion-duration-fast) var(--motion-easing), color var(--motion-duration-fast) var(--motion-easing); }
 .lms-tabs--segmented .lms-tab--active { background: var(--surface-brand-medium-default); color: var(--text-inverse); }
 
 /* Text tabs: no padding around the row (first tab flush with content edge); the active tab is a soft brand pill */

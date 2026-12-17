@@ -183,7 +183,7 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 
 /* Students (Figma 1795:18674): the table sits on the page, centred columns after the student name */
 .students-page .data-table th:not(:first-child), .students-page .data-table td:not(:first-child) { text-align: center; }
-.students-page .data-table th:last-child, .students-page .data-table td:last-child { width: var(--spacing-12); }
+.students-page .data-table th:last-child, .students-page .data-table td:last-child { width: var(--space-12); }
 .students-page .filters > .lms-tabs { flex: 0 0 auto; }
 .students-page .filters { justify-content: space-between; }
 .students-page .data-table-wrap { background: var(--surface-primary-default); border-radius: var(--card-radius); }
