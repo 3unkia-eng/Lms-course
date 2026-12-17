@@ -129,7 +129,9 @@
   --motion-duration-base: 0ms;
   --motion-duration-overlay: 0ms;
 }
-:root[data-text-size='small'] body { zoom: 0.92; }
-:root[data-text-size='large'] body { zoom: 1.12; }
+:root { --text-zoom: 1; }
+:root[data-text-size='small'] { --text-zoom: 0.92; }
+:root[data-text-size='large'] { --text-zoom: 1.12; }
+:root[data-text-size] body { zoom: var(--text-zoom); }
 :root[data-compact='on'] .course-table td,
 :root[data-compact='on'] .activity-table__row { padding-block: var(--padding-xs); }

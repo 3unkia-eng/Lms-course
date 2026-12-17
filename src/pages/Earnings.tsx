@@ -2,7 +2,7 @@ import { AppShell } from '../components/composite';
 import { Badge, Card } from '../components/core';
 import { PAYOUTS, type PayoutStatus } from '../data/mock';
 import { DemoRegion } from '../features/demo/DemoRegion';
-import { Chart, SkCard, SkHead, SkStats, SkTable } from '../features/skeletons/PageSkeleton';
+import { Chart, SkCard, SkHead, SkTable } from '../features/skeletons/PageSkeleton';
 import { DailyEarnings, RevenueBreakdown } from '../features/earnings/EarningsCharts';
 import './pages.css';
 import './pages-extra.css';
@@ -21,7 +21,7 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 export default function Earnings() {
   return (
     <AppShell title="Earnings">
-      <DemoRegion id="earnings.charts" skeleton={<><SkStats n={3} /><Chart /></>} group="Earnings" label="Earnings charts" states={['loading', 'error']} errorTitle="We couldn’t load your earnings">
+      <DemoRegion id="earnings.charts" skeleton={<div className="split split--even earnings-top"><Chart /><Chart /></div>} group="Earnings" label="Earnings charts" states={['loading', 'error']} errorTitle="We couldn’t load your earnings">
         <div className="split split--even earnings-top">
           <DailyEarnings />
           <RevenueBreakdown />

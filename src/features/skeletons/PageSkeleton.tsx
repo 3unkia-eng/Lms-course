@@ -152,10 +152,10 @@ export function PageSkeleton({ kind }: { kind: SkeletonKind }) {
       );
       break;
     case 'analytics':
-      body = <><SkTabs n={3} /><SkStats /><div className="dashboard-overview"><div className="dashboard-overview__main"><Chart /><SkCard className="sk-card--grow"><SkHead /><SkTable rows={5} cols={5} lead={false} /></SkCard></div><div className="dashboard-overview__side"><SkCard><SkHead /><Skeleton shape="block" height={sz(32)} /></SkCard><SkCard className="sk-card--grow"><SkHead /><Skeleton shape="block" height={sz(32)} /></SkCard></div></div></>;
+      body = <><SkStats /><div className="dashboard-overview"><div className="dashboard-overview__main"><Chart /><SkCard className="sk-card--grow"><SkHead /><SkTable rows={5} cols={5} lead={false} /></SkCard></div><div className="dashboard-overview__side"><SkCard><SkHead /><Skeleton shape="block" height={sz(32)} /></SkCard><SkCard className="sk-card--grow"><SkHead /><Skeleton shape="block" height={sz(32)} /></SkCard></div></div></>;
       break;
     case 'earnings':
-      body = <><SkStats n={3} /><Chart /><SkCard className="sk-card--grow"><SkHead /><SkTable rows={5} cols={5} lead={false} /></SkCard></>;
+      body = <><div className="split split--even earnings-top"><Chart /><Chart /></div><SkCard className="sk-card--grow"><SkHead /><SkTable rows={5} cols={5} lead={false} /></SkCard></>;
       break;
     case 'settings':
       body = <><SkTabs n={5} segmented={false} /><SkCard><SkHead /><div className="sk-form">{Array.from({ length: 6 }, (_, i) => <Skeleton key={i} shape="block" height={sz(10)} />)}</div></SkCard></>;

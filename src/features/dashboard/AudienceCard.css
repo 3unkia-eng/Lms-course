@@ -1,5 +1,5 @@
 .audience__select { width: calc(var(--spacing-1) * 34); }
-.audience__body { display: flex; align-items: center; gap: var(--gap-lg); }
+.audience__body { display: flex; align-items: center; gap: var(--gap-lg); flex: 1 1 auto; }
 .audience__donut { position: relative; flex: none; width: calc(var(--spacing-1) * 30); aspect-ratio: 1; }
 .audience__donut svg { width: 100%; height: 100%; }
 .audience__total { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-secondary); }
@@ -8,3 +8,4 @@
 .audience__legend li { display: flex; align-items: center; gap: var(--gap-xs); }
 .audience__dot { width: var(--spacing-2); height: var(--spacing-2); border-radius: var(--radius-full); }
 .audience__pct { margin-inline-start: auto; color: var(--text-primary); }
+.audience > .lms-card__content { flex: 1 1 auto; justify-content: center; }
