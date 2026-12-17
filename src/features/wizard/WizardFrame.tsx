@@ -20,13 +20,15 @@ export interface WizardFrameProps {
   activeStep?: WizardStep;
   /** Sticky right column (Ready to publish?) */
   aside?: ReactNode;
+  /** Sticky action bar: spans the whole content width, under both columns */
+  footer?: ReactNode;
   children: ReactNode;
 }
 
 /** A draft with nothing typed yet is thrown away silently instead of asking. */
 const isBlank = (c: Course) => !(c.title || c.subtitle || c.category || c.level || c.tags || c.description || c.cover || c.sessions.length);
 
-export function WizardFrame({ step, course, save, goTo, back, activeStep, aside, children }: WizardFrameProps) {
+export function WizardFrame({ step, course, save, goTo, back, activeStep, aside, footer, children }: WizardFrameProps) {
   const navigate = useNavigate();
   const toast = useToast();
   const { removeCourse } = useStore();
@@ -94,6 +96,7 @@ export function WizardFrame({ step, course, save, goTo, back, activeStep, aside,
         </div>
         {aside && <div className="editor-layout__aside">{aside}</div>}
       </div>
+      {footer}
       <Dialog
         open={!!pending}
         title="Leave without finishing?"
