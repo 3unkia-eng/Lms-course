@@ -22,3 +22,11 @@
 .lms-tooltip:hover > .lms-tooltip__body,
 .lms-tooltip:focus-visible > .lms-tooltip__body,
 .lms-tooltip:focus-within > .lms-tooltip__body { opacity: 1; transform: translate(-50%, 0); }
+
+/* Placement=bottom / end (Figma 809:6362) */
+.lms-tooltip--bottom > .lms-tooltip__body { bottom: auto; top: calc(100% + var(--spacing-2)); transform: translate(-50%, calc(var(--spacing-1) * -1)); }
+.lms-tooltip--end > .lms-tooltip__body { bottom: auto; left: calc(100% + var(--spacing-2)); top: 50%; transform: translate(calc(var(--spacing-1) * -1), -50%); }
+.lms-tooltip--bottom:hover > .lms-tooltip__body,
+.lms-tooltip--bottom:focus-within > .lms-tooltip__body { transform: translate(-50%, 0); }
+.lms-tooltip--end:hover > .lms-tooltip__body,
+.lms-tooltip--end:focus-within > .lms-tooltip__body { transform: translate(0, -50%); }

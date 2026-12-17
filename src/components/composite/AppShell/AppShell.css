@@ -6,6 +6,7 @@
   height: calc(100vh / var(--text-zoom, 1));
   height: calc(100dvh / var(--text-zoom, 1));
   flex: none;
+  z-index: calc(var(--layer-sticky) + 1); /* collapsed-rail tooltips overlap the topbar and content */
 }
 .app-shell__main { background: var(--background-secondary); display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
 .app-shell__topbar { position: sticky; top: 0; z-index: var(--layer-sticky); }

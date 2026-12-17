@@ -7,8 +7,36 @@
   padding: var(--padding-xl) var(--padding-lg);
   border-right: var(--border-width-default) solid var(--border-secondary);
   background: var(--surface-primary-default); /* Figma 2026-12: neutral sidebar, active item = brand soft */
+  transition: width var(--motion-duration-overlay) var(--motion-easing);
 }
-.lms-sidebar__logo { display: flex; align-items: center; gap: var(--gap-sm); padding: 0 var(--padding-md); }
+/* Figma Sidebar › Width=collapsed (2026-12-17): icon-only rail, same tokens. Width and labels animate together. */
+.lms-sidebar--collapsed { width: var(--layout-sidebar-collapsed-width); }
+.lms-sidebar__header { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-sm); padding: 0 var(--padding-md); }
+.lms-sidebar--collapsed .lms-sidebar__header { flex-direction: column; justify-content: flex-start; padding-inline: 0; }
+.lms-sidebar__logo { display: flex; align-items: center; min-width: 0; }
+.lms-sidebar__logo-mark { flex: none; }
+.lms-sidebar__logo-text { margin-left: var(--gap-sm); }
+/* Labels collapse to nothing (width, not display) so the move is animated; the rail never shows clipped text */
+.lms-sidebar__logo-text,
+.lms-sidebar__user-text,
+.lms-sidebar .lms-nav-item__label {
+  max-width: var(--space-44);
+  overflow: hidden;
+  transition: max-width var(--motion-duration-overlay) var(--motion-easing), opacity var(--motion-duration-base) var(--motion-easing), margin var(--motion-duration-overlay) var(--motion-easing);
+}
+.lms-sidebar--collapsed .lms-sidebar__logo-text,
+.lms-sidebar--collapsed .lms-sidebar__user-text,
+.lms-sidebar--collapsed .lms-nav-item__label { max-width: 0; opacity: 0; margin-left: 0; }
+.lms-sidebar__user-text { max-width: var(--space-44); }
+/* Toggle: one chevron that turns around, so collapse and expand read as one control */
+.lms-sidebar__toggle svg { transition: transform var(--motion-duration-overlay) var(--motion-easing); }
+.lms-sidebar--collapsed .lms-sidebar__toggle svg { transform: rotate(180deg); }
+/* Tooltips: labels appear on hover or keyboard focus only while the rail is collapsed */
+.lms-sidebar__tip { display: flex; width: 100%; }
+.lms-sidebar__tip > .lms-nav-item { flex: 1 1 auto; min-width: 0; }
+.lms-sidebar:not(.lms-sidebar--collapsed) .lms-sidebar__tip > .lms-tooltip__body { display: none; }
+.lms-sidebar .lms-nav-item { transition: background-color var(--motion-duration-fast) var(--motion-easing), color var(--motion-duration-fast) var(--motion-easing), padding var(--motion-duration-overlay) var(--motion-easing), gap var(--motion-duration-overlay) var(--motion-easing); }
+.lms-sidebar--collapsed .lms-nav-item { justify-content: center; gap: 0; padding-inline: 0; }
 .lms-sidebar__logo-mark {
   display: inline-flex;
   align-items: center;
@@ -35,7 +63,12 @@
   padding: var(--padding-md);
   border-radius: var(--radius-md);
   background: var(--surface-brand-soft-default);
+  transition: padding var(--motion-duration-overlay) var(--motion-easing), gap var(--motion-duration-overlay) var(--motion-easing);
 }
+.lms-sidebar--collapsed .lms-sidebar__user { justify-content: center; gap: 0; padding-inline: 0; }
+.lms-sidebar--collapsed .lms-sidebar__settings { display: none; }
+.lms-sidebar__avatar { display: inline-flex; padding: 0; border: 0; border-radius: var(--radius-full); background: none; cursor: pointer; }
+.lms-sidebar__tip--user { width: auto; }
 .lms-sidebar__user-text { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
 .lms-sidebar__user-name {
   color: var(--text-primary);
@@ -54,3 +87,5 @@
   cursor: pointer;
 }
 .lms-sidebar__settings svg { width: var(--icon-size-md); height: var(--icon-size-md); }
+/* Toggle follows Figma Sidebar › Toggle: round, sits on the sidebar surface */
+.lms-sidebar__toggle.lms-icon-button { border-radius: var(--radius-full); background: var(--surface-primary-default); }
