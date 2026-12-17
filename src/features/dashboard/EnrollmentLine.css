@@ -70,3 +70,21 @@
 
 @media (max-width: 767px) { .line-chart__x .line-chart__x-minor { display: none; } }
 
+
+/* Entrance (like the Course completion gauge): the line draws in from the left while the area rises with it.
+   Waits until in view; replays when the period changes (the group is keyed by range). */
+.line-chart .line-chart__draw { clip-path: inset(-5% 100% -5% 0); }
+.line-chart.is-visible .line-chart__draw { animation: line-chart-reveal var(--motion-duration-chart) var(--motion-easing) 200ms both; }
+.line-chart .line-chart__fill { opacity: 0; }
+.line-chart.is-visible .line-chart__fill { animation: line-chart-rise var(--motion-duration-chart) var(--motion-easing) 200ms both; }
+.line-chart .line-chart__grid { opacity: 0; }
+.line-chart.is-visible .line-chart__grid { animation: line-chart-rise var(--motion-duration-base) var(--motion-easing) both; }
+@keyframes line-chart-reveal { from { clip-path: inset(-5% 100% -5% 0); } to { clip-path: inset(-5% -1% -5% 0); } }
+@keyframes line-chart-rise { from { opacity: 0; } to { opacity: 1; } }
+:root[data-reduce-motion='on'] .line-chart .line-chart__draw { clip-path: none; }
+:root[data-reduce-motion='on'] .line-chart .line-chart__fill,
+:root[data-reduce-motion='on'] .line-chart .line-chart__grid { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .line-chart .line-chart__draw { clip-path: none; }
+  .line-chart .line-chart__fill, .line-chart .line-chart__grid { opacity: 1; }
+}

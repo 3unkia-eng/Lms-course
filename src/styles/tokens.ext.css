@@ -88,6 +88,7 @@
   --motion-duration-fast: 120ms;
   --motion-duration-base: 200ms;
   --motion-duration-overlay: 220ms; /* menus, selects, dialogs */
+  --motion-duration-chart: 1600ms; /* chart entrance: line draws in, area rises */
   --motion-easing: cubic-bezier(0.2, 0, 0, 1);
   --motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
   --bell-angle: 18deg; /* notification bell shake */
@@ -122,6 +123,7 @@
     --motion-duration-fast: 0ms;
     --motion-duration-base: 0ms;
     --motion-duration-overlay: 0ms;
+    --motion-duration-chart: 0ms;
   }
 }
 
@@ -130,6 +132,7 @@
   --motion-duration-fast: 0ms;
   --motion-duration-base: 0ms;
   --motion-duration-overlay: 0ms;
+  --motion-duration-chart: 0ms;
 }
 :root { --text-zoom: 1; }
 :root[data-text-size='small'] { --text-zoom: 0.92; }
