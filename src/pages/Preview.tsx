@@ -151,7 +151,6 @@ export function PublishPanel({ course, p }: { course: Course; p: PublishState })
         </Button>
           </>
         )}
-        <Button fullWidth appearance="outlined" onClick={() => goTo('basic')}>Back to edit</Button>
       </div>
     </Card>
   );
