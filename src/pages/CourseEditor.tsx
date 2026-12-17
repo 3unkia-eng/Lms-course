@@ -103,7 +103,25 @@ export default function CourseEditor() {
 
   return (
     <SaveSink.Provider value={setSave}>
-      <WizardFrame step="basic" activeStep={active} course={course} save={save} goTo={goTo} back="/courses" aside={course ? <PublishPanel course={course} p={p} /> : undefined}>
+      <WizardFrame step="basic" activeStep={active} course={course} save={save} goTo={goTo} back="/courses" aside={course ? <PublishPanel course={course} p={p} /> : undefined}
+        footer={course ? (
+          <ActionBar
+            hideStartOnMobile
+            start={<Button appearance="outlined" intent="neutral" onClick={onCancel}>Cancel</Button>}
+            note={p.isLive ? undefined : p.reason}
+            end={
+              <>
+                {/* A live course saves by itself: "Save as draft" would only say "Draft saved" on a published course */}
+                {!p.isLive && <Button appearance="outlined" intent="neutral" onClick={onSaveDraft}>Save as draft</Button>}
+                {/* Disabled until the checklist is complete; the tooltip says what is missing */}
+                <Tooltip text={!p.isLive && !p.canPublish ? p.missing : undefined} focusable>
+                  <Button leadingIcon={<Rocket />} loading={p.publishing} disabled={!p.isLive && !p.canPublish} onClick={onPublish}>{p.isLive ? 'View course' : p.publishing ? 'Publishing…' : 'Publish course'}</Button>
+                </Tooltip>
+              </>
+            }
+          />
+        ) : undefined}
+      >
         {save === 'error' && (
           <Alert
             tone="warning"
@@ -118,22 +136,6 @@ export default function CourseEditor() {
             <CourseDetails showErrors={showErrors} />
             <AddSessions />
             <ReviewSection course={course} />
-            {/* Figma "Footer actions": Cancel on the left, Save as draft + Publish on the right (desktop and mobile) */}
-            <ActionBar
-              hideStartOnMobile
-              start={<Button appearance="outlined" intent="neutral" onClick={onCancel}>Cancel</Button>}
-              note={p.isLive ? undefined : p.reason}
-              end={
-                <>
-                  {/* A live course saves by itself: "Save as draft" would only say "Draft saved" on a published course */}
-                  {!p.isLive && <Button appearance="outlined" intent="neutral" onClick={onSaveDraft}>Save as draft</Button>}
-                  {/* Disabled until the checklist is complete; the tooltip says what is missing */}
-                  <Tooltip text={!p.isLive && !p.canPublish ? p.missing : undefined} focusable>
-                    <Button leadingIcon={<Rocket />} loading={p.publishing} disabled={!p.isLive && !p.canPublish} onClick={onPublish}>{p.isLive ? 'View course' : p.publishing ? 'Publishing…' : 'Publish course'}</Button>
-                  </Tooltip>
-                </>
-              }
-            />
             <Dialog
               open={p.confirming}
               title="Publish this course?"
