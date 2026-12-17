@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { usePrototype } from '../../../data/prototype';
+import { useDemoControl } from '../../../data/demo';
 import { useToast } from '../../../app/toast';
 import { Alert, Button, Dialog, type Crumb } from '../../core';
 import { PageHeader } from '../PageHeader/PageHeader';
@@ -39,10 +40,30 @@ export interface AppShellProps {
   onNavigate?: (to: string) => boolean | void;
 }
 
+const COLLAPSED_KEY = 'lms-sidebar-collapsed';
+/** The user's choice is remembered; first visit is expanded so new instructors see the labels. */
+function readCollapsed(): boolean {
+  try { return localStorage.getItem(COLLAPSED_KEY) === '1'; } catch { return false; }
+}
+
 export function AppShell({
   title, subtitle, showTitle, mobileSubtitle, status, showSearch = true, children, narrow, breadcrumb, actions, onNavigate,
 }: AppShellProps) {
   const [drawer, setDrawer] = useState(false);
+  const [savedCollapsed, setSavedCollapsed] = useState(readCollapsed);
+  const sidebarDemo = useDemoControl({
+    id: 'sidebar.mode',
+    group: 'Layout',
+    label: 'Sidebar',
+    target: '.app-shell__sidebar',
+    options: [{ value: 'saved', label: "As the user left it (default: expanded)" }, { value: 'expanded', label: 'Expanded' }, { value: 'collapsed', label: 'Collapsed (icons only)' }],
+  });
+  const collapsed = sidebarDemo === 'saved' ? savedCollapsed : sidebarDemo === 'collapsed';
+  const toggleCollapsed = () => setSavedCollapsed((c) => {
+    const next = sidebarDemo === 'saved' ? !c : sidebarDemo !== 'collapsed';
+    try { localStorage.setItem(COLLAPSED_KEY, next ? '1' : '0'); } catch { /* ignore */ }
+    return next;
+  });
   const { settings, set } = usePrototype();
   const toast = useToast();
   const navigate = useNavigate();
@@ -66,7 +87,7 @@ export function AppShell({
   const crumbs = breadcrumb ?? [{ label: 'Home', to: '/' }, { label: title }];
   return (
     <div className="app-shell">
-      <div className="app-shell__sidebar"><Sidebar guard={onNavigate} /></div>
+      <div className="app-shell__sidebar"><Sidebar guard={onNavigate} collapsed={collapsed} onToggleCollapsed={toggleCollapsed} /></div>
 
       {drawer && (
         <div className="app-shell__drawer" role="dialog" aria-modal="true" aria-label="Main menu">

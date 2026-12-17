@@ -112,7 +112,7 @@ src/
 | `HeatmapCell` | Core | 398:2026 | `level` 0–4, `size` md/sm; aria-hidden, the parent table gives the level as text |
 | `Gauge` | Core | 398:2015 | full ring, `value` 0–100 + `caption`; `role="img"` with the value in its label |
 | `Dialog` | Core (structural) | – | proposal; native `<dialog>` |
-| `Sidebar` | Composite | 497:7995 | `activeItem` = Figma `Active item` (defaults to route); desktop only; drawer below 1024 |
+| `Sidebar` | Composite | 248:1770 (set 2527:22924) | `activeItem` follows the route; `collapsed` = Figma `Width=collapsed` (icon-only rail, 80px, tooltips); user choice kept in localStorage `lms-sidebar-collapsed`, default expanded; Demo panel › Layout › Sidebar; desktop only, drawer below 1024 is always expanded |
 | `Topbar` | Composite | 248:1857 | title is the page `<h1>` |
 | `Stepper` | Composite | 248:2023 | `current` 1–4 |
 | `CourseCard` + `CourseCover` | Composite | 144:160 | cover image: on the Courses list only the upload or the Figma cover (`src/assets/course-covers/<course id>.webp`), else the icon; in the create-course flow (cover step, preview, published) also the 3D covers `<title slug>.webp` / `default.webp`, status badge with dot (draft/published/archived), category, meta ("9h 10m"), footer; whole card is one link |

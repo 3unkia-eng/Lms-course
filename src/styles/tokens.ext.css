@@ -31,6 +31,7 @@
   --space-11: calc(var(--spacing-1) * 11);
   --space-12: calc(var(--spacing-1) * 12);
   --space-16: calc(var(--spacing-1) * 16);
+  --space-20: calc(var(--spacing-1) * 20);
   --space-32: calc(var(--spacing-1) * 32);
   --space-40: calc(var(--spacing-1) * 40);
   --space-44: calc(var(--spacing-1) * 44);
@@ -59,6 +60,7 @@
 
   /* Layout (Figma frame 1440: Sidebar 264, content padding 24, aside 360) */
   --layout-sidebar-width: calc(var(--space-64) + var(--spacing-2));
+  --layout-sidebar-collapsed-width: var(--space-20); /* Figma Sidebar Width=collapsed hugs to 80 */
   --layout-aside-width: calc(var(--space-80) + var(--spacing-10));
   --layout-dialog-width: calc(var(--space-96) + var(--spacing-8));
   --layout-success-width: calc(var(--space-96) + var(--space-32)); /* Figma Step 07 content 512 */
