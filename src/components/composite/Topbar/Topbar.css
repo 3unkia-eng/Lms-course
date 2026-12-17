@@ -50,3 +50,18 @@
 
 /* Figma Topbar › Actions: bell sits 6px from the avatar (search → bell stays 16) */
 @media (min-width: 1024px) { .lms-topbar .lms-icon-button { margin-inline-end: calc((var(--gap-lg) - var(--spacing-1-5)) * -1); } }
+
+/* Bell shake when a new notification arrives: pivots from the top like a bell, short decaying wobble. */
+.lms-topbar__bell .lms-icon-button__icon { transform-origin: 50% 0; }
+.lms-topbar__bell:hover .lms-icon-button__icon,
+.lms-topbar__bell:focus-visible .lms-icon-button__icon,
+.lms-topbar__bell--ring .lms-icon-button__icon { animation: lms-bell-ring calc(var(--motion-duration-overlay) * 3) var(--motion-easing) both; }
+@keyframes lms-bell-ring {
+  0%   { transform: rotate(0); }
+  15%  { transform: rotate(calc(var(--bell-angle) * 1)); }
+  35%  { transform: rotate(calc(var(--bell-angle) * -0.8)); }
+  55%  { transform: rotate(calc(var(--bell-angle) * 0.5)); }
+  75%  { transform: rotate(calc(var(--bell-angle) * -0.25)); }
+  100% { transform: rotate(0); }
+}
+@media (prefers-reduced-motion: reduce) { .lms-topbar__bell:hover .lms-icon-button__icon, .lms-topbar__bell:focus-visible .lms-icon-button__icon, .lms-topbar__bell--ring .lms-icon-button__icon { animation: none; } }
