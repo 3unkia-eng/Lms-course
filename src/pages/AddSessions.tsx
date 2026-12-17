@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { CircleCheck, CircleHelp, Radio, ExternalLink, RefreshCw, FileText, ListVideo, Loader2, TriangleAlert, Upload as UploadIcon, X } from 'lucide-react';
 import { Calendar, Clock, Plus, Trash2, Video } from '../components/icons';
 import { SessionRow } from '../components/composite';
-import { Button, Card, ChoiceGroup, EmptyState, IconButton, Input, ProgressBar, Toggle } from '../components/core';
+import { Button, Card, ChoiceGroup, EmptyState, IconButton, Input, ProgressBar } from '../components/core';
 import { mediaUrl, saveMedia } from '../data/media';
 import { useStore } from '../data/store';
 import { type Session, type SessionFile, type SessionType } from '../data/types';
@@ -42,6 +42,7 @@ const SESSION_CHOICES = [
 ];
 
 export default function AddSessions() {
+  const [showTypes, setShowTypes] = useState(false);
   const { course, update, goTo } = useWizard('sessions');
   const { addSession, updateSession, removeSession, moveSession, reorderSession, updateCourse } = useStore();
   const toast = useToast();
@@ -51,7 +52,6 @@ export default function AddSessions() {
   const titleRef = useRef<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement>(null);
   const dateRef = useRef<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement>(null);
   const timeRef = useRef<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement>(null);
-  const minutesRef = useRef<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement>(null);
   const dropRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const { settings: proto } = usePrototype();
@@ -86,7 +86,7 @@ export default function AddSessions() {
   if (!course) return null;
 
   const count = course.sessions.length;
-  const resetForm = () => { uploadRun.current++; pickedFile.current = null; setDraft(EMPTY); setUpload({ state: 'idle' }); setPreview(null); setSavedAs(null); };
+  const resetForm = () => { setShowTypes(false); uploadRun.current++; pickedFile.current = null; setDraft(EMPTY); setUpload({ state: 'idle' }); setPreview(null); setSavedAs(null); };
 
   /** Figma v3 Add session › File upload: validate, "upload" with progress, then read the duration from the file */
   const handleFile = async (file: File | undefined) => {
@@ -176,8 +176,6 @@ export default function AddSessions() {
     const e: typeof errors = {};
     if (!draft.title.trim()) e.title = 'Give the session a title';
     if (hasContent(draft.type) && !draft.file) e.file = draft.type === 'video' ? 'Upload the video for this session' : 'Upload the PDF for this session';
-    const needsMinutes = draft.type === 'video' && draft.file && !draft.file.seconds;
-    if (needsMinutes && !(Number(draft.minutes) > 0)) e.minutes = 'Enter the video length in minutes';
     if (draft.type === 'live') {
       if (!draft.date) e.date = 'Pick a date';
       else if (draft.date < today()) e.date = 'Pick today or a later date';
@@ -188,7 +186,6 @@ export default function AddSessions() {
     if (e.file) return dropRef.current?.focus();
     if (e.date) return dateRef.current?.focus();
     if (e.time) return timeRef.current?.focus();
-    if (e.minutes) return minutesRef.current?.focus();
     const f = hasContent(draft.type) ? draft.file! : undefined;
     const duration =
       draft.type === 'video' ? Math.max(1, f?.seconds ? Math.round(f.seconds / 60) : Number(draft.minutes) || 1)
@@ -272,6 +269,7 @@ export default function AddSessions() {
                     selected={editing === s.id}
                     onEdit={() => onEdit(s)}
                     onDelete={() => onDelete(s, i)}
+                    onTogglePreview={() => updateSession(course.id, s.id, { freePreview: !s.freePreview })}
                     onMove={(dir) => moveSession(course.id, s.id, dir)}
                     onReorder={(to) => reorderSession(course.id, s.id, to)}
                   />
@@ -286,10 +284,11 @@ export default function AddSessions() {
 
         <Card
           title={savedAs ? 'Session saved' : editing ? 'Edit session' : 'New session'}
-          description={savedAs ? `Saved automatically as session ${savedAs}. Change anything and press Save changes, or add another.` : editing ? 'Update this lesson and save.' : hasContent(draft.type) ? 'Drop the file first. We fill in the title and length and save the session for you.' : 'Add a lesson to this course.'}
+          description={savedAs ? `Saved automatically as session ${savedAs}. Change anything and press Save changes, or add another.` : editing ? 'Update this lesson and save.' : hasContent(draft.type) ? 'Drop the file first. We fill in the title and save the session for you.' : 'Add a lesson to this course.'}
           as="aside"
         >
           <form className="stack gap-lg" onSubmit={(e) => { e.preventDefault(); onSave(); }} noValidate>
+            {(showTypes || !hasContent(draft.type)) ? (
             <ChoiceGroup
               label="Session type"
               value={draft.type}
@@ -303,6 +302,9 @@ export default function AddSessions() {
                 setErrors((x) => ({ title: x.title }));
               }}
             />
+            ) : (
+              <Button type="button" appearance="ghost" intent="neutral" onClick={() => setShowTypes(true)}>Add a quiz or live session instead</Button>
+            )}
             {hasContent(draft.type) && (
               <div className="field">
                 <span className="field__label" id="content-label">Session content</span>
@@ -391,19 +393,8 @@ export default function AddSessions() {
                 />
               </div>
             )}
+            {(editing || !hasContent(draft.type) || draft.file || upload.state === 'uploading') && (
             <Input ref={titleRef} label="Session title" value={draft.title} onChange={(v) => { setDraft({ ...draft, title: v }); if (v.trim()) setErrors((x) => ({ ...x, title: undefined })); }} placeholder="e.g. Color in interfaces" helper={!editing && hasContent(draft.type) && (draft.file || upload.state === 'uploading') ? 'Filled in from the file name. Change it any time.' : undefined} error={errors.title} required />
-            {draft.type === 'video' && draft.file && !draft.file.seconds && upload.state === 'idle' && (
-              <Input
-                ref={minutesRef}
-                label="Video length (minutes)"
-                value={draft.minutes}
-                onChange={(v) => setDraft({ ...draft, minutes: v.replace(/[^0-9]/g, '') })}
-                inputMode="numeric"
-                leadingIcon={<Clock />}
-                helper="This browser couldn’t read the length from this file, so add it here."
-                error={errors.minutes}
-                required
-              />
             )}
             {draft.type === 'live' && (
               <div className="field-row">
@@ -411,13 +402,6 @@ export default function AddSessions() {
                 <Input ref={timeRef} label="Start time" type="time" value={draft.time} onChange={(v) => setDraft({ ...draft, time: v })} leadingIcon={<Clock />} error={errors.time} required />
               </div>
             )}
-            <div className="setting-row">
-              <div className="setting-row__text">
-                <span className="setting-row__title">Free preview</span>
-                <span className="setting-row__hint" id="preview-hint">Visitors can watch before enrolling</span>
-              </div>
-              <Toggle label="Free preview" describedBy="preview-hint" checked={draft.freePreview} onChange={(v) => setDraft({ ...draft, freePreview: v })} />
-            </div>
             {(editing || !hasContent(draft.type) || draft.file || upload.state === 'uploading') && (
             <Button type="submit" fullWidth disabled={upload.state === 'uploading'}>
               {editing ? 'Save changes' : hasContent(draft.type) ? 'Done' : 'Save session'}
