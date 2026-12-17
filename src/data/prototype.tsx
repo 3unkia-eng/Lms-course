@@ -5,8 +5,6 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
  * usability tests (UX doc sections 7 and 9). A moderator can set them from
  * the Prototype panel or with URL params, e.g. `?theme=dark&scenario=offline`.
  */
-export type ListState = 'ready' | 'loading' | 'error';
-
 export type ThemeMode = 'light' | 'dark' | 'system';
 
 export interface PrototypeSettings {
@@ -21,14 +19,10 @@ export interface PrototypeSettings {
   brand: 'default' | 'red-brand';
   radius: 'default' | 'none-radius';
   font: 'default' | 'new-font';
-  /** Courses list response */
-  listState: ListState;
   /** Simulated network latency for lists and saves (ms) */
   latency: number;
   offline: boolean;
   sessionExpired: boolean;
-  publishFails: boolean;
-  uploadFails: boolean;
   /** New course starts filled with the Figma sample (Introduction to UI Design, 4 sessions) instead of empty */
   newCourseSample: boolean;
 }
@@ -42,26 +36,19 @@ const DEFAULTS: PrototypeSettings = {
   brand: 'default',
   radius: 'default',
   font: 'default',
-  listState: 'ready',
   latency: 700,
   offline: false,
   sessionExpired: false,
-  publishFails: false,
-  uploadFails: false,
   newCourseSample: true,
 };
 
 const STORAGE_KEY = 'lms-prototype:settings:v1';
 
-/** Named scenarios for test scripts. */
+/** Named scenarios for test scripts (app-wide ones; screen states are demo controls, see data/demo.tsx). */
 export const SCENARIOS: Record<string, Partial<PrototypeSettings>> = {
   default: {},
-  loading: { listState: 'loading' },
-  'load-error': { listState: 'error' },
   offline: { offline: true },
   'session-expired': { sessionExpired: true },
-  'publish-fails': { publishFails: true },
-  'upload-fails': { uploadFails: true },
 };
 
 function initial(): PrototypeSettings {

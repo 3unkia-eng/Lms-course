@@ -3,6 +3,7 @@ import { Banknote, BookOpen, GraduationCap, PlayCircle, Plus, Users } from '../c
 import { Link, useNavigate } from 'react-router-dom';
 import { ActionBar, AppShell } from '../components/composite';
 import { Button, Card, EmptyState } from '../components/core';
+import { DemoRegion } from '../features/demo/DemoRegion';
 import { usePrototype } from '../data/prototype';
 import { sampleCourse } from '../data/seed';
 import { useStore } from '../data/store';
@@ -70,14 +71,9 @@ export default function Dashboard() {
     <Button leadingIcon={<Plus />} onClick={start} fullWidth={full}>{isNew ? 'Create course' : 'New course'}</Button>
   );
 
-  return (
-    <AppShell
-      title={isNew ? 'Welcome, Sanaz.' : 'Welcome back, Sanaz.'}
-      subtitle={isNew ? 'Let’s set up your first course.' : undefined}
-      showTitle
-      mobileTitle="Dashboard"
-      actions={createButton()}
-    >
+  /** Stats + charts. `fresh` = new instructor: stats show "—" and the first-course card replaces the charts. */
+  const overview = (isNew: boolean) => (
+    <>
       <section className="stats-grid" aria-label="Overview">
         {/* Stats with no data show "—" and a caption, never "0 $" alone (UX doc §9) */}
         <Stat title="Total courses" to={isNew ? undefined : '/courses'} icon={<BookOpen />} value={isNew ? '—' : '12'} trend={isNew ? undefined : '+2'} caption={isNew ? 'No courses yet' : 'vs. last 30 days'} />
@@ -89,7 +85,7 @@ export default function Dashboard() {
       {isNew ? (
         <Card className="dashboard-empty">
           <EmptyState
-            icon={<GraduationCap />}
+            illustration="first" icon={<GraduationCap />}
             title="Create your first course"
             description="Turn what you know into a course. It takes about 30 minutes to publish your first one."
             action={createButton()}
@@ -108,6 +104,20 @@ export default function Dashboard() {
           </div>
         </div>
       )}
+    </>
+  );
+
+  return (
+    <AppShell
+      title={isNew ? 'Welcome, Sanaz.' : 'Welcome back, Sanaz.'}
+      subtitle={isNew ? 'Let’s set up your first course.' : undefined}
+      showTitle
+      mobileTitle="Dashboard"
+      actions={createButton()}
+    >
+      <DemoRegion id="dashboard.content" skeletonKind="dashboard" group="Dashboard" label="Overview" errorTitle="We couldn’t load your overview" empty={overview(true)}>
+        {overview(isNew)}
+      </DemoRegion>
 
       <ActionBar className="only-mobile" end={createButton(true)} />
     </AppShell>

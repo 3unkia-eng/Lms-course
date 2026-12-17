@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FileText, Pause, Play, Settings, SkipBack, SkipForward, Subtitles, Volume2, Maximize, PlayCircle, Video } from 'lucide-react';
-import { Badge, Dialog } from '../../components/core';
+import { Badge, Button, Dialog, EmptyState } from '../../components/core';
+import { useDemoControl, failOption } from '../../data/demo';
 import { sessionLength } from '../../data/rules';
 import type { Course } from '../../data/types';
 import './SessionPlayer.css';
@@ -12,7 +13,9 @@ import './SessionPlayer.css';
 export function SessionPlayer({ course, index, onClose, onSelect }: { course: Course; index: number | null; onClose: () => void; onSelect: (i: number) => void }) {
   const open = index !== null;
   const [playing, setPlaying] = useState(false);
-  useEffect(() => { if (open) setPlaying(false); }, [index, open]);
+  const [retried, setRetried] = useState(0);
+  const video = useDemoControl({ id: 'player.video', group: 'Play session', label: 'Video', dialog: true, target: 'dialog[open]', options: failOption('Fails (Video can’t be played)') }, open);
+  useEffect(() => { if (open) { setPlaying(false); setRetried(0); } }, [index, open]);
   const i = index ?? 0;
   const s = course.sessions[i];
   if (!s) return null;
@@ -24,6 +27,9 @@ export function SessionPlayer({ course, index, onClose, onSelect }: { course: Co
     <Dialog open={open} wide title={s.title} subtitle={`Session ${String(i + 1).padStart(2, '0')} · ${s.type === 'video' ? 'Video' : s.type[0].toUpperCase() + s.type.slice(1)} · ${length}`} onClose={onClose}>
       <div className="player">
         <div className="player__main">
+          {video === 'fails' ? (
+            <EmptyState key={retried} tone="error" title="This video can’t be played" description="The file didn’t load or isn’t supported. Check your connection and try again." action={<Button size="sm" onClick={() => setRetried((n) => n + 1)}>Retry</Button>} />
+          ) : (
           <div className="player__screen">
             <button type="button" className="player__play" aria-label={playing ? 'Pause' : 'Play'} onClick={() => setPlaying((p) => !p)}>
               {playing ? <Pause aria-hidden /> : <Play aria-hidden />}
@@ -43,6 +49,7 @@ export function SessionPlayer({ course, index, onClose, onSelect }: { course: Co
               <button type="button" aria-label="Full screen"><Maximize aria-hidden /></button>
             </div>
           </div>
+          )}
           <div className="player__meta"><Badge status="neutral">{s.type === 'video' ? 'Video' : s.type}</Badge><span>{length}</span></div>
         </div>
         <aside className="player__list" aria-label="Course sessions">

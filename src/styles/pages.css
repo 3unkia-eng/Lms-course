@@ -1,0 +1,3 @@
+
+/* Demo regions wrap sections without changing layout; the focus outline measures their children. */
+.demo-region { display: contents; }

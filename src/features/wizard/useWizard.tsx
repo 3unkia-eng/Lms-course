@@ -6,9 +6,10 @@ import type { Course, WizardStep } from '../../data/types';
 import { STEPS } from '../../data/types';
 import { useStore } from '../../data/store';
 import { usePrototype } from '../../data/prototype';
+import { useDemoControl, failOption } from '../../data/demo';
 import './wizard.css';
 
-export type SaveState = 'idle' | 'saving' | 'saved' | 'local';
+export type SaveState = 'idle' | 'saving' | 'saved' | 'local' | 'error';
 
 /** The one-page editor collects the save state of every section into one indicator. */
 export const SaveSink = createContext<((s: SaveState) => void) | null>(null);
@@ -22,6 +23,7 @@ export function useWizard(step: WizardStep) {
   const { id } = useParams();
   const { getCourse, updateCourse } = useStore();
   const { settings } = usePrototype();
+  const autosave = useDemoControl({ id: 'editor.save', group: 'Create course', label: 'Autosave', target: '#main', options: failOption('Fails (Changes not saved alert)') });
   const navigate = useNavigate();
   const course = getCourse(id);
   const [save, setSave] = useState<SaveState>('idle');
@@ -47,11 +49,15 @@ export function useWizard(step: WizardStep) {
         setSave('local');
         return;
       }
+      if (autosave === 'fails') {
+        setSave('error');
+        return;
+      }
       setSave('saving');
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => setSave('saved'), Math.min(settings.latency, 1200) + 300);
     },
-    [course, updateCourse, settings.offline, settings.latency],
+    [course, updateCourse, settings.offline, settings.latency, autosave],
   );
 
   const goTo = useCallback(
@@ -82,6 +88,7 @@ export function SaveIndicator({ state }: { state: SaveState }) {
     saving: { icon: <Loader2 className="save-indicator__spin" />, text: 'Saving…' },
     saved: { icon: <CheckCircle2 />, text: 'All changes saved' },
     local: { icon: <CloudOff />, text: 'Saved on this device' },
+    error: { icon: <CloudOff />, text: 'Not saved' },
   }[state];
   return (
     <span className="save-indicator" role="status" aria-live="polite">

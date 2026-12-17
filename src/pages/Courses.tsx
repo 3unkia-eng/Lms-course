@@ -10,6 +10,7 @@ import { seedCourses } from '../data/seed';
 import type { Course } from '../data/types';
 import { CourseGridError, CourseGridSkeleton } from '../features/courses/CourseGridStates';
 import { CourseTable } from '../features/courses/CourseTable';
+import { useDemoControl, failOption } from '../data/demo';
 import { useCourseList } from '../features/courses/useCourseList';
 import { courseLink, useStartCourse } from './Dashboard';
 import './pages.css';
@@ -33,6 +34,7 @@ export default function Courses() {
   const navigate = useNavigate();
   const toast = useToast();
   const [deleting, setDeleting] = useState<Course | null>(null);
+  const deleteResult = useDemoControl({ id: 'courses.delete', group: 'Delete course', label: 'Delete', dialog: true, target: 'dialog[open]', options: failOption('Fails') }, !!deleting);
 
   /** Course card › Action menu */
   const actionsFor = (c: Course): MenuItem[] => [
@@ -54,7 +56,7 @@ export default function Courses() {
   ];
   // Figma courses first (250:2257), then every course the instructor created (draft, published or archived), newest first.
   const courses = all;
-  const { state, retry } = useCourseList();
+  const { state, retry, empty: forceEmpty } = useCourseList();
   const start = useStartCourse();
   const [params, setParams] = useSearchParams();
   const tab = (params.get('tab') as Tab) || 'all';
@@ -68,7 +70,7 @@ export default function Courses() {
   };
   // Loading / load error: the counts aren't known yet, so the tabs show none (bug #16)
   const ready = state === 'ready';
-  const list = courses
+  const list = (forceEmpty ? [] : courses)
     .filter((c) => tab === 'all' || c.status === tab)
     .filter((c) => !q || c.title.toLowerCase().includes(q))
     .sort(byFigmaOrder);
@@ -84,7 +86,7 @@ export default function Courses() {
     if (q) {
       return (
         <EmptyState
-          icon={<SearchX />}
+          illustration="empty" icon={<SearchX />}
           title={`No courses match “${params.get('q')}”`}
           description="Check the spelling or try a shorter search."
           action={<Button appearance="outlined" intent="neutral" onClick={() => setParams({}, { replace: true })}>Clear search</Button>}
@@ -94,7 +96,7 @@ export default function Courses() {
     if (tab === 'draft') {
       return (
         <EmptyState
-          icon={<FilePlus2 />}
+          illustration="empty" icon={<FilePlus2 />}
           title="No drafts right now"
           description="Courses you start but haven’t published yet will appear here."
           action={<Button onClick={start}>Create course</Button>}
@@ -104,7 +106,7 @@ export default function Courses() {
     if (tab === 'archived') {
       return (
         <EmptyState
-          icon={<Archive />}
+          illustration="empty" icon={<Archive />}
           title="No archived courses"
           description="Archived courses are hidden from new students. Existing students keep their access."
           action={<Button appearance="outlined" intent="neutral" onClick={() => setTab('all')}>See all courses</Button>}
@@ -114,7 +116,7 @@ export default function Courses() {
     if (tab === 'published') {
       return (
         <EmptyState
-          icon={<Send />}
+          illustration="empty" icon={<Send />}
           title="Nothing published yet"
           description="Publish a draft to make it visible to students."
           action={<Button appearance="outlined" intent="neutral" onClick={() => setTab('draft')}>See drafts</Button>}
@@ -123,7 +125,7 @@ export default function Courses() {
     }
     return (
       <EmptyState
-        icon={<FilePlus2 />}
+        illustration="first" icon={<FilePlus2 />}
         title="Create your first course"
         description="Turn what you know into a course. It takes about 30 minutes to publish your first one."
         action={<Button onClick={start}>Create course</Button>}
@@ -150,7 +152,7 @@ export default function Courses() {
         <Button leadingIcon={<Plus />} onClick={start}>New course</Button>
       </div>
 
-      <div id="courses-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+      <div id="courses-panel" data-demo-region="courses.list" role="tabpanel" aria-labelledby={`tab-${tab}`}>
         {state === 'loading' && <CourseGridSkeleton />}
         {state === 'error' && <Card><CourseGridError onRetry={retry} /></Card>}
         {state === 'ready' && list.length === 0 && <Card>{empty()}</Card>}
@@ -167,7 +169,10 @@ export default function Courses() {
         onClose={() => setDeleting(null)}
         actions={
           <>
-            <Button fullWidth intent="danger" onClick={() => { removeCourse(deleting!.id); toast.show({ tone: 'success', message: `“${deleting!.title}” deleted.` }); setDeleting(null); }}>Delete course</Button>
+            <Button fullWidth intent="danger" onClick={() => {
+              if (deleteResult === 'fails') { toast.show({ tone: 'error', message: 'Couldn’t delete the course. Nothing was removed.' }); return; }
+              removeCourse(deleting!.id); toast.show({ tone: 'success', message: `“${deleting!.title}” deleted.` }); setDeleting(null);
+            }}>Delete course</Button>
             <Button fullWidth appearance="outlined" intent="neutral" onClick={() => setDeleting(null)}>Cancel</Button>
           </>
         }

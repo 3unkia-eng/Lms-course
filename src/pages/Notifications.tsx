@@ -8,6 +8,7 @@ import { useNotifications } from '../data/notifications';
 import type { NotificationKind } from '../data/mock';
 import './pages.css';
 import './pages-extra.css';
+import { DemoRegion } from '../features/demo/DemoRegion';
 
 /** All notifications (Topbar bell › View all). Tabs All / Unread, Mark all as read, rows open the related page. */
 const ICON: Record<NotificationKind, typeof Bell> = {
@@ -36,10 +37,11 @@ export default function Notifications() {
         panelId="notif-panel"
         items={[{ value: 'all', label: 'All', count: items.length }, { value: 'unread', label: 'Unread', count: unread }]}
       />
+      <DemoRegion id="notifications.list" skeletonKind="notifications" group="Notifications" label="Notifications" emptyTitle="No notifications yet" emptyDescription="New enrollments, messages and payouts will show up here." errorTitle="We couldn’t load your notifications">
       <Card>
         <div id="notif-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
           {list.length === 0 ? (
-            <EmptyState icon={<BellOff />} title="No unread notifications" description="New enrollments, messages and payouts will show up here." />
+            <EmptyState illustration="empty" icon={<BellOff />} title="No unread notifications" description="New enrollments, messages and payouts will show up here." />
           ) : (
             <ul className="notif-list">
               {list.map((n) => {
@@ -62,6 +64,7 @@ export default function Notifications() {
           )}
         </div>
       </Card>
+      </DemoRegion>
     </AppShell>
   );
 }

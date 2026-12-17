@@ -21,3 +21,5 @@
 .lms-empty__text { display: flex; flex-direction: column; gap: var(--gap-2xs); max-width: var(--space-96); }
 .lms-empty__title { font-size: var(--size-base); line-height: var(--leading-3); font-weight: var(--weight-semibold); color: var(--text-primary); }
 .lms-empty__description { font-size: var(--size-sm); line-height: var(--leading-2); color: var(--text-secondary); }
+.lms-empty__art { display: inline-flex; width: var(--space-72); max-width: 100%; }
+.lms-empty__art svg { width: 100%; height: auto; }

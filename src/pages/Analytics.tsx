@@ -9,6 +9,7 @@ import { LearnerActivity } from '../features/dashboard/LearnerActivity';
 import { Stat } from './Dashboard';
 import './pages.css';
 import './pages-extra.css';
+import { DemoRegion } from '../features/demo/DemoRegion';
 
 /**
  * Analytics (Figma 1811:23521): Stat cards, Enrollment activity line chart, Learner activity heatmap,
@@ -20,6 +21,7 @@ export default function Analytics() {
   const f = F;
   return (
     <AppShell title="Analytics">
+      <DemoRegion id="analytics.content" skeletonKind="analytics" group="Analytics" label="Analytics" emptyIllustration="first" emptyTitle="No data to show yet" emptyDescription="Analytics fill in once students enroll in your courses and start watching." emptyAction={{ label: 'View courses', to: '/courses' }} errorTitle="We couldn’t load your analytics">
       <section className="stats-grid" aria-label="Analytics overview">
         <Stat title="New enrollments" icon={<Users />} value={f.enroll} trend={f.d1} caption={f.caption} />
         <Stat title="Watch time" icon={<Clock />} value={f.watch} trend={f.d2} caption={f.caption} />
@@ -61,6 +63,7 @@ export default function Analytics() {
           <AudienceCard />
         </div>
       </div>
+      </DemoRegion>
     </AppShell>
   );
 }

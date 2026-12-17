@@ -3,6 +3,8 @@ import { AppShell } from '../components/composite';
 import { Plus } from '../components/icons';
 import { Badge, Button, Card } from '../components/core';
 import { PAYOUTS, type PayoutStatus } from '../data/mock';
+import { DemoRegion } from '../features/demo/DemoRegion';
+import { Chart, SkCard, SkHead, SkStats, SkTable } from '../features/skeletons/PageSkeleton';
 import { DailyEarnings, RevenueBreakdown } from '../features/earnings/EarningsCharts';
 import './pages.css';
 import './pages-extra.css';
@@ -26,11 +28,14 @@ export default function Earnings() {
         <Button leadingIcon={<Plus />} onClick={start}>New course</Button>
       </div>
 
-      <div className="split split--even earnings-top">
-        <DailyEarnings />
-        <RevenueBreakdown />
-      </div>
+      <DemoRegion id="earnings.charts" skeleton={<><SkStats n={3} /><Chart /></>} group="Earnings" label="Earnings charts" states={['loading', 'error']} errorTitle="We couldn’t load your earnings">
+        <div className="split split--even earnings-top">
+          <DailyEarnings />
+          <RevenueBreakdown />
+        </div>
+      </DemoRegion>
 
+      <DemoRegion id="earnings.payouts" skeleton={<SkCard><SkHead /><SkTable rows={5} cols={5} lead={false} /></SkCard>} group="Earnings" label="Payouts" emptyIllustration="first" emptyTitle="No payouts yet" emptyDescription="Your first payout appears here after your first sale." errorTitle="We couldn’t load your payouts">
       <Card title="Payouts" description="Paid to your account every 2 weeks.">
         <div className="data-table-wrap earnings-payouts">
           <table className="data-table">
@@ -57,6 +62,7 @@ export default function Earnings() {
           </table>
         </div>
       </Card>
+      </DemoRegion>
     </AppShell>
   );
 }

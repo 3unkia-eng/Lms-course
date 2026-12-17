@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Skeleton } from '../../components/core';
 import { usePrototype } from '../../data/prototype';
+import { useDemoControl } from '../../data/demo';
 import './PageSkeleton.css';
 
 /**
@@ -33,7 +34,13 @@ let lastKind: SkeletonKind | null = null;
 /** True while the page is "loading": always with scenario=loading, otherwise a short beat when the page changes. */
 export function usePageLoading(kind: SkeletonKind | null): boolean {
   const { settings } = usePrototype();
-  const forced = settings.listState === 'loading';
+  const forced = useDemoControl({
+    id: 'page',
+    group: 'This page',
+    label: 'Whole page',
+    target: '#main',
+    options: [{ value: 'normal', label: 'Normal' }, { value: 'loading', label: 'Loading (skeleton)' }],
+  }, !!kind) === 'loading';
   const [loading, setLoading] = useState(() => !!kind && (forced || lastKind !== kind));
   useEffect(() => {
     if (!kind) return;
@@ -48,10 +55,10 @@ export function usePageLoading(kind: SkeletonKind | null): boolean {
 
 const sz = (n: number) => `calc(var(--spacing-1) * ${n})`;
 
-function SkCard({ children, className = '' }: { children?: ReactNode; className?: string }) {
+export function SkCard({ children, className = '' }: { children?: ReactNode; className?: string }) {
   return <div className={`lms-card sk-card ${className}`}>{children}</div>;
 }
-function SkHead({ w = '40%' }: { w?: string }) {
+export function SkHead({ w = '40%' }: { w?: string }) {
   return <div className="sk-head"><Skeleton width={w} /><Skeleton width="60%" /></div>;
 }
 function SkTabs({ n = 4, segmented = true }: { n?: number; segmented?: boolean }) {
@@ -61,7 +68,7 @@ function SkTabs({ n = 4, segmented = true }: { n?: number; segmented?: boolean }
     </div>
   );
 }
-function SkStats({ n = 4 }: { n?: number }) {
+export function SkStats({ n = 4 }: { n?: number }) {
   return (
     <div className="stats-grid">
       {Array.from({ length: n }, (_, i) => (
@@ -70,7 +77,7 @@ function SkStats({ n = 4 }: { n?: number }) {
     </div>
   );
 }
-function SkTable({ rows = 6, cols = 5, lead = true }: { rows?: number; cols?: number; lead?: boolean }) {
+export function SkTable({ rows = 6, cols = 5, lead = true }: { rows?: number; cols?: number; lead?: boolean }) {
   return (
     <div className="sk-table">
       <div className="sk-table__row sk-table__row--head">{Array.from({ length: cols }, (_, c) => <Skeleton key={c} width={c === 0 ? '40%' : '50%'} />)}</div>
@@ -99,7 +106,7 @@ function SkRows({ n = 5 }: { n?: number }) {
     </div>
   );
 }
-const Chart = () => <SkCard><SkHead /><Skeleton shape="block" height={sz(48)} /></SkCard>;
+export const Chart = () => <SkCard><SkHead /><Skeleton shape="block" height={sz(48)} /></SkCard>;
 
 export function PageSkeleton({ kind }: { kind: SkeletonKind }) {
   let body: ReactNode;

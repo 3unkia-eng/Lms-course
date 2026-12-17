@@ -8,6 +8,7 @@ import { STUDENTS, type StudentStatus } from '../data/mock';
 import { Stat } from './Dashboard';
 import './pages.css';
 import './pages-extra.css';
+import { DemoRegion } from '../features/demo/DemoRegion';
 
 /**
  * Students (not in Figma yet; built from the design system: Page header, Stat card, Tabs, Input,
@@ -55,6 +56,7 @@ export default function Students() {
         <Stat title="Avg. watch time" icon={<Clock />} value="3h 12m" trend="+8%" caption="per student" />
       </section>
 
+      <DemoRegion id="students.list" skeletonKind="students" group="Students" label="Students list" emptyIllustration="first" emptyTitle="No students yet" emptyDescription="Students show up here when someone enrolls in one of your published courses." emptyAction={{ label: 'View courses', to: '/courses' }} errorTitle="We couldn’t load your students">
       <div className="students-page">
         <div className="stack">
           <div className="filters">
@@ -81,7 +83,7 @@ export default function Students() {
           <div id="students-panel" role="tabpanel" aria-labelledby={`tab-${filter}`}>
             {list.length === 0 ? (
               <EmptyState
-                icon={<Search />}
+                illustration="empty" icon={<Search />}
                 title="No students match"
                 description="Try another name, course or status."
                 action={<Button appearance="outlined" intent="neutral" onClick={() => { setQ(''); setCourse(''); setFilter('all'); }}>Clear filters</Button>}
@@ -120,6 +122,7 @@ export default function Students() {
           </div>
         </div>
       </div>
+      </DemoRegion>
     </AppShell>
   );
 }
