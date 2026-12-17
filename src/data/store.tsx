@@ -41,7 +41,7 @@ function load(): Course[] {
 interface StoreValue {
   courses: Course[];
   getCourse: (id: string | undefined) => Course | undefined;
-  createCourse: () => Course;
+  createCourse: (initial?: Partial<Course>) => Course;
   updateCourse: (id: string, patch: Partial<Course>) => void;
   removeCourse: (id: string) => void;
   addSession: (id: string, s: Omit<Session, 'id'>) => void;
@@ -69,8 +69,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const getCourse = useCallback((id: string | undefined) => courses.find((c) => c.id === id), [courses]);
 
-  const createCourse = useCallback(() => {
-    const c = blankCourse();
+  const createCourse = useCallback((initial?: Partial<Course>) => {
+    const c = { ...blankCourse(), ...initial };
     dispatch({ type: 'add', course: c });
     return c;
   }, []);

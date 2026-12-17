@@ -97,7 +97,7 @@ export function sampleCourse(): Partial<Course> {
     description:
       'Learn the foundations of user interface design: layout, typography, color and components. By the end you will design a complete mobile screen in Figma.',
     outcomes: 'Build clean layouts with grids and spacing',
-    requirements: 'No prior design experience needed',
+    requirements: 'No prior design experience needed\nA free Figma account',
     cover: { fileName: 'ui-design-cover.png' },
     sessions: [
       { id: uid('s'), title: 'What is UI design?', type: 'video', duration: 10, freePreview: true },
