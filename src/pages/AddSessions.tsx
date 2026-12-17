@@ -3,6 +3,7 @@ import { CircleCheck, CircleHelp, Radio, ExternalLink, RefreshCw, FileText, List
 import { Calendar, Clock, Plus, Trash2, Video } from '../components/icons';
 import { SessionRow } from '../components/composite';
 import { Button, Card, ChoiceGroup, EmptyState, IconButton, Input, ProgressBar, Toggle } from '../components/core';
+import { mediaUrl, saveMedia } from '../data/media';
 import { useStore } from '../data/store';
 import { type Session, type SessionFile, type SessionType } from '../data/types';
 import { LIVE_MINUTES, MINUTES_PER_PAGE, QUIZ_MINUTES, SESSION_FILE_MAX_GB, SESSION_FILE_RULES, formatBytes, formatClock, formatMinutes, totalMinutes } from '../data/rules';
@@ -60,6 +61,8 @@ export default function AddSessions() {
   const [drag, setDrag] = useState(false);
   /** Latest form values: the upload loop runs for seconds and must see what was typed meanwhile */
   const draftRef = useRef<Draft>(EMPTY);
+  /** The File just picked (its bytes are kept in IndexedDB under the session id so the preview can play it) */
+  const pickedFile = useRef<File | null>(null);
   draftRef.current = draft;
   const editingRef = useRef<string | null>(null);
   editingRef.current = editing;
@@ -75,13 +78,15 @@ export default function AddSessions() {
   const [preview, setPreview] = useState<string | null>(null);
   /** Number of the session that was just saved by itself (the form stays open on it, with its preview) */
   const [savedAs, setSavedAs] = useState<number | null>(null);
-  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
+  /** URL owned by the media store (shared with the player): the form must not revoke it */
+  const sharedUrl = useRef<string | null>(null);
+  useEffect(() => () => { if (preview && preview !== sharedUrl.current) URL.revokeObjectURL(preview); }, [preview]);
   useEffect(() => { if (upload.state === 'error') setPreview(null); }, [upload.state]);
 
   if (!course) return null;
 
   const count = course.sessions.length;
-  const resetForm = () => { uploadRun.current++; setDraft(EMPTY); setUpload({ state: 'idle' }); setPreview(null); setSavedAs(null); };
+  const resetForm = () => { uploadRun.current++; pickedFile.current = null; setDraft(EMPTY); setUpload({ state: 'idle' }); setPreview(null); setSavedAs(null); };
 
   /** Figma v3 Add session › File upload: validate, "upload" with progress, then read the duration from the file */
   const handleFile = async (file: File | undefined) => {
@@ -136,6 +141,7 @@ export default function AddSessions() {
       minutes: '',
       file: { name: file.name, size: file.size, kind, ...(kind === 'video' ? (measured ? { seconds: measured } : {}) : { pages: pageCount }) },
     }));
+    pickedFile.current = file;
     setErrors((e) => ({ ...e, file: undefined, title: undefined }));
     // Video-first (YouTube style): a new session is saved by itself once the file is in and its length is known.
     // The title is whatever was typed while it uploaded, else the file name. Edits and unreadable lengths keep the manual Save.
@@ -146,6 +152,7 @@ export default function AddSessions() {
       const f: SessionFile = { name: file.name, size: file.size, kind, ...(kind === 'video' ? { seconds: measured as number } : { pages: pageCount }) };
       const duration = kind === 'video' ? Math.max(1, Math.round((measured as number) / 60)) : Math.max(1, (pageCount ?? 1) * MINUTES_PER_PAGE);
       const sid = addSession(course.id, { title, type: sessionType, duration, freePreview: d.freePreview, file: f });
+      void saveMedia(sid, file);
       update({});
       // Stay on this session with its preview (like before); "Add another session" clears the form.
       setEditing(sid);
@@ -157,7 +164,7 @@ export default function AddSessions() {
     toast.show({ tone: 'success', message: kind === 'video' ? (measured ? `Uploaded · ${formatClock(measured)} long` : 'Uploaded. Add the length below, this browser couldn’t read it.') : `Uploaded · ${pageCount} ${pageCount === 1 ? 'page' : 'pages'}, about ${pageCount! * MINUTES_PER_PAGE} min read` });
   };
   const onDrop = (e: DragEvent) => { e.preventDefault(); setDrag(false); handleFile(e.dataTransfer.files?.[0]); };
-  const removeFile = () => { setDraft((d) => ({ ...d, file: null })); setPreview(null); };
+  const removeFile = () => { pickedFile.current = null; setDraft((d) => ({ ...d, file: null })); setPreview(null); };
   const cancelUpload = () => { uploadRun.current++; setUpload({ state: 'idle' }); setPreview(null); toast.show({ tone: 'info', message: 'Upload cancelled.' }); };
   const focusForm = () => {
     titleRef.current?.focus();
@@ -192,11 +199,14 @@ export default function AddSessions() {
       ...(f ? { file: f } : {}),
       ...(draft.type === 'live' ? { startsAt: `${draft.date}T${draft.time}` } : {}),
     };
+    const keep = pickedFile.current && f && pickedFile.current.name === f.name ? pickedFile.current : null;
     if (editing) {
       updateSession(course.id, editing, data);
+      if (keep) void saveMedia(editing, keep);
       toast.show({ tone: 'success', message: `“${data.title}” updated` });
     } else {
-      addSession(course.id, data);
+      const sid = addSession(course.id, data);
+      if (keep) void saveMedia(sid, keep);
       // The form stays open for the next session; the toast also offers the next step (Sani 2026-12-06).
       toast.show({ tone: 'success', message: `Session ${count + 1} added. Add another or review and publish below.`, actionLabel: 'Review', onAction: () => goTo('preview'), duration: 6000 });
     }
@@ -214,6 +224,7 @@ export default function AddSessions() {
     setPreview(null);
     const [date = '', time = ''] = s.startsAt?.split('T') ?? [];
     setDraft({ title: s.title, type: s.type, freePreview: s.freePreview, file: s.file ?? null, date, time, minutes: s.file && !s.file.seconds ? String(s.duration) : '' });
+    if (s.file) mediaUrl(s.id).then((u) => { if (u && editingRef.current === s.id) { sharedUrl.current = u; setPreview(u); } });
     focusForm();
   };
 
@@ -407,9 +418,11 @@ export default function AddSessions() {
               </div>
               <Toggle label="Free preview" describedBy="preview-hint" checked={draft.freePreview} onChange={(v) => setDraft({ ...draft, freePreview: v })} />
             </div>
+            {(editing || !hasContent(draft.type) || draft.file || upload.state === 'uploading') && (
             <Button type="submit" fullWidth disabled={upload.state === 'uploading'}>
               {editing ? 'Save changes' : hasContent(draft.type) ? 'Done' : 'Save session'}
             </Button>
+            )}
             {editing && (
               <Button appearance="outlined" intent="neutral" fullWidth onClick={() => { setEditing(null); resetForm(); setErrors({}); }}>
                 {savedAs ? 'Add another session' : 'Cancel editing'}

@@ -125,7 +125,8 @@ export default function CourseEditor() {
               note={p.isLive ? undefined : p.reason}
               end={
                 <>
-                  <Button appearance="outlined" intent="neutral" onClick={onSaveDraft}>Save as draft</Button>
+                  {/* A live course saves by itself: "Save as draft" would only say "Draft saved" on a published course */}
+                  {!p.isLive && <Button appearance="outlined" intent="neutral" onClick={onSaveDraft}>Save as draft</Button>}
                   {/* Disabled until the checklist is complete; the tooltip says what is missing */}
                   <Tooltip text={!p.isLive && !p.canPublish ? p.missing : undefined} focusable>
                     <Button leadingIcon={<Rocket />} loading={p.publishing} disabled={!p.isLive && !p.canPublish} onClick={onPublish}>{p.isLive ? 'View course' : p.publishing ? 'Publishing…' : 'Publish course'}</Button>
