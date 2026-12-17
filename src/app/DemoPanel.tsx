@@ -1,6 +1,6 @@
-import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { FlaskConical, Moon, ScanLine, Sun, X } from 'lucide-react';
+import { Check, ChevronDown, Minus, Moon, Sun } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Select } from '../components/core/Select/Select';
 import { usePrototype, type PrototypeSettings } from '../data/prototype';
@@ -98,26 +98,38 @@ function FocusOutline({ def }: { def: DemoControlDef }) {
   );
 }
 
-function Row({ def, value, onChange }: { def: DemoControlDef; value: string; onChange: (v: string) => void }) {
-  const { highlight } = useDemoActions();
-  const labelId = `demo-${def.id}`;
-  const toggle = def.options.length === 2;
-  const current = def.options.find((o) => o.value === value) ?? def.options[0];
+/** One accordion row of the panel: a section of the page (or a group of settings) that lists its states. */
+function Section({ title, active, defaultOpen = false, onHover, children }: { title: string; active?: boolean; defaultOpen?: boolean; onHover?: (on: boolean) => void; children: ReactNode }) {
+  const [open, setOpen] = useState(defaultOpen);
+  const id = useId();
   return (
-    <div className="demo-panel__row" onMouseEnter={() => highlight(def.id)} onMouseLeave={() => highlight(null)}>
-      {toggle ? (
-        <label className="demo-panel__check">
-          <input type="checkbox" checked={value === def.options[1].value} onChange={(e) => onChange(def.options[e.target.checked ? 1 : 0].value)} />
-          <span>{def.label}: {def.options[1].label}</span>
-        </label>
-      ) : (
-        <div className="demo-panel__field">
-          <span id={labelId}>{def.label}</span>
-          <Select id={`${labelId}-s`} labelledBy={labelId} value={value} onChange={onChange} options={def.options.map((o) => ({ value: o.value, label: o.label }))} />
-        </div>
-      )}
-      {current.gap && <span className="demo-panel__gap">No Figma design for this state yet</span>}
+    <div className={`demo-acc${open ? ' is-open' : ''}`} onMouseEnter={() => onHover?.(true)} onMouseLeave={() => onHover?.(false)}>
+      <button type="button" className="demo-acc__head" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+        <span className="demo-acc__title">{title}{active && <span className="demo-acc__dot" aria-label="Preview active" />}</span>
+        <ChevronDown aria-hidden />
+      </button>
+      {open && <div className="demo-acc__body" id={id}>{children}</div>}
     </div>
+  );
+}
+
+/** The states of one control as a list; the chosen one has a check. */
+function StateList({ def, value, onChange }: { def: DemoControlDef; value: string; onChange: (v: string) => void }) {
+  return (
+    <ul className="demo-states" role="radiogroup" aria-label={def.label}>
+      {def.options.map((o, i) => {
+        const on = (value || def.options[0].value) === o.value;
+        return (
+          <li key={o.value}>
+            <button type="button" role="radio" aria-checked={on} className={on ? 'is-on' : undefined} onClick={() => onChange(o.value)}>
+              <span>{i === 0 ? 'Default' : o.label}</span>
+              {on && <Check aria-hidden />}
+            </button>
+            {o.gap && <span className="demo-panel__gap">No Figma design for this state yet</span>}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -135,21 +147,13 @@ export function DemoPanel() {
     document.body.classList.toggle('demo-open', ui.open && !hidden);
     return () => document.body.classList.remove('demo-open');
   }, [ui.open, hidden]);
+  const [template, setTemplate] = useState<string | null>(null);
   if (hidden) return null;
 
   const courseId = pathname.match(/^\/courses\/([^/]+)/)?.[1];
   const course = getCourse(courseId);
   const focusDef = ui.controls.find((c) => c.id === ui.focusId);
 
-  // Dialog controls first (what is on top), then the screen, in the order they appeared.
-  const groups: { name: string; dialog: boolean; items: DemoControlDef[] }[] = [];
-  for (const c of [...ui.controls].sort((a, b) => Number(!!b.dialog) - Number(!!a.dialog))) {
-    let g = groups.find((x) => x.name === c.group);
-    if (!g) groups.push((g = { name: c.group, dialog: !!c.dialog, items: [] }));
-    g.items.push(c);
-  }
-
-  const [template, setTemplate] = useState<string | null>(null);
   const applyTemplate = (t: DemoTemplate) => {
     actions.replace(t.values);
     set({ offline: !!t.app?.offline, sessionExpired: !!t.app?.sessionExpired, latency: t.app?.latency ?? 700 });
@@ -157,85 +161,85 @@ export function DemoPanel() {
     setTemplate(t.id);
   };
 
+  // Dialog controls first (what is on top), then the screen, in the order they appeared.
+  const controls = [...ui.controls].sort((a, b) => Number(!!b.dialog) - Number(!!a.dialog));
+  const isOn = (c: DemoControlDef) => (values[c.id] ?? c.options[0].value) !== c.options[0].value;
+  const appOn = [settings.offline, settings.sessionExpired, settings.latency !== 700].filter(Boolean).length;
+  const active = controls.filter(isOn).length + appOn;
+  const titleOf = (c: DemoControlDef) => (c.dialog ? `Dialog · ${c.group}` : c.group === c.label ? c.label : `${c.group} · ${c.label}`);
+
   const body: ReactNode = (
     <div className="demo-panel">
-      <button
-        type="button"
-        className="demo-panel__theme"
-        aria-label={settings.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-        title="Toggle dark mode"
-        onClick={() => set({ theme: settings.theme === 'dark' ? 'light' : 'dark' })}
-      >
-        {settings.theme === 'dark' ? <Sun aria-hidden /> : <Moon aria-hidden />}
-      </button>
-      <button type="button" className="demo-panel__fab" aria-expanded={ui.open} aria-controls="demo-panel" onClick={() => actions.setOpen(!ui.open)}>
-        <FlaskConical aria-hidden /> Demo
-      </button>
-      {ui.open && (
-        <section className="demo-panel__sheet" id="demo-panel" aria-label="Demo controls">
+      {ui.open ? (
+        <section className="demo-panel__sheet" id="demo-panel" aria-label="Demo states">
           <header className="demo-panel__header">
-            <strong>Demo</strong>
-            <label className="demo-panel__check demo-panel__check--outline" title="Outline the part of the screen that a state changes">
-              <input type="checkbox" checked={ui.outline} onChange={(e) => actions.setOutline(e.target.checked)} />
-              <ScanLine aria-hidden /> Focus outline
-            </label>
-            <button type="button" aria-label="Close demo" className="demo-panel__close" onClick={() => actions.setOpen(false)}><X aria-hidden /></button>
+            <strong>Demo states</strong>
+            <button type="button" className="demo-panel__minimize" onClick={() => actions.setOpen(false)}><Minus aria-hidden /> Minimize</button>
           </header>
 
-          <fieldset className="demo-panel__group">
-            <legend>Templates</legend>
-            <div className="demo-panel__chips">
-              {DEMO_TEMPLATES.map((t) => (
-                <button key={t.id} type="button" className="demo-panel__chip" aria-pressed={template === t.id} title={t.hint} onClick={() => applyTemplate(t)}>{t.label}</button>
-              ))}
-            </div>
-            <p className="demo-panel__hint">{DEMO_TEMPLATES.find((t) => t.id === template)?.hint ?? 'Pick a template, then adjust the states below.'}</p>
-          </fieldset>
-
-          {groups.length === 0 && <p className="demo-panel__hint">Nothing on this screen has extra states.</p>}
-          {groups.map((g) => (
-            <fieldset className="demo-panel__group" key={g.name}>
-              <legend>{g.dialog ? `Open dialog · ${g.name}` : g.name}</legend>
-              {g.items.map((def) => (
-                <Row key={def.id} def={def} value={values[def.id] ?? def.options[0].value} onChange={(v) => actions.setValue(def.id, v)} />
-              ))}
-            </fieldset>
-          ))}
-
-          <fieldset className="demo-panel__group">
-            <legend>App</legend>
-            <label className="demo-panel__check"><input type="checkbox" checked={settings.offline} onChange={(e) => set({ offline: e.target.checked })} /><span>Offline</span></label>
-            <label className="demo-panel__check"><input type="checkbox" checked={settings.sessionExpired} onChange={(e) => set({ sessionExpired: e.target.checked })} /><span>Session expired</span></label>
-            <label className="demo-panel__check"><input type="checkbox" checked={settings.newCourseSample} onChange={(e) => set({ newCourseSample: e.target.checked })} /><span>New course starts with sample data</span></label>
-            <div className="demo-panel__field"><span id="dp-latency">Latency</span>
-              <Select id="dp-latency-s" labelledBy="dp-latency" value={String(settings.latency)} options={[{ value: '0', label: 'None' }, { value: '700', label: 'Normal' }, { value: '2500', label: 'Slow' }]} onChange={(v) => set({ latency: Number(v) })} />
-            </div>
-          </fieldset>
-
-          <details className="demo-panel__group demo-panel__more">
-            <summary>Design system modes</summary>
-            {([
-              ['Brand', 'brand', [['default', 'Default'], ['red-brand', 'Red brand']]],
-              ['Radius', 'radius', [['default', 'Default'], ['none-radius', 'None radius']]],
-              ['Font', 'font', [['default', 'Inter'], ['new-font', 'New font (mono)']]],
-            ] as const).map(([label, key, opts]) => (
-              <div className="demo-panel__field" key={key}><span id={`dp-${key}`}>{label}</span>
-                <Select id={`dp-${key}-s`} labelledBy={`dp-${key}`} value={String(settings[key])} options={opts.map(([value, l]) => ({ value, label: l }))} onChange={(v) => set({ [key]: v } as Partial<PrototypeSettings>)} />
-              </div>
+          <h2 className="demo-panel__label">Page sections</h2>
+          <div className="demo-panel__list">
+            {controls.length === 0 && <p className="demo-panel__hint">Nothing on this screen has extra states.</p>}
+            {controls.map((def, i) => (
+              <Section key={def.id} title={titleOf(def)} active={isOn(def)} defaultOpen={i === 0} onHover={(on) => actions.highlight(on ? def.id : null)}>
+                <StateList def={def} value={values[def.id] ?? def.options[0].value} onChange={(v) => actions.setValue(def.id, v)} />
+              </Section>
             ))}
-          </details>
+          </div>
 
-          <fieldset className="demo-panel__group">
-            <legend>Data</legend>
-            {course && (
-              <button type="button" className="demo-panel__btn" onClick={() => updateCourse(course.id, sampleCourse())}>Fill this course with sample data</button>
-            )}
-            <button type="button" className="demo-panel__btn" onClick={() => { reset(); navigate('/'); }}>Reset sample courses</button>
-            <button type="button" className="demo-panel__btn" onClick={() => { reset(true); navigate('/'); }}>New instructor (no courses)</button>
-            <button type="button" className="demo-panel__btn" onClick={() => { actions.reset(); setTemplate(null); set({ offline: false, sessionExpired: false }); }}>Reset all demo states</button>
-          </fieldset>
+          <h2 className="demo-panel__label">Whole app</h2>
+          <div className="demo-panel__list">
+            <Section title="Templates" active={!!template}>
+              <ul className="demo-states" role="radiogroup" aria-label="Templates">
+                {DEMO_TEMPLATES.map((t) => (
+                  <li key={t.id}>
+                    <button type="button" role="radio" aria-checked={template === t.id} className={template === t.id ? 'is-on' : undefined} title={t.hint} onClick={() => applyTemplate(t)}>
+                      <span>{t.label}</span>{template === t.id && <Check aria-hidden />}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+            <Section title="Connection" active={appOn > 0}>
+              <label className="demo-panel__check"><input type="checkbox" checked={settings.offline} onChange={(e) => set({ offline: e.target.checked })} /><span>Offline</span></label>
+              <label className="demo-panel__check"><input type="checkbox" checked={settings.sessionExpired} onChange={(e) => set({ sessionExpired: e.target.checked })} /><span>Session expired</span></label>
+              <div className="demo-panel__field"><span id="dp-latency">Latency</span>
+                <Select id="dp-latency-s" labelledBy="dp-latency" value={String(settings.latency)} options={[{ value: '0', label: 'None' }, { value: '700', label: 'Normal' }, { value: '2500', label: 'Slow' }]} onChange={(v) => set({ latency: Number(v) })} />
+              </div>
+            </Section>
+            <Section title="Design system modes">
+              <label className="demo-panel__check"><input type="checkbox" checked={settings.theme === 'dark'} onChange={(e) => set({ theme: e.target.checked ? 'dark' : 'light' })} /><span>{settings.theme === 'dark' ? <Moon aria-hidden /> : <Sun aria-hidden />} Dark mode</span></label>
+              {([
+                ['Brand', 'brand', [['default', 'Default'], ['red-brand', 'Red brand']]],
+                ['Radius', 'radius', [['default', 'Default'], ['none-radius', 'None radius']]],
+                ['Font', 'font', [['default', 'Inter'], ['new-font', 'New font (mono)']]],
+              ] as const).map(([label, key, opts]) => (
+                <div className="demo-panel__field" key={key}><span id={`dp-${key}`}>{label}</span>
+                  <Select id={`dp-${key}-s`} labelledBy={`dp-${key}`} value={String(settings[key])} options={opts.map(([value, l]) => ({ value, label: l }))} onChange={(v) => set({ [key]: v } as Partial<PrototypeSettings>)} />
+                </div>
+              ))}
+            </Section>
+            <Section title="Data">
+              {course && <button type="button" className="demo-panel__btn" onClick={() => updateCourse(course.id, sampleCourse())}>Fill this course with sample data</button>}
+              <label className="demo-panel__check"><input type="checkbox" checked={settings.newCourseSample} onChange={(e) => set({ newCourseSample: e.target.checked })} /><span>New course starts with sample data</span></label>
+              <button type="button" className="demo-panel__btn" onClick={() => { reset(); navigate('/'); }}>Reset sample courses</button>
+              <button type="button" className="demo-panel__btn" onClick={() => { reset(true); navigate('/'); }}>New instructor (no courses)</button>
+            </Section>
+          </div>
+
+          <div className="demo-panel__guide">
+            <span id="dp-guide">Section guide</span>
+            <button type="button" role="switch" aria-checked={ui.outline} aria-labelledby="dp-guide" className="demo-panel__switch" title="Outline the part of the screen that a state changes" onClick={() => actions.setOutline(!ui.outline)}>{ui.outline ? 'On' : 'Off'}</button>
+          </div>
+          <footer className="demo-panel__footer">
+            <span>{active} {active === 1 ? 'preview' : 'previews'} active</span>
+            <button type="button" className="demo-panel__btn demo-panel__btn--reset" disabled={active === 0 && !template} onClick={() => { actions.reset(); setTemplate(null); set({ offline: false, sessionExpired: false, latency: 700 }); }}>Reset all</button>
+          </footer>
         </section>
-      )}
+      ) : null}
+      <button type="button" className="demo-panel__fab" aria-expanded={ui.open} aria-controls="demo-panel" onClick={() => actions.setOpen(!ui.open)}>
+        Demo states{active > 0 && <span className="demo-panel__count">{active}</span>}
+      </button>
       {ui.open && ui.outline && focusDef && <FocusOutline def={focusDef} />}
     </div>
   );
