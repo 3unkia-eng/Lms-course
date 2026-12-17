@@ -64,9 +64,9 @@
   padding: var(--padding-md);
   border-radius: var(--radius-md);
   background: var(--surface-brand-soft-default);
-  transition: padding var(--motion-duration-overlay) var(--motion-easing), gap var(--motion-duration-overlay) var(--motion-easing);
+  transition: padding var(--motion-duration-overlay) var(--motion-easing), gap var(--motion-duration-overlay) var(--motion-easing), background-color var(--motion-duration-overlay) var(--motion-easing);
 }
-.lms-sidebar--collapsed .lms-sidebar__user { justify-content: center; gap: 0; padding-inline: 0; }
+.lms-sidebar--collapsed .lms-sidebar__user { justify-content: center; gap: 0; padding-inline: 0; background: transparent; } /* rail: only the photo, no card (Sani 2026-12-17) */
 .lms-sidebar--collapsed .lms-sidebar__settings { display: none; }
 .lms-sidebar__avatar { display: inline-flex; padding: 0; border: 0; border-radius: var(--radius-full); background: none; cursor: pointer; }
 .lms-sidebar__tip--user { width: auto; }

@@ -51,7 +51,7 @@ export function Sidebar({ userName = 'Sanaz Kiani', userRole = 'Instructor', onN
         </div>
       </div>
       {onToggleCollapsed && (
-        <Tooltip text={toggleLabel} placement="end" className="lms-sidebar__toggle-tip">
+        <span className="lms-sidebar__toggle-tip">
           <IconButton
             className="lms-sidebar__toggle"
             label={toggleLabel}
@@ -61,7 +61,7 @@ export function Sidebar({ userName = 'Sanaz Kiani', userRole = 'Instructor', onN
             icon={<ChevronLeft />}
             onClick={onToggleCollapsed}
           />
-        </Tooltip>
+        </span>
       )}
       <nav className="lms-sidebar__nav" aria-label="Main" onClick={onNavigate}>
         <ul className="lms-sidebar__list">
