@@ -89,10 +89,10 @@
 }
 .lms-sidebar__settings svg { width: var(--icon-size-md); height: var(--icon-size-md); }
 /* Toggle (Figma Sidebar › Toggle, 2026-12-17): a small brand tab attached flat to the OUTSIDE of the sidebar's right edge,
-   rounded only on the outer corners, level with the logo row. Same place expanded and collapsed. */
+   rounded only on the outer corners, centred on the junction of the sidebar edge and the Topbar line. Same place expanded and collapsed. */
 .lms-sidebar .lms-sidebar__toggle-tip {
   position: absolute;
-  top: calc(var(--padding-xl) + var(--spacing-4)); /* centre of the 32px logo row */
+  top: calc(var(--layout-topbar-height) - var(--border-width-default)); /* centred on the line under the Topbar */
   left: 100%;
   z-index: 1;
   transform: translateY(-50%);

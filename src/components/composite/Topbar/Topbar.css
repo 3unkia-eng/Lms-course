@@ -7,7 +7,7 @@
   background: var(--surface-primary-default);
 }
 /* Figma Topbar › Leading (Show breadcrumb): Breadcrumb on the left, fills the row */
-.lms-topbar__leading { padding-left: var(--padding-md); /* room for the sidebar toggle tab (desktop) */ display: flex; align-items: center; flex: 1 1 auto; min-width: 0; }
+.lms-topbar__leading { display: flex; align-items: center; flex: 1 1 auto; min-width: 0; }
 .lms-topbar__leading .lms-breadcrumb { min-width: 0; }
 .lms-topbar__search { flex: none; width: calc(var(--space-64) + var(--spacing-6)); } /* Figma 280 */
 /* Show menu / Show search button: only below 1024 */
@@ -28,7 +28,6 @@
 
 /* ---------- Tablet / mobile (Figma 📱 768 / 375): menu + breadcrumb + search button + bell + avatar ---------- */
 @media (max-width: 1023px) {
-  .lms-topbar__leading { padding-left: 0; }
   .lms-topbar { gap: var(--gap-sm); padding: var(--padding-md) var(--padding-lg); min-height: var(--layout-mobile-header-height); }
   .lms-topbar__menu,
   .lms-topbar__search-btn { display: inline-flex; }
