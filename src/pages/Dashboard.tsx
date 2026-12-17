@@ -26,11 +26,13 @@ export function courseLink(c: Course) {
 }
 
 export function useStartCourse() {
-  const { createCourse } = useStore();
+  const { courses, createCourse, removeCourse } = useStore();
   const { settings } = usePrototype();
   const navigate = useNavigate();
   return () => {
     // Figma 2070:15447 shows the flow filled in, so a new course starts with that sample (Prototype panel can turn it off).
+    // Pressing New course again restarts the sample draft instead of piling up duplicates with the same title.
+    if (settings.newCourseSample) courses.filter((x) => x.status === 'draft' && x.title === sampleCourse().title).forEach((x) => removeCourse(x.id));
     const c = createCourse(settings.newCourseSample ? sampleCourse() : undefined);
     navigate(`/courses/${c.id}/basic`);
   };
