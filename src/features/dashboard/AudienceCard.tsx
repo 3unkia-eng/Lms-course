@@ -3,10 +3,10 @@ import './AudienceCard.css';
 
 /** Audience (Figma Analytics 1811:23521): learner level split as a donut with the total in the centre. One use, so it lives in features/. */
 const SEGMENTS = [
-  { label: 'Beginner', value: 35, color: 'var(--colors-amber-300)' },
-  { label: 'Intermediate', value: 25, color: 'var(--colors-amber-400)' },
-  { label: 'Advanced', value: 15, color: 'var(--colors-amber-600)' },
-  { label: 'Returning', value: 10, color: 'var(--colors-amber-800)' },
+  { label: 'Beginner', value: 35, color: 'var(--colors-amber-600)' },
+  { label: 'Intermediate', value: 25, color: 'var(--colors-amber-500)' },
+  { label: 'Advanced', value: 15, color: 'var(--colors-amber-400)' },
+  { label: 'Returning', value: 10, color: 'var(--colors-amber-200)' },
   { label: 'Not set', value: 15, color: 'var(--surface-secondary-default)' },
 ];
 const R = 46;
@@ -30,7 +30,7 @@ export function AudienceCard() {
         </div>
         <ul className="audience__legend">
           {SEGMENTS.map((s) => (
-            <li key={s.label}><span className="audience__dot" style={{ background: s.color }} aria-hidden />{s.label}<span className="audience__pct">{s.value}%</span></li>
+            <li key={s.label}><span className="audience__dot" style={{ background: s.color }} aria-hidden />{s.label}<span className="audience__leader" aria-hidden /><span className="audience__pct">{s.value}%</span></li>
           ))}
         </ul>
       </div>

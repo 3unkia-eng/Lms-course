@@ -306,3 +306,15 @@
 .dashboard-overview .upcoming .lms-card__content, .dashboard-overview .top-courses .lms-card__content { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
 .dashboard-overview .top-courses .course-table__wrap { flex: 0 0 auto; }
 .dashboard-overview .top-courses .course-table { height: auto; } /* Figma: rows stay 40px, free space sits under the table */
+
+/* Analytics (Figma 1811:23521): two independent columns, cards keep their own heights (366 / 312 and 426 / 252) */
+@media (min-width: 1280px) {
+  .dashboard-overview--columns { grid-template-rows: auto; align-items: start; }
+  .dashboard-overview--columns .dashboard-overview__main,
+  .dashboard-overview--columns .dashboard-overview__side { display: flex; grid-row: auto; }
+}
+.dashboard-overview--columns .dashboard-overview__main > :last-child,
+.dashboard-overview--columns .dashboard-overview__side > :last-child { flex: 0 0 auto; }
+.dashboard-overview--columns .dashboard-overview__main > :first-child { min-height: calc(var(--spacing-1) * 91.5); }
+.dashboard-overview--columns .dashboard-overview__side > :first-child { min-height: calc(var(--spacing-1) * 106.5); }
+.dashboard-overview--columns .dashboard-overview__side > :last-child { min-height: calc(var(--spacing-1) * 63); }

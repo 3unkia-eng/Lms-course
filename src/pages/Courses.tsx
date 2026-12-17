@@ -135,7 +135,7 @@ export default function Courses() {
 
   return (
     <AppShell title="Courses">
-      <div className="toolbar toolbar--between">
+      <div className="toolbar toolbar--between courses-toolbar">
         <Tabs<Tab>
           appearance="segmented"
           label="Filter courses by status"

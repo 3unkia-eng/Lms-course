@@ -71,16 +71,16 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 
 /* ---------- Messages ---------- */
 .inbox { display: grid; grid-template-columns: calc(var(--space-80) + var(--spacing-10)) minmax(0, 1fr); gap: var(--gap-lg); flex: 1 1 auto; min-height: calc(var(--space-96) + var(--space-52)); }
-.inbox__list { display: flex; flex-direction: column; gap: var(--gap-lg); min-height: 0; }
-.inbox__search { border-radius: var(--card-radius); background: var(--surface-primary-default); padding: var(--padding-md); }
-.inbox__panel { display: flex; flex-direction: column; gap: var(--gap-md); flex: 1 1 auto; min-height: 0; padding: var(--padding-lg); border-radius: var(--card-radius); background: var(--surface-primary-default); }
+.inbox__list { display: flex; flex-direction: column; gap: var(--gap-md); min-height: 0; } /* Figma: search field, 12, list card */
+.inbox__search { padding: 0; }
+.inbox__panel { display: flex; flex-direction: column; gap: var(--gap-lg); flex: 1 1 auto; min-height: 0; padding: var(--padding-xl); border-radius: var(--card-radius); border: var(--border-width-default) solid var(--border-primary); background: var(--surface-primary-default); }
 .inbox__panel > .lms-tabs { width: 100%; }
 .inbox__panel > .lms-tabs .lms-tab { flex: 1 1 0; min-width: 0; padding-inline: var(--padding-sm); }
 .inbox__empty { padding: var(--padding-md); }
-.inbox__items { flex: 1 1 auto; margin: 0; padding: 0; list-style: none; overflow-y: auto; }
-.inbox__item { display: flex; gap: var(--gap-md); width: 100%; padding: var(--padding-md); border: 0; border-radius: var(--radius-md); background: transparent; font: inherit; text-align: left; cursor: pointer; }
+.inbox__items { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--gap-lg); margin: 0; padding: 0; list-style: none; overflow-y: auto; }
+.inbox__item { display: flex; gap: var(--gap-md); width: 100%; padding: var(--padding-sm) var(--padding-md); border: 0; border-radius: var(--radius-md); background: transparent; font: inherit; text-align: left; cursor: pointer; }
 .inbox__item:hover { background: var(--surface-primary-hover); }
-.inbox__item[aria-current='true'] { background: var(--surface-brand-subtle-default); }
+.inbox__item[aria-current='true'] { background: var(--surface-brand-soft-default); }
 .inbox__item:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: calc(var(--border-width-thick) * -1); }
 .inbox__item-text { display: flex; flex-direction: column; gap: var(--gap-2xs); flex: 1 1 auto; min-width: 0; }
 .inbox__item-top { display: flex; justify-content: space-between; gap: var(--gap-sm); }
@@ -89,19 +89,19 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .inbox__preview { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .inbox__item--unread .inbox__preview { color: var(--text-primary); font-weight: var(--weight-medium); }
 .inbox__count { align-self: center; display: inline-flex; align-items: center; justify-content: center; min-width: var(--icon-size-md); height: var(--icon-size-md); padding: 0 var(--padding-xs); border-radius: var(--radius-full); background: var(--background-brand); color: var(--text-inverse); font-size: var(--size-xs); line-height: var(--leading-1); font-weight: var(--weight-semibold); }
-.thread { display: flex; flex-direction: column; min-height: 0; border-radius: var(--card-radius); background: var(--surface-primary-default); overflow: hidden; }
-.thread__header { display: flex; align-items: center; gap: var(--gap-md); margin: var(--padding-lg) var(--padding-xl) 0; padding-bottom: var(--padding-lg); border-bottom: var(--border-width-default) solid var(--border-secondary); }
+.thread { display: flex; flex-direction: column; min-height: 0; border: var(--border-width-default) solid var(--border-primary); border-radius: var(--card-radius); background: var(--surface-primary-default); overflow: hidden; }
+.thread__header { display: flex; align-items: center; gap: var(--gap-md); margin: calc(var(--padding-xl) - var(--spacing-0-5)) var(--padding-xl) 0; padding-bottom: var(--padding-md); border-bottom: var(--border-width-default) solid var(--border-secondary); }
 .thread__back { display: none; }
-.thread__messages { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--gap-md); padding: var(--padding-xl); overflow-y: auto; background: transparent; }
-.bubble { max-width: 70%; display: flex; flex-direction: column; gap: var(--gap-2xs); }
+.thread__messages { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--gap-md); padding: var(--padding-md) var(--padding-xl) var(--padding-xl); overflow-y: auto; background: transparent; }
+.bubble { max-width: calc(var(--spacing-1) * 101); display: flex; flex-direction: column; gap: var(--gap-2xs); }
 .bubble__text { display: flex; flex-direction: column; gap: var(--gap-2xs); padding: var(--padding-sm) var(--padding-md); border-radius: var(--radius-lg); font-size: var(--size-sm); line-height: var(--leading-2); }
 .bubble--them { align-self: flex-start; }
-.bubble--them .bubble__text { background: var(--surface-brand-soft-default); color: var(--text-primary); border-bottom-left-radius: var(--radius-xs); }
+.bubble--them .bubble__text { background: var(--surface-brand-subtle-default); color: var(--text-primary); border-bottom-left-radius: var(--radius-xs); }
 .bubble--me { align-self: flex-end; }
-.bubble--me .bubble__time { align-self: flex-end; }
-.bubble--me .bubble__text { background: var(--surface-secondary-default); color: var(--text-primary); border-bottom-right-radius: var(--radius-xs); }
+.bubble--me .bubble__time { align-self: flex-start; }
+.bubble--me .bubble__text { background: var(--surface-tertiary-default); color: var(--text-primary); border-bottom-right-radius: var(--radius-xs); }
 .bubble__time { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
-.thread__composer { display: flex; align-items: flex-end; gap: var(--gap-sm); padding: var(--padding-lg) var(--padding-xl); border-top: var(--border-width-default) solid var(--border-secondary); }
+.thread__composer { display: flex; align-items: flex-end; gap: var(--gap-sm); padding: var(--padding-lg) var(--padding-xl) var(--padding-xl); border-top: var(--border-width-default) solid var(--border-secondary); }
 .thread__composer > :first-child { flex: 1 1 auto; }
 
 /* ---------- Bars (Earnings per month, Chart column tokens) ---------- */
@@ -121,8 +121,9 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 
 /* ---------- Settings & notifications ---------- */
 .settings-card { max-width: none; } /* Figma Appearance fills the content width */
-.settings-row { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-lg); padding: var(--padding-md) 0; border-bottom: var(--border-width-default) solid var(--border-secondary); }
-.settings-row:last-child { border-bottom: 0; }
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-lg); padding: var(--padding-lg) 0; border-bottom: var(--border-width-default) solid var(--border-secondary); }
+.settings-row:first-child { padding-top: 0; } /* Figma Display: first text sits at the content top, rows 73 apart */
+.settings-row:last-child { padding-bottom: 0; border-bottom: 0; }
 .settings-row__text { display: flex; flex-direction: column; gap: var(--gap-2xs); min-width: 0; }
 .settings-row__title { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-medium); color: var(--text-primary); }
 .settings-row__desc { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
@@ -174,7 +175,7 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 @media (max-width: 640px) { .theme-grid { grid-template-columns: 1fr; } }
 
 /* Students (Figma 1795:18674): the table sits on the page, centred columns after the student name */
-.students-page .data-table th:not(:first-child), .students-page .data-table td:not(:first-child) { text-align: center; }
+/* (centred columns replaced by the Figma grid below) */
 .students-page .filters > .lms-tabs { flex: 0 0 auto; }
 .students-page .filters { justify-content: space-between; }
 .students-page .data-table-wrap { background: var(--surface-primary-default); border-radius: var(--card-radius); }
@@ -196,7 +197,7 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .earnings-payouts .data-table td { padding-block: var(--padding-lg); } /* Figma payout rows ~50px */
 
 /* Theme picker (Figma 2123:15457): one rounded container, three mini previews, centered labels; the selected tile gets a brand outline and a brand label */
-.theme-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-xl); padding: var(--padding-xl); border-radius: var(--radius-xl); background: var(--surface-secondary-default); }
+.theme-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-xl); padding: var(--padding-xl) var(--padding-xl) calc(var(--padding-xl) - var(--spacing-1)); border-radius: var(--radius-xl); background: var(--surface-secondary-default); }
 .theme-tile { display: flex; flex-direction: column; align-items: center; gap: var(--gap-sm); padding: 0; border: 0; background: transparent; color: var(--text-secondary); font: inherit; cursor: pointer; }
 .theme-tile__label { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-medium); }
 .theme-tile--selected .theme-tile__label { color: var(--text-brand); }
@@ -237,3 +238,29 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 }
 .data-table th:first-child, .course-table th:first-child { border-top-left-radius: var(--radius-md); }
 .data-table th:last-child, .course-table th:last-child { border-top-right-radius: var(--radius-lg); }
+
+/* Analytics › Course performance (Figma 1811:23521): outlined table, left aligned columns, 36 header, 37 rows */
+.data-table-wrap:has(> .analytics-table) { border: var(--border-width-default) solid var(--border-secondary); border-radius: var(--radius-md); overflow: hidden; }
+table.data-table.analytics-table { table-layout: fixed; border-collapse: collapse; }
+table.data-table.analytics-table th, table.data-table.analytics-table td { padding: calc(var(--spacing-1) * 2.5) var(--padding-lg); text-align: left; height: auto; }
+table.data-table.analytics-table td { border-top: var(--border-width-default) solid var(--border-secondary); }
+table.data-table.analytics-table tbody tr:first-child td { border-top: 0; }
+table.data-table.analytics-table th { border-radius: 0; }
+table.data-table.analytics-table th:nth-child(1) { width: 31%; }
+table.data-table.analytics-table th:nth-child(2), table.data-table.analytics-table th:nth-child(3) { width: 16.6%; }
+table.data-table.analytics-table th:nth-child(4) { width: 16.8%; }
+.analytics-table .lms-progress { min-width: var(--space-16); }
+.analytics-table .lms-progress__label, .analytics-table .rating { line-height: var(--leading-1); }
+.analytics-table .lms-progress, .analytics-table .rating { vertical-align: middle; }
+
+/* Students (Figma 1795:18674): Content starts 12px lower, four-column grid, 56 header, 60 rows, columns after the name centred */
+.students-page { padding-top: calc(var(--spacing-1) * 3); }
+.students-page .data-table { table-layout: fixed; min-width: 0; }
+.students-page .data-table th, .students-page .data-table td { padding-inline: calc(var(--spacing-1) * 5); text-align: center; }
+.students-page .data-table th:first-child, .students-page .data-table td:first-child { padding-inline-start: var(--padding-lg); text-align: left; }
+.students-page .data-table th { height: calc(var(--spacing-1) * 14); }
+.students-page .data-table td { height: calc(var(--spacing-1) * 15); padding-block: 0; }
+.students-page .data-table th:nth-child(1) { width: 24.8%; }
+.students-page .data-table th:nth-child(2), .students-page .data-table th:nth-child(3) { width: 25.2%; }
+.students-page .filters__group > .filters__field:first-child { width: calc(var(--spacing-1) * 48.5); }
+.students-page .filters__group > .filters__field:last-child { width: calc(var(--spacing-1) * 36.5); }

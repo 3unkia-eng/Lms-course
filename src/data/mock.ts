@@ -108,6 +108,12 @@ export const COURSE_STATS: CourseRevenue[] = [
   { course: 'Color Theory in UI', students: 177, completion: 83, rating: 4.6, revenue: 1010 },
 ];
 
+/** Figma Analytics › Course performance rows (the design repeats Advanced Figma Prototyping once). */
+export const ANALYTICS_ROWS: CourseRevenue[] = [
+  COURSE_STATS[0], COURSE_STATS[1], COURSE_STATS[1], COURSE_STATS[2],
+  { course: 'Color Theory in UI', students: 177, completion: 83, rating: 4.3, revenue: 1010 },
+];
+
 export type PayoutStatus = 'paid' | 'pending' | 'processing';
 export interface Payout { id: string; date: string; amount: number; method: string; status: PayoutStatus }
 export const PAYOUTS: Payout[] = [
