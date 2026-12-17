@@ -216,7 +216,7 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .theme-tile__preview--system .theme-tile__card { background: linear-gradient(to bottom right, var(--colors-white) 50%, var(--neutral-900) 50%); border-color: var(--neutral-700); }
 @media (max-width: 767px) { .theme-picker { gap: var(--gap-md); padding: var(--padding-md); } }
 .settings-card .lms-card { gap: var(--gap-xl); } /* Figma Settings cards: 24px between header and content */
-.theme-tile__label { font-size: var(--size-base); line-height: var(--leading-3); } /* Figma theme labels are 16px */
+.theme-tile__label { font-size: var(--size-base); line-height: var(--leading-2); } /* Figma theme labels are 16px */
 
 
 .filters__group { display: flex; align-items: center; gap: var(--gap-md); margin-left: auto; }
