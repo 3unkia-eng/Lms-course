@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { Card, Input } from '../../components/core';
+import { Card } from '../../components/core';
 import './AudienceCard.css';
 
 /** Audience (Figma Analytics 1811:23521): learner level split as a donut with the total in the centre. One use, so it lives in features/. */
@@ -14,11 +13,9 @@ const R = 46;
 const C = 2 * Math.PI * R;
 
 export function AudienceCard() {
-  const [course, setCourse] = useState('all');
   let offset = 0;
   return (
-    <Card title="Audience" className="audience" headingLevel={2}
-      headerAside={<Input label="Course" hideLabel value={course} onChange={setCourse} options={[{ value: 'all', label: 'All courses' }, { value: 'ds', label: 'Design Systems 101' }, { value: 'fp', label: 'Advanced Figma Prototyping' }]} className="audience__select" />}>
+    <Card title="Audience" className="audience" headingLevel={2}>
       <div className="audience__body">
         <div className="audience__donut">
           <svg viewBox="0 0 120 120" role="img" aria-label="Learners by level">

@@ -118,8 +118,8 @@ export default function CourseEditor() {
             <CourseDetails showErrors={showErrors} />
             <AddSessions />
             <ReviewSection course={course} />
+            {/* Figma "Footer actions": Cancel on the left, Save as draft + Publish on the right (desktop and mobile) */}
             <ActionBar
-              className="only-mobile"
               hideStartOnMobile
               start={<Button appearance="outlined" intent="neutral" onClick={onCancel}>Cancel</Button>}
               note={p.isLive ? undefined : p.reason}

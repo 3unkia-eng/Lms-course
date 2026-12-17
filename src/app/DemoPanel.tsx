@@ -206,6 +206,7 @@ export function DemoPanel() {
             <legend>App</legend>
             <label className="demo-panel__check"><input type="checkbox" checked={settings.offline} onChange={(e) => set({ offline: e.target.checked })} /><span>Offline</span></label>
             <label className="demo-panel__check"><input type="checkbox" checked={settings.sessionExpired} onChange={(e) => set({ sessionExpired: e.target.checked })} /><span>Session expired</span></label>
+            <label className="demo-panel__check"><input type="checkbox" checked={settings.newCourseSample} onChange={(e) => set({ newCourseSample: e.target.checked })} /><span>New course starts with sample data</span></label>
             <div className="demo-panel__field"><span id="dp-latency">Latency</span>
               <Select id="dp-latency-s" labelledBy="dp-latency" value={String(settings.latency)} options={[{ value: '0', label: 'None' }, { value: '700', label: 'Normal' }, { value: '2500', label: 'Slow' }]} onChange={(v) => set({ latency: Number(v) })} />
             </div>

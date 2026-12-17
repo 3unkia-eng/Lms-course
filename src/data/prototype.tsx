@@ -23,6 +23,8 @@ export interface PrototypeSettings {
   latency: number;
   offline: boolean;
   sessionExpired: boolean;
+  /** New course starts filled with the Figma sample (Introduction to UI Design, 4 sessions) instead of empty */
+  newCourseSample: boolean;
 }
 
 const DEFAULTS: PrototypeSettings = {
@@ -37,6 +39,7 @@ const DEFAULTS: PrototypeSettings = {
   latency: 700,
   offline: false,
   sessionExpired: false,
+  newCourseSample: true,
 };
 
 const STORAGE_KEY = 'lms-prototype:settings:v1';

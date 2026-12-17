@@ -1,16 +1,14 @@
 import { useMemo, useState } from 'react';
-import { Mail, MoreVertical, UserMinus, UserRound, Users as UsersIcon } from 'lucide-react';
+import { Users as UsersIcon } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, Users, CheckCircle2, Clock } from '../components/icons';
 import { AppShell } from '../components/composite';
-import { Avatar, Badge, Button, Dialog, EmptyState, IconButton, Input, Menu, Tabs } from '../components/core';
-import { useToast } from '../app/toast';
-import { STUDENTS, type Student, type StudentStatus } from '../data/mock';
+import { Avatar, Badge, Button, EmptyState, Input, Tabs } from '../components/core';
+import { STUDENTS, type StudentStatus } from '../data/mock';
 import { Stat } from './Dashboard';
 import './pages.css';
 import './pages-extra.css';
 import { DemoRegion } from '../features/demo/DemoRegion';
-import { useDemoControl, failOption } from '../data/demo';
 
 /**
  * Students (not in Figma yet; built from the design system: Page header, Stat card, Tabs, Input,
@@ -22,7 +20,10 @@ const STATUS: Record<StudentStatus, { badge: 'info' | 'published' | 'neutral'; l
   completed: { badge: 'published', label: 'Completed' },
   inactive: { badge: 'neutral', label: 'Inactive' },
 };
-const COURSES = Array.from(new Set(STUDENTS.map((s) => s.course)));
+/** The students listed in Figma 1795:18674 (7 rows, no row menu); the tab counters are counted from these rows. */
+const FIGMA_ROWS = ['kimiya-kalhor', 'sheida-bakhshi', 'ali-parsa', 'neda-maleki', 'reza-karimi', 'mina-ahmadi', 'omid-rahimi'];
+const LISTED = FIGMA_ROWS.map((id) => STUDENTS.find((s) => s.id === id)!);
+const COURSES = Array.from(new Set(LISTED.map((s) => s.course)));
 
 export function StatusBadge({ status }: { status: StudentStatus }) {
   return <Badge status={STATUS[status].badge}>{STATUS[status].label}</Badge>;
@@ -30,13 +31,10 @@ export function StatusBadge({ status }: { status: StudentStatus }) {
 
 export default function Students() {
   const navigate = useNavigate();
-  const toast = useToast();
-  const [students, setStudents] = useState(STUDENTS);
+  const students = LISTED;
   const [filter, setFilter] = useState<Filter>('all');
   const [q, setQ] = useState('');
   const [course, setCourse] = useState('');
-  const [removing, setRemoving] = useState<Student | null>(null);
-  const removeResult = useDemoControl({ id: 'students.remove', group: 'Remove student', label: 'Remove', dialog: true, target: 'dialog[open]', options: failOption('Fails') }, !!removing);
 
   const count = (f: Filter) => students.filter((s) => f === 'all' || s.status === f).length;
   const list = useMemo(
@@ -75,8 +73,11 @@ export default function Students() {
                 { value: 'inactive', label: `Inactive (${count('inactive')})` },
               ]}
             />
-            <Input className="filters__field" label="Search students" hideLabel type="search" value={q} onChange={setQ} placeholder="Search by name or email" leadingIcon={<Search />} />
-            <Input className="filters__field" label="Course" hideLabel value={course} onChange={setCourse} options={[{ value: '', label: 'All courses' }, ...COURSES.map((c) => ({ value: c, label: c }))]} />
+            {/* Figma: search and course filter sit together on the right, 12px apart */}
+            <div className="filters__group">
+              <Input className="filters__field" label="Search students" hideLabel type="search" value={q} onChange={setQ} placeholder="Search by name or email" leadingIcon={<Search />} />
+              <Input className="filters__field" label="Course" hideLabel value={course} onChange={setCourse} options={[{ value: '', label: 'All courses' }, ...COURSES.map((c) => ({ value: c, label: c }))]} />
+            </div>
           </div>
 
           <div id="students-panel" role="tabpanel" aria-labelledby={`tab-${filter}`}>
@@ -96,7 +97,6 @@ export default function Students() {
                       <th scope="col" className="data-table__optional">Course</th>
                       <th scope="col" className="data-table__optional">Last active</th>
                       <th scope="col">Status</th>
-                      <th scope="col"><span className="visually-hidden">Actions</span></th>
                     </tr>
                   </thead>
                   <tbody>
@@ -113,17 +113,6 @@ export default function Students() {
                         <td className="data-table__optional">{s.course}</td>
                         <td className="data-table__muted data-table__optional">{s.lastActive}</td>
                         <td><StatusBadge status={s.status} /></td>
-                        <td className="data-table__num">
-                          <Menu
-                            label={`Actions for ${s.name}`}
-                            items={[
-                              { label: 'View profile', icon: <UserRound />, onSelect: () => navigate(`/students/${s.id}`) },
-                              { label: 'Send message', icon: <Mail />, onSelect: () => navigate(`/messages?to=${s.id}`) },
-                              { label: 'Remove from course', icon: <UserMinus />, danger: true, dividerBefore: true, onSelect: () => setRemoving(s) },
-                            ]}
-                            trigger={(p) => <IconButton {...p} appearance="ghost" label={`Actions for ${s.name}`} icon={<MoreVertical />} />}
-                          />
-                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -134,25 +123,6 @@ export default function Students() {
         </div>
       </div>
       </DemoRegion>
-
-      <Dialog
-        open={!!removing}
-        title={`Remove ${removing?.name ?? ''}?`}
-        onClose={() => setRemoving(null)}
-        actions={
-          <>
-            <Button fullWidth intent="danger" onClick={() => {
-              if (removeResult === 'fails') { toast.show({ tone: 'error', message: 'Couldn’t remove the student. Try again.' }); return; }
-              setStudents((l) => l.filter((x) => x.id !== removing!.id));
-              toast.show({ tone: 'success', message: `${removing!.name} was removed from ${removing!.course}.` });
-              setRemoving(null);
-            }}>Remove</Button>
-            <Button fullWidth appearance="outlined" intent="neutral" onClick={() => setRemoving(null)}>Cancel</Button>
-          </>
-        }
-      >
-        They lose access to {removing?.course}. Their progress is kept for 30 days in case you add them back.
-      </Dialog>
     </AppShell>
   );
 }

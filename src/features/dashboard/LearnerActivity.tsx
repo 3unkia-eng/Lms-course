@@ -29,7 +29,7 @@ const LEVELS: HeatmapLevel[][] = [
   [0, 1, 2, 2, 3, 2],
 ];
 
-/** `periods` (Analytics, Figma 1811:23521) adds the Morning / Afternoon / Evening split under the scale. */
+/** `periods` (Analytics, Figma 1811:23521) keeps the card title and adds the Morning / Afternoon / Evening split under the scale. */
 export function LearnerActivity({ periods = false }: { periods?: boolean } = {}) {
   const [ref, inView] = useInView<HTMLDivElement>();
   return (
