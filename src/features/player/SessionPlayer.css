@@ -24,3 +24,7 @@
 .player__text span { display: inline-flex; align-items: center; gap: var(--gap-xs); color: var(--text-secondary); font-size: var(--size-xs); line-height: var(--leading-1); }
 .player__text svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 @media (max-width: 1023px) { .player { grid-template-columns: minmax(0, 1fr); } }
+
+.player__video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); background: var(--neutral-900); object-fit: contain; }
+.player__screen--file { align-items: center; justify-content: center; gap: var(--gap-md); text-align: center; }
+.player__screen--file svg { width: var(--icon-size-xl, calc(var(--spacing-1) * 8)); height: var(--icon-size-xl, calc(var(--spacing-1) * 8)); }

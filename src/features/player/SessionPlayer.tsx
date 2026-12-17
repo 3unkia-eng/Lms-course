@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { FileText, Pause, Play, Settings, SkipBack, SkipForward, Subtitles, Volume2, Maximize, PlayCircle, Video } from 'lucide-react';
 import { Badge, Button, Dialog, EmptyState } from '../../components/core';
 import { useDemoControl, failOption } from '../../data/demo';
+import { mediaUrl } from '../../data/media';
 import { sessionLength } from '../../data/rules';
 import type { Course } from '../../data/types';
 import './SessionPlayer.css';
@@ -18,6 +19,16 @@ export function SessionPlayer({ course, index, onClose, onSelect }: { course: Co
   useEffect(() => { if (open) { setPlaying(false); setRetried(0); } }, [index, open]);
   const i = index ?? 0;
   const s = course.sessions[i];
+  /** The instructor's own upload, kept in the browser; sample courses have none and show the sample screen */
+  const [src, setSrc] = useState<string | null>(null);
+  const sid = s?.id;
+  useEffect(() => {
+    setSrc(null);
+    if (!open || !sid) return;
+    let alive = true;
+    mediaUrl(sid).then((u) => { if (alive) setSrc(u); });
+    return () => { alive = false; };
+  }, [open, sid]);
   if (!s) return null;
   const length = sessionLength(s);
   const total = Math.max(s.duration, 1) * 60;
@@ -29,6 +40,14 @@ export function SessionPlayer({ course, index, onClose, onSelect }: { course: Co
         <div className="player__main">
           {video === 'fails' ? (
             <EmptyState key={retried} tone="error" title="This video can’t be played" description="The file didn’t load or isn’t supported. Check your connection and try again." action={<Button size="sm" onClick={() => setRetried((n) => n + 1)}>Retry</Button>} />
+          ) : src && s.file?.kind === 'video' ? (
+            <video key={src} className="player__video" src={src} controls autoPlay playsInline aria-label={`Video: ${s.title}`} />
+          ) : src && s.file?.kind === 'pdf' ? (
+            <div className="player__screen player__screen--file">
+              <FileText aria-hidden />
+              <strong>{s.file.name}</strong>
+              <Button size="sm" onClick={() => window.open(src, '_blank', 'noopener')}>Open the PDF</Button>
+            </div>
           ) : (
           <div className="player__screen">
             <button type="button" className="player__play" aria-label={playing ? 'Pause' : 'Play'} onClick={() => setPlaying((p) => !p)}>
