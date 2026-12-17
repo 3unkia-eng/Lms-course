@@ -170,7 +170,7 @@
   position: relative;
   display: flex; align-items: flex-start; gap: var(--gap-sm);
   width: 100%;
-  padding: var(--padding-sm);
+  padding: calc(var(--spacing-1) * 2.75) var(--padding-sm); /* Figma row pitch 62 */
   border: 0; border-radius: var(--radius-md);
   background: none; color: inherit; font: inherit; text-align: left;
   cursor: pointer;
@@ -190,7 +190,7 @@
   display: flex; align-items: center; gap: var(--gap-md);
   padding: var(--padding-md);
   border-radius: var(--radius-md);
-  background: var(--surface-secondary-default);
+  background: var(--background-primary); /* Figma: black chip inside the card */
   color: var(--text-secondary);
   font-size: var(--size-sm); line-height: var(--leading-2);
 }

@@ -1,4 +1,4 @@
-import { Star, TrendingUp } from 'lucide-react';
+import { Star, ChartColumn } from 'lucide-react';
 import { Clock, Users } from '../components/icons';
 import { AppShell } from '../components/composite';
 import { Card, ProgressBar } from '../components/core';
@@ -25,7 +25,7 @@ export default function Analytics() {
       <section className="stats-grid" aria-label="Analytics overview">
         <Stat title="New enrollments" icon={<Users />} value={f.enroll} trend={f.d1} caption={f.caption} />
         <Stat title="Watch time" icon={<Clock />} value={f.watch} trend={f.d2} caption={f.caption} />
-        <Stat title="Completion rate" icon={<TrendingUp />} value={f.completion} trend={f.d3} caption={f.caption} />
+        <Stat title="Completion rate" icon={<ChartColumn />} value={f.completion} trend={f.d3} caption={f.caption} />
         <Stat title="Avg. rating" icon={<Star />} value={f.rating} trend={f.d4} caption={f.caption} />
       </section>
       <div className="dashboard-overview dashboard-overview--columns">

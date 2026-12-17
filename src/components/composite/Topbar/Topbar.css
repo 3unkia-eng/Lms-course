@@ -47,3 +47,6 @@
   .lms-topbar .lms-breadcrumb__current { font-size: var(--size-base); line-height: var(--leading-3); font-weight: var(--weight-semibold); }
   .lms-topbar--searching .lms-topbar__avatar-btn { display: none; }
 }
+
+/* Figma Topbar › Actions: bell sits 6px from the avatar (search → bell stays 16) */
+@media (min-width: 1024px) { .lms-topbar .lms-icon-button { margin-inline-end: calc((var(--gap-lg) - var(--spacing-1-5)) * -1); } }
