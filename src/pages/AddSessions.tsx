@@ -139,7 +139,12 @@ export default function AddSessions() {
     if (run !== uploadRun.current) return;
     setUpload({ state: 'idle' });
     setDoneModal({ name: file.name, text: kind === 'video' ? (measured ? `${formatClock(measured)} long` : 'Length could not be read') : `${pageCount} ${pageCount === 1 ? 'page' : 'pages'}` });
-    window.setTimeout(() => { if (alive.current) setDoneModal(null); }, 1800);
+    window.setTimeout(() => {
+      if (!alive.current) return;
+      setDoneModal(null);
+      // The uploaded video is the next thing to look at: bring its player into view, like Studio-style uploaders do
+      window.setTimeout(() => document.getElementById('session-form')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 250);
+    }, 1800);
     setDraft((d) => ({
       ...d,
       title: d.title || file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/^./, (ch) => ch.toUpperCase()),
@@ -324,7 +329,7 @@ export default function AddSessions() {
           description={savedAs ? `Saved automatically as session ${savedAs}. Change anything and press Save changes, or add another.` : editing ? 'Update this lesson and save.' : hasContent(draft.type) ? 'Drop the file first. We fill in the title and save the session for you.' : 'Add a lesson to this course.'}
           as="aside"
         >
-          <form className="stack gap-lg" onSubmit={(e) => { e.preventDefault(); onSave(); }} noValidate>
+          <form id="session-form" className="stack gap-lg" onSubmit={(e) => { e.preventDefault(); onSave(); }} noValidate>
             {(showTypes || !hasContent(draft.type)) ? (
             <ChoiceGroup
               label="Session type"
