@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
-import { CircleCheck, CircleHelp, Radio, ExternalLink, Replace, FileText, Loader2, TriangleAlert, Upload as UploadIcon, X } from 'lucide-react';
+import { CircleCheck, NotebookPen, Radio, ExternalLink, Replace, FileText, Loader2, TriangleAlert, Upload as UploadIcon, X } from 'lucide-react';
 import { Calendar, Clock, Plus, Trash2, Video } from '../components/icons';
 import { Button, Card, Dialog, ChoiceGroup, IconButton, Input, ProgressBar, Toggle } from '../components/core';
 import { mediaUrl, saveMedia } from '../data/media';
@@ -37,7 +37,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 const SESSION_CHOICES = [
   { value: 'video' as const, title: 'Video', description: 'Recorded lesson', icon: <Video /> },
   { value: 'article' as const, title: 'Article', description: 'Read and learn', icon: <FileText /> },
-  { value: 'quiz' as const, title: 'Quiz', description: 'Test knowledge', icon: <CircleHelp /> },
+  { value: 'quiz' as const, title: 'Quiz', description: 'Test knowledge', icon: <NotebookPen /> },
   { value: 'live' as const, title: 'Live session', description: 'Teach in real time', icon: <Radio /> },
 ];
 
