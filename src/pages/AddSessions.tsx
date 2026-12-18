@@ -50,7 +50,6 @@ const SESSION_CHOICES = [
 ];
 
 export default function AddSessions() {
-  const [showTypes, setShowTypes] = useState(false);
   /** Figma Modal "Add session": opens for Video and Article, holds the file, the upload progress and the title */
   const [modal, setModal] = useState(false);
   const [removingFile, setRemovingFile] = useState(false);
@@ -90,7 +89,7 @@ export default function AddSessions() {
   /** Local preview of the picked file (prototype: the file never leaves the browser) */
   const [preview, setPreview] = useState<string | null>(null);
   /** Number of the session that was just saved by itself (the form stays open on it, with its preview) */
-  const [savedAs, setSavedAs] = useState<number | null>(null);
+  const [, setSavedAs] = useState<number | null>(null);
   /** URL owned by the media store (shared with the player): the form must not revoke it */
   const sharedUrl = useRef<string | null>(null);
   useEffect(() => () => { if (preview && preview !== sharedUrl.current) URL.revokeObjectURL(preview); }, [preview]);
@@ -110,7 +109,7 @@ export default function AddSessions() {
   if (!course) return null;
 
   const count = course.sessions.length;
-  const resetForm = () => { setModal(false); setShowTypes(false); uploadRun.current++; pickedFile.current = null; setDraft(EMPTY); setUpload({ state: 'idle' }); setPreview(null); setSavedAs(null); };
+  const resetForm = () => { setModal(false); uploadRun.current++; pickedFile.current = null; setDraft(EMPTY); setUpload({ state: 'idle' }); setPreview(null); setSavedAs(null); };
 
   /** Figma v3 Add session › File upload: validate, "upload" with progress, then read the duration from the file */
   const handleFile = async (file: File | undefined) => {
@@ -176,30 +175,16 @@ export default function AddSessions() {
   const onDrop = (e: DragEvent) => { e.preventDefault(); setDrag(false); handleFile(e.dataTransfer.files?.[0]); };
   const removeFile = () => { pickedFile.current = null; setDraft((d) => ({ ...d, file: null })); setPreview(null); };
   const cancelUpload = () => { uploadRun.current++; setUpload({ state: 'idle' }); setPreview(null); toast.show({ tone: 'info', message: 'Upload cancelled.' }); };
-  /** Choosing a type only selects it (Figma Choice card · selected). Quiz and Live open the New session form at once. */
+  /** Every type card opens its modal at once (Video, Article, Quiz, Live share the same Dialog) */
   const pickType = (v: string) => {
     const type = v as SessionType;
     setEditing(null); resetForm();
     setDraft((d) => ({ ...d, type }));
-    if (!hasContent(type)) { setShowTypes(true); setTimeout(() => titleRef.current?.focus(), 50); }
-  };
-  /** Video and Article: open the Add session modal (drop the file first, the title follows from its name). Quiz and Live: the form. */
-  const addNew = () => {
-    const type = draft.type;
-    setEditing(null); resetForm();
-    setDraft((d) => ({ ...d, type }));
-    if (hasContent(type)) setModal(true);
-    else { setShowTypes(true); setTimeout(() => titleRef.current?.focus(), 50); }
+    setModal(true);
   };
   const typeChooser = (
-    <ChoiceGroup label="What do you want to add?" value={draft.type} options={SESSION_CHOICES} onChange={pickType} />
+    <ChoiceGroup label="What do you want to add?" value={modal && !editing ? draft.type : ''} options={SESSION_CHOICES} onChange={pickType} />
   );
-  const ADD_LABEL: Record<SessionType, string> = { video: 'Upload new video', article: 'Upload new article (PDF)', quiz: 'Add quiz', live: 'Schedule live session' };
-  const focusForm = () => {
-    titleRef.current?.focus();
-    titleRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
-  };
-
   const onSave = (): boolean => {
     // F3: a title, plus the content (video/PDF) or, for live sessions, when it starts
     const e: typeof errors = {};
@@ -256,7 +241,6 @@ export default function AddSessions() {
   const onModalDone = () => {
     if (upload.state === 'uploading') return;
     if (!onSave()) return;
-    window.setTimeout(() => document.querySelector('#section-preview .session-list > :last-child')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300);
   };
   const onModalCancel = () => { uploadRun.current++; pickedFile.current = null; resetForm(); setEditing(null); setErrors({}); };
 
@@ -269,13 +253,12 @@ export default function AddSessions() {
     const [date = '', time = ''] = s.startsAt?.split('T') ?? [];
     setDraft({ title: s.title, type: s.type, freePreview: s.freePreview, file: s.file ?? null, date, time, minutes: s.file && !s.file.seconds ? String(s.duration) : '', questions: s.questions?.length ? s.questions.map((q) => ({ ...q, options: [...q.options] })) : [blankQuestion()] });
     if (s.file) mediaUrl(s.id).then((u) => { if (u && editingRef.current === s.id) { sharedUrl.current = u; setPreview(u); } });
-    focusForm();
+    setModal(true);
   };
 
   /** The "New session" form only appears once there is something to name: a file chosen or uploading, an upload error, an edit, a saved session, or a quiz/live session picked. */
   onEditRef.current = (id) => { const found = course.sessions.find((x) => x.id === id); if (found) onEdit(found); };
   onDeletedRef.current = (id) => { if (editingRef.current === id) { setEditing(null); resetForm(); } };
-  const formVisible = showTypes || !!editing || !!savedAs;
 
   const contentBlock = (
       <div className="field">
@@ -372,21 +355,67 @@ export default function AddSessions() {
         form
         open={modal}
         dismissible={upload.state !== 'uploading'}
-        title="Add session"
-        description={`Drop ${draft.file ? `the ${draft.file.kind === 'pdf' ? 'PDF' : 'video'}` : 'a video or a PDF'} first. We fill in the title and length, and save the session for you.`}
+        large={draft.type === 'quiz'}
+        title={editing ? 'Edit session' : { video: 'Add video', article: 'Add article', quiz: 'Add quiz', live: 'Schedule live session' }[draft.type]}
+        description={editing ? 'Update this session and save.' : hasContent(draft.type) ? `Drop ${draft.file ? `the ${draft.file.kind === 'pdf' ? 'PDF' : 'video'}` : draft.type === 'video' ? 'a video' : 'a PDF'} first. We fill in the title and length for you.` : draft.type === 'quiz' ? 'Write the questions and mark the right answer for each.' : 'Pick when it starts. Students get a reminder.'}
         onClose={onModalCancel}
         actions={
           <>
             <Button appearance="outlined" intent="neutral" onClick={onModalCancel}>Cancel</Button>
-            <Button disabled={!draft.file || upload.state === 'uploading'} onClick={onModalDone}>Done</Button>
+            <Button disabled={(hasContent(draft.type) && !draft.file) || upload.state === 'uploading'} onClick={onModalDone}>{editing ? 'Save changes' : hasContent(draft.type) ? 'Done' : 'Save session'}</Button>
           </>
         }
       >
         {modal && (
           <div className="stack gap-lg">
             {hasContent(draft.type) && contentBlock}
-            <Input ref={titleRef} label="Session title" value={draft.title} onChange={(v) => { setDraft({ ...draft, title: v }); if (v.trim()) setErrors((x) => ({ ...x, title: undefined })); }} placeholder="e.g. Color in interfaces" error={errors.title} required />
-            {!draft.file && upload.state !== 'uploading' && <p className="setting-row__hint" role="status">Done turns on once a file is added.</p>}
+            {(!hasContent(draft.type) || draft.file || upload.state === 'uploading') && (
+              <Input ref={titleRef} label="Session title" value={draft.title} onChange={(v) => { setDraft({ ...draft, title: v }); if (v.trim()) setErrors((x) => ({ ...x, title: undefined })); }} placeholder="e.g. Color in interfaces" error={errors.title} required />
+            )}
+        {draft.type === 'quiz' && (
+          <div className="quiz-builder" id="quiz-builder">
+            <span className="field__label">Questions</span>
+            {draft.questions.map((q, qi) => {
+              const setQ = (next: QuizQuestion) => { setDraft((d) => ({ ...d, questions: d.questions.map((x, i) => (i === qi ? next : x)) })); setErrors((x) => ({ ...x, questions: undefined })); };
+              return (
+                <fieldset key={qi} className="quiz-builder__question">
+                  <legend className="visually-hidden">Question {qi + 1}</legend>
+                  <div className="quiz-builder__row">
+                    <Input className="quiz-builder__grow" label={`Question ${qi + 1}`} value={q.text} onChange={(v) => setQ({ ...q, text: v })} placeholder="e.g. What does a design token store?" />
+                    {draft.questions.length > 1 && <IconButton appearance="ghost" label={`Remove question ${qi + 1}`} icon={<Trash2 />} onClick={() => setDraft((d) => ({ ...d, questions: d.questions.filter((_, i) => i !== qi) }))} />}
+                  </div>
+                  {q.options.map((o, oi) => (
+                    <div key={oi} className="quiz-builder__row quiz-builder__answer">
+                      <input type="radio" className="quiz-builder__radio" name={`correct-${qi}`} checked={q.correct === oi} onChange={() => setQ({ ...q, correct: oi })} aria-label={`Mark answer ${oi + 1} of question ${qi + 1} as the right one`} />
+                      <Input className="quiz-builder__grow" label={`Answer ${oi + 1} of question ${qi + 1}`} hideLabel value={o} onChange={(v) => setQ({ ...q, options: q.options.map((x, i) => (i === oi ? v : x)) })} placeholder={`Answer ${oi + 1}${q.correct === oi ? ' (right answer)' : ''}`} />
+                      {q.options.length > 2 && <IconButton appearance="ghost" label={`Remove answer ${oi + 1} of question ${qi + 1}`} icon={<X />} onClick={() => setQ({ ...q, options: q.options.filter((_, i) => i !== oi), correct: q.correct === oi ? 0 : q.correct > oi ? q.correct - 1 : q.correct })} />}
+                    </div>
+                  ))}
+                  {q.options.length < 4 && <Button size="sm" appearance="ghost" intent="neutral" leadingIcon={<Plus />} onClick={() => setQ({ ...q, options: [...q.options, ''] })}>Add answer</Button>}
+                </fieldset>
+              );
+            })}
+            <Button appearance="outlined" intent="neutral" leadingIcon={<Plus />} onClick={() => setDraft((d) => ({ ...d, questions: [...d.questions, blankQuestion()] }))}>Add question</Button>
+            <p className="setting-row__hint">Pick the round button next to the right answer.</p>
+            {errors.questions && <p className="quiz-builder__error" role="alert">{errors.questions}</p>}
+          </div>
+        )}
+        {draft.type === 'live' && (
+          <div className="field-row">
+            <Input ref={dateRef} label="Date" type="date" value={draft.date} min={today()} onChange={(v) => setDraft({ ...draft, date: v })} leadingIcon={<Calendar />} error={errors.date} required />
+            <Input ref={timeRef} label="Start time" type="time" value={draft.time} onChange={(v) => setDraft({ ...draft, time: v })} leadingIcon={<Clock />} error={errors.time} required />
+          </div>
+        )}
+        {(editing || !hasContent(draft.type)) && (
+          <div className="setting-row">
+            <div className="setting-row__text">
+              <span className="setting-row__title">Free preview</span>
+              <span className="setting-row__hint" id="preview-hint">Anyone can watch this session before enrolling</span>
+            </div>
+            <Toggle label="Free preview" describedBy="preview-hint" checked={draft.freePreview} onChange={(v) => setDraft({ ...draft, freePreview: v })} />
+          </div>
+        )}
+            {hasContent(draft.type) && !draft.file && upload.state !== 'uploading' && <p className="setting-row__hint" role="status">Done turns on once a file is added.</p>}
           </div>
         )}
       </Dialog>
@@ -406,74 +435,8 @@ export default function AddSessions() {
       <div className="wizard-grid">
         <Card title="Sessions" description={count > 0 ? `${count} ${count === 1 ? 'session' : 'sessions'} · ${formatMinutes(totalMinutes(course))} total. They are listed under Curriculum below.` : undefined}>
           {typeChooser}
-          <Button appearance="outlined" intent="neutral" leadingIcon={<Plus />} fullWidth className="add-session" onClick={addNew}>{ADD_LABEL[draft.type]}</Button>
         </Card>
 
-        {formVisible && <Card
-          title={savedAs ? 'Session saved' : editing ? 'Edit session' : 'New session'}
-          description={savedAs ? `Saved automatically as session ${savedAs}. Change anything and press Save changes, or add another.` : editing ? 'Update this lesson and save.' : hasContent(draft.type) ? 'Drop the file first. We fill in the title and save the session for you.' : 'Add a lesson to this course.'}
-          as="aside"
-        >
-          <form id="session-form" className="stack gap-lg" onSubmit={(e) => { e.preventDefault(); onSave(); }} noValidate>
-            {hasContent(draft.type) && contentBlock}
-            {(editing || !hasContent(draft.type) || draft.file || upload.state === 'uploading') && (
-            <Input ref={titleRef} label="Session title" value={draft.title} onChange={(v) => { setDraft({ ...draft, title: v }); if (v.trim()) setErrors((x) => ({ ...x, title: undefined })); }} placeholder="e.g. Color in interfaces" helper={!editing && hasContent(draft.type) && (draft.file || upload.state === 'uploading') ? 'Filled in from the file name. Change it any time.' : undefined} error={errors.title} required />
-            )}
-            {draft.type === 'quiz' && (
-              <div className="quiz-builder" id="quiz-builder">
-                <span className="field__label">Questions</span>
-                {draft.questions.map((q, qi) => {
-                  const setQ = (next: QuizQuestion) => { setDraft((d) => ({ ...d, questions: d.questions.map((x, i) => (i === qi ? next : x)) })); setErrors((x) => ({ ...x, questions: undefined })); };
-                  return (
-                    <fieldset key={qi} className="quiz-builder__question">
-                      <legend className="visually-hidden">Question {qi + 1}</legend>
-                      <div className="quiz-builder__row">
-                        <Input className="quiz-builder__grow" label={`Question ${qi + 1}`} value={q.text} onChange={(v) => setQ({ ...q, text: v })} placeholder="e.g. What does a design token store?" />
-                        {draft.questions.length > 1 && <IconButton appearance="ghost" label={`Remove question ${qi + 1}`} icon={<Trash2 />} onClick={() => setDraft((d) => ({ ...d, questions: d.questions.filter((_, i) => i !== qi) }))} />}
-                      </div>
-                      {q.options.map((o, oi) => (
-                        <div key={oi} className="quiz-builder__row quiz-builder__answer">
-                          <input type="radio" className="quiz-builder__radio" name={`correct-${qi}`} checked={q.correct === oi} onChange={() => setQ({ ...q, correct: oi })} aria-label={`Mark answer ${oi + 1} of question ${qi + 1} as the right one`} />
-                          <Input className="quiz-builder__grow" label={`Answer ${oi + 1} of question ${qi + 1}`} hideLabel value={o} onChange={(v) => setQ({ ...q, options: q.options.map((x, i) => (i === oi ? v : x)) })} placeholder={`Answer ${oi + 1}${q.correct === oi ? ' (right answer)' : ''}`} />
-                          {q.options.length > 2 && <IconButton appearance="ghost" label={`Remove answer ${oi + 1} of question ${qi + 1}`} icon={<X />} onClick={() => setQ({ ...q, options: q.options.filter((_, i) => i !== oi), correct: q.correct === oi ? 0 : q.correct > oi ? q.correct - 1 : q.correct })} />}
-                        </div>
-                      ))}
-                      {q.options.length < 4 && <Button size="sm" appearance="ghost" intent="neutral" leadingIcon={<Plus />} onClick={() => setQ({ ...q, options: [...q.options, ''] })}>Add answer</Button>}
-                    </fieldset>
-                  );
-                })}
-                <Button appearance="outlined" intent="neutral" leadingIcon={<Plus />} onClick={() => setDraft((d) => ({ ...d, questions: [...d.questions, blankQuestion()] }))}>Add question</Button>
-                <p className="setting-row__hint">Pick the round button next to the right answer.</p>
-                {errors.questions && <p className="quiz-builder__error" role="alert">{errors.questions}</p>}
-              </div>
-            )}
-            {draft.type === 'live' && (
-              <div className="field-row">
-                <Input ref={dateRef} label="Date" type="date" value={draft.date} min={today()} onChange={(v) => setDraft({ ...draft, date: v })} leadingIcon={<Calendar />} error={errors.date} required />
-                <Input ref={timeRef} label="Start time" type="time" value={draft.time} onChange={(v) => setDraft({ ...draft, time: v })} leadingIcon={<Clock />} error={errors.time} required />
-              </div>
-            )}
-            {(editing || !hasContent(draft.type)) && (
-              <div className="setting-row">
-                <div className="setting-row__text">
-                  <span className="setting-row__title">Free preview</span>
-                  <span className="setting-row__hint" id="preview-hint">Anyone can watch this session before enrolling</span>
-                </div>
-                <Toggle label="Free preview" describedBy="preview-hint" checked={draft.freePreview} onChange={(v) => setDraft({ ...draft, freePreview: v })} />
-              </div>
-            )}
-            {(editing || !hasContent(draft.type) || draft.file || upload.state === 'uploading') && (
-            <Button type="submit" fullWidth disabled={upload.state === 'uploading'}>
-              {editing ? 'Save changes' : hasContent(draft.type) ? 'Done' : 'Save session'}
-            </Button>
-            )}
-            {editing && (
-              <Button appearance="outlined" intent="neutral" fullWidth onClick={() => { setEditing(null); resetForm(); setErrors({}); }}>
-                {savedAs ? 'Add another session' : 'Cancel editing'}
-              </Button>
-            )}
-          </form>
-        </Card>}
       </div>
     </section>
   );
