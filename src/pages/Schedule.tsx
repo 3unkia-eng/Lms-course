@@ -1,6 +1,6 @@
 import { useState, type FocusEvent, type MouseEvent } from 'react';
 import { CalendarX2 } from 'lucide-react';
-import { AppShell } from '../components/composite';
+import { AppShell, PageHeader } from '../components/composite';
 import { Button, Card, EmptyState, IconButton } from '../components/core';
 import { Tabs } from '../components/core/Tab/Tabs';
 import { Calendar, ChevronLeft, ChevronRight, Clock, Users } from '../components/icons';
@@ -13,22 +13,20 @@ import { DemoRegion } from '../features/demo/DemoRegion';
  * (10:00–17:00, current hour highlighted), events placed by start and end time with a coloured type bar.
  */
 type Kind = 'exam' | 'lecture' | 'workshop';
-interface Ev { id: string; day: number; kind: Kind; title: string; sub?: string; start: number; end: number; tone: 'warning' | 'error' | 'success' }
+interface Ev { id: string; x: number; w: number; day: number; kind: Kind; title: string; sub?: string; start: number; end: number; tone: 'warning' | 'error' | 'success' }
 
-const FROM = 10;
-const TO = 17.5;
 const DAYS: { n: number; label: string }[] = [
   { n: 10, label: 'Sat' }, { n: 11, label: 'Sun' }, { n: 12, label: 'Mon' }, { n: 13, label: 'Tue' }, { n: 14, label: 'Wed' }, { n: 15, label: 'Thu' }, { n: 16, label: 'Fri' },
 ];
 const EVENTS: Ev[] = [
-  { id: 'e1', day: 10, kind: 'exam', title: 'Exam', sub: 'Portfolio review · Cohort 3', start: 11, end: 12.6, tone: 'warning' },
-  { id: 'e2', day: 11, kind: 'lecture', title: 'Lecture', sub: 'UX design', start: 13.5, end: 15.8, tone: 'warning' },
-  { id: 'e3', day: 12, kind: 'lecture', title: 'Lecture', sub: 'UX design', start: 12.5, end: 13.8, tone: 'error' },
-  { id: 'e4', day: 12, kind: 'lecture', title: 'Lecture', sub: 'UX design', start: 16, end: 17.5, tone: 'warning' },
-  { id: 'e5', day: 13, kind: 'workshop', title: 'Workshop', sub: 'UX Research Basics', start: 12.4, end: 14.7, tone: 'success' },
-  { id: 'e6', day: 14, kind: 'workshop', title: 'Workshop', sub: 'UX Research Basics', start: 10.9, end: 13.2, tone: 'warning' },
-  { id: 'e7', day: 15, kind: 'workshop', title: 'Workshop', sub: 'UX Research Basics', start: 14.5, end: 16.8, tone: 'error' },
-  { id: 'e8', day: 16, kind: 'workshop', title: 'Workshop', sub: 'UX Research Basics', start: 10.8, end: 13, tone: 'success' },
+  { id: 'e1', x: 138, w: 206, day: 10, kind: 'exam', title: 'Exam', sub: 'Portfolio review · Cohort 3', start: 11, end: 12.6, tone: 'warning' },
+  { id: 'e2', x: 534, w: 298, day: 11, kind: 'lecture', title: 'Lecture', sub: 'UX design', start: 13.5, end: 15.8, tone: 'warning' },
+  { id: 'e3', x: 394, w: 168, day: 12, kind: 'lecture', title: 'Lecture', sub: 'UX design', start: 12.5, end: 13.8, tone: 'error' },
+  { id: 'e4', x: 922, w: 158, day: 12, kind: 'lecture', title: 'Lecture', sub: 'UX design', start: 16, end: 17.5, tone: 'warning' },
+  { id: 'e5', x: 393, w: 299, day: 13, kind: 'workshop', title: 'Workshop', sub: 'UX Research Basics', start: 12.4, end: 14.7, tone: 'success' },
+  { id: 'e6', x: 147, w: 299, day: 14, kind: 'workshop', title: 'Workshop', sub: 'UX Research Basics', start: 10.9, end: 13.2, tone: 'warning' },
+  { id: 'e7', x: 675, w: 299, day: 15, kind: 'workshop', title: 'Workshop', sub: 'UX Research Basics', start: 14.5, end: 16.8, tone: 'error' },
+  { id: 'e8', x: 272, w: 299, day: 16, kind: 'workshop', title: 'Workshop', sub: 'UX Research Basics', start: 10.8, end: 13, tone: 'success' },
 ];
 const HOURS = [10, 11, 12, 13, 14, 15, 16, 17];
 const NOW = 14;
@@ -50,7 +48,11 @@ const monthCells = (offset: number) => {
   const lead = (first.getDay() + 6) % 7;
   return [...Array.from({ length: lead }, () => ({ day: 0 })), ...Array.from({ length: days }, (_, i) => ({ day: i + 1 }))];
 };
-const pct = (h: number) => `${((h - FROM) / (TO - FROM)) * 100}%`;
+/** Figma 1676:12617 geometry: the track is 1080 wide; hour labels, half-hour ticks and events sit at fixed x */
+const TRACK = 1080;
+const HOUR_X: Record<number, number> = { 10: 86.5, 11: 215.5, 12: 344, 13: 474, 14: 604.8, 15: 734.9, 16: 864.9, 17: 994.5 };
+const TICK_X = [151.8, 279.4, 408.9, 539.5, 670.1, 799.6, 930.2];
+const px = (x: number) => `${(x / TRACK) * 100}%`;
 
 type View = 'week' | 'month' | 'list';
 const VIEWS = [{ value: 'week' as View, label: 'Week' }, { value: 'month' as View, label: 'Month' }, { value: 'list' as View, label: 'List' }];
@@ -86,6 +88,7 @@ export default function Schedule() {
       <div className="schedule-page">
         {/* Figma Schedule 1676:12617: controls on the right (no title or icon on the left), then 3 Stat cards, then the timeline */}
         <div className="schedule-toolbar" role="group" aria-label="Schedule controls">
+          <PageHeader heading="My Schedule" description="Your classes and upcoming sessions" />
           <Tabs<View> items={VIEWS} value={view} onChange={changeView} label="Schedule view" appearance="segmented" />
           <span className="schedule-toolbar__divider" aria-hidden />
           <Button appearance="outlined" intent="neutral" leadingIcon={<Calendar />} onClick={() => setOffset(0)}>Today</Button>
@@ -131,13 +134,13 @@ export default function Schedule() {
                 <span className="schedule__day" />
                 <div className="schedule__track" role="presentation">
                   {HOURS.map((h) => (
-                    <span key={h} className={h === NOW ? 'schedule__hour schedule__hour--now' : 'schedule__hour'} style={{ left: pct(h) }}>{`${h}:00`}</span>
+                    <span key={h} className={h === NOW ? 'schedule__hour schedule__hour--now' : 'schedule__hour'} style={{ left: px(HOUR_X[h]) }}>{`${h}:00`}</span>
                   ))}
-                  {HOURS.slice(0, -1).map((h) => <span key={`t${h}`} className="schedule__tick" style={{ left: pct(h + 0.5) }} aria-hidden />)}
+                  {TICK_X.map((x) => <span key={`t${x}`} className="schedule__tick" style={{ left: px(x) }} aria-hidden />)}
                 </div>
               </div>
               {DAYS.map((d) => (
-                <div className="schedule__row" role="row" key={d.n}>
+                <div className={EVENTS.some((e) => e.day === d.n && e.kind === 'workshop') ? 'schedule__row schedule__row--tall' : 'schedule__row'} role="row" key={d.n}>
                   <span className={d.n === today ? 'schedule__day schedule__day--today' : 'schedule__day'} role="rowheader">
                     <strong>{d.n}</strong>
                     <span>{d.label}</span>
@@ -149,8 +152,8 @@ export default function Schedule() {
                         type="button"
                         role="gridcell"
                         aria-pressed={selected === e.id}
-                        className={`schedule__event schedule__event--${e.tone}${e.title.startsWith('Workshop') ? ' schedule__event--wide-sub' : ''}${selected === e.id ? ' schedule__event--selected' : ''}`}
-                        style={{ left: pct(e.start), width: `calc(${pct(e.end)} - ${pct(e.start)})` }}
+                        className={`schedule__event schedule__event--${e.tone}${e.kind === 'exam' ? ' schedule__event--exam' : ''}${e.title.startsWith('Workshop') ? ' schedule__event--wide-sub' : ''}${selected === e.id ? ' schedule__event--selected' : ''}`}
+                        style={{ left: px(e.x), width: px(e.w) }}
                         onClick={() => setSelected(e.id)}
                         onMouseEnter={showTip(e)}
                         onMouseLeave={() => setTip(null)}
@@ -168,6 +171,11 @@ export default function Schedule() {
                   </div>
                 </div>
               ))}
+              <ul className="schedule__legend" aria-label="Session types">
+                <li><span className="schedule__dot schedule__dot--error" aria-hidden />Lecture</li>
+                <li><span className="schedule__dot schedule__dot--warning" aria-hidden />Workshop</li>
+                <li><span className="schedule__dot schedule__dot--success" aria-hidden />Exam</li>
+              </ul>
             </div>
           </div>
         )}
