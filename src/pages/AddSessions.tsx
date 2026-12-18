@@ -45,6 +45,7 @@ export default function AddSessions() {
   const [showTypes, setShowTypes] = useState(false);
   /** Figma Modal "Add session": opens for Video and Article, holds the file, the upload progress and the title */
   const [modal, setModal] = useState(false);
+  const [removingFile, setRemovingFile] = useState(false);
   const modalRef = useRef(false);
   const { course, update, goTo } = useWizard('sessions');
   const { addSession, updateSession } = useStore();
@@ -273,7 +274,7 @@ export default function AddSessions() {
               </span>
             </span>
             <IconButton appearance="ghost" label={`Replace ${draft.file.name}`} icon={<RefreshCw />} onClick={() => fileRef.current?.click()} />
-            <IconButton appearance="ghost" label={`Remove ${draft.file.name}`} icon={<Trash2 />} onClick={removeFile} />
+            <IconButton appearance="ghost" label={`Remove ${draft.file.name}`} icon={<Trash2 />} onClick={() => setRemovingFile(true)} />
           </div>
           {preview && draft.file.kind === 'video' && (
             <video className="file-preview" src={preview} controls preload="metadata" aria-label={`Preview of ${draft.file.name}`} />
@@ -367,6 +368,19 @@ export default function AddSessions() {
             <Input ref={titleRef} label="Session title" value={draft.title} onChange={(v) => { setDraft({ ...draft, title: v }); if (v.trim()) setErrors((x) => ({ ...x, title: undefined })); }} placeholder="e.g. Color in interfaces" error={errors.title} required />
           </div>
         )}
+      </Dialog>
+      <Dialog
+        open={removingFile}
+        title={`Remove “${draft.file?.name ?? 'file'}”?`}
+        onClose={() => setRemovingFile(false)}
+        actions={
+          <>
+            <Button fullWidth intent="danger" onClick={() => { removeFile(); setRemovingFile(false); }}>Remove file</Button>
+            <Button fullWidth appearance="outlined" intent="neutral" onClick={() => setRemovingFile(false)}>Cancel</Button>
+          </>
+        }
+      >
+        The session keeps its title, but you will need to upload a file again before saving.
       </Dialog>
       <div className="wizard-grid">
         <Card title="Sessions" description={count > 0 ? `${count} ${count === 1 ? 'session' : 'sessions'} · ${formatMinutes(totalMinutes(course))} total. They are listed under Curriculum below.` : undefined}>
