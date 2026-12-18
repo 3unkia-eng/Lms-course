@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { demoOn } from './demoGuard';
 
 /**
  * Prototype controls: design-system modes and simulated conditions for
@@ -122,7 +123,10 @@ export function PrototypeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const goOffline = () => set({ offline: true });
     const goOnline = () => set({ offline: false });
+    // A stale `offline: true` saved from an earlier real outage (or demo) must not stick: outside the
+    // demo panel the flag always starts from the browser's real state.
     if (!navigator.onLine) goOffline();
+    else if (!demoOn()) goOnline();
     window.addEventListener('offline', goOffline);
     window.addEventListener('online', goOnline);
     return () => {
