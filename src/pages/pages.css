@@ -326,3 +326,12 @@
 .course-header__play-icon svg { width: var(--icon-size-lg); height: var(--icon-size-lg); }
 .course-header__play:hover .course-header__play-icon { transform: scale(1.08); opacity: 1; }
 @media (max-width: 1023px) { .course-header__play { width: 100%; } }
+
+/* Quiz builder (New session › Quiz): questions with 2 to 4 answers and a round button for the right one */
+.quiz-builder { display: flex; flex-direction: column; gap: var(--gap-md); }
+.quiz-builder__question { display: flex; flex-direction: column; gap: var(--gap-sm); margin: 0; padding: var(--padding-md); border: var(--border-width-default) solid var(--border-secondary); border-radius: var(--radius-md); min-width: 0; }
+.quiz-builder__row { display: flex; align-items: flex-end; gap: var(--gap-sm); }
+.quiz-builder__answer { align-items: center; }
+.quiz-builder__grow { flex: 1 1 auto; min-width: 0; }
+.quiz-builder__radio { flex: none; width: var(--icon-size-md); height: var(--icon-size-md); accent-color: var(--button-filled-brand-default-background); cursor: pointer; }
+.quiz-builder__error { margin: 0; font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-error); }

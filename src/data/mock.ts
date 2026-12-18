@@ -23,22 +23,22 @@ export const STUDENTS: Student[] = [
   { id: 'neda-maleki', name: 'Neda Maleki', email: 'neda.m@example.com', course: 'Design Systems 101', progress: 0, lastActive: 'Nov 30', joined: 'Nov 30', status: 'active', country: 'Canada' },
   { id: 'reza-karimi', name: 'Reza Karimi', email: 'reza.k@example.com', course: 'Advanced Figma Prototyping', progress: 82, lastActive: 'Today', joined: 'Oct 15', status: 'active', country: 'Iran' },
   { id: 'mina-ahmadi', name: 'Mina Ahmadi', email: 'mina.a@example.com', course: 'Typography for Screens', progress: 45, lastActive: 'Dec 1', joined: 'Oct 21', status: 'active', country: 'UK' },
-  { id: 'sara-jafari', name: 'Sara Jafari', email: 'sara.j@example.com', course: 'Color Theory in UI', progress: 100, lastActive: 'Nov 18', joined: 'Jul 3', status: 'completed', country: 'Turkey' },
+  { id: 'sara-jafari', name: 'Sara Jafari', email: 'sara.j@example.com', course: 'Color Theory Fundamentals', progress: 100, lastActive: 'Nov 18', joined: 'Jul 3', status: 'completed', country: 'Turkey' },
   { id: 'omid-rahimi', name: 'Omid Rahimi', email: 'omid.r@example.com', course: 'Advanced Figma Prototyping', progress: 12, lastActive: 'Oct 29', joined: 'Oct 1', status: 'inactive', country: 'Iran' },
   { id: 'laleh-moradi', name: 'Laleh Moradi', email: 'laleh.m@example.com', course: 'UX Research Basics', progress: 91, lastActive: 'Yesterday', joined: 'Sep 30', status: 'active', country: 'Netherlands' },
   { id: 'arash-nouri', name: 'Arash Nouri', email: 'arash.n@example.com', course: 'Typography for Screens', progress: 30, lastActive: 'Nov 2', joined: 'Sep 18', status: 'inactive', country: 'USA' },
   { id: 'parisa-hosseini', name: 'Parisa Hosseini', email: 'parisa.h@example.com', course: 'Design Systems 101', progress: 57, lastActive: 'Today', joined: 'Nov 6', status: 'active', country: 'Iran' },
-  { id: 'kian-sadeghi', name: 'Kian Sadeghi', email: 'kian.s@example.com', course: 'Color Theory in UI', progress: 76, lastActive: 'Dec 2', joined: 'Oct 9', status: 'active', country: 'Sweden' },
+  { id: 'kian-sadeghi', name: 'Kian Sadeghi', email: 'kian.s@example.com', course: 'Color Theory Fundamentals', progress: 76, lastActive: 'Dec 2', joined: 'Oct 9', status: 'active', country: 'Sweden' },
 ];
 
 export interface Enrollment { course: string; progress: number; status: StudentStatus }
 
 /** Extra courses a student is enrolled in besides their first one (so counts differ per student). */
 const EXTRA: Record<string, Enrollment[]> = {
-  'kimiya-kalhor': [{ course: 'Typography for Screens', progress: 100, status: 'completed' }, { course: 'Color Theory in UI', progress: 48, status: 'active' }],
+  'kimiya-kalhor': [{ course: 'Typography for Screens', progress: 100, status: 'completed' }, { course: 'Color Theory Fundamentals', progress: 48, status: 'active' }],
   'sheida-bakhshi': [{ course: 'Design Systems 101', progress: 22, status: 'active' }],
-  'ali-parsa': [{ course: 'Advanced Figma Prototyping', progress: 100, status: 'completed' }, { course: 'UX Research Basics', progress: 35, status: 'active' }, { course: 'Color Theory in UI', progress: 9, status: 'inactive' }, { course: 'Motion Basics', progress: 52, status: 'active' }],
-  'reza-karimi': [{ course: 'Design Systems 101', progress: 100, status: 'completed' }, { course: 'UX Research Basics', progress: 73, status: 'active' }, { course: 'Typography for Screens', progress: 100, status: 'completed' }, { course: 'Color Theory in UI', progress: 28, status: 'active' }, { course: 'Motion Basics', progress: 15, status: 'inactive' }],
+  'ali-parsa': [{ course: 'Advanced Figma Prototyping', progress: 100, status: 'completed' }, { course: 'UX Research Basics', progress: 35, status: 'active' }, { course: 'Color Theory Fundamentals', progress: 9, status: 'inactive' }, { course: 'Motion Basics', progress: 52, status: 'active' }],
+  'reza-karimi': [{ course: 'Design Systems 101', progress: 100, status: 'completed' }, { course: 'UX Research Basics', progress: 73, status: 'active' }, { course: 'Typography for Screens', progress: 100, status: 'completed' }, { course: 'Color Theory Fundamentals', progress: 28, status: 'active' }, { course: 'Motion Basics', progress: 15, status: 'inactive' }],
   'mina-ahmadi': [{ course: 'UX Research Basics', progress: 18, status: 'inactive' }, { course: 'Motion Basics', progress: 66, status: 'active' }],
   'omid-rahimi': [{ course: 'Typography for Screens', progress: 60, status: 'active' }],
 };
@@ -114,21 +114,21 @@ export const NOTIFICATIONS: AppNotification[] = [
   { id: 'n2', kind: 'message', title: 'New message from Sheida Bakhshi', detail: 'Also, is the live Q&A still on Tuesday?', time: '1 h ago', unread: true, to: '/messages' },
   { id: 'n3', kind: 'review', title: 'New 5-star review', detail: 'Advanced Figma Prototyping', time: '3 h ago', unread: true, to: '/analytics' },
   { id: 'n4', kind: 'payout', title: 'Payout of $1,240 sent', detail: 'To your bank account ending 4021', time: 'Yesterday', unread: false, to: '/earnings' },
-  { id: 'n5', kind: 'system', title: 'Live Q&A starts tomorrow', detail: 'Design Systems 101 · Tue, Dec 2 · 6:00 pm', time: 'Dec 1', unread: false, to: '/' },
+  { id: 'n5', kind: 'system', title: 'Live Q&A is coming up', detail: 'Design Systems 101 · Tue, Dec 22 · 6:00 pm', time: 'Dec 17', unread: false, to: '/' },
 ];
 
 export interface CourseRevenue { course: string; students: number; completion: number; rating: number; revenue: number }
 export const COURSE_STATS: CourseRevenue[] = [
   { course: 'Design Systems 101', students: 518, completion: 78, rating: 4.9, revenue: 3480 },
   { course: 'Advanced Figma Prototyping', students: 342, completion: 64, rating: 4.8, revenue: 2620 },
-  { course: 'Typography for Screens', students: 211, completion: 71, rating: 4.7, revenue: 1310 },
-  { course: 'Color Theory in UI', students: 177, completion: 83, rating: 4.6, revenue: 1010 },
+  { course: 'UX Research Basics', students: 211, completion: 71, rating: 4.7, revenue: 1310 },
+  { course: 'Color Theory Fundamentals', students: 177, completion: 83, rating: 4.6, revenue: 1010 },
 ];
 
 /** Figma Analytics › Course performance rows (the design repeats Advanced Figma Prototyping once). */
 export const ANALYTICS_ROWS: CourseRevenue[] = [
   COURSE_STATS[0], COURSE_STATS[1], COURSE_STATS[1], COURSE_STATS[2],
-  { course: 'Color Theory in UI', students: 177, completion: 83, rating: 4.3, revenue: 1010 },
+  { course: 'Color Theory Fundamentals', students: 177, completion: 83, rating: 4.3, revenue: 1010 },
 ];
 
 export type PayoutStatus = 'paid' | 'pending' | 'processing';

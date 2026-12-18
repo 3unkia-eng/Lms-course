@@ -92,7 +92,7 @@ export default function Students() {
                             </span>
                           </span>
                         </td>
-                        <td><span className="students-courses"><GraduationCap />{enrollmentsOf(s).length} Courses</span></td>
+                        <td><span className="students-courses"><GraduationCap />{enrollmentsOf(s).length} {enrollmentsOf(s).length === 1 ? 'Course' : 'Courses'}</span></td>
                         <td className="data-table__muted data-table__optional">{s.lastActive}</td>
                       </tr>
                     ))}

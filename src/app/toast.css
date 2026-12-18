@@ -1,8 +1,8 @@
 .toast-region {
   position: fixed;
   right: var(--padding-xl);
-  /* Floats above the footer action bar so it never covers the primary action */
-  bottom: calc(var(--control-height) + var(--padding-xl) * 2);
+  /* Top right, under the topbar: it never covers a button in the page or the footer action bar (Sani 2026-12-18) */
+  top: calc(var(--spacing-10) * 2);
   z-index: var(--layer-toast);
   display: flex;
   flex-direction: column;
@@ -12,6 +12,7 @@
   .toast-region {
     left: var(--padding-lg);
     right: var(--padding-lg);
+    top: auto;
     bottom: calc(var(--control-height) + var(--padding-lg) * 3);
   }
 }

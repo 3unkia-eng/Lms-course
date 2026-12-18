@@ -1,6 +1,7 @@
 import { forwardRef, useCallback, useId, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { ChevronDown, Close } from '../../icons';
 import { Select } from '../Select/Select';
+import { DatePicker } from '../DatePicker/DatePicker';
 import { cx } from '../../../lib/cx';
 import './Input.css';
 
@@ -11,6 +12,18 @@ import './Input.css';
  * error, disabled (props). Every state is a variant, no slots.
  */
 type Option = { value: string; label: string };
+
+/** Start times every 15 minutes, labelled 9:00 am. A value that isn't on the grid (older data) is added so it still shows. */
+function timeOptions(current: string): Option[] {
+  const fmt = (h: number, m: number) => `${h % 12 === 0 ? 12 : h % 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+  const list: Option[] = [];
+  for (let h = 0; h < 24; h++) for (const m of [0, 15, 30, 45]) list.push({ value: `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`, label: fmt(h, m) });
+  if (current && !list.some((o) => o.value === current)) {
+    const [h, m] = current.split(':').map(Number);
+    if (!Number.isNaN(h) && !Number.isNaN(m)) list.push({ value: current, label: fmt(h, m) });
+  }
+  return list;
+}
 
 export interface InputProps {
   label: string;
@@ -73,6 +86,8 @@ export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSel
     const fieldId = id ?? `input-${autoId}`;
     const helperId = `${fieldId}-helper`;
     const helperText = error ?? helper;
+    // Date and time use our own pickers, never the browser's native ones (they look different in every browser).
+    const opts = options ?? (type === 'time' ? timeOptions(value) : undefined);
     const shared = {
       id: fieldId,
       name,
@@ -104,15 +119,27 @@ export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSel
         </label>
         <div className="lms-input__field">
           {leadingIcon && <span className="lms-input__icon" aria-hidden>{leadingIcon}</span>}
-          {prefix && !options && <span className="lms-input__prefix" aria-hidden>{prefix}</span>}
-          {options ? (
+          {prefix && !opts && <span className="lms-input__prefix" aria-hidden>{prefix}</span>}
+          {type === 'date' && !opts ? (
+            <DatePicker
+              ref={setRef as unknown as React.Ref<HTMLButtonElement>}
+              id={fieldId}
+              value={value}
+              min={min}
+              onChange={onChange}
+              placeholder={placeholder}
+              disabled={disabled}
+              invalid={!!error}
+              describedBy={helperText ? helperId : undefined}
+            />
+          ) : opts ? (
             <Select
               ref={setRef as unknown as React.Ref<HTMLButtonElement>}
               id={fieldId}
               value={value}
-              options={options}
+              options={opts}
               onChange={onChange}
-              placeholder={placeholder}
+              placeholder={placeholder ?? (type === 'time' ? 'Select time' : undefined)}
               disabled={disabled}
               invalid={!!error}
               describedBy={helperText ? helperId : undefined}
@@ -143,7 +170,7 @@ export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSel
               <Close aria-hidden />
             </button>
           )}
-          {options && <ChevronDown className="lms-input__icon lms-input__chevron" aria-hidden />}
+          {opts && type !== 'time' && <ChevronDown className="lms-input__icon lms-input__chevron" aria-hidden />}
           {trailing}
         </div>
         {helperText && (

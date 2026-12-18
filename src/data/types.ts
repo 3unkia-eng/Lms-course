@@ -17,6 +17,13 @@ export interface SessionFile {
   thumb?: string;
 }
 
+/** One quiz question: the question text, two to four answers and the index of the right one */
+export interface QuizQuestion {
+  text: string;
+  options: string[];
+  correct: number;
+}
+
 export interface Session {
   id: string;
   title: string;
@@ -27,6 +34,8 @@ export interface Session {
   file?: SessionFile;
   /** Live sessions only: local date and start time, `YYYY-MM-DDTHH:mm` */
   startsAt?: string;
+  /** Quiz sessions only: the questions the instructor wrote */
+  questions?: QuizQuestion[];
 }
 
 export interface Cover {
