@@ -4,6 +4,7 @@ import { BookOpen, CheckCircle2, ChevronRight, CircleEmpty, Clock, Eye, Globe, G
 import { useNavigate } from 'react-router-dom';
 import { CourseCard, CourseCover, SessionRow } from '../components/composite';
 import { Badge, Button, Card } from '../components/core';
+import { SESSION_EVENTS } from '../data/sessionEvents';
 import { usePrototype, wait } from '../data/prototype';
 import { useDemoControl, failOption } from '../data/demo';
 import { useStore } from '../data/store';
@@ -43,18 +44,42 @@ export function CourseHeader({ course, onPlay }: { course: Course; onPlay?: () =
   );
 }
 
-export function Curriculum({ course, playing: ctl, setPlaying: setCtl }: { course: Course; playing?: number | null; setPlaying?: (i: number | null) => void }) {
+/** `editable` (the create-course page): the same list carries drag handle, play, edit and delete, so sessions appear once, here. */
+export function Curriculum({ course, playing: ctl, setPlaying: setCtl, editable = false }: { course: Course; playing?: number | null; setPlaying?: (i: number | null) => void; editable?: boolean }) {
   const [own, setOwn] = useState<number | null>(null);
+  const { removeSession, moveSession, reorderSession, updateCourse } = useStore();
+  const toast = useToast();
+  const onDelete = (id: string, i: number) => {
+    const before = course.sessions;
+    removeSession(course.id, id);
+    window.dispatchEvent(new CustomEvent(SESSION_EVENTS.deleted, { detail: id }));
+    toast.show({ tone: 'info', message: `Session ${i + 1} deleted`, actionLabel: 'Undo', onAction: () => updateCourse(course.id, { sessions: before }), duration: 6000 });
+  };
   const playing = ctl === undefined ? own : ctl;
   const setPlaying = setCtl ?? setOwn;
   return (
-    <Card title="Curriculum" description="What students will see on the course page.">
+    <Card title="Curriculum" description={editable && course.sessions.length > 1 ? 'What students will see on the course page. Drag the handle to reorder.' : 'What students will see on the course page.'}>
       {course.sessions.length === 0 ? (
-        <p className="text-body color-secondary">No sessions yet.</p>
+        <p className="text-body color-secondary">{editable ? 'No sessions yet. Add one in Sessions above.' : 'No sessions yet.'}</p>
       ) : (
         <ol className="session-list">
           {course.sessions.map((s, i) => (
-            <SessionRow key={s.id} session={s} index={i} total={course.sessions.length} onOpen={() => setPlaying(i)} />
+            editable ? (
+              <SessionRow
+                key={s.id}
+                session={s}
+                index={i}
+                total={course.sessions.length}
+                editable
+                onPlay={() => setPlaying(i)}
+                onEdit={() => window.dispatchEvent(new CustomEvent(SESSION_EVENTS.edit, { detail: s.id }))}
+                onDelete={() => onDelete(s.id, i)}
+                onMove={(dir) => moveSession(course.id, s.id, dir)}
+                onReorder={(to) => reorderSession(course.id, s.id, to)}
+              />
+            ) : (
+              <SessionRow key={s.id} session={s} index={i} total={course.sessions.length} onOpen={() => setPlaying(i)} />
+            )
           ))}
         </ol>
       )}
@@ -178,7 +203,7 @@ export default function ReviewSection({ course }: { course: Course }) {
         <div className="stack gap-xl">
           <div className="only-desktop"><CourseHeader course={course} /></div>
           <div className="only-mobile"><CourseCard course={course} meta="duration" /></div>
-          <div className="only-desktop"><Curriculum course={course} /></div>
+          <Curriculum course={course} editable />
         </div>
       </div>
     </section>

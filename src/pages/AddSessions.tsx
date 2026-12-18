@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { CircleCheck, CircleHelp, Radio, ExternalLink, RefreshCw, FileText, Loader2, TriangleAlert, Upload as UploadIcon, X } from 'lucide-react';
 import { Calendar, Clock, Plus, Trash2, Video } from '../components/icons';
-import { SessionRow } from '../components/composite';
-import { Button, Card, Dialog, ChoiceGroup, IconButton, Input, ProgressBar } from '../components/core';
+import { Button, Card, Dialog, ChoiceGroup, IconButton, Input, ProgressBar, Toggle } from '../components/core';
 import { mediaUrl, saveMedia } from '../data/media';
 import { useStore } from '../data/store';
 import { type Session, type SessionFile, type SessionType } from '../data/types';
@@ -11,6 +10,7 @@ import { pdfPages, videoSeconds } from '../lib/mediaDuration';
 import { usePrototype, wait } from '../data/prototype';
 import { useDemoActions, useDemoControl, failOption } from '../data/demo';
 import { useToast } from '../app/toast';
+import { SESSION_EVENTS } from '../data/sessionEvents';
 import { useWizard } from '../features/wizard/useWizard';
 import './pages.css';
 
@@ -47,7 +47,7 @@ export default function AddSessions() {
   const [modal, setModal] = useState(false);
   const modalRef = useRef(false);
   const { course, update, goTo } = useWizard('sessions');
-  const { addSession, updateSession, removeSession, moveSession, reorderSession, updateCourse } = useStore();
+  const { addSession, updateSession } = useStore();
   const toast = useToast();
   const [draft, setDraft] = useState<Draft>(EMPTY);
   const [editing, setEditing] = useState<string | null>(null);
@@ -86,6 +86,17 @@ export default function AddSessions() {
   const sharedUrl = useRef<string | null>(null);
   useEffect(() => () => { if (preview && preview !== sharedUrl.current) URL.revokeObjectURL(preview); }, [preview]);
   useEffect(() => { if (upload.state === 'error') setPreview(null); }, [upload.state]);
+
+  /** Edit / delete come from the Curriculum card (sessions are listed once, there) */
+  const onEditRef = useRef<(id: string) => void>(() => {});
+  const onDeletedRef = useRef<(id: string) => void>(() => {});
+  useEffect(() => {
+    const edit = (e: Event) => onEditRef.current((e as CustomEvent<string>).detail);
+    const del = (e: Event) => onDeletedRef.current((e as CustomEvent<string>).detail);
+    window.addEventListener(SESSION_EVENTS.edit, edit);
+    window.addEventListener(SESSION_EVENTS.deleted, del);
+    return () => { window.removeEventListener(SESSION_EVENTS.edit, edit); window.removeEventListener(SESSION_EVENTS.deleted, del); };
+  }, []);
 
   if (!course) return null;
 
@@ -224,7 +235,7 @@ export default function AddSessions() {
   const onModalDone = () => {
     if (upload.state === 'uploading') return;
     if (!onSave()) return;
-    window.setTimeout(() => document.querySelector('#section-sessions .session-list > :last-child')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300);
+    window.setTimeout(() => document.querySelector('#section-preview .session-list > :last-child')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300);
   };
   const onModalCancel = () => { uploadRun.current++; pickedFile.current = null; resetForm(); setEditing(null); setErrors({}); };
 
@@ -240,20 +251,9 @@ export default function AddSessions() {
     focusForm();
   };
 
-  const onDelete = (s: Session, index: number) => {
-    const before = course.sessions;
-    removeSession(course.id, s.id);
-    if (editing === s.id) { setEditing(null); resetForm(); }
-    toast.show({
-      tone: 'info',
-      message: `Session ${index + 1} deleted`,
-      actionLabel: 'Undo',
-      onAction: () => updateCourse(course.id, { sessions: before }),
-      duration: 6000,
-    });
-  };
-
   /** The "New session" form only appears once there is something to name: a file chosen or uploading, an upload error, an edit, a saved session, or a quiz/live session picked. */
+  onEditRef.current = (id) => { const found = course.sessions.find((x) => x.id === id); if (found) onEdit(found); };
+  onDeletedRef.current = (id) => { if (editingRef.current === id) { setEditing(null); resetForm(); } };
   const formVisible = showTypes || !!editing || !!savedAs;
 
   const contentBlock = (
@@ -369,26 +369,7 @@ export default function AddSessions() {
         )}
       </Dialog>
       <div className="wizard-grid">
-        <Card title="Sessions" description={count > 0 ? `${count} ${count === 1 ? 'session' : 'sessions'} · ${formatMinutes(totalMinutes(course))} total. Drag the handle to reorder.` : undefined}>
-          {count > 0 && (
-            <ol className="session-list" aria-label="Course sessions">
-              {course.sessions.map((s, i) => (
-                <SessionRow
-                  key={s.id}
-                  session={s}
-                  index={i}
-                  total={count}
-                  editable
-                  selected={editing === s.id}
-                  onEdit={() => onEdit(s)}
-                  onDelete={() => onDelete(s, i)}
-                  onTogglePreview={() => updateSession(course.id, s.id, { freePreview: !s.freePreview })}
-                  onMove={(dir) => moveSession(course.id, s.id, dir)}
-                  onReorder={(to) => reorderSession(course.id, s.id, to)}
-                />
-              ))}
-            </ol>
-          )}
+        <Card title="Sessions" description={count > 0 ? `${count} ${count === 1 ? 'session' : 'sessions'} · ${formatMinutes(totalMinutes(course))} total. They are listed under Curriculum below.` : undefined}>
           {typeChooser}
           <Button appearance="outlined" intent="neutral" leadingIcon={<Plus />} fullWidth className="add-session" onClick={addNew}>{ADD_LABEL[draft.type]}</Button>
         </Card>
@@ -407,6 +388,15 @@ export default function AddSessions() {
               <div className="field-row">
                 <Input ref={dateRef} label="Date" type="date" value={draft.date} min={today()} onChange={(v) => setDraft({ ...draft, date: v })} leadingIcon={<Calendar />} error={errors.date} required />
                 <Input ref={timeRef} label="Start time" type="time" value={draft.time} onChange={(v) => setDraft({ ...draft, time: v })} leadingIcon={<Clock />} error={errors.time} required />
+              </div>
+            )}
+            {(editing || !hasContent(draft.type)) && (
+              <div className="setting-row">
+                <div className="setting-row__text">
+                  <span className="setting-row__title">Free preview</span>
+                  <span className="setting-row__hint" id="preview-hint">Anyone can watch this session before enrolling</span>
+                </div>
+                <Toggle label="Free preview" describedBy="preview-hint" checked={draft.freePreview} onChange={(v) => setDraft({ ...draft, freePreview: v })} />
               </div>
             )}
             {(editing || !hasContent(draft.type) || draft.file || upload.state === 'uploading') && (
