@@ -37,9 +37,9 @@ export interface Enrollment { course: string; progress: number; status: StudentS
 const EXTRA: Record<string, Enrollment[]> = {
   'kimiya-kalhor': [{ course: 'Typography for Screens', progress: 100, status: 'completed' }, { course: 'Color Theory in UI', progress: 48, status: 'active' }],
   'sheida-bakhshi': [{ course: 'Design Systems 101', progress: 22, status: 'active' }],
-  'ali-parsa': [{ course: 'Advanced Figma Prototyping', progress: 100, status: 'completed' }, { course: 'UX Research Basics', progress: 35, status: 'active' }, { course: 'Color Theory in UI', progress: 9, status: 'inactive' }],
-  'reza-karimi': [{ course: 'Design Systems 101', progress: 100, status: 'completed' }],
-  'mina-ahmadi': [{ course: 'UX Research Basics', progress: 18, status: 'inactive' }],
+  'ali-parsa': [{ course: 'Advanced Figma Prototyping', progress: 100, status: 'completed' }, { course: 'UX Research Basics', progress: 35, status: 'active' }, { course: 'Color Theory in UI', progress: 9, status: 'inactive' }, { course: 'Motion Basics', progress: 52, status: 'active' }],
+  'reza-karimi': [{ course: 'Design Systems 101', progress: 100, status: 'completed' }, { course: 'UX Research Basics', progress: 73, status: 'active' }, { course: 'Typography for Screens', progress: 100, status: 'completed' }, { course: 'Color Theory in UI', progress: 28, status: 'active' }, { course: 'Motion Basics', progress: 15, status: 'inactive' }],
+  'mina-ahmadi': [{ course: 'UX Research Basics', progress: 18, status: 'inactive' }, { course: 'Motion Basics', progress: 66, status: 'active' }],
   'omid-rahimi': [{ course: 'Typography for Screens', progress: 60, status: 'active' }],
 };
 

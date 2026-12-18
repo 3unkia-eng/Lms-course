@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Users as UsersIcon } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, Users, CheckCircle2, Clock } from '../components/icons';
+import { Search, Users, CheckCircle2, Clock, GraduationCap } from '../components/icons';
 import { AppShell } from '../components/composite';
 import { Avatar, Badge, Button, EmptyState, Input } from '../components/core';
 import { STUDENTS, enrollmentsOf, type StudentStatus } from '../data/mock';
@@ -45,7 +45,7 @@ export default function Students() {
     <AppShell
       title="Students"
     >
-      <section className="stats-grid" aria-label="Students overview">
+      <section className="stats-grid students-stats" aria-label="Students overview">
         <Stat title="Total students" icon={<Users />} value="1,248" trend="+86" caption="vs. last 30 days" />
         <Stat title="Active this week" icon={<UsersIcon />} value="486" trend="+32" caption="vs. last week" />
         <Stat title="Completed a course" icon={<CheckCircle2 />} value="898" trend="+41" caption="vs. last 30 days" />
@@ -92,7 +92,7 @@ export default function Students() {
                             </span>
                           </span>
                         </td>
-                        <td>{enrollmentsOf(s).length}</td>
+                        <td><span className="students-courses"><GraduationCap />{enrollmentsOf(s).length} Courses</span></td>
                         <td className="data-table__muted data-table__optional">{s.lastActive}</td>
                       </tr>
                     ))}
