@@ -309,12 +309,13 @@
 
 /* Analytics (Figma 1811:23521): two independent columns, cards keep their own heights (366 / 312 and 426 / 252) */
 @media (min-width: 1280px) {
-  .dashboard-overview--columns { grid-template-rows: auto; align-items: start; }
+  .dashboard-overview--columns { grid-template-rows: auto; align-items: stretch; }
   .dashboard-overview--columns .dashboard-overview__main,
   .dashboard-overview--columns .dashboard-overview__side { display: flex; grid-row: auto; }
 }
+/* the last card of each column takes the leftover height, so both columns end on the same line */
 .dashboard-overview--columns .dashboard-overview__main > :last-child,
-.dashboard-overview--columns .dashboard-overview__side > :last-child { flex: 0 0 auto; }
+.dashboard-overview--columns .dashboard-overview__side > :last-child { flex: 1 1 auto; }
 .dashboard-overview--columns .dashboard-overview__main > :first-child { min-height: calc(var(--spacing-1) * 91.5); }
 .dashboard-overview--columns .dashboard-overview__side > :first-child { min-height: calc(var(--spacing-1) * 106.5); }
 .dashboard-overview--columns .dashboard-overview__side > :last-child { min-height: calc(var(--spacing-1) * 63); }

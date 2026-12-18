@@ -283,3 +283,4 @@ table.data-table.analytics-table th:nth-child(4) { width: 16.8%; }
 .students-page .filters__group { --control-height: calc(var(--spacing-1) * 11.5); }
 @media (max-width: 767px) { .students-page .filters__group { width: 100%; } }
 .students-page .filters { width: 100%; }
+
