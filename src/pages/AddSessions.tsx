@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { CircleCheck, CircleHelp, Radio, ExternalLink, RefreshCw, FileText, ListVideo, Loader2, TriangleAlert, Upload as UploadIcon, X } from 'lucide-react';
 import { Calendar, Clock, Trash2, Video } from '../components/icons';
 import { SessionRow } from '../components/composite';
-import { Button, Card, ChoiceGroup, EmptyState, IconButton, Input, ProgressBar } from '../components/core';
+import { Button, Card, Dialog, ChoiceGroup, EmptyState, IconButton, Input, ProgressBar } from '../components/core';
 import { mediaUrl, saveMedia } from '../data/media';
 import { useStore } from '../data/store';
 import { type Session, type SessionFile, type SessionType } from '../data/types';
@@ -43,6 +43,8 @@ const SESSION_CHOICES = [
 
 export default function AddSessions() {
   const [showTypes, setShowTypes] = useState(false);
+  /** The "Uploaded" confirmation stays in the modal for a moment before it closes */
+  const [doneModal, setDoneModal] = useState<{ name: string; text: string } | null>(null);
   const pickRef = useRef<HTMLInputElement>(null);
   const { course, update, goTo } = useWizard('sessions');
   const { addSession, updateSession, removeSession, moveSession, reorderSession, updateCourse } = useStore();
@@ -136,6 +138,8 @@ export default function AddSessions() {
     const pageCount = kind === 'pdf' ? measured ?? Math.max(1, Math.round(file.size / (60 * 1024))) : undefined;
     if (run !== uploadRun.current) return;
     setUpload({ state: 'idle' });
+    setDoneModal({ name: file.name, text: kind === 'video' ? (measured ? `${formatClock(measured)} long` : 'Length could not be read') : `${pageCount} ${pageCount === 1 ? 'page' : 'pages'}` });
+    window.setTimeout(() => { if (alive.current) setDoneModal(null); }, 1800);
     setDraft((d) => ({
       ...d,
       title: d.title || file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/^./, (ch) => ch.toUpperCase()),
@@ -166,7 +170,7 @@ export default function AddSessions() {
   };
   const onDrop = (e: DragEvent) => { e.preventDefault(); setDrag(false); handleFile(e.dataTransfer.files?.[0]); };
   const removeFile = () => { pickedFile.current = null; setDraft((d) => ({ ...d, file: null })); setPreview(null); };
-  const cancelUpload = () => { uploadRun.current++; setUpload({ state: 'idle' }); setPreview(null); toast.show({ tone: 'info', message: 'Upload cancelled.' }); };
+  const cancelUpload = () => { uploadRun.current++; setDoneModal(null); setUpload({ state: 'idle' }); setPreview(null); toast.show({ tone: 'info', message: 'Upload cancelled.' }); };
   /** Upload first: the entry buttons open the file chooser straight away; the title follows from the file name. */
   const pickFile = () => { setEditing(null); resetForm(); setTimeout(() => pickRef.current?.click(), 0); };
   const focusForm = () => {
@@ -246,6 +250,26 @@ export default function AddSessions() {
 
   return (
     <section id="section-sessions" className="editor-section" aria-label="Sessions">
+      <Dialog
+        open={upload.state === 'uploading' || !!doneModal}
+        dismissible={false}
+        title={doneModal && upload.state !== 'uploading' ? 'Video uploaded' : 'Uploading your file'}
+        actions={upload.state === 'uploading' ? <Button fullWidth appearance="outlined" intent="neutral" onClick={cancelUpload}>Cancel upload</Button> : undefined}
+      >
+        {upload.state === 'uploading' ? (
+          <div className="stack gap-md" role="status">
+            <span className="file-item__name truncate">{upload.name}</span>
+            <ProgressBar value={upload.progress} label={`Uploading ${upload.name}`} />
+            <span className="file-item__meta">{formatBytes((upload.size * upload.progress) / 100)} of {formatBytes(upload.size)} · {upload.progress}%. Keep this page open.</span>
+          </div>
+        ) : doneModal ? (
+          <div className="stack gap-md" role="status">
+            <span className="file-item__status"><CircleCheck aria-hidden />Uploaded</span>
+            <span className="file-item__name truncate">{doneModal.name}</span>
+            <span className="file-item__meta">{doneModal.text}. Saving it as a session.</span>
+          </div>
+        ) : null}
+      </Dialog>
       <input ref={pickRef} hidden type="file" tabIndex={-1} aria-hidden accept={`${SESSION_FILE_RULES.video.accept},${SESSION_FILE_RULES.article.accept}`} onChange={(e) => { handleFile(e.target.files?.[0]); e.target.value = ''; }} />
       <div className="wizard-grid">
         <Card
