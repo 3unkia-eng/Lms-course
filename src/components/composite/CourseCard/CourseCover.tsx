@@ -50,6 +50,20 @@ export function coverImage(course: Course): string | undefined {
   return course.cover?.url ?? FIGMA_COVERS[course.id] ?? (course.title ? FIGMA_COVERS[slugify(course.title)] : undefined);
 }
 
+/**
+ * A calm cover for session lists: the course's own cover, else one of the blob illustrations picked from the course
+ * id (always the same one for the same course), so a list never shows a flat empty tile.
+ */
+export function sessionCover(course: Course): string | undefined {
+  const own = coverImage(course);
+  if (own) return own;
+  const all = Object.values(FIGMA_COVERS).sort();
+  if (!all.length) return undefined;
+  let h = 0;
+  for (const ch of course.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return all[h % all.length];
+}
+
 /** Courses list (Figma Step 02): only the upload or the course's own Figma image, never a generated cover. */
 export function listCover(course: Course): string | undefined {
   return course.cover?.url ?? FIGMA_COVERS[course.id];
