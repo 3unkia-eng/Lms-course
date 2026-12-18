@@ -3,18 +3,17 @@ import { Users as UsersIcon } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, Users, CheckCircle2, Clock } from '../components/icons';
 import { AppShell } from '../components/composite';
-import { Avatar, Badge, Button, EmptyState, Input, Tabs } from '../components/core';
-import { STUDENTS, type StudentStatus } from '../data/mock';
+import { Avatar, Badge, Button, EmptyState, Input } from '../components/core';
+import { STUDENTS, enrollmentsOf, type StudentStatus } from '../data/mock';
 import { Stat } from './Dashboard';
 import './pages.css';
 import './pages-extra.css';
 import { DemoRegion } from '../features/demo/DemoRegion';
 
 /**
- * Students (not in Figma yet; built from the design system: Page header, Stat card, Tabs, Input,
+ * Students (not in Figma yet; built from the design system: Page header, Stat card, Input,
  * Table header/row tokens, Avatar, Badge, Menu, Dialog. No Progress column (Figma 1795:18674)). Row → student profile.
  */
-type Filter = 'all' | StudentStatus;
 const STATUS: Record<StudentStatus, { badge: 'info' | 'published' | 'neutral'; label: string }> = {
   active: { badge: 'info', label: 'Active' },
   completed: { badge: 'published', label: 'Completed' },
@@ -23,7 +22,7 @@ const STATUS: Record<StudentStatus, { badge: 'info' | 'published' | 'neutral'; l
 /** The students listed in Figma 1795:18674 (7 rows, no row menu); the tab counters are counted from these rows. */
 const FIGMA_ROWS = ['kimiya-kalhor', 'sheida-bakhshi', 'ali-parsa', 'neda-maleki', 'reza-karimi', 'mina-ahmadi', 'omid-rahimi'];
 const LISTED = FIGMA_ROWS.map((id) => STUDENTS.find((s) => s.id === id)!);
-const COURSES = Array.from(new Set(LISTED.map((s) => s.course)));
+const COURSES = Array.from(new Set(LISTED.flatMap((s) => enrollmentsOf(s).map((e) => e.course))));
 
 export function StatusBadge({ status }: { status: StudentStatus }) {
   return <Badge status={STATUS[status].badge}>{STATUS[status].label}</Badge>;
@@ -32,17 +31,14 @@ export function StatusBadge({ status }: { status: StudentStatus }) {
 export default function Students() {
   const navigate = useNavigate();
   const students = LISTED;
-  const [filter, setFilter] = useState<Filter>('all');
   const [q, setQ] = useState('');
   const [course, setCourse] = useState('');
 
-  const count = (f: Filter) => students.filter((s) => f === 'all' || s.status === f).length;
   const list = useMemo(
     () => students.filter((s) =>
-      (filter === 'all' || s.status === filter)
-      && (!course || s.course === course)
+      (!course || enrollmentsOf(s).some((e) => e.course === course))
       && (!q || `${s.name} ${s.email}`.toLowerCase().includes(q.toLowerCase()))),
-    [students, filter, course, q],
+    [students, course, q],
   );
 
   return (
@@ -60,19 +56,6 @@ export default function Students() {
       <div className="students-page">
         <div className="stack">
           <div className="filters">
-            <Tabs<Filter>
-              label="Filter students by status"
-              value={filter}
-              onChange={setFilter}
-              panelId="students-panel"
-              appearance="segmented"
-              items={[
-                { value: 'all', label: `All (${count('all')})` },
-                { value: 'active', label: `Active (${count('active')})` },
-                { value: 'completed', label: `Completed (${count('completed')})` },
-                { value: 'inactive', label: `Inactive (${count('inactive')})` },
-              ]}
-            />
             {/* Figma: search and course filter sit together on the right, 12px apart */}
             <div className="filters__group">
               <Input className="filters__field" label="Search students" hideLabel type="search" value={q} onChange={setQ} placeholder="Search by name" leadingIcon={<Search />} />
@@ -80,13 +63,13 @@ export default function Students() {
             </div>
           </div>
 
-          <div id="students-panel" role="tabpanel" aria-labelledby={`tab-${filter}`}>
+          <div id="students-panel">
             {list.length === 0 ? (
               <EmptyState
                 illustration="empty" icon={<Search />}
                 title="No students match"
-                description="Try another name, course or status."
-                action={<Button appearance="outlined" intent="neutral" onClick={() => { setQ(''); setCourse(''); setFilter('all'); }}>Clear filters</Button>}
+                description="Try another name or course."
+                action={<Button appearance="outlined" intent="neutral" onClick={() => { setQ(''); setCourse(''); }}>Clear filters</Button>}
               />
             ) : (
               <div className="data-table-wrap">
@@ -94,9 +77,8 @@ export default function Students() {
                   <thead>
                     <tr>
                       <th scope="col">Student</th>
-                      <th scope="col" className="data-table__optional">Course</th>
+                      <th scope="col">Courses</th>
                       <th scope="col" className="data-table__optional">Last active</th>
-                      <th scope="col">Status</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -110,9 +92,8 @@ export default function Students() {
                             </span>
                           </span>
                         </td>
-                        <td className="data-table__optional">{s.course}</td>
+                        <td>{enrollmentsOf(s).length}</td>
                         <td className="data-table__muted data-table__optional">{s.lastActive}</td>
-                        <td><StatusBadge status={s.status} /></td>
                       </tr>
                     ))}
                   </tbody>
