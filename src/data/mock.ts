@@ -125,9 +125,11 @@ export const COURSE_STATS: CourseRevenue[] = [
   { course: 'Color Theory Fundamentals', students: 177, completion: 83, rating: 4.6, revenue: 1010 },
 ];
 
-/** Figma Analytics › Course performance rows (the design repeats Advanced Figma Prototyping once). */
+/** Figma Analytics › Course performance rows (5 different courses). */
 export const ANALYTICS_ROWS: CourseRevenue[] = [
-  COURSE_STATS[0], COURSE_STATS[1], COURSE_STATS[1], COURSE_STATS[2],
+  COURSE_STATS[0], COURSE_STATS[1],
+  { course: 'UX Research Basics', students: 286, completion: 64, rating: 4.7, revenue: 1860 },
+  COURSE_STATS[2],
   { course: 'Color Theory Fundamentals', students: 177, completion: 83, rating: 4.3, revenue: 1010 },
 ];
 
