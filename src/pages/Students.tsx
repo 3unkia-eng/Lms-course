@@ -22,7 +22,6 @@ const STATUS: Record<StudentStatus, { badge: 'info' | 'published' | 'neutral'; l
 /** The students listed in Figma 1795:18674 (7 rows, no row menu); the tab counters are counted from these rows. */
 const FIGMA_ROWS = ['kimiya-kalhor', 'sheida-bakhshi', 'ali-parsa', 'neda-maleki', 'reza-karimi', 'mina-ahmadi', 'omid-rahimi'];
 const LISTED = FIGMA_ROWS.map((id) => STUDENTS.find((s) => s.id === id)!);
-const COURSES = Array.from(new Set(LISTED.flatMap((s) => enrollmentsOf(s).map((e) => e.course))));
 
 export function StatusBadge({ status }: { status: StudentStatus }) {
   return <Badge status={STATUS[status].badge}>{STATUS[status].label}</Badge>;
@@ -32,13 +31,11 @@ export default function Students() {
   const navigate = useNavigate();
   const students = LISTED;
   const [q, setQ] = useState('');
-  const [course, setCourse] = useState('');
 
   const list = useMemo(
     () => students.filter((s) =>
-      (!course || enrollmentsOf(s).some((e) => e.course === course))
-      && (!q || `${s.name} ${s.email}`.toLowerCase().includes(q.toLowerCase()))),
-    [students, course, q],
+      (!q || `${s.name} ${s.email}`.toLowerCase().includes(q.toLowerCase()))),
+    [students, q],
   );
 
   return (
@@ -56,10 +53,9 @@ export default function Students() {
       <div className="students-page">
         <div className="stack">
           <div className="filters">
-            {/* Figma: search and course filter sit together on the right, 12px apart */}
+            {/* Figma 1795:18674: one search field, left-aligned, a third of the table width */}
             <div className="filters__group">
               <Input className="filters__field" label="Search students" hideLabel type="search" value={q} onChange={setQ} placeholder="Search by name" leadingIcon={<Search />} />
-              <Input className="filters__field" label="Course" hideLabel value={course} onChange={setCourse} options={[{ value: '', label: 'All courses' }, ...COURSES.map((c) => ({ value: c, label: c }))]} />
             </div>
           </div>
 
@@ -68,8 +64,8 @@ export default function Students() {
               <EmptyState
                 illustration="empty" icon={<Search />}
                 title="No students match"
-                description="Try another name or course."
-                action={<Button appearance="outlined" intent="neutral" onClick={() => { setQ(''); setCourse(''); }}>Clear filters</Button>}
+                description="Try another name."
+                action={<Button appearance="outlined" intent="neutral" onClick={() => { setQ(''); }}>Clear filters</Button>}
               />
             ) : (
               <div className="data-table-wrap">

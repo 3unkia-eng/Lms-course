@@ -276,3 +276,9 @@ table.data-table.analytics-table th:nth-child(4) { width: 16.8%; }
 .students-page .data-table-wrap { padding-bottom: var(--spacing-2); }
 .students-page .data-table th:nth-child(1), .students-page .data-table th:nth-child(3) { width: 32.62%; }
 .students-page .data-table th:nth-child(2) { width: 34.75%; }
+/* Figma 1795:18674 filters: one search field on the left (1/3 of the table), 2px shorter than a control */
+.students-page .filters__group { margin-left: 0; width: calc(100% / 3); }
+.students-page .filters__group > .filters__field, .students-page .filters__group > .filters__field:last-child { width: 100%; }
+.students-page .filters__group { --control-height: calc(var(--spacing-1) * 11.5); }
+@media (max-width: 767px) { .students-page .filters__group { width: 100%; } }
+.students-page .filters { width: 100%; }
