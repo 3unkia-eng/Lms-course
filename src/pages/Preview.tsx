@@ -3,6 +3,7 @@ import { Play } from 'lucide-react';
 import { BookOpen, CheckCircle2, ChevronRight, CircleEmpty, Clock, Eye, Globe, GraduationCap } from '../components/icons';
 import { useNavigate } from 'react-router-dom';
 import { CourseCard, CourseCover, SessionRow } from '../components/composite';
+import { sessionCover } from '../components/composite/CourseCard/CourseCover';
 import { Badge, Button, Card, Dialog } from '../components/core';
 import { SESSION_EVENTS } from '../data/sessionEvents';
 import { usePrototype, wait } from '../data/prototype';
@@ -80,7 +81,7 @@ export function Curriculum({ course, playing: ctl, setPlaying: setCtl, editable 
                 onReorder={(to) => reorderSession(course.id, s.id, to)}
               />
             ) : (
-              <SessionRow key={s.id} session={s} index={i} total={course.sessions.length} onOpen={() => setPlaying(i)} />
+              <SessionRow key={s.id} session={s} index={i} total={course.sessions.length} cover={sessionCover(course)} onOpen={() => setPlaying(i)} />
             )
           ))}
         </ol>

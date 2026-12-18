@@ -5,10 +5,11 @@ import type { Session, SessionType } from '../../../data/types';
 import { SESSION_TYPES } from '../../../data/types';
 import { sessionLength } from '../../../data/rules';
 import { cx } from '../../../lib/cx';
+import { CoverArt } from '../CourseCard/CourseCover';
 import { Badge, IconButton } from '../../core';
 import './SessionRow.css';
 
-const TYPE_ICON: Record<SessionType, typeof Video> = { video: Play, article: FileText, quiz: HelpCircle, live: Radio };
+const TYPE_ICON: Record<SessionType, typeof Video> = { video: Video, article: FileText, quiz: HelpCircle, live: Radio };
 
 /**
  * Session row (Composite · Figma 248:2052).
@@ -26,6 +27,8 @@ export interface SessionRowProps {
   onOpen?: () => void;
   /** Editable rows: play icon opens the session player (the file can be played) */
   onPlay?: () => void;
+  /** Read-only video rows: the course's cover illustration, shown when the video has no still of its own */
+  cover?: string;
   onEdit?: () => void;
   onDelete?: () => void;
   onMove?: (dir: -1 | 1) => void;
@@ -33,7 +36,7 @@ export interface SessionRowProps {
   onReorder?: (toIndex: number) => void;
 }
 
-export function SessionRow({ session, index, total, editable = false, selected, onOpen, onPlay, onEdit, onDelete, onMove, onReorder }: SessionRowProps) {
+export function SessionRow({ session, index, total, editable = false, selected, onOpen, onPlay, cover, onEdit, onDelete, onMove, onReorder }: SessionRowProps) {
   const [dragging, setDragging] = useState(false);
   const rowRef = useRef<HTMLLIElement>(null);
   const cb = useRef({ onReorder, index });
@@ -94,8 +97,7 @@ export function SessionRow({ session, index, total, editable = false, selected, 
       {!editable && (session.file?.thumb || session.type === 'video') ? (
         // Read-only lists: the video's own still instead of a number (order is the list order)
         <span className="lms-session-row__thumb" aria-hidden>
-          {session.file?.thumb ? <img src={session.file.thumb} alt="" /> : null}
-          <span className="lms-session-row__thumb-play"><Play /></span>
+          {session.file?.thumb ? <img src={session.file.thumb} alt="" /> : cover ? <CoverArt src={cover} /> : null}
         </span>
       ) : (
         <span className="lms-session-row__index" aria-hidden>{String(n).padStart(2, '0')}</span>
