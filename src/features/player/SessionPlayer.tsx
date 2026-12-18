@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CalendarClock, CircleHelp, FileText, Pause, Play, RotateCcw, RotateCw, Volume2, VolumeX, Maximize, PlayCircle, Video } from 'lucide-react';
+import { CalendarClock, NotebookPen, FileText, Pause, Play, RotateCcw, RotateCw, Volume2, VolumeX, Maximize, PlayCircle, Video } from 'lucide-react';
 import { Badge, Button, Dialog, EmptyState } from '../../components/core';
 import { useDemoControl, failOption } from '../../data/demo';
 import { mediaUrl } from '../../data/media';
@@ -31,7 +31,7 @@ function QuizPanel({ session }: { session: Session }) {
   const complete = QUIZ.every((_, i) => answers[i] !== undefined);
   return (
     <div className="player__panel" aria-label={`Quiz: ${session.title}`}>
-      <div className="player__panel-head"><CircleHelp aria-hidden /><strong>{session.title}</strong></div>
+      <div className="player__panel-head"><NotebookPen aria-hidden /><strong>{session.title}</strong></div>
       {done ? (
         <div className="stack gap-md" role="status">
           <p><strong>You scored {score} of {QUIZ.length}.</strong> {score === QUIZ.length ? 'Great work.' : 'Review the lesson and try again.'}</p>

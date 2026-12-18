@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { FileText, HelpCircle, Play, Radio } from 'lucide-react';
+import { FileText, NotebookPen, Play, Radio } from 'lucide-react';
 import { GripVertical, Pencil, Trash2, Video } from '../../icons';
 import type { Session, SessionType } from '../../../data/types';
 import { SESSION_TYPES } from '../../../data/types';
@@ -9,7 +9,7 @@ import { CoverArt } from '../CourseCard/CourseCover';
 import { Badge, IconButton } from '../../core';
 import './SessionRow.css';
 
-const TYPE_ICON: Record<SessionType, typeof Video> = { video: Video, article: FileText, quiz: HelpCircle, live: Radio };
+const TYPE_ICON: Record<SessionType, typeof Video> = { video: Video, article: FileText, quiz: NotebookPen, live: Radio };
 
 /**
  * Session row (Composite · Figma 248:2052).
