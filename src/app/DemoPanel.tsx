@@ -150,16 +150,26 @@ export function DemoPanel() {
     return () => document.body.classList.remove('demo-open');
   }, [ui.open, hidden]);
   const [template, setTemplate] = useState<string | null>(null);
+  // True while the "New instructor" template has emptied the courses, so leaving it can restore them.
+  const [emptied, setEmptied] = useState(false);
   if (hidden) return null;
 
   const courseId = pathname.match(/^\/courses\/([^/]+)/)?.[1];
   const course = getCourse(courseId);
   const focusDef = ui.controls.find((c) => c.id === ui.focusId);
 
+  const clearAll = () => {
+    actions.reset();
+    setTemplate(null);
+    set({ offline: false, sessionExpired: false, latency: 700 });
+    if (emptied) { reset(); setEmptied(false); navigate('/'); }
+  };
   const applyTemplate = (t: DemoTemplate) => {
+    if (template === t.id) { clearAll(); return; } // clicking the active template turns it off
     actions.replace(t.values);
     set({ offline: !!t.app?.offline, sessionExpired: !!t.app?.sessionExpired, latency: t.app?.latency ?? 700 });
-    if (t.newInstructor) { reset(true); navigate('/'); }
+    if (t.newInstructor) { reset(true); setEmptied(true); navigate('/'); }
+    else if (emptied) { reset(); setEmptied(false); navigate('/'); }
     setTemplate(t.id);
   };
 
@@ -184,7 +194,7 @@ export function DemoPanel() {
             {controls.length === 0 && <p className="demo-panel__hint">Nothing on this screen has extra states.</p>}
             {controls.map((def, i) => (
               <Section key={def.id} title={titleOf(def)} active={isOn(def)} defaultOpen={i === 0} onHover={(on) => actions.highlight(on ? def.id : null)}>
-                <StateList def={def} value={values[def.id] ?? def.options[0].value} onChange={(v) => actions.setValue(def.id, v)} />
+                <StateList def={def} value={values[def.id] ?? def.options[0].value} onChange={(v) => { actions.setValue(def.id, v); setTemplate(null); }} />
               </Section>
             ))}
           </div>
@@ -227,8 +237,8 @@ export function DemoPanel() {
             <Section title="Data">
               {course && <button type="button" className="demo-panel__btn" onClick={() => updateCourse(course.id, sampleCourse())}>Fill this course with sample data</button>}
               <label className="demo-panel__check"><input type="checkbox" checked={settings.newCourseSample} onChange={(e) => set({ newCourseSample: e.target.checked })} /><span>New course starts with sample data</span></label>
-              <button type="button" className="demo-panel__btn" onClick={() => { reset(); navigate('/'); }}>Reset sample courses</button>
-              <button type="button" className="demo-panel__btn" onClick={() => { reset(true); navigate('/'); }}>New instructor (no courses)</button>
+              <button type="button" className="demo-panel__btn" onClick={() => { reset(); setEmptied(false); navigate('/'); }}>Reset sample courses</button>
+              <button type="button" className="demo-panel__btn" onClick={() => { reset(true); setEmptied(true); navigate('/'); }}>New instructor (no courses)</button>
             </Section>
           </div>
 
@@ -238,7 +248,7 @@ export function DemoPanel() {
           </div>
           <footer className="demo-panel__footer">
             <span>{active} {active === 1 ? 'preview' : 'previews'} active</span>
-            <button type="button" className="demo-panel__btn demo-panel__btn--reset" disabled={active === 0 && !template} onClick={() => { actions.reset(); setTemplate(null); set({ offline: false, sessionExpired: false, latency: 700 }); }}>Reset all</button>
+            <button type="button" className="demo-panel__btn demo-panel__btn--reset" disabled={active === 0 && !template && !emptied} onClick={clearAll}>Reset all</button>
           </footer>
         </section>
       ) : null}
