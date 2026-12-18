@@ -53,6 +53,8 @@
 textarea.lms-input__control { min-height: var(--control-multiline-height); resize: none; overflow: hidden; }
 .lms-input--multiline .lms-input__field { align-items: flex-start; }
 .lms-input__icon { display: inline-flex; color: var(--input-icon-foreground); flex: none; }
+/* Icon and text share one colour (Sani 2026-12-18): while the placeholder shows, the leading icon uses the placeholder token. */
+.lms-input__field:has(.lms-input__control:placeholder-shown) .lms-input__icon { color: var(--text-tertiary); }
 .lms-input__icon svg,
 svg.lms-input__icon { width: var(--icon-size-md); height: var(--icon-size-md); }
 .lms-input__chevron { position: absolute; right: var(--padding-md); pointer-events: none; transition: transform var(--motion-duration-base) var(--motion-easing); }
