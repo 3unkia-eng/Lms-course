@@ -175,6 +175,7 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 /* Earnings (Figma 2074:38570): chart row equal height; Payouts table bordered, columns centred except Payout and Amount */
 .earnings-top { align-items: stretch; }
 .earnings-top > .lms-card { height: 100%; }
+.earnings-payouts .data-table { min-width: 0; } /* 5 short columns fit; never hide the Amount column behind a sideways scroll */
 .earnings-payouts { border: var(--border-width-default) solid var(--border-secondary); border-radius: var(--card-radius); overflow: hidden; }
 .earnings-payouts .data-table th:not(:first-child):not(:last-child), .earnings-payouts .data-table td:not(:first-child):not(:last-child) { text-align: center; }
 

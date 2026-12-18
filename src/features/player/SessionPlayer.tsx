@@ -19,12 +19,14 @@ const clock = (sec: number) => {
 
 
 /** Prototype quiz (the instructor writes no questions yet): three sample questions so a tester can finish the lesson */
-const QUIZ = [
+const SAMPLE_QUIZ = [
   { q: 'What does a design token store?', a: ['A reusable design decision, like a colour or spacing value', 'A screenshot of a screen', 'A user account'], ok: 0 },
   { q: 'Which text colour should a page title use?', a: ['The primary text colour', 'A random brand colour', 'The border colour'], ok: 0 },
   { q: 'When should a button be disabled?', a: ['When the action is not available yet', 'Always', 'Never'], ok: 0 },
 ];
 function QuizPanel({ session }: { session: Session }) {
+  // The instructor's own questions when there are some, the samples otherwise
+  const QUIZ = session.questions?.length ? session.questions.map((x) => ({ q: x.text, a: x.options, ok: x.correct })) : SAMPLE_QUIZ;
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [done, setDone] = useState(false);
   const score = QUIZ.filter((x, i) => answers[i] === x.ok).length;

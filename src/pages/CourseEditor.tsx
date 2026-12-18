@@ -54,22 +54,24 @@ export default function CourseEditor() {
     return () => ro.disconnect();
   }, [course?.id]);
 
-  // Scroll-spy: the active tab is the last section whose top has passed the sticky line;
-  // at the very bottom the last section wins (it is too short to reach the line on its own).
+  // Scroll-spy: the active tab follows the section that fills most of the visible area.
   useEffect(() => {
     if (!course) return;
     const keys = STEPS.map((s) => s.key);
     const update = () => {
-      const line = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--editor-sticky-top')) || 0) + 120;
+      // The active tab is the section that fills most of the visible area under the sticky tabs (ties go to the later one).
+      const top = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--editor-sticky-top')) || 0) + 64;
       let current: WizardStep = keys[0];
+      let best = -1;
       for (const k of keys) {
         const el = document.getElementById(`section-${k}`);
-        if (el && el.getBoundingClientRect().top <= line) current = k;
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        let visible = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, top);
+        // A short last section can never fill the screen: when all of it is in view it wins over a long one above.
+        if (k === keys[keys.length - 1] && r.bottom <= window.innerHeight + 2) visible *= 2;
+        if (visible >= best) { best = visible; current = k; }
       }
-      const scroller = document.querySelector<HTMLElement>('.app-shell__content, main') ?? document.documentElement;
-      const doc = document.scrollingElement ?? document.documentElement;
-      const atEnd = [scroller, doc].some((n) => n.scrollHeight > n.clientHeight + 8 && n.scrollTop + n.clientHeight >= n.scrollHeight - 8);
-      if (atEnd) current = keys[keys.length - 1];
       setActive(current);
     };
     update();

@@ -7,9 +7,9 @@ import './UpcomingSessions.css';
  * a coloured bar, then the date (Calendar icon) above the session title.
  */
 const UPCOMING = [
-  { time: '08:00', date: 'Sat, Dec 8', title: 'Portfolio review · Cohort 3', tone: 'amber' },
-  { time: '08:00', date: 'Wed, Dec 8', title: 'Workshop · UX Research Basics', tone: 'jade' },
-  { time: '02:00', date: 'Tue, Dec 2', title: 'Live Q&A · Design Systems 101', tone: 'coral' },
+  { time: '08:00', date: 'Sat, Dec 19', title: 'Portfolio review · Cohort 3', tone: 'amber' },
+  { time: '10:00', date: 'Mon, Dec 21', title: 'Workshop · UX Research Basics', tone: 'jade' },
+  { time: '14:00', date: 'Tue, Dec 22', title: 'Live Q&A · Design Systems 101', tone: 'coral' },
 ] as const;
 
 export function UpcomingSessions() {

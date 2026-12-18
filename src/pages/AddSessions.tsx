@@ -4,7 +4,7 @@ import { Calendar, Clock, Plus, Trash2, Video } from '../components/icons';
 import { Button, Card, Dialog, ChoiceGroup, IconButton, Input, ProgressBar, Toggle } from '../components/core';
 import { mediaUrl, saveMedia } from '../data/media';
 import { useStore } from '../data/store';
-import { type Session, type SessionFile, type SessionType } from '../data/types';
+import { type QuizQuestion, type Session, type SessionFile, type SessionType } from '../data/types';
 import { LIVE_MINUTES, MINUTES_PER_PAGE, QUIZ_MINUTES, SESSION_FILE_MAX_GB, SESSION_FILE_RULES, formatBytes, formatClock, formatMinutes, totalMinutes } from '../data/rules';
 import { pdfPages, videoSeconds, videoThumb } from '../lib/mediaDuration';
 import { usePrototype, wait } from '../data/prototype';
@@ -19,10 +19,11 @@ import './pages.css';
  * Video → read from the file; Article → PDF pages × reading time; Live → date + start time; Quiz → estimate.
  */
 /** `minutes` is only asked for when the browser can't read a video's length (e.g. some HEVC .mov files) */
-type Draft = { title: string; type: SessionType; freePreview: boolean; file: SessionFile | null; date: string; time: string; minutes: string };
-const EMPTY: Draft = { title: '', type: 'video', freePreview: false, file: null, date: '', time: '', minutes: '' };
+type Draft = { title: string; type: SessionType; freePreview: boolean; file: SessionFile | null; date: string; time: string; minutes: string; questions: QuizQuestion[] };
+const blankQuestion = (): QuizQuestion => ({ text: '', options: ['', '', ''], correct: 0 });
+const EMPTY: Draft = { title: '', type: 'video', freePreview: false, file: null, date: '', time: '', minutes: '', questions: [blankQuestion()] };
 type Upload = { state: 'idle' } | { state: 'uploading'; name: string; size: number; progress: number } | { state: 'error'; reason: string; prototypeSwitch?: boolean };
-type Field = 'title' | 'file' | 'date' | 'time' | 'minutes';
+type Field = 'title' | 'file' | 'date' | 'time' | 'minutes' | 'questions';
 /** Video or PDF, judged by MIME type first and extension second (Mac files can have an empty type or an upper-case extension) */
 function fileKind(file: File): 'video' | 'pdf' | null {
   const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
@@ -31,6 +32,13 @@ function fileKind(file: File): 'video' | 'pdf' | null {
   return null;
 }
 const hasContent = (t: SessionType): t is 'video' | 'article' => t === 'video' || t === 'article';
+/** Drops empty answers and keeps `correct` pointing at the same answer */
+function cleanQuestions(qs: QuizQuestion[]): QuizQuestion[] {
+  return qs.map((q) => {
+    const keep = q.options.map((o, i) => ({ o: o.trim(), i })).filter((x) => x.o);
+    return { text: q.text.trim(), options: keep.map((x) => x.o), correct: Math.max(0, keep.findIndex((x) => x.i === q.correct)) };
+  });
+}
 const today = () => new Date().toISOString().slice(0, 10);
 
 /** 05 · Add Sessions, step 3 (Figma 252:2712) + Empty / Session expired states */
@@ -202,7 +210,13 @@ export default function AddSessions() {
       else if (draft.date < today()) e.date = 'Pick today or a later date';
       if (!draft.time) e.time = 'Pick a start time';
     }
+    if (draft.type === 'quiz') {
+      const bad = draft.questions.findIndex((q) => !q.text.trim() || q.options.filter((o) => o.trim()).length < 2 || !q.options[q.correct]?.trim());
+      if (draft.questions.length === 0) e.questions = 'Add at least one question';
+      else if (bad >= 0) e.questions = `Question ${bad + 1} needs a question, at least two answers and a right answer`;
+    }
     setErrors(e);
+    if (e.questions && !e.title) { document.getElementById('quiz-builder')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; }
     if (e.title) { titleRef.current?.focus(); return false; }
     if (e.file) { dropRef.current?.focus(); return false; }
     if (e.date) { dateRef.current?.focus(); return false; }
@@ -211,11 +225,12 @@ export default function AddSessions() {
     const duration =
       draft.type === 'video' ? Math.max(1, f?.seconds ? Math.round(f.seconds / 60) : Number(draft.minutes) || 1)
         : draft.type === 'article' ? Math.max(1, (f?.pages ?? 1) * MINUTES_PER_PAGE)
-          : draft.type === 'live' ? LIVE_MINUTES : QUIZ_MINUTES;
+          : draft.type === 'live' ? LIVE_MINUTES : Math.max(QUIZ_MINUTES, draft.questions.length);
     const data: Omit<Session, 'id'> = {
       title: draft.title.trim(), type: draft.type, duration, freePreview: draft.freePreview,
       ...(f ? { file: f } : {}),
       ...(draft.type === 'live' ? { startsAt: `${draft.date}T${draft.time}` } : {}),
+      ...(draft.type === 'quiz' ? { questions: cleanQuestions(draft.questions) } : {}),
     };
     const keep = pickedFile.current && f && pickedFile.current.name === f.name ? pickedFile.current : null;
     if (editing) {
@@ -226,10 +241,13 @@ export default function AddSessions() {
       const sid = addSession(course.id, data);
       if (keep) void saveMedia(sid, keep);
       // The form stays open for the next session; the toast also offers the next step (Sani 2026-12-06).
-      toast.show({ tone: 'success', message: `Session ${count + 1} added. Add another or review and publish below.`, actionLabel: 'Review', onAction: () => goTo('preview'), duration: 6000 });
+      toast.show({ tone: 'success', message: `Session ${count + 1} added. Add another or review and publish below.`, actionLabel: 'Review', onAction: () => goTo('preview'), duration: 4500 });
     }
     update({}); // trigger autosave indicator
+    const keepType = draft.type;
     resetForm();
+    // The chosen type stays selected, so the card and the button below it always agree (Quiz → "Add quiz").
+    setDraft({ ...EMPTY, type: keepType, questions: [blankQuestion()] });
     setEditing(null);
     return true;
   };
@@ -249,7 +267,7 @@ export default function AddSessions() {
     setUpload({ state: 'idle' });
     setPreview(null);
     const [date = '', time = ''] = s.startsAt?.split('T') ?? [];
-    setDraft({ title: s.title, type: s.type, freePreview: s.freePreview, file: s.file ?? null, date, time, minutes: s.file && !s.file.seconds ? String(s.duration) : '' });
+    setDraft({ title: s.title, type: s.type, freePreview: s.freePreview, file: s.file ?? null, date, time, minutes: s.file && !s.file.seconds ? String(s.duration) : '', questions: s.questions?.length ? s.questions.map((q) => ({ ...q, options: [...q.options] })) : [blankQuestion()] });
     if (s.file) mediaUrl(s.id).then((u) => { if (u && editingRef.current === s.id) { sharedUrl.current = u; setPreview(u); } });
     focusForm();
   };
@@ -355,7 +373,7 @@ export default function AddSessions() {
         open={modal}
         dismissible={upload.state !== 'uploading'}
         title="Add session"
-        description={`Drop the ${draft.type === 'article' ? 'PDF' : 'video'} first. We fill in the title and length, and save the session for you.`}
+        description={`Drop ${draft.file ? `the ${draft.file.kind === 'pdf' ? 'PDF' : 'video'}` : 'a video or a PDF'} first. We fill in the title and length, and save the session for you.`}
         onClose={onModalCancel}
         actions={
           <>
@@ -368,6 +386,7 @@ export default function AddSessions() {
           <div className="stack gap-lg">
             {hasContent(draft.type) && contentBlock}
             <Input ref={titleRef} label="Session title" value={draft.title} onChange={(v) => { setDraft({ ...draft, title: v }); if (v.trim()) setErrors((x) => ({ ...x, title: undefined })); }} placeholder="e.g. Color in interfaces" error={errors.title} required />
+            {!draft.file && upload.state !== 'uploading' && <p className="setting-row__hint" role="status">Done turns on once a file is added.</p>}
           </div>
         )}
       </Dialog>
@@ -399,6 +418,34 @@ export default function AddSessions() {
             {hasContent(draft.type) && contentBlock}
             {(editing || !hasContent(draft.type) || draft.file || upload.state === 'uploading') && (
             <Input ref={titleRef} label="Session title" value={draft.title} onChange={(v) => { setDraft({ ...draft, title: v }); if (v.trim()) setErrors((x) => ({ ...x, title: undefined })); }} placeholder="e.g. Color in interfaces" helper={!editing && hasContent(draft.type) && (draft.file || upload.state === 'uploading') ? 'Filled in from the file name. Change it any time.' : undefined} error={errors.title} required />
+            )}
+            {draft.type === 'quiz' && (
+              <div className="quiz-builder" id="quiz-builder">
+                <span className="field__label">Questions</span>
+                {draft.questions.map((q, qi) => {
+                  const setQ = (next: QuizQuestion) => { setDraft((d) => ({ ...d, questions: d.questions.map((x, i) => (i === qi ? next : x)) })); setErrors((x) => ({ ...x, questions: undefined })); };
+                  return (
+                    <fieldset key={qi} className="quiz-builder__question">
+                      <legend className="visually-hidden">Question {qi + 1}</legend>
+                      <div className="quiz-builder__row">
+                        <Input className="quiz-builder__grow" label={`Question ${qi + 1}`} value={q.text} onChange={(v) => setQ({ ...q, text: v })} placeholder="e.g. What does a design token store?" />
+                        {draft.questions.length > 1 && <IconButton appearance="ghost" label={`Remove question ${qi + 1}`} icon={<Trash2 />} onClick={() => setDraft((d) => ({ ...d, questions: d.questions.filter((_, i) => i !== qi) }))} />}
+                      </div>
+                      {q.options.map((o, oi) => (
+                        <div key={oi} className="quiz-builder__row quiz-builder__answer">
+                          <input type="radio" className="quiz-builder__radio" name={`correct-${qi}`} checked={q.correct === oi} onChange={() => setQ({ ...q, correct: oi })} aria-label={`Mark answer ${oi + 1} of question ${qi + 1} as the right one`} />
+                          <Input className="quiz-builder__grow" label={`Answer ${oi + 1} of question ${qi + 1}`} hideLabel value={o} onChange={(v) => setQ({ ...q, options: q.options.map((x, i) => (i === oi ? v : x)) })} placeholder={`Answer ${oi + 1}${q.correct === oi ? ' (right answer)' : ''}`} />
+                          {q.options.length > 2 && <IconButton appearance="ghost" label={`Remove answer ${oi + 1} of question ${qi + 1}`} icon={<X />} onClick={() => setQ({ ...q, options: q.options.filter((_, i) => i !== oi), correct: q.correct === oi ? 0 : q.correct > oi ? q.correct - 1 : q.correct })} />}
+                        </div>
+                      ))}
+                      {q.options.length < 4 && <Button size="sm" appearance="ghost" intent="neutral" leadingIcon={<Plus />} onClick={() => setQ({ ...q, options: [...q.options, ''] })}>Add answer</Button>}
+                    </fieldset>
+                  );
+                })}
+                <Button appearance="outlined" intent="neutral" leadingIcon={<Plus />} onClick={() => setDraft((d) => ({ ...d, questions: [...d.questions, blankQuestion()] }))}>Add question</Button>
+                <p className="setting-row__hint">Pick the round button next to the right answer.</p>
+                {errors.questions && <p className="quiz-builder__error" role="alert">{errors.questions}</p>}
+              </div>
             )}
             {draft.type === 'live' && (
               <div className="field-row">
