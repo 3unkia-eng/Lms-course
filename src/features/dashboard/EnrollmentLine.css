@@ -6,8 +6,8 @@
 .enrollment-line__value { font-size: var(--size-2xl); line-height: var(--leading-6); font-weight: var(--weight-bold); color: var(--text-primary); }
 .enrollment-line__caption { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
 .lms-card.enrollment-line { position: relative; }
-/* Range select: 24px from the right edge, bottom-aligned with the value block (Figma 1010:12748 / 1811:23521) */
-.enrollment-line__range { position: absolute; top: calc(var(--spacing-1) * 15); right: var(--spacing-6); width: calc(var(--space-40) + var(--spacing-2)); z-index: 1; } /* Figma 168 */
+/* Range select: 24px from the top and right edges, on the title row (Sani 2026-12-18) (Figma 1010:12748 / 1811:23521) */
+.enrollment-line__range { position: absolute; top: var(--spacing-6); right: var(--spacing-6); width: calc(var(--space-40) + var(--spacing-2)); z-index: 1; } /* Figma 168 */
 
 .line-chart { display: flex; gap: var(--gap-sm); margin: 0; height: calc(var(--space-44) + var(--spacing-0-5)); } /* Figma Plot 178: canvas 154 + X axis 24 */
 .line-chart__axis {

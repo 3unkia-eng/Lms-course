@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Play } from 'lucide-react';
 import { BookOpen, CheckCircle2, ChevronRight, CircleEmpty, Clock, Eye, Globe, GraduationCap } from '../components/icons';
 import { useNavigate } from 'react-router-dom';
 import { CourseCard, CourseCover, SessionRow } from '../components/composite';
@@ -13,12 +14,19 @@ import { SessionPlayer } from '../features/player/SessionPlayer';
 import { useWizard } from '../features/wizard/useWizard';
 import './pages.css';
 
-export function CourseHeader({ course }: { course: Course }) {
+/** `onPlay` makes the cover a play button for the first session (students expect to click the picture). */
+export function CourseHeader({ course, onPlay }: { course: Course; onPlay?: () => void }) {
   const n = course.sessions.length;
+  const cover = <CourseCover course={course} size="preview" />;
   return (
     <Card>
       <div className="course-header">
-        <CourseCover course={course} size="preview" />
+        {onPlay && n > 0 ? (
+          <button type="button" className="course-header__play" onClick={onPlay} aria-label={`Play the first session: ${course.sessions[0].title}`}>
+            {cover}
+            <span className="course-header__play-icon" aria-hidden><Play /></span>
+          </button>
+        ) : cover}
         <div className="course-header__info">
           <Badge status={course.status}>{STATUS_LABEL[course.status]}</Badge>
           <h2 className="course-header__title">{course.title || 'Untitled course'}</h2>
@@ -35,8 +43,10 @@ export function CourseHeader({ course }: { course: Course }) {
   );
 }
 
-export function Curriculum({ course }: { course: Course }) {
-  const [playing, setPlaying] = useState<number | null>(null);
+export function Curriculum({ course, playing: ctl, setPlaying: setCtl }: { course: Course; playing?: number | null; setPlaying?: (i: number | null) => void }) {
+  const [own, setOwn] = useState<number | null>(null);
+  const playing = ctl === undefined ? own : ctl;
+  const setPlaying = setCtl ?? setOwn;
   return (
     <Card title="Curriculum" description="What students will see on the course page.">
       {course.sessions.length === 0 ? (
@@ -50,6 +60,17 @@ export function Curriculum({ course }: { course: Course }) {
       )}
       <SessionPlayer course={course} index={playing} onClose={() => setPlaying(null)} onSelect={setPlaying} />
     </Card>
+  );
+}
+
+/** Course header + curriculum sharing one player, so the cover and the rows open the same session player. */
+export function CourseOverview({ course }: { course: Course }) {
+  const [playing, setPlaying] = useState<number | null>(null);
+  return (
+    <>
+      <CourseHeader course={course} onPlay={() => setPlaying(0)} />
+      <Curriculum course={course} playing={playing} setPlaying={setPlaying} />
+    </>
   );
 }
 
