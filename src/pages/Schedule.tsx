@@ -1,7 +1,10 @@
 import { useState, type FocusEvent, type MouseEvent } from 'react';
 import { CalendarX2 } from 'lucide-react';
 import { AppShell } from '../components/composite';
-import { Card, EmptyState } from '../components/core';
+import { Button, Card, EmptyState, IconButton } from '../components/core';
+import { Tabs } from '../components/core/Tab/Tabs';
+import { Calendar, ChevronLeft, ChevronRight, Clock, Users } from '../components/icons';
+import { Stat } from './Dashboard';
 import './Schedule.css';
 import { DemoRegion } from '../features/demo/DemoRegion';
 
@@ -40,10 +43,36 @@ const TOPIC: Record<string, string> = {
   e7: 'Hands-on practice: planning and running user interviews.',
   e8: 'Hands-on practice: planning and running user interviews.',
 };
+/** Mon-first cells for the month grid: leading blanks, then the days */
+const monthCells = (offset: number) => {
+  const first = new Date(2025, 10 + offset, 1);
+  const days = new Date(2025, 10 + offset + 1, 0).getDate();
+  const lead = (first.getDay() + 6) % 7;
+  return [...Array.from({ length: lead }, () => ({ day: 0 })), ...Array.from({ length: days }, (_, i) => ({ day: i + 1 }))];
+};
 const pct = (h: number) => `${((h - FROM) / (TO - FROM)) * 100}%`;
+
+type View = 'week' | 'month' | 'list';
+const VIEWS = [{ value: 'week' as View, label: 'Week' }, { value: 'month' as View, label: 'Month' }, { value: 'list' as View, label: 'List' }];
+const BASE = new Date(2025, 10, 10); // Figma week: Nov 10 – 16, 2025
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const rangeLabel = (offset: number) => {
+  const a = new Date(BASE); a.setDate(a.getDate() + offset * 7);
+  const b = new Date(a); b.setDate(b.getDate() + 6);
+  return a.getMonth() === b.getMonth() ? `${MON[a.getMonth()]} ${a.getDate()} – ${b.getDate()}, ${b.getFullYear()}` : `${MON[a.getMonth()]} ${a.getDate()} – ${MON[b.getMonth()]} ${b.getDate()}, ${b.getFullYear()}`;
+};
+const monthLabel = (offset: number) => { const d = new Date(2025, 10 + offset, 1); return `${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`; };
 
 export default function Schedule() {
   const [selected, setSelected] = useState('e2');
+  const [view, setView] = useState<View>('week');
+  /** Weeks (Week and List) or months (Month) away from the current one */
+  const [offset, setOffset] = useState(0);
+  const changeView = (v: View) => { setView(v); setOffset(0); };
+  const hasEvents = offset === 0 && EVENTS.length > 0;
+  const label = view === 'month' ? monthLabel(offset) : rangeLabel(offset);
+  const period = view === 'month' ? 'month' : 'week';
   const [today] = useState(11);
   /** Short summary shown on hover / focus; fixed-position so the scroll area never clips it */
   const [tip, setTip] = useState<{ ev: Ev; x: number; y: number } | null>(null);
@@ -53,10 +82,48 @@ export default function Schedule() {
   };
   return (
     <AppShell title="Schedule" breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Schedule' }]}>
-      <DemoRegion id="schedule.grid" skeletonKind="schedule" group="Schedule" label="Week schedule" errorTitle="We couldn’t load your schedule" empty={<Card className="schedule"><EmptyState illustration="empty" icon={<CalendarX2 />} title="Nothing scheduled this week" description="Live sessions, workshops and exams you plan will show up here." /></Card>}>
-      <Card className="schedule" aria-label="Week schedule">
-        {EVENTS.length === 0 ? (
+      <DemoRegion id="schedule.grid" skeletonKind="schedule" group="Schedule" label="Schedule" errorTitle="We couldn’t load your schedule" empty={<Card className="schedule"><EmptyState illustration="empty" icon={<CalendarX2 />} title="Nothing scheduled this week" description="Live sessions, workshops and exams you plan will show up here." /></Card>}>
+      <div className="schedule-page">
+        {/* Figma Schedule 1676:12617: controls on the right (no title or icon on the left), then 3 Stat cards, then the timeline */}
+        <div className="schedule-toolbar" role="group" aria-label="Schedule controls">
+          <Tabs<View> items={VIEWS} value={view} onChange={changeView} label="Schedule view" appearance="segmented" />
+          <span className="schedule-toolbar__divider" aria-hidden />
+          <Button appearance="outlined" intent="neutral" leadingIcon={<Calendar />} onClick={() => setOffset(0)}>Today</Button>
+          <IconButton label={`Previous ${period}`} icon={<ChevronLeft />} onClick={() => setOffset((o) => o - 1)} />
+          <span className="schedule-toolbar__range" aria-live="polite">{label}</span>
+          <IconButton label={`Next ${period}`} icon={<ChevronRight />} onClick={() => setOffset((o) => o + 1)} />
+        </div>
+        <section className="stats-grid stats-grid--3" aria-label="Schedule summary">
+          <Stat title="Total classes" icon={<Calendar />} value={hasEvents ? String(EVENTS.length) : '0'} trend={hasEvents ? '+12%' : undefined} caption={hasEvents ? `vs. last ${period}` : `Nothing this ${period}`} />
+          <Stat title="Total students" icon={<Users />} value={hasEvents ? '24' : '0'} trend={hasEvents ? '+8%' : undefined} caption={hasEvents ? `vs. last ${period}` : `Nothing this ${period}`} />
+          <Stat title="Teaching hours" icon={<Clock />} value={hasEvents ? '12h' : '0h'} trend={hasEvents ? '+5%' : undefined} caption={hasEvents ? `vs. last ${period}` : `Nothing this ${period}`} />
+        </section>
+      <Card className="schedule" aria-label={view === 'month' ? 'Month schedule' : view === 'list' ? 'Session list' : 'Week schedule'}>
+        {!hasEvents && view !== 'month' ? (
           <EmptyState illustration="empty" icon={<CalendarX2 />} title="Nothing scheduled this week" description="Live sessions, workshops and exams you plan will show up here." />
+        ) : view === 'month' ? (
+          <div className="schedule-month" role="grid" aria-label={label}>
+            {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <span key={d} className="schedule-month__head" role="columnheader">{d}</span>)}
+            {monthCells(offset).map((c, i) => (
+              <div key={i} role="gridcell" className={c.day ? 'schedule-month__cell' : 'schedule-month__cell schedule-month__cell--empty'}>
+                {c.day > 0 && <span className="schedule-month__num">{c.day}</span>}
+                {c.day > 0 && offset === 0 && EVENTS.filter((e) => e.day === c.day).map((e) => (
+                  <span key={e.id} className={`schedule-month__event schedule-month__event--${e.tone}`}>{e.title}</span>
+                ))}
+              </div>
+            ))}
+          </div>
+        ) : view === 'list' ? (
+          <ul className="schedule-list">
+            {EVENTS.map((e) => (
+              <li key={e.id} className="schedule-list__item">
+                <span className="schedule-list__day"><strong>{e.day}</strong><span>{DAYS.find((d) => d.n === e.day)?.label}</span></span>
+                <span className={`schedule-list__bar schedule-list__bar--${e.tone}`} aria-hidden />
+                <span className="schedule-list__text"><strong>{e.title}</strong><span>{e.sub}</span></span>
+                <span className="schedule-list__time">{hhmm(e.start)}–{hhmm(e.end)}</span>
+              </li>
+            ))}
+          </ul>
         ) : (
           <div className="schedule__scroll">
             <div className="schedule__grid" role="grid" aria-label="Sessions by day and time">
@@ -105,6 +172,7 @@ export default function Schedule() {
           </div>
         )}
       </Card>
+      </div>
       {tip && (
         <div id="schedule-tip" role="tooltip" className="schedule__tip" style={{ left: tip.x, top: tip.y }}>
           <strong>{tip.ev.sub ?? tip.ev.title}</strong>
