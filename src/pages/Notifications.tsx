@@ -1,24 +1,15 @@
 import { useState } from 'react';
-import { BellOff, CheckCheck, CircleDollarSign, MessageCircle, Star, UserPlus } from 'lucide-react';
+import { BellOff, CheckCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { Bell } from '../components/icons';
 import { AppShell } from '../components/composite';
-import { Button, Card, EmptyState, Tabs } from '../components/core';
+import { Button, Card, EmptyState, NotificationItem, Tabs } from '../components/core';
 import { useNotifications } from '../data/notifications';
-import type { NotificationKind } from '../data/mock';
+import { notificationVisual } from '../data/notificationVisual';
 import './pages.css';
 import './pages-extra.css';
 import { DemoRegion } from '../features/demo/DemoRegion';
 
 /** All notifications (Topbar bell › View all). Tabs All / Unread, Mark all as read, rows open the related page. */
-const ICON: Record<NotificationKind, typeof Bell> = {
-  enrollment: UserPlus as typeof Bell,
-  message: MessageCircle as typeof Bell,
-  review: Star as typeof Bell,
-  payout: CircleDollarSign as typeof Bell,
-  system: Bell,
-};
-
 export default function Notifications() {
   const navigate = useNavigate();
   const { items, unread, markRead, markAllRead } = useNotifications();
@@ -45,17 +36,11 @@ export default function Notifications() {
           ) : (
             <ul className="notif-list">
               {list.map((n) => {
-                const Icon = ICON[n.kind];
+                const v = notificationVisual(n.kind);
                 return (
                   <li key={n.id}>
                     <button type="button" className={n.unread ? 'notif notif--unread' : 'notif'} onClick={() => { markRead(n.id); navigate(n.to); }}>
-                      <span className="notif__icon" aria-hidden><Icon /></span>
-                      <span className="notif__text">
-                        <span className="notif__title">{n.title}</span>
-                        <span className="notif__detail">{n.detail}</span>
-                      </span>
-                      <span className="notif__time">{n.time}</span>
-                      {n.unread && <span className="notif__dot" aria-label="Unread" />}
+                      <NotificationItem icon={v.icon} tone={v.tone} title={n.title} detail={n.detail} time={n.time} unread={n.unread} />
                     </button>
                   </li>
                 );

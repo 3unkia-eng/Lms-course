@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Bell, Close as MenuClose, Search } from '../../icons';
 import { CircleHelp, LogOut, Menu as MenuIcon, Settings, User } from 'lucide-react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { Avatar, photoFor, Breadcrumb, IconButton, Input, Menu, type Crumb } from '../../core';
+import { Avatar, photoFor, Breadcrumb, IconButton, Input, Menu, NotificationItem, type Crumb } from '../../core';
 import { useNotifications } from '../../../data/notifications';
+import { notificationVisual } from '../../../data/notificationVisual';
 import { useToast } from '../../../app/toast';
 import './Topbar.css';
 
@@ -86,18 +87,21 @@ export function Topbar({ showSearch = true, breadcrumb, onNavigate, onMenu }: To
       <Menu
         label="Notifications"
         wide
+        panel
         header={
           <span className="lms-topbar__menu-header">
             Notifications
             {unread > 0 && <button type="button" className="lms-topbar__link" onClick={markAllRead}>Mark all as read</button>}
           </span>
         }
-        items={items.slice(0, 4).map((n) => ({
-          label: n.title,
-          description: `${n.detail} · ${n.time}`,
-          trailing: n.unread ? <span className="lms-topbar__dot" aria-label="Unread" /> : undefined,
-          onSelect: () => { markRead(n.id); navigate(n.to); },
-        }))}
+        items={items.slice(0, 5).map((n) => {
+          const v = notificationVisual(n.kind);
+          return {
+            label: n.title,
+            content: <NotificationItem icon={v.icon} tone={v.tone} title={n.title} detail={n.detail} time={n.time} unread={n.unread} />,
+            onSelect: () => { markRead(n.id); navigate(n.to); },
+          };
+        })}
         footer={(close) => (
           <button type="button" className="lms-topbar__link lms-topbar__link--block" onClick={() => { close(); navigate('/notifications'); }}>
             View all notifications

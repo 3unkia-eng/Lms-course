@@ -1,0 +1,16 @@
+/* Notification item (Figma Notification item): 40px tinted icon tile + title/detail + time. Tones use soft surface + icon tokens. */
+.lms-notification-item { display: flex; align-items: flex-start; gap: var(--gap-md); width: 100%; min-width: 0; text-align: left; white-space: normal; }
+.lms-notification-item__icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--spacing-10); height: var(--spacing-10); border-radius: var(--radius-md); }
+.lms-notification-item__icon svg { width: var(--icon-size-md); height: var(--icon-size-md); }
+.lms-notification-item__icon--brand { background: var(--surface-brand-soft-default); color: var(--icon-brand); }
+.lms-notification-item__icon--info { background: var(--surface-info-soft-default); color: var(--icon-info); }
+.lms-notification-item__icon--success { background: var(--surface-success-soft-default); color: var(--icon-success); }
+.lms-notification-item__icon--warning { background: var(--surface-warning-soft-default); color: var(--icon-warning); }
+.lms-notification-item__icon--error { background: var(--surface-error-soft-default); color: var(--icon-error); }
+.lms-notification-item__text { display: flex; flex-direction: column; gap: var(--gap-2xs); flex: 1 1 auto; min-width: 0; }
+.lms-notification-item__title { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-medium); color: var(--text-primary); }
+.lms-notification-item--unread .lms-notification-item__title { font-weight: var(--weight-semibold); }
+.lms-notification-item__detail { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
+.lms-notification-item__meta { display: flex; flex: none; align-items: center; gap: var(--gap-sm); }
+.lms-notification-item__time { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); white-space: nowrap; }
+.lms-notification-item__dot { width: var(--spacing-2); height: var(--spacing-2); border-radius: var(--radius-full); background: var(--background-brand); }
