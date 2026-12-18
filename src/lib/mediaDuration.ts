@@ -32,3 +32,34 @@ export async function pdfPages(file: File): Promise<number | null> {
     return null;
   }
 }
+
+/** A small still from a video (about a second in), as a JPEG data URL for session lists; null if the browser can't decode it. */
+export function videoThumb(file: File, timeoutMs = 6000): Promise<string | null> {
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(file);
+    const video = document.createElement('video');
+    const done = (value: string | null) => {
+      window.clearTimeout(timer);
+      URL.revokeObjectURL(url);
+      video.removeAttribute('src');
+      resolve(value);
+    };
+    const timer = window.setTimeout(() => done(null), timeoutMs);
+    video.preload = 'auto';
+    video.muted = true;
+    video.playsInline = true;
+    video.onloadedmetadata = () => { video.currentTime = Math.min(1, (video.duration || 2) / 2); };
+    video.onseeked = () => {
+      try {
+        const w = 320;
+        const h = Math.round((w * (video.videoHeight || 9)) / (video.videoWidth || 16));
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d')?.drawImage(video, 0, 0, w, h);
+        done(canvas.toDataURL('image/jpeg', 0.7));
+      } catch { done(null); }
+    };
+    video.onerror = () => done(null);
+    video.src = url;
+  });
+}

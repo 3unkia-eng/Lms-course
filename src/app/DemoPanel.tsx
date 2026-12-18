@@ -145,7 +145,8 @@ export function DemoPanel() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const host = useHost();
-  const hidden = !panelVisible();
+  /** Moderator tooling lives on the Dashboard only (Sani 2026-12-18); ?panel=off hides it there too */
+  const hidden = !panelVisible() || pathname !== '/';
   useEffect(() => {
     document.body.classList.toggle('demo-open', ui.open && !hidden);
     return () => document.body.classList.remove('demo-open');

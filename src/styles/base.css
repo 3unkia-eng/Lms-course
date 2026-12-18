@@ -63,3 +63,7 @@ svg.lucide { stroke-width: var(--icon-stroke-width); }
 
 /* One close (X) icon size everywhere, proportional to 14px text */
 svg.lucide-x { width: var(--icon-size-close); height: var(--icon-size-close); }
+
+/* Long unbroken text (titles, descriptions, file names) wraps instead of scrolling sideways */
+h1, h2, h3, h4, p, legend, label, li, dd { overflow-wrap: anywhere; }
+.lms-dialog { overflow-x: hidden; }

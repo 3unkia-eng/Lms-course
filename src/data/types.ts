@@ -13,6 +13,8 @@ export interface SessionFile {
   seconds?: number;
   /** PDF page count read from the file */
   pages?: number;
+  /** Video: a small still (data URL) taken from the file, shown in session lists */
+  thumb?: string;
 }
 
 export interface Session {

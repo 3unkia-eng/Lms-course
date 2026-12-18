@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
-import { CircleCheck, CircleHelp, Radio, ExternalLink, RefreshCw, FileText, Loader2, TriangleAlert, Upload as UploadIcon, X } from 'lucide-react';
+import { CircleCheck, CircleHelp, Radio, ExternalLink, Replace, FileText, Loader2, TriangleAlert, Upload as UploadIcon, X } from 'lucide-react';
 import { Calendar, Clock, Plus, Trash2, Video } from '../components/icons';
 import { Button, Card, Dialog, ChoiceGroup, IconButton, Input, ProgressBar, Toggle } from '../components/core';
 import { mediaUrl, saveMedia } from '../data/media';
 import { useStore } from '../data/store';
 import { type Session, type SessionFile, type SessionType } from '../data/types';
 import { LIVE_MINUTES, MINUTES_PER_PAGE, QUIZ_MINUTES, SESSION_FILE_MAX_GB, SESSION_FILE_RULES, formatBytes, formatClock, formatMinutes, totalMinutes } from '../data/rules';
-import { pdfPages, videoSeconds } from '../lib/mediaDuration';
+import { pdfPages, videoSeconds, videoThumb } from '../lib/mediaDuration';
 import { usePrototype, wait } from '../data/prototype';
 import { useDemoActions, useDemoControl, failOption } from '../data/demo';
 import { useToast } from '../app/toast';
@@ -124,6 +124,7 @@ export default function AddSessions() {
     }
     const kind = picked;
     const measuring = kind === 'video' ? videoSeconds(file) : pdfPages(file);
+    const thumbing = kind === 'video' ? videoThumb(file) : Promise.resolve(null);
     // Paced like a real upload: about 2 s for a small file, up to 8 s for a big one, so every state is visible.
     const run = ++uploadRun.current;
     setSavedAs(null);
@@ -146,6 +147,7 @@ export default function AddSessions() {
       await wait(tick);
     }
     const measured = await measuring;
+    const thumb = await thumbing;
     if (!alive.current) return;
     // A PDF whose pages can't be counted is estimated from its size (about 60 KB per page).
     const pageCount = kind === 'pdf' ? measured ?? Math.max(1, Math.round(file.size / (60 * 1024))) : undefined;
@@ -155,7 +157,7 @@ export default function AddSessions() {
       ...d,
       title: d.title || file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/^./, (ch) => ch.toUpperCase()),
       minutes: '',
-      file: { name: file.name, size: file.size, kind, ...(kind === 'video' ? (measured ? { seconds: measured } : {}) : { pages: pageCount }) },
+      file: { name: file.name, size: file.size, kind, ...(kind === 'video' ? (measured ? { seconds: measured } : {}) : { pages: pageCount }), ...(thumb ? { thumb } : {}) },
     }));
     pickedFile.current = file;
     setErrors((e) => ({ ...e, file: undefined, title: undefined }));
@@ -273,7 +275,7 @@ export default function AddSessions() {
                   : <>{draft.file.pages} {draft.file.pages === 1 ? 'page' : 'pages'} · {(draft.file.pages ?? 1) * MINUTES_PER_PAGE} min read · PDF · {formatBytes(draft.file.size)}</>}
               </span>
             </span>
-            <IconButton appearance="ghost" label={`Replace ${draft.file.name}`} icon={<RefreshCw />} onClick={() => fileRef.current?.click()} />
+            <IconButton appearance="ghost" label={`Replace ${draft.file.name}`} icon={<Replace />} onClick={() => fileRef.current?.click()} />
             <IconButton appearance="ghost" label={`Remove ${draft.file.name}`} icon={<Trash2 />} onClick={() => setRemovingFile(true)} />
           </div>
           {preview && draft.file.kind === 'video' && (
