@@ -34,3 +34,8 @@
 .lms-dialog__close:hover { background: var(--surface-primary-hover); }
 .lms-dialog__close:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
 .lms-dialog__close svg { width: var(--icon-size-close); height: var(--icon-size-close); }
+
+/* The demo panel moves into an open dialog (top layer). A transform on the dialog would make the panel's
+   position:fixed relative to the dialog while it animates (it jumped across the screen), so fade only. */
+.lms-dialog:has([data-demo-host])[open] { animation-name: lms-fade-in; }
+.lms-dialog:has([data-demo-host])[data-closing] { animation-name: lms-fade-out; }

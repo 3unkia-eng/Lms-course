@@ -161,3 +161,6 @@ body.demo-open .toast-region { right: calc(var(--padding-xl) + var(--space-72) +
 .demo-panel__btn:disabled { opacity: 0.5; cursor: default; }
 .demo-panel__count { display: inline-flex; align-items: center; justify-content: center; min-width: var(--spacing-5); padding: 0 var(--padding-xs); border-radius: var(--radius-full); background: var(--background-brand); color: var(--text-inverse); font-size: var(--size-xs); }
 .demo-panel__check svg { width: var(--icon-size-sm); height: var(--icon-size-sm); vertical-align: middle; }
+
+/* Icon sits beside the label, not above it (Dark mode row) */
+.demo-panel__check > span { display: inline-flex; align-items: center; gap: var(--gap-xs); }

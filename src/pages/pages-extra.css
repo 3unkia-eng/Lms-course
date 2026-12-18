@@ -128,7 +128,7 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .settings-row__title { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-medium); color: var(--text-primary); }
 .settings-row__desc { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
 .settings-avatar { display: flex; align-items: center; gap: var(--gap-lg); }
-.settings-avatar .lms-avatar { width: var(--avatar-lg-size); height: var(--avatar-lg-size); font-size: var(--size-xl); line-height: var(--leading-5); }
+.settings-avatar .lms-avatar { width: calc(var(--spacing-1) * 24); height: calc(var(--spacing-1) * 24); font-size: var(--size-2xl); line-height: var(--leading-6); } /* 96px, bigger beside Change photo (Sani 2026-12-18) */
 .form-actions { display: flex; justify-content: flex-end; gap: var(--gap-sm); }
 .notif-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .notif { display: flex; align-items: flex-start; gap: var(--gap-md); width: 100%; padding: var(--padding-md); border: 0; border-bottom: var(--border-width-default) solid var(--border-secondary); background: transparent; font: inherit; text-align: left; cursor: pointer; }

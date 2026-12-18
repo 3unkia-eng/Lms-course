@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type FocusEvent, type MouseEvent } from 'react';
 import { CalendarX2 } from 'lucide-react';
 import { AppShell } from '../components/composite';
 import { Card, EmptyState } from '../components/core';
@@ -29,11 +29,28 @@ const EVENTS: Ev[] = [
 ];
 const HOURS = [10, 11, 12, 13, 14, 15, 16, 17];
 const NOW = 14;
+const hhmm = (h: number) => `${Math.floor(h)}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
+const TOPIC: Record<string, string> = {
+  e1: 'Review of each student’s portfolio with written feedback.',
+  e2: 'Introduction to UX design: goals, users and the design process.',
+  e3: 'Introduction to UX design: goals, users and the design process.',
+  e4: 'Introduction to UX design: goals, users and the design process.',
+  e5: 'Hands-on practice: planning and running user interviews.',
+  e6: 'Hands-on practice: planning and running user interviews.',
+  e7: 'Hands-on practice: planning and running user interviews.',
+  e8: 'Hands-on practice: planning and running user interviews.',
+};
 const pct = (h: number) => `${((h - FROM) / (TO - FROM)) * 100}%`;
 
 export default function Schedule() {
   const [selected, setSelected] = useState('e2');
   const [today] = useState(11);
+  /** Short summary shown on hover / focus; fixed-position so the scroll area never clips it */
+  const [tip, setTip] = useState<{ ev: Ev; x: number; y: number } | null>(null);
+  const showTip = (ev: Ev) => (e: MouseEvent<HTMLElement> | FocusEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    setTip({ ev, x: r.left + r.width / 2, y: r.top });
+  };
   return (
     <AppShell title="Schedule" breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Schedule' }]}>
       <DemoRegion id="schedule.grid" skeletonKind="schedule" group="Schedule" label="Week schedule" errorTitle="We couldn’t load your schedule" empty={<Card className="schedule"><EmptyState illustration="empty" icon={<CalendarX2 />} title="Nothing scheduled this week" description="Live sessions, workshops and exams you plan will show up here." /></Card>}>
@@ -68,6 +85,11 @@ export default function Schedule() {
                         className={`schedule__event schedule__event--${e.tone}${e.title.startsWith('Workshop') ? ' schedule__event--wide-sub' : ''}${selected === e.id ? ' schedule__event--selected' : ''}`}
                         style={{ left: pct(e.start), width: `calc(${pct(e.end)} - ${pct(e.start)})` }}
                         onClick={() => setSelected(e.id)}
+                        onMouseEnter={showTip(e)}
+                        onMouseLeave={() => setTip(null)}
+                        onFocus={showTip(e)}
+                        onBlur={() => setTip(null)}
+                        aria-describedby={tip?.ev.id === e.id ? 'schedule-tip' : undefined}
                       >
                         <span className="schedule__bar" aria-hidden />
                         <span className="schedule__text">
@@ -83,6 +105,13 @@ export default function Schedule() {
           </div>
         )}
       </Card>
+      {tip && (
+        <div id="schedule-tip" role="tooltip" className="schedule__tip" style={{ left: tip.x, top: tip.y }}>
+          <strong>{tip.ev.sub ?? tip.ev.title}</strong>
+          <span>{tip.ev.title} · {DAYS.find((d) => d.n === tip.ev.day)?.label} {tip.ev.day} · {hhmm(tip.ev.start)}–{hhmm(tip.ev.end)}</span>
+          <span>{TOPIC[tip.ev.id]}</span>
+        </div>
+      )}
       </DemoRegion>
     </AppShell>
   );

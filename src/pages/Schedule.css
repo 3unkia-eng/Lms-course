@@ -43,3 +43,7 @@
 
 /* Half-hour ticks in the time axis (Figma 1676:12617) */
 .schedule__tick { position: absolute; top: 50%; width: var(--spacing-1); height: calc(var(--spacing-1) * 4); transform: translate(-50%, -50%); border-radius: var(--radius-full); background: var(--accent-amber); }
+
+/* Hover / focus summary above the event (Tooltip look: background/inverse, text/inverse) */
+.schedule__tip { position: fixed; z-index: var(--layer-overlay); display: flex; flex-direction: column; gap: var(--gap-2xs); width: max-content; max-width: var(--space-80); padding: var(--padding-sm) var(--padding-md); border-radius: var(--tooltip-radius); background: var(--background-inverse); color: var(--text-inverse); font-size: var(--size-xs); line-height: var(--leading-1); pointer-events: none; transform: translate(-50%, calc(-100% - var(--spacing-2))); }
+.schedule__tip strong { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-semibold); }

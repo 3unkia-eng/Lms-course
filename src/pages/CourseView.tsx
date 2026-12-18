@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { AppShell } from '../components/composite';
 import { Button } from '../components/core';
 import { useStore } from '../data/store';
-import { CourseHeader, Curriculum } from './Preview';
+import { CourseOverview } from './Preview';
 import './pages.css';
 import { NotFound } from './NotFound';
 import { DemoRegion } from '../features/demo/DemoRegion';
@@ -24,8 +24,7 @@ export default function CourseView() {
       actions={<Button appearance="outlined" intent="neutral" leadingIcon={<Pencil />} onClick={() => navigate(`/courses/${course.id}/basic`)}>Edit course</Button>}
     >
       <DemoRegion id="course.content" skeletonKind="course" group="Course page" label="Course page" emptyTitle="No sessions yet" emptyDescription="Add sessions so students can start learning." emptyAction={{ label: 'Add sessions', to: `/courses/${course.id}/sessions`, brand: true }} errorTitle="We couldn’t load this course">
-        <CourseHeader course={course} />
-        <Curriculum course={course} />
+        <CourseOverview course={course} />
       </DemoRegion>
     </AppShell>
   );
