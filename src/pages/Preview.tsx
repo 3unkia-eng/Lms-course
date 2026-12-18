@@ -3,7 +3,7 @@ import { Play } from 'lucide-react';
 import { BookOpen, CheckCircle2, ChevronRight, CircleEmpty, Clock, Eye, Globe, GraduationCap } from '../components/icons';
 import { useNavigate } from 'react-router-dom';
 import { CourseCard, CourseCover, SessionRow } from '../components/composite';
-import { Badge, Button, Card } from '../components/core';
+import { Badge, Button, Card, Dialog } from '../components/core';
 import { SESSION_EVENTS } from '../data/sessionEvents';
 import { usePrototype, wait } from '../data/prototype';
 import { useDemoControl, failOption } from '../data/demo';
@@ -49,6 +49,8 @@ export function Curriculum({ course, playing: ctl, setPlaying: setCtl, editable 
   const [own, setOwn] = useState<number | null>(null);
   const { removeSession, moveSession, reorderSession, updateCourse } = useStore();
   const toast = useToast();
+  /** Asked first, like every destructive action (Delete course, Discard course): a mis-click is easy next to Edit */
+  const [deleting, setDeleting] = useState<{ id: string; i: number; title: string } | null>(null);
   const onDelete = (id: string, i: number) => {
     const before = course.sessions;
     removeSession(course.id, id);
@@ -73,7 +75,7 @@ export function Curriculum({ course, playing: ctl, setPlaying: setCtl, editable 
                 editable
                 onPlay={() => setPlaying(i)}
                 onEdit={() => window.dispatchEvent(new CustomEvent(SESSION_EVENTS.edit, { detail: s.id }))}
-                onDelete={() => onDelete(s.id, i)}
+                onDelete={() => setDeleting({ id: s.id, i, title: s.title })}
                 onMove={(dir) => moveSession(course.id, s.id, dir)}
                 onReorder={(to) => reorderSession(course.id, s.id, to)}
               />
@@ -83,6 +85,19 @@ export function Curriculum({ course, playing: ctl, setPlaying: setCtl, editable 
           ))}
         </ol>
       )}
+      <Dialog
+        open={!!deleting}
+        title={`Delete “${deleting?.title ?? ''}”?`}
+        onClose={() => setDeleting(null)}
+        actions={
+          <>
+            <Button fullWidth intent="danger" onClick={() => { if (deleting) onDelete(deleting.id, deleting.i); setDeleting(null); }}>Delete session</Button>
+            <Button fullWidth appearance="outlined" intent="neutral" onClick={() => setDeleting(null)}>Cancel</Button>
+          </>
+        }
+      >
+        The session and its uploaded file are removed from this course. You can undo right after.
+      </Dialog>
       <SessionPlayer course={course} index={playing} onClose={() => setPlaying(null)} onSelect={setPlaying} />
     </Card>
   );
