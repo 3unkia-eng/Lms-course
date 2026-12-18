@@ -123,7 +123,7 @@ export function PageSkeleton({ kind }: { kind: SkeletonKind }) {
       );
       break;
     case 'schedule':
-      body = <><div className="sk-filters"><SkTabs n={3} /><Skeleton shape="block" width={sz(64)} height={sz(10)} /></div><SkStats n={3} /><SkCard className="sk-card--grow"><SkHead /><div className="sk-grid-7">{Array.from({ length: 35 }, (_, i) => <Skeleton key={i} shape="block" height={sz(16)} />)}</div></SkCard></>;
+      body = <><div className="sk-filters"><div className="sk-rows__text"><Skeleton width={sz(40)} /><Skeleton width={sz(64)} /></div><Skeleton shape="block" width={sz(42)} height={sz(12)} /></div><SkCard className="sk-card--grow"><SkHead /><div className="sk-grid-7">{Array.from({ length: 35 }, (_, i) => <Skeleton key={i} shape="block" height={sz(16)} />)}</div></SkCard></>;
       break;
     case 'editor':
       body = (
