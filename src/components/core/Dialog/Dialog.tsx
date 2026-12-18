@@ -21,10 +21,12 @@ export interface DialogProps {
   subtitle?: string;
   /** Form layout (Figma Modal "Add session"): title + description with a close button, content, buttons right-aligned in one row */
   form?: boolean;
+  /** Form variant, wider (quiz builder) */
+  large?: boolean;
   description?: string;
 }
 
-export function Dialog({ open, title, children, actions, onClose, dismissible = true, wide = false, subtitle, form = false, description }: DialogProps) {
+export function Dialog({ open, title, children, actions, onClose, dismissible = true, wide = false, subtitle, form = false, large = false, description }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -43,7 +45,7 @@ export function Dialog({ open, title, children, actions, onClose, dismissible = 
   return (
     <dialog
       ref={ref}
-      className={wide ? 'lms-dialog lms-dialog--wide' : form ? 'lms-dialog lms-dialog--form' : 'lms-dialog'}
+      className={wide ? 'lms-dialog lms-dialog--wide' : form ? `lms-dialog lms-dialog--form${large ? ' lms-dialog--large' : ''}` : 'lms-dialog'}
       aria-labelledby="lms-dialog-title"
       onCancel={(e) => { if (!dismissible) e.preventDefault(); else onClose?.(); }}
     >

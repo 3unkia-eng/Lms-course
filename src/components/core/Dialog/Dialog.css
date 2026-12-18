@@ -47,3 +47,11 @@
 .lms-dialog__description { margin: 0; color: var(--text-secondary); font-size: var(--size-sm); line-height: var(--leading-2); }
 .lms-dialog--form .lms-dialog__content { color: var(--text-primary); }
 .lms-dialog--form .lms-dialog__actions { flex-direction: row; justify-content: flex-end; margin-top: var(--gap-lg); }
+
+/* Long forms (quiz): the dialog stays inside the screen, the content scrolls and the buttons stay visible.
+   Short forms keep one scroll area (the dialog), so date and time popovers can open past the last field. */
+.lms-dialog--large[open] { display: flex; flex-direction: column; max-height: calc(100vh - var(--spacing-8)); overflow: hidden; }
+.lms-dialog--large .lms-dialog__body { flex: 1 1 auto; min-height: 0; }
+.lms-dialog--large .lms-dialog__content { overflow-y: auto; min-height: 0; padding: var(--spacing-1); margin: calc(var(--spacing-1) * -1); }
+.lms-dialog--large .lms-dialog__actions { flex: none; }
+.lms-dialog--large { width: min(calc(var(--spacing-1) * 180), calc(100vw - var(--spacing-8))); }

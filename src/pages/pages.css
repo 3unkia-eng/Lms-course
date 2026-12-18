@@ -154,7 +154,6 @@
 
 /* ---------- Session list ---------- */
 .session-list { display: flex; flex-direction: column; gap: var(--gap-md); }
-.add-session { border-color: var(--border-brand); color: var(--text-brand); }
 
 /* ---------- Preview ---------- */
 .course-header { display: flex; gap: var(--gap-xl); align-items: center; }
