@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Eye, EyeOff, FileText, HelpCircle, Radio } from 'lucide-react';
+import { FileText, HelpCircle, Play, Radio } from 'lucide-react';
 import { GripVertical, Pencil, Trash2, Video } from '../../icons';
 import type { Session, SessionType } from '../../../data/types';
 import { SESSION_TYPES } from '../../../data/types';
@@ -24,15 +24,16 @@ export interface SessionRowProps {
   selected?: boolean;
   /** Read-only rows: open the session player (Figma 1996:14395) */
   onOpen?: () => void;
+  /** Editable rows: play icon opens the session player (the file can be played) */
+  onPlay?: () => void;
   onEdit?: () => void;
   onDelete?: () => void;
-  onTogglePreview?: () => void;
   onMove?: (dir: -1 | 1) => void;
   /** Drag: move this session to the index under the pointer */
   onReorder?: (toIndex: number) => void;
 }
 
-export function SessionRow({ session, index, total, editable = false, selected, onOpen, onEdit, onDelete, onTogglePreview, onMove, onReorder }: SessionRowProps) {
+export function SessionRow({ session, index, total, editable = false, selected, onOpen, onPlay, onEdit, onDelete, onMove, onReorder }: SessionRowProps) {
   const [dragging, setDragging] = useState(false);
   const rowRef = useRef<HTMLLIElement>(null);
   const cb = useRef({ onReorder, index });
@@ -92,7 +93,7 @@ export function SessionRow({ session, index, total, editable = false, selected, 
       )}
       <span className="lms-session-row__index" aria-hidden>{String(n).padStart(2, '0')}</span>
       <div className="lms-session-row__text">
-        <span className="lms-session-row__title" title={session.title}>
+        <span className="lms-session-row__title">
           <span className="visually-hidden">Session {n}: </span>
           {session.title}
         </span>
@@ -103,7 +104,7 @@ export function SessionRow({ session, index, total, editable = false, selected, 
       {session.freePreview && <Badge status="info">Free preview</Badge>}
       {editable && (
         <div className="lms-session-row__actions">
-          {onTogglePreview && <IconButton appearance="ghost" label={session.freePreview ? `Turn off free preview for session ${n}` : `Make session ${n} a free preview`} icon={session.freePreview ? <EyeOff /> : <Eye />} onClick={onTogglePreview} />}
+          {onPlay && <IconButton appearance="ghost" label={`Play session ${n}`} icon={<Play />} onClick={onPlay} />}
           <IconButton appearance="ghost" label={`Edit session ${n}`} icon={<Pencil />} onClick={onEdit} />
           <IconButton appearance="ghost" label={`Delete session ${n}`} icon={<Trash2 />} onClick={onDelete} />
         </div>
