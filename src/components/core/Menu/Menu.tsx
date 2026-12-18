@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../../lib/cx';
 import { usePresence } from '../../../lib/usePresence';
 import './Menu.css';
@@ -46,7 +46,18 @@ export function Menu({ trigger, items, label, align = 'end', header, footer, cla
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const popoverRef = useRef<HTMLDivElement>(null);
+  const [up, setUp] = useState(false);
   const enabled = items.map((it, i) => (it.disabled ? -1 : i)).filter((i) => i >= 0);
+
+  /* Flip above the trigger when the popover would run off the bottom of the viewport and there is room above */
+  useLayoutEffect(() => {
+    if (!open) { setUp(false); return; }
+    const pop = popoverRef.current; const trig = triggerRef.current;
+    if (!pop || !trig) return;
+    const h = pop.offsetHeight; const r = trig.getBoundingClientRect(); const gap = 8;
+    setUp(r.bottom + gap + h > window.innerHeight && r.top - gap - h >= 0);
+  }, [open]);
 
   const close = (focusTrigger = true) => {
     setOpen(false);
@@ -94,7 +105,7 @@ export function Menu({ trigger, items, label, align = 'end', header, footer, cla
         'aria-controls': id,
       })}
       {mounted && (
-        <div data-state={state} className={cx('lms-menu__popover', `lms-menu__popover--${align}`, wide && 'lms-menu__popover--wide', panel && 'lms-menu__popover--panel')} onKeyDown={onMenuKey}>
+        <div ref={popoverRef} data-state={state} className={cx('lms-menu__popover', `lms-menu__popover--${align}`, up && 'lms-menu__popover--up', wide && 'lms-menu__popover--wide', panel && 'lms-menu__popover--panel')} onKeyDown={onMenuKey}>
           {header && <div className="lms-menu__header">{header}</div>}
           <ul id={id} role="menu" aria-label={label} className="lms-menu__list">
             {items.map((it, i) => (

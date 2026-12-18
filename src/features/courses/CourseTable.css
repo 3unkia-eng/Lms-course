@@ -1,4 +1,4 @@
-.course-table__wrap { overflow-x: hidden; border-radius: var(--card-radius); background: var(--surface-primary-default); }
+.course-table__wrap { overflow: visible; /* never clip the row menu */ border-radius: var(--card-radius); background: var(--surface-primary-default); }
 .course-table {
   width: 100%;
   min-width: calc(var(--spacing-1) * 200);
@@ -43,3 +43,9 @@ table.course-table th.course-table__course { width: 28%; }
 table.course-table th:last-child, table.course-table td.course-table__menu { width: var(--spacing-10); padding-inline: 0; }
 /* Remaining columns share the rest equally, so the table never grows past its card (no horizontal scroll) */
 @media (max-width: 767px) { .course-table__optional { display: none; } table.course-table th.course-table__course { width: 45%; } }
+
+/* The wrap no longer clips, so the table rounds its own corners */
+.course-table thead th:first-child { border-top-left-radius: var(--card-radius); }
+.course-table thead th:last-child { border-top-right-radius: var(--card-radius); }
+.course-table tbody tr:last-child td:first-child { border-bottom-left-radius: var(--card-radius); }
+.course-table tbody tr:last-child td:last-child { border-bottom-right-radius: var(--card-radius); }
