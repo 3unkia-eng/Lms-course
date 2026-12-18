@@ -178,6 +178,16 @@ export default function AddSessions() {
   const cancelUpload = () => { uploadRun.current++; setDoneModal(null); setUpload({ state: 'idle' }); setPreview(null); toast.show({ tone: 'info', message: 'Upload cancelled.' }); };
   /** Upload first: the entry buttons open the file chooser straight away; the title follows from the file name. */
   const pickFile = () => { setEditing(null); resetForm(); setTimeout(() => pickRef.current?.click(), 0); };
+  /** Step 1 for the instructor: say what the session is. Video and Article open the file chooser straight away; Quiz and Live open the form. */
+  const pickType = (v: string) => {
+    const type = v as SessionType;
+    setEditing(null); resetForm();
+    if (hasContent(type)) { setDraft((d) => ({ ...d, type })); setTimeout(() => pickRef.current?.click(), 0); }
+    else { setShowTypes(true); setDraft((d) => ({ ...d, type })); }
+  };
+  const typeChooser = (
+    <ChoiceGroup label="What do you want to add?" value="" options={SESSION_CHOICES} onChange={pickType} />
+  );
   const focusForm = () => {
     titleRef.current?.focus();
     titleRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -286,17 +296,15 @@ export default function AddSessions() {
           }
         >
           {count === 0 ? (
+            <>
             <EmptyState
               icon={<ListVideo />}
               title="No sessions yet"
               description="Start with a video. We fill in the title and save the session for you. One session is enough to publish."
-              action={
-                <>
-                  <Button leadingIcon={<UploadIcon />} appearance="outlined" intent="neutral" onClick={pickFile}>Upload your first video</Button>
-                  <Button appearance="ghost" intent="neutral" onClick={() => { setEditing(null); resetForm(); setShowTypes(true); }}>Add a quiz or live session instead</Button>
-                </>
-              }
+              action={<Button leadingIcon={<UploadIcon />} appearance="outlined" intent="neutral" onClick={pickFile}>Upload your first video</Button>}
             />
+            {!formVisible && typeChooser}
+            </>
           ) : (
             <>
               <ol className="session-list" aria-label="Course sessions">
@@ -319,7 +327,7 @@ export default function AddSessions() {
               <Button appearance="outlined" intent="neutral" leadingIcon={<UploadIcon />} fullWidth className="add-session" onClick={pickFile}>
                 Upload another video
               </Button>
-              {!formVisible && <Button type="button" appearance="ghost" intent="neutral" fullWidth onClick={() => { setEditing(null); resetForm(); setShowTypes(true); }}>Add a quiz or live session</Button>}
+              {!formVisible && typeChooser}
             </>
           )}
         </Card>
@@ -330,7 +338,6 @@ export default function AddSessions() {
           as="aside"
         >
           <form id="session-form" className="stack gap-lg" onSubmit={(e) => { e.preventDefault(); onSave(); }} noValidate>
-            {(showTypes || !hasContent(draft.type)) ? (
             <ChoiceGroup
               label="Session type"
               value={draft.type}
@@ -344,9 +351,6 @@ export default function AddSessions() {
                 setErrors((x) => ({ title: x.title }));
               }}
             />
-            ) : (
-              <Button type="button" appearance="ghost" intent="neutral" onClick={() => setShowTypes(true)}>Add a quiz or live session instead</Button>
-            )}
             {hasContent(draft.type) && (
               <div className="field">
                 <span className="field__label" id="content-label">Session content</span>
