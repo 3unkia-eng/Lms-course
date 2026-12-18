@@ -70,7 +70,7 @@ function SkTabs({ n = 4, segmented = true }: { n?: number; segmented?: boolean }
 }
 export function SkStats({ n = 4 }: { n?: number }) {
   return (
-    <div className="stats-grid">
+    <div className={n === 3 ? "stats-grid stats-grid--3" : "stats-grid"}>
       {Array.from({ length: n }, (_, i) => (
         <SkCard key={i}><Skeleton width="50%" /><Skeleton width="35%" height={sz(8)} /><Skeleton width="70%" /></SkCard>
       ))}
@@ -123,7 +123,7 @@ export function PageSkeleton({ kind }: { kind: SkeletonKind }) {
       );
       break;
     case 'schedule':
-      body = <SkCard className="sk-card--grow"><SkHead /><div className="sk-grid-7">{Array.from({ length: 35 }, (_, i) => <Skeleton key={i} shape="block" height={sz(16)} />)}</div></SkCard>;
+      body = <><div className="sk-filters"><SkTabs n={3} /><Skeleton shape="block" width={sz(64)} height={sz(10)} /></div><SkStats n={3} /><SkCard className="sk-card--grow"><SkHead /><div className="sk-grid-7">{Array.from({ length: 35 }, (_, i) => <Skeleton key={i} shape="block" height={sz(16)} />)}</div></SkCard></>;
       break;
     case 'editor':
       body = (
