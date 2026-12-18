@@ -30,3 +30,8 @@
 .lms-tooltip--bottom:focus-within > .lms-tooltip__body { transform: translate(-50%, 0); }
 .lms-tooltip--end:hover > .lms-tooltip__body,
 .lms-tooltip--end:focus-within > .lms-tooltip__body { transform: translate(0, -50%); }
+
+/* Placement=top-end: right edges line up, so a trigger at the page's right edge never widens the page */
+.lms-tooltip--top-end > .lms-tooltip__body { left: auto; right: 0; transform: translate(0, var(--spacing-1)); }
+.lms-tooltip--top-end:hover > .lms-tooltip__body,
+.lms-tooltip--top-end:focus-within > .lms-tooltip__body { transform: translate(0, 0); }

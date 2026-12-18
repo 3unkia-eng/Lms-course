@@ -8,8 +8,8 @@ import './Tooltip.css';
  */
 export function Tooltip({ text, children, focusable = false, placement = 'top', className }: {
   text?: ReactNode; children: ReactNode; focusable?: boolean;
-  /** Figma Placement: top | bottom | end (the side next to the trigger, e.g. a collapsed sidebar) */
-  placement?: 'top' | 'bottom' | 'end'; className?: string;
+  /** Figma Placement: top | top-end (right-aligned, for triggers at the right edge of the page) | bottom | end (the side next to the trigger, e.g. a collapsed sidebar) */
+  placement?: 'top' | 'top-end' | 'bottom' | 'end'; className?: string;
 }) {
   const id = useId();
   if (!text) return <>{children}</>;

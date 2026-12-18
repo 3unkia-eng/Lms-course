@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
-import { CircleCheck, CircleHelp, Radio, ExternalLink, RefreshCw, FileText, ListVideo, Loader2, TriangleAlert, Upload as UploadIcon, X } from 'lucide-react';
-import { Calendar, Clock, Trash2, Video } from '../components/icons';
+import { CircleCheck, CircleHelp, Radio, ExternalLink, RefreshCw, FileText, Loader2, TriangleAlert, Upload as UploadIcon, X } from 'lucide-react';
+import { Calendar, Clock, Plus, Trash2, Video } from '../components/icons';
 import { SessionRow } from '../components/composite';
-import { Button, Card, Dialog, ChoiceGroup, EmptyState, IconButton, Input, ProgressBar } from '../components/core';
+import { Button, Card, Dialog, ChoiceGroup, IconButton, Input, ProgressBar } from '../components/core';
 import { mediaUrl, saveMedia } from '../data/media';
 import { useStore } from '../data/store';
 import { type Session, type SessionFile, type SessionType } from '../data/types';
@@ -43,9 +43,9 @@ const SESSION_CHOICES = [
 
 export default function AddSessions() {
   const [showTypes, setShowTypes] = useState(false);
-  /** The "Uploaded" confirmation stays in the modal for a moment before it closes */
-  const [doneModal, setDoneModal] = useState<{ name: string; text: string } | null>(null);
-  const pickRef = useRef<HTMLInputElement>(null);
+  /** Figma Modal "Add session": opens for Video and Article, holds the file, the upload progress and the title */
+  const [modal, setModal] = useState(false);
+  const modalRef = useRef(false);
   const { course, update, goTo } = useWizard('sessions');
   const { addSession, updateSession, removeSession, moveSession, reorderSession, updateCourse } = useStore();
   const toast = useToast();
@@ -69,6 +69,7 @@ export default function AddSessions() {
   draftRef.current = draft;
   const editingRef = useRef<string | null>(null);
   editingRef.current = editing;
+  modalRef.current = modal;
   const alive = useRef(true);
   useEffect(() => {
     // Set on mount too: React StrictMode (dev) runs this cleanup once before the real mount.
@@ -89,7 +90,7 @@ export default function AddSessions() {
   if (!course) return null;
 
   const count = course.sessions.length;
-  const resetForm = () => { setShowTypes(false); uploadRun.current++; pickedFile.current = null; setDraft(EMPTY); setUpload({ state: 'idle' }); setPreview(null); setSavedAs(null); };
+  const resetForm = () => { setModal(false); setShowTypes(false); uploadRun.current++; pickedFile.current = null; setDraft(EMPTY); setUpload({ state: 'idle' }); setPreview(null); setSavedAs(null); };
 
   /** Figma v3 Add session › File upload: validate, "upload" with progress, then read the duration from the file */
   const handleFile = async (file: File | undefined) => {
@@ -138,13 +139,6 @@ export default function AddSessions() {
     const pageCount = kind === 'pdf' ? measured ?? Math.max(1, Math.round(file.size / (60 * 1024))) : undefined;
     if (run !== uploadRun.current) return;
     setUpload({ state: 'idle' });
-    setDoneModal({ name: file.name, text: kind === 'video' ? (measured ? `${formatClock(measured)} long` : 'Length could not be read') : `${pageCount} ${pageCount === 1 ? 'page' : 'pages'}` });
-    window.setTimeout(() => {
-      if (!alive.current) return;
-      setDoneModal(null);
-      // The uploaded video is the next thing to look at: bring its player into view, like Studio-style uploaders do
-      window.setTimeout(() => document.getElementById('session-form')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 250);
-    }, 1800);
     setDraft((d) => ({
       ...d,
       title: d.title || file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/^./, (ch) => ch.toUpperCase()),
@@ -153,47 +147,38 @@ export default function AddSessions() {
     }));
     pickedFile.current = file;
     setErrors((e) => ({ ...e, file: undefined, title: undefined }));
-    // Video-first (YouTube style): a new session is saved by itself once the file is in and its length is known.
-    // The title is whatever was typed while it uploaded, else the file name. Edits and unreadable lengths keep the manual Save.
-    const known = kind === 'pdf' || !!measured;
-    if (!editingRef.current && known) {
-      const d = draftRef.current;
-      const title = (d.title.trim() || file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/^./, (ch) => ch.toUpperCase()));
-      const f: SessionFile = { name: file.name, size: file.size, kind, ...(kind === 'video' ? { seconds: measured as number } : { pages: pageCount }) };
-      const duration = kind === 'video' ? Math.max(1, Math.round((measured as number) / 60)) : Math.max(1, (pageCount ?? 1) * MINUTES_PER_PAGE);
-      const sid = addSession(course.id, { title, type: sessionType, duration, freePreview: d.freePreview, file: f });
-      void saveMedia(sid, file);
-      update({});
-      // Stay on this session with its preview (like before); "Add another session" clears the form.
-      setEditing(sid);
-      setSavedAs(count + 1);
-      setDraft((x) => ({ ...x, title }));
-      toast.show({ tone: 'success', message: `“${title}” added as session ${count + 1}, saved automatically.`, actionLabel: 'Review', onAction: () => goTo('preview'), duration: 6000 });
-      return;
-    }
+    // In the Add session modal the instructor reads the result and presses Done; a replaced file (edit form) says it in a toast.
+    if (modalRef.current) return;
     toast.show({ tone: 'success', message: kind === 'video' ? (measured ? `Uploaded · ${formatClock(measured)} long` : 'Uploaded. Add the length below, this browser couldn’t read it.') : `Uploaded · ${pageCount} ${pageCount === 1 ? 'page' : 'pages'}, about ${pageCount! * MINUTES_PER_PAGE} min read` });
   };
   const onDrop = (e: DragEvent) => { e.preventDefault(); setDrag(false); handleFile(e.dataTransfer.files?.[0]); };
   const removeFile = () => { pickedFile.current = null; setDraft((d) => ({ ...d, file: null })); setPreview(null); };
-  const cancelUpload = () => { uploadRun.current++; setDoneModal(null); setUpload({ state: 'idle' }); setPreview(null); toast.show({ tone: 'info', message: 'Upload cancelled.' }); };
-  /** Upload first: the entry buttons open the file chooser straight away; the title follows from the file name. */
-  const pickFile = () => { setEditing(null); resetForm(); setTimeout(() => pickRef.current?.click(), 0); };
-  /** Step 1 for the instructor: say what the session is. Video and Article open the file chooser straight away; Quiz and Live open the form. */
+  const cancelUpload = () => { uploadRun.current++; setUpload({ state: 'idle' }); setPreview(null); toast.show({ tone: 'info', message: 'Upload cancelled.' }); };
+  /** Choosing a type only selects it (Figma Choice card · selected). Quiz and Live open the New session form at once. */
   const pickType = (v: string) => {
     const type = v as SessionType;
     setEditing(null); resetForm();
-    if (hasContent(type)) { setDraft((d) => ({ ...d, type })); setTimeout(() => pickRef.current?.click(), 0); }
-    else { setShowTypes(true); setDraft((d) => ({ ...d, type })); }
+    setDraft((d) => ({ ...d, type }));
+    if (!hasContent(type)) { setShowTypes(true); setTimeout(() => titleRef.current?.focus(), 50); }
+  };
+  /** Video and Article: open the Add session modal (drop the file first, the title follows from its name). Quiz and Live: the form. */
+  const addNew = () => {
+    const type = draft.type;
+    setEditing(null); resetForm();
+    setDraft((d) => ({ ...d, type }));
+    if (hasContent(type)) setModal(true);
+    else { setShowTypes(true); setTimeout(() => titleRef.current?.focus(), 50); }
   };
   const typeChooser = (
-    <ChoiceGroup label="What do you want to add?" value="" options={SESSION_CHOICES} onChange={pickType} />
+    <ChoiceGroup label="What do you want to add?" value={draft.type} options={SESSION_CHOICES} onChange={pickType} />
   );
+  const ADD_LABEL: Record<SessionType, string> = { video: 'Upload new video', article: 'Upload new article (PDF)', quiz: 'Add quiz', live: 'Schedule live session' };
   const focusForm = () => {
     titleRef.current?.focus();
     titleRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   };
 
-  const onSave = () => {
+  const onSave = (): boolean => {
     // F3: a title, plus the content (video/PDF) or, for live sessions, when it starts
     const e: typeof errors = {};
     if (!draft.title.trim()) e.title = 'Give the session a title';
@@ -204,10 +189,10 @@ export default function AddSessions() {
       if (!draft.time) e.time = 'Pick a start time';
     }
     setErrors(e);
-    if (e.title) return titleRef.current?.focus();
-    if (e.file) return dropRef.current?.focus();
-    if (e.date) return dateRef.current?.focus();
-    if (e.time) return timeRef.current?.focus();
+    if (e.title) { titleRef.current?.focus(); return false; }
+    if (e.file) { dropRef.current?.focus(); return false; }
+    if (e.date) { dateRef.current?.focus(); return false; }
+    if (e.time) { timeRef.current?.focus(); return false; }
     const f = hasContent(draft.type) ? draft.file! : undefined;
     const duration =
       draft.type === 'video' ? Math.max(1, f?.seconds ? Math.round(f.seconds / 60) : Number(draft.minutes) || 1)
@@ -232,8 +217,16 @@ export default function AddSessions() {
     update({}); // trigger autosave indicator
     resetForm();
     setEditing(null);
-    titleRef.current?.focus();
+    return true;
   };
+
+  /** Done in the modal saves the session, closes the modal and brings the new session into view */
+  const onModalDone = () => {
+    if (upload.state === 'uploading') return;
+    if (!onSave()) return;
+    window.setTimeout(() => document.querySelector('#section-sessions .session-list > :last-child')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300);
+  };
+  const onModalCancel = () => { uploadRun.current++; pickedFile.current = null; resetForm(); setEditing(null); setErrors({}); };
 
   const onEdit = (s: Session) => {
     setEditing(s.id);
@@ -261,75 +254,143 @@ export default function AddSessions() {
   };
 
   /** The "New session" form only appears once there is something to name: a file chosen or uploading, an upload error, an edit, a saved session, or a quiz/live session picked. */
-  const formVisible = showTypes || !!editing || !!savedAs || !!draft.file || upload.state !== 'idle' || !hasContent(draft.type);
+  const formVisible = showTypes || !!editing || !!savedAs;
+
+  const contentBlock = (
+      <div className="field">
+        <span className="field__label" id="content-label">Session content</span>
+        {draft.file && upload.state === 'idle' ? (
+          <>
+          <div className="file-item">
+            <span className="file-item__icon" aria-hidden>{draft.file.kind === 'video' ? <Video /> : <FileText />}</span>
+            <span className="file-item__text">
+              <span className="file-item__name truncate" title={draft.file.name}>{draft.file.name}</span>
+              <span className="file-item__status"><CircleCheck aria-hidden />Uploaded</span>
+              <span className="file-item__meta">
+                {draft.file.kind === 'video'
+                  ? <><Clock aria-hidden /> {draft.file.seconds ? formatClock(draft.file.seconds) : 'Length unknown'} · {draft.file.name.split('.').pop()?.toUpperCase()} · {formatBytes(draft.file.size)}</>
+                  : <>{draft.file.pages} {draft.file.pages === 1 ? 'page' : 'pages'} · {(draft.file.pages ?? 1) * MINUTES_PER_PAGE} min read · PDF · {formatBytes(draft.file.size)}</>}
+              </span>
+            </span>
+            <IconButton appearance="ghost" label={`Replace ${draft.file.name}`} icon={<RefreshCw />} onClick={() => fileRef.current?.click()} />
+            <IconButton appearance="ghost" label={`Remove ${draft.file.name}`} icon={<Trash2 />} onClick={removeFile} />
+          </div>
+          {preview && draft.file.kind === 'video' && (
+            <video className="file-preview" src={preview} controls preload="metadata" aria-label={`Preview of ${draft.file.name}`} />
+          )}
+          {preview && draft.file.kind === 'pdf' && (
+            <a className="link-aside file-preview__link" href={preview} target="_blank" rel="noreferrer">Open the PDF <ExternalLink aria-hidden /></a>
+          )}
+          </>
+        ) : upload.state === 'uploading' ? (
+          <>
+          <div className="file-item file-item--uploading" role="status">
+            <span className="file-item__icon" aria-hidden><Loader2 className="save-indicator__spin" /></span>
+            <span className="file-item__text">
+              <span className="file-item__name truncate">Uploading {upload.name}</span>
+              <span className="file-item__meta">{formatBytes((upload.size * upload.progress) / 100)} of {formatBytes(upload.size)}</span>
+              <ProgressBar value={upload.progress} label={`Uploading ${upload.name}`} />
+            </span>
+            <IconButton appearance="ghost" label="Cancel upload" icon={<X />} onClick={cancelUpload} />
+          </div>
+          {preview && draft.type === 'video' && (
+            <video className="file-preview" src={preview} controls preload="metadata" aria-label={`Preview of ${upload.name}`} />
+          )}
+          </>
+        ) : (
+          <label
+            className={['upload', 'upload--compact', drag && 'upload--drag', (upload.state === 'error' || errors.file) && 'upload--error'].filter(Boolean).join(' ')}
+            onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
+            onDragLeave={() => setDrag(false)}
+            onDrop={onDrop}
+          >
+            {upload.state === 'error' ? (
+              <>
+                <TriangleAlert className="upload__icon" aria-hidden />
+                <span className="upload__title">Upload failed</span>
+                <span className="upload__hint" role="alert">{upload.reason}</span>
+                {upload.prototypeSwitch && sessionUpload === 'fails' && (
+                  <span className="upload__hint">
+                    This failure is simulated: “Session file upload: Fails” is on in the Demo panel.{' '}
+                    <button type="button" className="upload__switch" onClick={(e) => { e.preventDefault(); setDemo('session.upload', 'normal'); setUpload({ state: 'idle' }); }}>Turn it off</button>
+                  </span>
+                )}
+                <span className="upload__title">Try again</span>
+              </>
+            ) : (
+              <>
+                <UploadIcon className="upload__icon" aria-hidden />
+                <span className="upload__title">Click to upload or drag and drop a file</span>
+                <span className="upload__hint">MP4, MOV or PDF · max {SESSION_FILE_MAX_GB} GB</span>
+                {errors.file && <span className="upload__hint" role="alert">{errors.file}</span>}
+              </>
+            )}
+            <input
+              ref={dropRef}
+              className="upload__input"
+              type="file"
+              accept={`${SESSION_FILE_RULES.video.accept},${SESSION_FILE_RULES.article.accept}`}
+              aria-labelledby="content-label"
+              onChange={(e) => { handleFile(e.target.files?.[0]); e.target.value = ''; }}
+            />
+          </label>
+        )}
+        <input
+          ref={fileRef}
+          hidden
+          type="file"
+          accept={`${SESSION_FILE_RULES.video.accept},${SESSION_FILE_RULES.article.accept}`}
+          onChange={(e) => { handleFile(e.target.files?.[0]); e.target.value = ''; }}
+        />
+      </div>
+  );
 
   return (
     <section id="section-sessions" className="editor-section" aria-label="Sessions">
       <Dialog
-        open={upload.state === 'uploading' || !!doneModal}
-        dismissible={false}
-        title={doneModal && upload.state !== 'uploading' ? 'Video uploaded' : 'Uploading your file'}
-        actions={upload.state === 'uploading' ? <Button fullWidth appearance="outlined" intent="neutral" onClick={cancelUpload}>Cancel upload</Button> : undefined}
+        form
+        open={modal}
+        dismissible={upload.state !== 'uploading'}
+        title="Add session"
+        description={`Drop the ${draft.type === 'article' ? 'PDF' : 'video'} first. We fill in the title and length, and save the session for you.`}
+        onClose={onModalCancel}
+        actions={
+          <>
+            <Button appearance="outlined" intent="neutral" onClick={onModalCancel}>Cancel</Button>
+            <Button disabled={!draft.file || upload.state === 'uploading'} onClick={onModalDone}>Done</Button>
+          </>
+        }
       >
-        {upload.state === 'uploading' ? (
-          <div className="stack gap-md" role="status">
-            <span className="file-item__name truncate">{upload.name}</span>
-            <ProgressBar value={upload.progress} label={`Uploading ${upload.name}`} />
-            <span className="file-item__meta">{formatBytes((upload.size * upload.progress) / 100)} of {formatBytes(upload.size)} · {upload.progress}%. Keep this page open.</span>
+        {modal && (
+          <div className="stack gap-lg">
+            {hasContent(draft.type) && contentBlock}
+            <Input ref={titleRef} label="Session title" value={draft.title} onChange={(v) => { setDraft({ ...draft, title: v }); if (v.trim()) setErrors((x) => ({ ...x, title: undefined })); }} placeholder="e.g. Color in interfaces" error={errors.title} required />
           </div>
-        ) : doneModal ? (
-          <div className="stack gap-md" role="status">
-            <span className="file-item__status"><CircleCheck aria-hidden />Uploaded</span>
-            <span className="file-item__name truncate">{doneModal.name}</span>
-            <span className="file-item__meta">{doneModal.text}. Saving it as a session.</span>
-          </div>
-        ) : null}
+        )}
       </Dialog>
-      <input ref={pickRef} hidden type="file" tabIndex={-1} aria-hidden accept={`${SESSION_FILE_RULES.video.accept},${SESSION_FILE_RULES.article.accept}`} onChange={(e) => { handleFile(e.target.files?.[0]); e.target.value = ''; }} />
       <div className="wizard-grid">
-        <Card
-          title="Sessions"
-          description={
-            count === 0
-              ? '0 sessions. Add at least 1 to publish.'
-              : `${count} ${count === 1 ? 'session' : 'sessions'} · ${formatMinutes(totalMinutes(course))} total. Drag the handle to reorder.`
-          }
-        >
-          {count === 0 ? (
-            <>
-            <EmptyState
-              icon={<ListVideo />}
-              title="No sessions yet"
-              description="Start with a video. We fill in the title and save the session for you. One session is enough to publish."
-              action={<Button leadingIcon={<UploadIcon />} appearance="outlined" intent="neutral" onClick={pickFile}>Upload your first video</Button>}
-            />
-            {!formVisible && typeChooser}
-            </>
-          ) : (
-            <>
-              <ol className="session-list" aria-label="Course sessions">
-                {course.sessions.map((s, i) => (
-                  <SessionRow
-                    key={s.id}
-                    session={s}
-                    index={i}
-                    total={count}
-                    editable
-                    selected={editing === s.id}
-                    onEdit={() => onEdit(s)}
-                    onDelete={() => onDelete(s, i)}
-                    onTogglePreview={() => updateSession(course.id, s.id, { freePreview: !s.freePreview })}
-                    onMove={(dir) => moveSession(course.id, s.id, dir)}
-                    onReorder={(to) => reorderSession(course.id, s.id, to)}
-                  />
-                ))}
-              </ol>
-              <Button appearance="outlined" intent="neutral" leadingIcon={<UploadIcon />} fullWidth className="add-session" onClick={pickFile}>
-                Upload another video
-              </Button>
-              {!formVisible && typeChooser}
-            </>
+        <Card title="Sessions" description={count > 0 ? `${count} ${count === 1 ? 'session' : 'sessions'} · ${formatMinutes(totalMinutes(course))} total. Drag the handle to reorder.` : undefined}>
+          {count > 0 && (
+            <ol className="session-list" aria-label="Course sessions">
+              {course.sessions.map((s, i) => (
+                <SessionRow
+                  key={s.id}
+                  session={s}
+                  index={i}
+                  total={count}
+                  editable
+                  selected={editing === s.id}
+                  onEdit={() => onEdit(s)}
+                  onDelete={() => onDelete(s, i)}
+                  onTogglePreview={() => updateSession(course.id, s.id, { freePreview: !s.freePreview })}
+                  onMove={(dir) => moveSession(course.id, s.id, dir)}
+                  onReorder={(to) => reorderSession(course.id, s.id, to)}
+                />
+              ))}
+            </ol>
           )}
+          {typeChooser}
+          <Button appearance="outlined" intent="neutral" leadingIcon={<Plus />} fullWidth className="add-session" onClick={addNew}>{ADD_LABEL[draft.type]}</Button>
         </Card>
 
         {formVisible && <Card
@@ -338,107 +399,7 @@ export default function AddSessions() {
           as="aside"
         >
           <form id="session-form" className="stack gap-lg" onSubmit={(e) => { e.preventDefault(); onSave(); }} noValidate>
-            <ChoiceGroup
-              label="Session type"
-              value={draft.type}
-              options={SESSION_CHOICES}
-              onChange={(v) => {
-                const type = v as SessionType;
-                // A video can't stay attached to an article (and the other way round)
-                const keep = draft.file && ((type === 'video' && draft.file.kind === 'video') || (type === 'article' && draft.file.kind === 'pdf'));
-                setDraft({ ...draft, type, ...(keep ? {} : { file: null }) });
-                setUpload({ state: 'idle' });
-                setErrors((x) => ({ title: x.title }));
-              }}
-            />
-            {hasContent(draft.type) && (
-              <div className="field">
-                <span className="field__label" id="content-label">Session content</span>
-                {draft.file && upload.state === 'idle' ? (
-                  <>
-                  <div className="file-item">
-                    <span className="file-item__icon" aria-hidden>{draft.file.kind === 'video' ? <Video /> : <FileText />}</span>
-                    <span className="file-item__text">
-                      <span className="file-item__name truncate" title={draft.file.name}>{draft.file.name}</span>
-                      <span className="file-item__status"><CircleCheck aria-hidden />Uploaded</span>
-                      <span className="file-item__meta">
-                        {draft.file.kind === 'video'
-                          ? <><Clock aria-hidden /> {draft.file.seconds ? formatClock(draft.file.seconds) : 'Length unknown'} · {draft.file.name.split('.').pop()?.toUpperCase()} · {formatBytes(draft.file.size)}</>
-                          : <>{draft.file.pages} {draft.file.pages === 1 ? 'page' : 'pages'} · {(draft.file.pages ?? 1) * MINUTES_PER_PAGE} min read · PDF · {formatBytes(draft.file.size)}</>}
-                      </span>
-                    </span>
-                    <IconButton appearance="ghost" label={`Replace ${draft.file.name}`} icon={<RefreshCw />} onClick={() => fileRef.current?.click()} />
-                    <IconButton appearance="ghost" label={`Remove ${draft.file.name}`} icon={<Trash2 />} onClick={removeFile} />
-                  </div>
-                  {preview && draft.file.kind === 'video' && (
-                    <video className="file-preview" src={preview} controls preload="metadata" aria-label={`Preview of ${draft.file.name}`} />
-                  )}
-                  {preview && draft.file.kind === 'pdf' && (
-                    <a className="link-aside file-preview__link" href={preview} target="_blank" rel="noreferrer">Open the PDF <ExternalLink aria-hidden /></a>
-                  )}
-                  </>
-                ) : upload.state === 'uploading' ? (
-                  <>
-                  <div className="file-item file-item--uploading" role="status">
-                    <span className="file-item__icon" aria-hidden><Loader2 className="save-indicator__spin" /></span>
-                    <span className="file-item__text">
-                      <span className="file-item__name truncate">Uploading {upload.name}</span>
-                      <span className="file-item__meta">{formatBytes((upload.size * upload.progress) / 100)} of {formatBytes(upload.size)}</span>
-                      <ProgressBar value={upload.progress} label={`Uploading ${upload.name}`} />
-                    </span>
-                    <IconButton appearance="ghost" label="Cancel upload" icon={<X />} onClick={cancelUpload} />
-                  </div>
-                  {preview && draft.type === 'video' && (
-                    <video className="file-preview" src={preview} controls preload="metadata" aria-label={`Preview of ${upload.name}`} />
-                  )}
-                  </>
-                ) : (
-                  <label
-                    className={['upload', 'upload--compact', drag && 'upload--drag', (upload.state === 'error' || errors.file) && 'upload--error'].filter(Boolean).join(' ')}
-                    onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
-                    onDragLeave={() => setDrag(false)}
-                    onDrop={onDrop}
-                  >
-                    {upload.state === 'error' ? (
-                      <>
-                        <TriangleAlert className="upload__icon" aria-hidden />
-                        <span className="upload__title">Upload failed</span>
-                        <span className="upload__hint" role="alert">{upload.reason}</span>
-                        {upload.prototypeSwitch && sessionUpload === 'fails' && (
-                          <span className="upload__hint">
-                            This failure is simulated: “Session file upload: Fails” is on in the Demo panel.{' '}
-                            <button type="button" className="upload__switch" onClick={(e) => { e.preventDefault(); setDemo('session.upload', 'normal'); setUpload({ state: 'idle' }); }}>Turn it off</button>
-                          </span>
-                        )}
-                        <span className="upload__title">Try again</span>
-                      </>
-                    ) : (
-                      <>
-                        <UploadIcon className="upload__icon" aria-hidden />
-                        <span className="upload__title">Drag a file here or <span className="upload__browse">choose a file</span></span>
-                        <span className="upload__hint">{SESSION_FILE_RULES[draft.type].hint}. {draft.type === 'video' ? 'We read the length from the file.' : 'We count the pages to estimate reading time.'}</span>
-                        {errors.file && <span className="upload__hint" role="alert">{errors.file}</span>}
-                      </>
-                    )}
-                    <input
-                      ref={dropRef}
-                      className="upload__input"
-                      type="file"
-                      accept={`${SESSION_FILE_RULES.video.accept},${SESSION_FILE_RULES.article.accept}`}
-                      aria-labelledby="content-label"
-                      onChange={(e) => { handleFile(e.target.files?.[0]); e.target.value = ''; }}
-                    />
-                  </label>
-                )}
-                <input
-                  ref={fileRef}
-                  hidden
-                  type="file"
-                  accept={`${SESSION_FILE_RULES.video.accept},${SESSION_FILE_RULES.article.accept}`}
-                  onChange={(e) => { handleFile(e.target.files?.[0]); e.target.value = ''; }}
-                />
-              </div>
-            )}
+            {hasContent(draft.type) && contentBlock}
             {(editing || !hasContent(draft.type) || draft.file || upload.state === 'uploading') && (
             <Input ref={titleRef} label="Session title" value={draft.title} onChange={(v) => { setDraft({ ...draft, title: v }); if (v.trim()) setErrors((x) => ({ ...x, title: undefined })); }} placeholder="e.g. Color in interfaces" helper={!editing && hasContent(draft.type) && (draft.file || upload.state === 'uploading') ? 'Filled in from the file name. Change it any time.' : undefined} error={errors.title} required />
             )}

@@ -75,7 +75,6 @@ export function WizardFrame({ step, course, save, goTo, back, activeStep, aside,
     <AppShell
       title={isNew ? 'Create new course' : course.title}
       mobileTitle={step === 'preview' ? 'Review & publish' : isNew ? 'Create new course' : course.title}
-      status={<SaveIndicator state={save} />}
       back={back}
       breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Courses', to: '/courses' }, { label: isNew ? 'New course' : course.title }]}
       onNavigate={guard}
@@ -91,6 +90,7 @@ export function WizardFrame({ step, course, save, goTo, back, activeStep, aside,
               value={activeStep ?? step}
               onChange={goTo}
             />
+            <SaveIndicator state={save} />
           </div>
           {children}
         </div>

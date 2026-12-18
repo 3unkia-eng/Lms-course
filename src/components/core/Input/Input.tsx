@@ -24,6 +24,8 @@ export interface InputProps {
   /** Silent limit: typing stops at max, no counter or error (Sani 2026-12-06) */
   maxLength?: number;
   multiline?: boolean;
+  /** Visible lines of a multiline field before it grows (default 4; 1 = one control height, Figma "What students will learn") */
+  rows?: number;
   /** Renders a select (Figma: Trailing icon = chevron-down) */
   options?: Option[];
   leadingIcon?: ReactNode;
@@ -48,7 +50,7 @@ export interface InputProps {
 export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement, InputProps>(
   function Input(
     {
-      label, value, onChange, placeholder, helper, error, maxLength, multiline, options, leadingIcon, prefix,
+      label, value, onChange, placeholder, helper, error, maxLength, multiline, rows = 4, options, leadingIcon, prefix,
       disabled, readOnly, required, hideLabel, type = 'text', inputMode, trailing, id, name, className, autoFocus, min,
     },
     ref,
@@ -93,6 +95,7 @@ export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSel
           error && 'lms-input--error',
           disabled && 'lms-input--disabled',
           multiline && 'lms-input--multiline',
+          multiline && rows === 1 && 'lms-input--one-row',
           className,
         )}
       >
@@ -120,7 +123,7 @@ export const Input = forwardRef<HTMLInputElement & HTMLTextAreaElement & HTMLSel
               ref={setRef}
               placeholder={placeholder}
               maxLength={maxLength}
-              rows={4}
+              rows={rows}
               onChange={(e) => onChange(e.target.value)}
             />
           ) : (

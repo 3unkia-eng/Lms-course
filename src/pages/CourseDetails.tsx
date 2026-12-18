@@ -68,6 +68,7 @@ export default function CourseDetails({ showErrors = false }: { showErrors?: boo
           <Input
             label="What students will learn"
             multiline
+            rows={1}
             value={course.outcomes}
             onChange={(v) => update({ outcomes: v })}
             placeholder="Build clean layouts with grids and spacing"
@@ -160,11 +161,10 @@ export default function CourseDetails({ showErrors = false }: { showErrors?: boo
               prefix="$"
               value={course.isFree ? '' : course.price}
               onChange={(v) => { update({ price: v.replace(/[^0-9.]/g, '') }); }}
-              placeholder={course.isFree ? '0' : '49'}
+              placeholder={course.isFree ? '0.00' : '49.00'}
               disabled={course.isFree}
               inputMode="decimal"
               error={showErrors ? priceMsg : undefined}
-              helper={course.isFree ? 'Turn off Free course to set a price' : undefined}
             />
           </Card>
         </div>

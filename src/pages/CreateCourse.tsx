@@ -46,7 +46,7 @@ export default function CreateCourse({ showErrors = false }: { showErrors?: bool
           </div>
           <div className="field-row">
             <Input label="Language" value={course.language} onChange={set('language')} options={opts(LANGUAGES)} placeholder="Select a language" />
-            <ListInput variant="chips" label="Tags (optional)" value={course.tags} onChange={set('tags')} placeholder="Type a tag and press Enter" helper="Press Enter to add. 3–5 tags work best." max={8} />
+            <ListInput variant="chips" label="Tags (optional)" value={course.tags} onChange={set('tags')} placeholder="Type a tag and press Enter" max={8} />
           </div>
         </Card>
       </div>
