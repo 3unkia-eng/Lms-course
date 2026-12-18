@@ -241,6 +241,9 @@ export default function AddSessions() {
     });
   };
 
+  /** The "New session" form only appears once there is something to name: a file chosen or uploading, an upload error, an edit, a saved session, or a quiz/live session picked. */
+  const formVisible = showTypes || !!editing || !!savedAs || !!draft.file || upload.state !== 'idle' || !hasContent(draft.type);
+
   return (
     <section id="section-sessions" className="editor-section" aria-label="Sessions">
       <input ref={pickRef} hidden type="file" tabIndex={-1} aria-hidden accept={`${SESSION_FILE_RULES.video.accept},${SESSION_FILE_RULES.article.accept}`} onChange={(e) => { handleFile(e.target.files?.[0]); e.target.value = ''; }} />
@@ -258,7 +261,12 @@ export default function AddSessions() {
               icon={<ListVideo />}
               title="No sessions yet"
               description="Start with a video. We fill in the title and save the session for you. One session is enough to publish."
-              action={<Button leadingIcon={<UploadIcon />} appearance="outlined" intent="neutral" onClick={pickFile}>Upload your first video</Button>}
+              action={
+                <>
+                  <Button leadingIcon={<UploadIcon />} appearance="outlined" intent="neutral" onClick={pickFile}>Upload your first video</Button>
+                  <Button appearance="ghost" intent="neutral" onClick={() => { setEditing(null); resetForm(); setShowTypes(true); }}>Add a quiz or live session instead</Button>
+                </>
+              }
             />
           ) : (
             <>
@@ -282,11 +290,12 @@ export default function AddSessions() {
               <Button appearance="outlined" intent="neutral" leadingIcon={<UploadIcon />} fullWidth className="add-session" onClick={pickFile}>
                 Upload another video
               </Button>
+              {!formVisible && <Button type="button" appearance="ghost" intent="neutral" fullWidth onClick={() => { setEditing(null); resetForm(); setShowTypes(true); }}>Add a quiz or live session</Button>}
             </>
           )}
         </Card>
 
-        <Card
+        {formVisible && <Card
           title={savedAs ? 'Session saved' : editing ? 'Edit session' : 'New session'}
           description={savedAs ? `Saved automatically as session ${savedAs}. Change anything and press Save changes, or add another.` : editing ? 'Update this lesson and save.' : hasContent(draft.type) ? 'Drop the file first. We fill in the title and save the session for you.' : 'Add a lesson to this course.'}
           as="aside"
@@ -417,7 +426,7 @@ export default function AddSessions() {
               </Button>
             )}
           </form>
-        </Card>
+        </Card>}
       </div>
     </section>
   );
