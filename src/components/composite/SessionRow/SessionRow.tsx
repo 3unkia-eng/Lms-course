@@ -8,7 +8,7 @@ import { cx } from '../../../lib/cx';
 import { Badge, IconButton } from '../../core';
 import './SessionRow.css';
 
-const TYPE_ICON: Record<SessionType, typeof Video> = { video: Video, article: FileText, quiz: HelpCircle, live: Radio };
+const TYPE_ICON: Record<SessionType, typeof Video> = { video: Play, article: FileText, quiz: HelpCircle, live: Radio };
 
 /**
  * Session row (Composite · Figma 248:2052).
@@ -91,7 +91,15 @@ export function SessionRow({ session, index, total, editable = false, selected, 
           <GripVertical aria-hidden />
         </button>
       )}
-      <span className="lms-session-row__index" aria-hidden>{String(n).padStart(2, '0')}</span>
+      {!editable && (session.file?.thumb || session.type === 'video') ? (
+        // Read-only lists: the video's own still instead of a number (order is the list order)
+        <span className="lms-session-row__thumb" aria-hidden>
+          {session.file?.thumb ? <img src={session.file.thumb} alt="" /> : null}
+          <span className="lms-session-row__thumb-play"><Play /></span>
+        </span>
+      ) : (
+        <span className="lms-session-row__index" aria-hidden>{String(n).padStart(2, '0')}</span>
+      )}
       <div className="lms-session-row__text">
         <span className="lms-session-row__title">
           <span className="visually-hidden">Session {n}: </span>
