@@ -33,7 +33,7 @@ export function CompletionGauge({ value = 72, target = 80, hideDetails = false }
                 key={i}
                 x1={x1.toFixed(2)} y1={y1.toFixed(2)} x2={x2.toFixed(2)} y2={y2.toFixed(2)}
                 className={i < filled ? 'seg-gauge__segment seg-gauge__segment--on' : 'seg-gauge__segment'}
-                style={{ transitionDelay: `calc(var(--motion-duration-fast) * ${i} / 4)` }}
+                style={{ transitionDelay: `calc(var(--motion-delay-chart) + (var(--motion-duration-chart) - var(--motion-duration-base)) * ${i} / ${Math.max(filled - 1, 1)})` }}
               />
             );
           })}

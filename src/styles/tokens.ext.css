@@ -92,6 +92,7 @@
   --motion-duration-base: 200ms;
   --motion-duration-overlay: 220ms; /* menus, selects, dialogs */
   --motion-duration-chart: 1600ms; /* chart entrance: line draws in, area rises */
+  --motion-delay-chart: 200ms; /* shared start of dashboard chart + gauge entrances so both begin and end together */
   --motion-easing: cubic-bezier(0.2, 0, 0, 1);
   --motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
   --bell-angle: 18deg; /* notification bell shake */
@@ -127,6 +128,7 @@
     --motion-duration-base: 0ms;
     --motion-duration-overlay: 0ms;
     --motion-duration-chart: 0ms;
+    --motion-delay-chart: 0ms;
   }
 }
 
@@ -136,6 +138,7 @@
   --motion-duration-base: 0ms;
   --motion-duration-overlay: 0ms;
   --motion-duration-chart: 0ms;
+  --motion-delay-chart: 0ms;
 }
 :root { --text-zoom: 1; }
 :root[data-text-size='small'] { --text-zoom: 0.92; }
