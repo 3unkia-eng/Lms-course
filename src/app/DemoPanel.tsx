@@ -4,6 +4,7 @@ import { Check, ChevronDown, Minus, Moon, Sun } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Select } from '../components/core/Select/Select';
 import { usePrototype, type PrototypeSettings } from '../data/prototype';
+import { markDemoDirty, panelVisible } from '../data/demoGuard';
 import { DEMO_TEMPLATES, useDemoActions, useDemoUi, useDemoValues, type DemoControlDef, type DemoTemplate } from '../data/demo';
 import { useStore } from '../data/store';
 import { useNotifications } from '../data/notifications';
@@ -11,7 +12,7 @@ import { sampleCourse } from '../data/seed';
 import './DemoPanel.css';
 
 /**
- * Demo panel (moderator tooling, not product UI). Hidden by default; `?panel=on` shows a floating button at the bottom right.
+ * Demo panel (moderator tooling, not product UI). Shown by default as a floating button at the bottom right; `?panel=off` hides it.
  *
  * Rules (Agent.md §11):
  *  1. It lists only what is on screen now (controls register while mounted; dialog settings exist only while the dialog is open).
@@ -144,7 +145,7 @@ export function DemoPanel() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const host = useHost();
-  const hidden = new URLSearchParams(window.location.search || window.location.hash.split('?')[1] || '').get('panel') !== 'on';
+  const hidden = !panelVisible();
   useEffect(() => {
     document.body.classList.toggle('demo-open', ui.open && !hidden);
     return () => document.body.classList.remove('demo-open');
@@ -252,7 +253,7 @@ export function DemoPanel() {
           </footer>
         </section>
       ) : null}
-      <button type="button" className="demo-panel__fab" aria-expanded={ui.open} aria-controls="demo-panel" onClick={() => actions.setOpen(!ui.open)}>
+      <button type="button" className="demo-panel__fab" aria-expanded={ui.open} aria-controls="demo-panel" onClick={() => { markDemoDirty(); actions.setOpen(!ui.open); }}>
         Demo states{active > 0 && <span className="demo-panel__count">{active}</span>}
       </button>
       {ui.open && ui.outline && focusDef && <FocusOutline def={focusDef} />}

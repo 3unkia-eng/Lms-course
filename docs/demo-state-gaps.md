@@ -1,6 +1,6 @@
 # Demo: states without a Figma design (audit 2026-12-16)
 
-Panel: open the app with `?panel=on`, press the floating **Demo** button (bottom right). Options marked "No Figma design for this state yet" use a generic fallback built from existing core components (EmptyState, Skeleton, Toast). Design these in Figma, then update the screen and remove the `gap` flag in code.
+Panel: open the app (the button is visible by default; `?panel=off` hides it), press the floating **Demo** button (bottom right). Options marked "No Figma design for this state yet" use a generic fallback built from existing core components (EmptyState, Skeleton, Toast). Design these in Figma, then update the screen and remove the `gap` flag in code.
 
 Designed today: page loading skeletons (all pages), Courses list (loading, error, empty per tab/search), Dashboard new-instructor empty, Notifications unread-empty, Schedule empty, Students "No students match" (filter only), Messages empty text, publish/cover/session upload failures, offline banner, session expired dialog.
 
