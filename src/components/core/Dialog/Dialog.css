@@ -39,3 +39,11 @@
    position:fixed relative to the dialog while it animates (it jumped across the screen), so fade only. */
 .lms-dialog:has([data-demo-host])[open] { animation-name: lms-fade-in; }
 .lms-dialog:has([data-demo-host])[data-closing] { animation-name: lms-fade-out; }
+
+/* Form layout (Figma Modal "Add session", 560 wide): header with close, content, buttons right-aligned in a row */
+.lms-dialog--form { width: min(calc(var(--spacing-1) * 140), calc(100vw - var(--spacing-8))); }
+.lms-dialog--form .lms-dialog__body { gap: var(--gap-lg); }
+.lms-dialog--form .lms-dialog__title { font-size: var(--size-lg); line-height: var(--leading-4); }
+.lms-dialog__description { margin: 0; color: var(--text-secondary); font-size: var(--size-sm); line-height: var(--leading-2); }
+.lms-dialog--form .lms-dialog__content { color: var(--text-primary); }
+.lms-dialog--form .lms-dialog__actions { flex-direction: row; justify-content: flex-end; margin-top: var(--gap-lg); }

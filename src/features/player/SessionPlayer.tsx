@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { FileText, Pause, Play, RotateCcw, RotateCw, Volume2, VolumeX, Maximize, PlayCircle, Video } from 'lucide-react';
+import { CalendarClock, CircleHelp, FileText, Pause, Play, RotateCcw, RotateCw, Volume2, VolumeX, Maximize, PlayCircle, Video } from 'lucide-react';
 import { Badge, Button, Dialog, EmptyState } from '../../components/core';
 import { useDemoControl, failOption } from '../../data/demo';
 import { mediaUrl } from '../../data/media';
-import { sessionLength } from '../../data/rules';
-import type { Course } from '../../data/types';
+import { formatStart, sessionLength } from '../../data/rules';
+import type { Course, Session } from '../../data/types';
 import './SessionPlayer.css';
 
 
@@ -16,6 +16,62 @@ const clock = (sec: number) => {
   const r = String(t % 60).padStart(2, '0');
   return h ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`;
 };
+
+
+/** Prototype quiz (the instructor writes no questions yet): three sample questions so a tester can finish the lesson */
+const QUIZ = [
+  { q: 'What does a design token store?', a: ['A reusable design decision, like a colour or spacing value', 'A screenshot of a screen', 'A user account'], ok: 0 },
+  { q: 'Which text colour should a page title use?', a: ['The primary text colour', 'A random brand colour', 'The border colour'], ok: 0 },
+  { q: 'When should a button be disabled?', a: ['When the action is not available yet', 'Always', 'Never'], ok: 0 },
+];
+function QuizPanel({ session }: { session: Session }) {
+  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [done, setDone] = useState(false);
+  const score = QUIZ.filter((x, i) => answers[i] === x.ok).length;
+  const complete = QUIZ.every((_, i) => answers[i] !== undefined);
+  return (
+    <div className="player__panel" aria-label={`Quiz: ${session.title}`}>
+      <div className="player__panel-head"><CircleHelp aria-hidden /><strong>{session.title}</strong></div>
+      {done ? (
+        <div className="stack gap-md" role="status">
+          <p><strong>You scored {score} of {QUIZ.length}.</strong> {score === QUIZ.length ? 'Great work.' : 'Review the lesson and try again.'}</p>
+          <Button size="sm" appearance="outlined" intent="neutral" onClick={() => { setAnswers({}); setDone(false); }}>Try again</Button>
+        </div>
+      ) : (
+        <form className="stack gap-md" onSubmit={(e) => { e.preventDefault(); if (complete) setDone(true); }}>
+          {QUIZ.map((x, i) => (
+            <fieldset key={x.q} className="player__question">
+              <legend>{i + 1}. {x.q}</legend>
+              {x.a.map((a, k) => (
+                <label key={a}><input type="radio" name={`q${i}`} checked={answers[i] === k} onChange={() => setAnswers((v) => ({ ...v, [i]: k }))} /> {a}</label>
+              ))}
+            </fieldset>
+          ))}
+          <Button size="sm" type="submit" disabled={!complete}>Check answers</Button>
+        </form>
+      )}
+    </div>
+  );
+}
+function LivePanel({ session }: { session: Session }) {
+  const [joined, setJoined] = useState(false);
+  return (
+    <div className="player__panel player__panel--center" aria-label={`Live session: ${session.title}`}>
+      <CalendarClock aria-hidden />
+      <strong>{session.title}</strong>
+      <span>{session.startsAt ? `Starts ${formatStart(session.startsAt)}` : 'Start time to be announced'} · about {session.duration} min</span>
+      {joined ? <span role="status">You’re on the list. We’ll remind you before it starts.</span> : <Button size="sm" onClick={() => setJoined(true)}>Remind me</Button>}
+    </div>
+  );
+}
+function ArticlePanel({ session }: { session: Session }) {
+  return (
+    <div className="player__panel" aria-label={`Article: ${session.title}`}>
+      <div className="player__panel-head"><FileText aria-hidden /><strong>{session.title}</strong></div>
+      <p>This article is a sample in the prototype. In a real course the instructor’s PDF opens here, about {session.duration} min read.</p>
+    </div>
+  );
+}
 
 /** Control bar (reference: Play · back 10 · forward 10 · time · scrubber · duration · speed · volume · full screen) */
 interface BarProps {
@@ -100,6 +156,12 @@ export function SessionPlayer({ course, index, onClose, onSelect }: { course: Co
         <div className="player__main">
           {video === 'fails' ? (
             <EmptyState key={retried} tone="error" title="This video can’t be played" description="The file didn’t load or isn’t supported. Check your connection and try again." action={<Button size="sm" onClick={() => setRetried((n) => n + 1)}>Retry</Button>} />
+          ) : s.type === 'quiz' ? (
+            <QuizPanel session={s} />
+          ) : s.type === 'live' ? (
+            <LivePanel session={s} />
+          ) : s.type === 'article' && !src ? (
+            <ArticlePanel session={s} />
           ) : src && s.file?.kind === 'video' ? (
             <div className="player__stage" ref={stageRef}>
               <video
