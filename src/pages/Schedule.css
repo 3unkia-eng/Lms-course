@@ -84,4 +84,4 @@
 .schedule-list__text strong { font-weight: var(--weight-semibold); }
 .schedule-list__time { color: var(--text-secondary); font-size: var(--size-sm); line-height: var(--leading-2); white-space: nowrap; }
 /* Figma Icon button is a circle (radius/full) in this frame */
-.schedule-toolbar .lms-icon-button { border-radius: var(--radius-full); }
+.schedule-toolbar .lms-icon-button { border-radius: var(--radius-full); width: var(--control-height); height: var(--control-height); }
