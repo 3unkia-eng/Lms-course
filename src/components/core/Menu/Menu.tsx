@@ -20,6 +20,8 @@ export interface MenuItem {
   description?: ReactNode;
   /** Trailing element, e.g. an unread dot */
   trailing?: ReactNode;
+  /** Custom row content (e.g. a Notification item) replacing icon + label; `label` is still the accessible name */
+  content?: ReactNode;
 }
 
 export interface MenuProps {
@@ -33,9 +35,11 @@ export interface MenuProps {
   footer?: (close: () => void) => ReactNode;
   className?: string;
   wide?: boolean;
+  /** Panel layout: edge-to-edge header, dividers and footer (notifications) */
+  panel?: boolean;
 }
 
-export function Menu({ trigger, items, label, align = 'end', header, footer, className, wide }: MenuProps) {
+export function Menu({ trigger, items, label, align = 'end', header, footer, className, wide, panel }: MenuProps) {
   const [open, setOpen] = useState(false);
   const { mounted, state } = usePresence(open);
   const id = useId();
@@ -90,7 +94,7 @@ export function Menu({ trigger, items, label, align = 'end', header, footer, cla
         'aria-controls': id,
       })}
       {mounted && (
-        <div data-state={state} className={cx('lms-menu__popover', `lms-menu__popover--${align}`, wide && 'lms-menu__popover--wide')} onKeyDown={onMenuKey}>
+        <div data-state={state} className={cx('lms-menu__popover', `lms-menu__popover--${align}`, wide && 'lms-menu__popover--wide', panel && 'lms-menu__popover--panel')} onKeyDown={onMenuKey}>
           {header && <div className="lms-menu__header">{header}</div>}
           <ul id={id} role="menu" aria-label={label} className="lms-menu__list">
             {items.map((it, i) => (
@@ -101,15 +105,19 @@ export function Menu({ trigger, items, label, align = 'end', header, footer, cla
                   type="button"
                   role="menuitem"
                   disabled={it.disabled}
-                  className={cx('lms-menu__item', it.danger && 'lms-menu__item--danger', it.description != null && 'lms-menu__item--rich')}
+                  className={cx('lms-menu__item', it.danger && 'lms-menu__item--danger', (it.description != null || it.content != null) && 'lms-menu__item--rich', it.content != null && 'lms-menu__item--content')}
                   onClick={() => { close(); it.onSelect?.(); }}
                 >
-                  {it.icon && <span className="lms-menu__icon" aria-hidden>{it.icon}</span>}
-                  <span className="lms-menu__text">
-                    <span className="lms-menu__label">{it.label}</span>
-                    {it.description != null && <span className="lms-menu__description">{it.description}</span>}
-                  </span>
-                  {it.trailing}
+                  {it.content ?? (
+                    <>
+                      {it.icon && <span className="lms-menu__icon" aria-hidden>{it.icon}</span>}
+                      <span className="lms-menu__text">
+                        <span className="lms-menu__label">{it.label}</span>
+                        {it.description != null && <span className="lms-menu__description">{it.description}</span>}
+                      </span>
+                      {it.trailing}
+                    </>
+                  )}
                 </button>
               </li>
             ))}
