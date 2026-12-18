@@ -70,6 +70,10 @@ export function SessionPlayer({ course, index, onClose, onSelect }: { course: Co
           </div>
           )}
           <div className="player__meta"><Badge status="neutral">{s.type === 'video' ? 'Video' : s.type}</Badge><span>{length}</span></div>
+          <div className="player__nav">
+            <Button appearance="outlined" intent="neutral" leadingIcon={<SkipBack aria-hidden />} disabled={i === 0} onClick={() => onSelect(i - 1)}>Previous session</Button>
+            <Button trailingIcon={<SkipForward aria-hidden />} disabled={i === course.sessions.length - 1} onClick={() => onSelect(i + 1)}>Next session</Button>
+          </div>
         </div>
         <aside className="player__list" aria-label="Course sessions">
           <h3>Course sessions</h3>

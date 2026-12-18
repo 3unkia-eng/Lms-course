@@ -28,3 +28,4 @@
 .player__video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); background: var(--neutral-900); object-fit: contain; }
 .player__screen--file { align-items: center; justify-content: center; gap: var(--gap-md); text-align: center; }
 .player__screen--file svg { width: var(--icon-size-xl, calc(var(--spacing-1) * 8)); height: var(--icon-size-xl, calc(var(--spacing-1) * 8)); }
+.player__nav { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-sm); }
