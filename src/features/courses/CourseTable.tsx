@@ -39,10 +39,10 @@ export function CourseTable({ courses, to, actions }: { courses: Course[]; to: (
         <thead>
           <tr>
             <th scope="col" className="course-table__course">Course</th>
-            <th scope="col">Level</th>
-            <th scope="col">Sessions</th>
+            <th scope="col" className="course-table__optional">Level</th>
+            <th scope="col" className="course-table__optional">Sessions</th>
             <th scope="col" className="course-table__completion">Completion</th>
-            <th scope="col">Updated</th>
+            <th scope="col" className="course-table__optional">Updated</th>
             <th scope="col">Status</th>
             <th scope="col"><span className="visually-hidden">Actions</span></th>
           </tr>
@@ -60,10 +60,10 @@ export function CourseTable({ courses, to, actions }: { courses: Course[]; to: (
                     <Link to={to(c)} className="course-table__link">{title}</Link>
                   </div>
                 </td>
-                <td>{c.level ? <Badge status="neutral">{c.level}</Badge> : '—'}</td>
-                <td><Badge status="neutral">{n} {n === 1 ? 'session' : 'sessions'}</Badge></td>
+                <td className="course-table__optional">{c.level ? <Badge status="neutral">{c.level}</Badge> : '—'}</td>
+                <td className="course-table__optional"><Badge status="neutral">{n} {n === 1 ? 'session' : 'sessions'}</Badge></td>
                 <td className="course-table__completion"><ProgressBar value={completion(c)} label={`${title} completion`} /></td>
-                <td>{updated(c.updatedAt)}</td>
+                <td className="course-table__optional">{updated(c.updatedAt)}</td>
                 <td><Badge status={c.status}>{STATUS_LABEL[c.status]}</Badge></td>
                 <td className="course-table__menu">
                   <Menu

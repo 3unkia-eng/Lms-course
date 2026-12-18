@@ -32,3 +32,9 @@
 .lms-tabs--plain .lms-tab--active { color: var(--text-brand); }
 .lms-tabs--plain .lms-tab { padding-inline: var(--padding-md); border-radius: var(--tab-radius); background: transparent; height: var(--tab-height); } /* Figma Tab hover: rounded 12 fill, label text/primary */
 .lms-tabs--plain .lms-tab--active { background: transparent; }
+
+/* Narrow screens: segmented tabs shrink to fit instead of scrolling inside themselves */
+@media (max-width: 599px) {
+  .lms-tabs--segmented { max-width: 100%; }
+  .lms-tabs--segmented .lms-tab { flex: 1 1 0; min-width: 0; padding-inline: var(--padding-sm); }
+}

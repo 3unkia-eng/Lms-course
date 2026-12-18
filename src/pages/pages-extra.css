@@ -261,3 +261,18 @@ table.data-table.analytics-table th:nth-child(4) { width: 16.8%; }
 .filters__field .lms-input__control::placeholder,
 .inbox__search .lms-input__control::placeholder { color: var(--text-secondary); }
 .filters__field .lms-select__button { color: var(--text-secondary); }
+
+/* Students (Figma 1795:18674): stats sit 12px lower, table columns are equal thirds, Courses cell = icon + "N Courses" */
+.students-stats { margin-top: var(--spacing-3); }
+.students-page { margin-top: calc(var(--spacing-3) * -1); }
+.students-page .data-table { table-layout: fixed; }
+.students-courses { display: inline-flex; align-items: center; gap: var(--gap-md); }
+.students-courses svg { color: var(--icon-brand); width: var(--spacing-6); height: var(--spacing-6); flex: none; }
+/* Figma rows: 56px row, 1px divider at its bottom edge, 4px gap before the next row, 8px under the last */
+.students-page .data-table td { position: relative; height: calc(var(--spacing-1) * 15); padding-block: 0 var(--spacing-1); border-bottom: 0; }
+.students-page .data-table td::after { content: ''; position: absolute; inset-inline: 0; bottom: var(--spacing-1); border-bottom: var(--border-width-default) solid var(--border-primary); }
+.students-page .data-table tbody tr:last-child td::after { display: none; }
+.students-page .data-table th { height: calc(var(--spacing-1) * 14); }
+.students-page .data-table-wrap { padding-bottom: var(--spacing-2); }
+.students-page .data-table th:nth-child(1), .students-page .data-table th:nth-child(3) { width: 32.62%; }
+.students-page .data-table th:nth-child(2) { width: 34.75%; }

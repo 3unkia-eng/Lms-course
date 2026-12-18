@@ -1,4 +1,4 @@
-.course-table__wrap { overflow-x: auto; border-radius: var(--card-radius); background: var(--surface-primary-default); }
+.course-table__wrap { overflow-x: hidden; border-radius: var(--card-radius); background: var(--surface-primary-default); }
 .course-table {
   width: 100%;
   min-width: calc(var(--spacing-1) * 200);
@@ -39,7 +39,7 @@
 table.course-table { table-layout: fixed; min-width: 0; }
 table.course-table th, table.course-table td { height: calc(var(--spacing-1) * 14); padding-block: 0; padding-inline: var(--padding-sm); }
 table.course-table th:first-child, table.course-table td:first-child { padding-inline-start: var(--padding-lg); }
-table.course-table th.course-table__course { width: 27.84%; }
-table.course-table th:not(.course-table__course):not(:last-child) { width: 14.27%; }
-table.course-table th.course-table__completion { width: 14.27%; }
-table.course-table th:last-child, table.course-table td.course-table__menu { width: 1%; padding-inline: 0; }
+table.course-table th.course-table__course { width: 28%; }
+table.course-table th:last-child, table.course-table td.course-table__menu { width: var(--spacing-10); padding-inline: 0; }
+/* Remaining columns share the rest equally, so the table never grows past its card (no horizontal scroll) */
+@media (max-width: 767px) { .course-table__optional { display: none; } table.course-table th.course-table__course { width: 45%; } }

@@ -31,6 +31,23 @@ export const STUDENTS: Student[] = [
   { id: 'kian-sadeghi', name: 'Kian Sadeghi', email: 'kian.s@example.com', course: 'Color Theory in UI', progress: 76, lastActive: 'Dec 2', joined: 'Oct 9', status: 'active', country: 'Sweden' },
 ];
 
+export interface Enrollment { course: string; progress: number; status: StudentStatus }
+
+/** Extra courses a student is enrolled in besides their first one (so counts differ per student). */
+const EXTRA: Record<string, Enrollment[]> = {
+  'kimiya-kalhor': [{ course: 'Typography for Screens', progress: 100, status: 'completed' }, { course: 'Color Theory in UI', progress: 48, status: 'active' }],
+  'sheida-bakhshi': [{ course: 'Design Systems 101', progress: 22, status: 'active' }],
+  'ali-parsa': [{ course: 'Advanced Figma Prototyping', progress: 100, status: 'completed' }, { course: 'UX Research Basics', progress: 35, status: 'active' }, { course: 'Color Theory in UI', progress: 9, status: 'inactive' }, { course: 'Motion Basics', progress: 52, status: 'active' }],
+  'reza-karimi': [{ course: 'Design Systems 101', progress: 100, status: 'completed' }, { course: 'UX Research Basics', progress: 73, status: 'active' }, { course: 'Typography for Screens', progress: 100, status: 'completed' }, { course: 'Color Theory in UI', progress: 28, status: 'active' }, { course: 'Motion Basics', progress: 15, status: 'inactive' }],
+  'mina-ahmadi': [{ course: 'UX Research Basics', progress: 18, status: 'inactive' }, { course: 'Motion Basics', progress: 66, status: 'active' }],
+  'omid-rahimi': [{ course: 'Typography for Screens', progress: 60, status: 'active' }],
+};
+
+/** Every course a student is enrolled in, first course first. */
+export function enrollmentsOf(s: Student): Enrollment[] {
+  return [{ course: s.course, progress: s.progress, status: s.status }, ...(EXTRA[s.id] ?? [])];
+}
+
 export interface Message { id: string; from: 'me' | 'them'; text: string; time: string }
 export interface Conversation {
   id: string;
