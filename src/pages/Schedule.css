@@ -1,15 +1,18 @@
 .schedule { flex: 1 1 auto; }
 .schedule__scroll { overflow-x: auto; }
 .schedule__grid { display: flex; flex-direction: column; min-width: calc(var(--spacing-1) * 220); }
-.schedule__row { display: grid; grid-template-columns: calc(var(--spacing-1) * 5.25) minmax(0, 1fr); /* Figma: day labels overlap the start of the track */ align-items: stretch; min-height: calc(var(--spacing-1) * 21.25); border-bottom: var(--border-width-default) solid var(--border-secondary); }
-.schedule__row:last-child { border-bottom: 0; }
+.schedule__row { display: grid; grid-template-columns: 0 minmax(0, 1fr); /* Figma: the track is the full 1080 row, day labels overlap its start */ align-items: stretch; min-height: calc(var(--spacing-1) * 20.75); border-bottom: var(--border-width-default) solid var(--border-secondary); }
+.schedule__row:last-of-type { border-bottom: 0; }
+.schedule__row--tall { min-height: calc(var(--spacing-1) * 21.75); }
+.schedule__row--tall:last-of-type { min-height: calc(var(--spacing-1) * 21.5); }
 .schedule__row--head { min-height: calc(var(--spacing-1) * 6); border-bottom: 0; margin-bottom: var(--gap-xl); } /* Figma: 24 high hour row, 24 gap to the first day */
 .schedule__track { position: relative; }
-.schedule__hour { position: absolute; top: 50%; transform: translate(-50%, -50%); color: var(--text-secondary); font-size: var(--size-base); line-height: var(--leading-3); }
+.schedule__hour { position: absolute; top: 50%; transform: translate(-50%, -50%); color: var(--text-tertiary); font-size: var(--size-base); line-height: var(--leading-3); font-weight: var(--weight-semibold); }
 .schedule__hour--now { color: var(--text-brand); font-weight: var(--weight-medium); }
-.schedule__day { display: flex; flex-direction: column; justify-content: center; padding-left: 0; color: var(--text-secondary); font-size: var(--size-base); line-height: var(--leading-3); }
-.schedule__day strong { font-weight: var(--weight-semibold); }
+.schedule__day { display: flex; flex-direction: column; align-items: center; justify-content: center; justify-self: start; width: max-content; padding-left: 0; color: var(--text-tertiary); font-size: var(--size-base); line-height: var(--leading-3); font-weight: var(--weight-semibold); }
+.schedule__day strong { font-weight: var(--weight-extrabold); }
 .schedule__day { white-space: nowrap; overflow: visible; }
+.schedule__event--wide-sub { height: calc(var(--spacing-1) * 15.5); }
 .schedule__event--wide-sub .schedule__text span { font-size: var(--size-sm); line-height: var(--leading-2); }
 .schedule__day--today { color: var(--text-brand); }
 .schedule__event {
@@ -38,7 +41,10 @@
 .schedule__event--error .schedule__bar { background: var(--border-error); }
 .schedule__event--success .schedule__bar { background: var(--border-success); }
 .schedule__text { display: flex; flex-direction: column; min-width: 0; font-size: var(--size-xs); line-height: var(--leading-1); }
-.schedule__text strong { font-weight: var(--weight-semibold); }
+.schedule__text strong { font-weight: var(--weight-bold); color: var(--text-tertiary); }
+.schedule__text > span { font-weight: var(--weight-medium); color: var(--text-tertiary); }
+.schedule__event--wide-sub .schedule__text > span, .schedule__event--exam .schedule__text > span { color: var(--text-secondary); }
+.schedule__event--selected .schedule__text strong, .schedule__event--selected .schedule__text > span { color: var(--text-inverse); }
 .schedule__text span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Half-hour ticks in the time axis (Figma 1676:12617) */
@@ -48,40 +54,16 @@
 .schedule__tip { position: fixed; z-index: var(--layer-overlay); display: flex; flex-direction: column; gap: var(--gap-2xs); width: max-content; max-width: var(--space-80); padding: var(--padding-sm) var(--padding-md); border-radius: var(--tooltip-radius); background: var(--background-inverse); color: var(--text-inverse); font-size: var(--size-xs); line-height: var(--leading-1); pointer-events: none; transform: translate(-50%, calc(-100% - var(--spacing-2))); }
 .schedule__tip strong { font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-semibold); }
 
-/* ---------- Controls + stats (Figma Schedule 1676:12617, no title/icon on the left) ---------- */
+/* ---------- Header row (Figma Schedule 1676:12617): My Schedule + subtitle left, period select right ---------- */
 .schedule-page { display: flex; flex-direction: column; gap: var(--gap-lg); flex: 1 1 auto; min-width: 0; }
-.schedule-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--gap-md); }
-.schedule-toolbar__divider { align-self: stretch; width: var(--border-width-default); background: var(--border-secondary); }
-.schedule-toolbar__range { display: inline-flex; align-items: center; justify-content: center; min-height: calc(var(--spacing-1) * 12); padding: 0 var(--padding-lg); border-radius: var(--radius-full); background: var(--surface-brand-soft-default); color: var(--text-brand); font-size: var(--size-base); line-height: var(--leading-3); font-weight: var(--weight-semibold); white-space: nowrap; }
-.stats-grid.stats-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 767px) {
-  .schedule-toolbar { justify-content: flex-start; }
-  .schedule-toolbar__divider { display: none; }
-  .stats-grid.stats-grid--3 { grid-template-columns: minmax(0, 1fr); }
-}
+.schedule-toolbar { min-height: calc(var(--spacing-1) * 14.5); display: flex; align-items: center; justify-content: space-between; gap: var(--gap-lg); }
+.schedule-toolbar__range-select { flex: none; width: calc(var(--space-40) + var(--spacing-2)); } /* Figma Period select 168, same as Enrollment activity */
+@media (max-width: 767px) { .schedule-toolbar { flex-direction: column; align-items: stretch; } .schedule-toolbar__range-select { width: 100%; } }
 
-/* Month view */
-.schedule-month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--gap-xs); }
-.schedule-month__head { padding: var(--padding-xs) var(--padding-sm); color: var(--text-secondary); font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-medium); }
-.schedule-month__cell { display: flex; flex-direction: column; gap: var(--gap-2xs); min-height: calc(var(--spacing-1) * 24); padding: var(--padding-sm); border: var(--border-width-default) solid var(--border-secondary); border-radius: var(--radius-md); }
-.schedule-month__cell--empty { border-color: transparent; }
-.schedule-month__num { color: var(--text-secondary); font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-medium); }
-.schedule-month__event { padding: 0 var(--padding-xs) 0 var(--padding-sm); border-radius: var(--radius-sm); background: var(--surface-brand-soft-default); box-shadow: inset var(--spacing-1) 0 0 var(--border-warning); color: var(--text-secondary); font-size: var(--size-xs); line-height: var(--leading-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.schedule-month__event--error { box-shadow: inset var(--spacing-1) 0 0 var(--border-error); }
-.schedule-month__event--success { box-shadow: inset var(--spacing-1) 0 0 var(--border-success); }
-
-/* List view */
-.schedule-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
-.schedule-list__item { display: flex; align-items: center; gap: var(--gap-lg); padding: var(--padding-md) 0; border-bottom: var(--border-width-default) solid var(--border-secondary); }
-.schedule-list__item:last-child { border-bottom: 0; }
-.schedule-list__day { display: flex; flex-direction: column; width: calc(var(--spacing-1) * 10); color: var(--text-secondary); font-size: var(--size-base); line-height: var(--leading-3); }
-.schedule-list__day strong { font-weight: var(--weight-semibold); }
-.schedule-list__bar { align-self: stretch; width: var(--spacing-1); border-radius: var(--radius-full); background: var(--border-warning); }
-.schedule-list__bar--error { background: var(--border-error); }
-.schedule-list__bar--success { background: var(--border-success); }
-.schedule-list__text { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; color: var(--text-primary); font-size: var(--size-base); line-height: var(--leading-3); }
-.schedule-list__text > span { color: var(--text-secondary); font-size: var(--size-sm); line-height: var(--leading-2); }
-.schedule-list__text strong { font-weight: var(--weight-semibold); }
-.schedule-list__time { color: var(--text-secondary); font-size: var(--size-sm); line-height: var(--leading-2); white-space: nowrap; }
-/* Figma Icon button is a circle (radius/full) in this frame */
-.schedule-toolbar .lms-icon-button { border-radius: var(--radius-full); width: var(--control-height); height: var(--control-height); }
+/* Legend under the rows (Figma Frame 24: dots 16, gap 4, items gap 24, text xs medium) */
+.schedule__legend { display: flex; gap: var(--gap-xl); margin: var(--gap-xl) 0 0; padding: 0; list-style: none; }
+.schedule__legend li { display: inline-flex; align-items: center; gap: var(--gap-2xs); color: var(--text-primary); font-size: var(--size-xs); line-height: var(--leading-1); font-weight: var(--weight-medium); }
+.schedule__dot { width: calc(var(--spacing-1) * 4); height: calc(var(--spacing-1) * 4); border-radius: var(--radius-full); background: var(--border-warning); }
+.schedule__dot--error { background: var(--border-error); }
+.schedule__dot--success { background: var(--border-success); }
+.schedule-toolbar .lms-page-header { flex: 1 1 auto; min-width: 0; }
