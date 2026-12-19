@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type DragEvent } from 'react';
+import { Fragment, useEffect, useRef, useState, type DragEvent } from 'react';
 import { CircleCheck, NotebookPen, Radio, ExternalLink, Replace, FileText, Loader2, TriangleAlert, Upload as UploadIcon, X } from 'lucide-react';
 import { Calendar, Clock, Plus, Trash2, Video } from '../components/icons';
 import { Button, Card, Dialog, ChoiceGroup, IconButton, Input, ProgressBar, Toggle } from '../components/core';
@@ -378,7 +378,8 @@ export default function AddSessions() {
             {draft.questions.map((q, qi) => {
               const setQ = (next: QuizQuestion) => { setDraft((d) => ({ ...d, questions: d.questions.map((x, i) => (i === qi ? next : x)) })); setErrors((x) => ({ ...x, questions: undefined })); };
               return (
-                <fieldset key={qi} className="quiz-builder__question">
+                <Fragment key={qi}>
+                <fieldset className="quiz-builder__question">
                   <legend className="visually-hidden">Question {qi + 1}</legend>
                   <div className="quiz-builder__row">
                     <Input className="quiz-builder__grow" label={`Question ${qi + 1}`} value={q.text} onChange={(v) => setQ({ ...q, text: v })} placeholder="e.g. What does a design token store?" />
@@ -391,8 +392,9 @@ export default function AddSessions() {
                       {q.options.length > 2 && <IconButton appearance="ghost" label={`Remove answer ${oi + 1} of question ${qi + 1}`} icon={<X />} onClick={() => setQ({ ...q, options: q.options.filter((_, i) => i !== oi), correct: q.correct === oi ? 0 : q.correct > oi ? q.correct - 1 : q.correct })} />}
                     </div>
                   ))}
-                  {q.options.length < 4 && <Button size="sm" appearance="ghost" intent="neutral" leadingIcon={<Plus />} onClick={() => setQ({ ...q, options: [...q.options, ''] })}>Add answer</Button>}
                 </fieldset>
+                {q.options.length < 4 && <Button appearance="outlined" intent="neutral" leadingIcon={<Plus />} onClick={() => setQ({ ...q, options: [...q.options, ''] })}>Add answer</Button>}
+                </Fragment>
               );
             })}
             <Button appearance="outlined" intent="neutral" leadingIcon={<Plus />} onClick={() => setDraft((d) => ({ ...d, questions: [...d.questions, blankQuestion()] }))}>Add question</Button>
