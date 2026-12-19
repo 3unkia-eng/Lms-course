@@ -10,7 +10,7 @@ import { DemoRegion } from '../features/demo/DemoRegion';
  * (10:00–17:00, current hour highlighted), events placed by start and end time with a coloured type bar.
  */
 type Kind = 'exam' | 'lecture' | 'workshop';
-interface Ev { id: string; x: number; w: number; day: number; kind: Kind; title: string; sub?: string; start: number; end: number; tone: 'warning' | 'error' | 'success' }
+interface Ev { id: string; x: number; w: number; day: number; kind: Kind; title: string; sub?: string; start: number; end: number }
 
 const LABELS = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 const weekDays = (first: number) => LABELS.map((label, i) => ({ n: first + i, label }));
@@ -21,10 +21,10 @@ const TOPICS = {
   lecture: 'Introduction to UX design: goals, users and the design process.',
   workshop: 'Hands-on practice: planning and running user interviews.',
 } as const;
-const TONE: Record<Kind, Ev['tone']> = { exam: 'warning', lecture: 'warning', workshop: 'success' };
+const TONE: Record<Kind, 'warning' | 'error' | 'success'> = { exam: 'success', lecture: 'error', workshop: 'warning' };
 /** Event placed by its start and end hour (x = hour label edge + offset, as in the Figma timeline) */
-const ev = (id: string, day: number, kind: Kind, sub: string, start: number, end: number, tone: Ev['tone'] = TONE[kind]): Ev => ({
-  id, day, kind, tone, sub, start, end, title: kind === 'exam' ? 'Exam' : kind === 'lecture' ? 'Lecture' : 'Workshop',
+const ev = (id: string, day: number, kind: Kind, sub: string, start: number, end: number): Ev => ({
+  id, day, kind, sub, start, end, title: kind === 'exam' ? 'Exam' : kind === 'lecture' ? 'Lecture' : 'Workshop',
   x: Math.round(64 + (start - 10) * HOUR_W), w: Math.min(Math.round((end - start) * HOUR_W), 1080 - Math.round(64 + (start - 10) * HOUR_W)),
 });
 interface Week { days: { n: number; label: string }[]; events: Ev[]; /** Current day and hour, only in the running week */ today?: number; now?: number }
@@ -32,14 +32,14 @@ const WEEKS: Record<string, Week> = {
   this: {
     days: weekDays(10), today: 11, now: 14,
     events: [
-      { id: 'e1', x: 138, w: 206, day: 10, kind: 'exam', title: 'Exam', sub: 'Portfolio review · Cohort 3', start: 11, end: 12.6, tone: 'warning' },
-      { id: 'e2', x: 534, w: 298, day: 11, kind: 'lecture', title: 'Lecture', sub: 'UX design', start: 13.5, end: 15.8, tone: 'warning' },
-      { id: 'e3', x: 394, w: 168, day: 12, kind: 'lecture', title: 'Lecture', sub: 'UX design', start: 12.5, end: 13.8, tone: 'error' },
-      { id: 'e4', x: 922, w: 158, day: 12, kind: 'lecture', title: 'Lecture', sub: 'UX design', start: 16, end: 17.5, tone: 'warning' },
-      { id: 'e5', x: 393, w: 299, day: 13, kind: 'workshop', title: 'Workshop', sub: 'UX Research Basics', start: 12.4, end: 14.7, tone: 'success' },
-      { id: 'e6', x: 147, w: 299, day: 14, kind: 'workshop', title: 'Workshop', sub: 'UX Research Basics', start: 10.9, end: 13.2, tone: 'warning' },
-      { id: 'e7', x: 675, w: 299, day: 15, kind: 'workshop', title: 'Workshop', sub: 'UX Research Basics', start: 14.5, end: 16.8, tone: 'error' },
-      { id: 'e8', x: 272, w: 299, day: 16, kind: 'workshop', title: 'Workshop', sub: 'UX Research Basics', start: 10.8, end: 13, tone: 'success' },
+      { id: 'e1', x: 138, w: 206, day: 10, kind: 'exam', title: 'Exam', sub: 'Portfolio review · Cohort 3', start: 11, end: 12.6 },
+      { id: 'e2', x: 534, w: 298, day: 11, kind: 'lecture', title: 'Lecture', sub: 'UX design', start: 13.5, end: 15.8 },
+      { id: 'e3', x: 394, w: 168, day: 12, kind: 'lecture', title: 'Lecture', sub: 'UX design', start: 12.5, end: 13.8 },
+      { id: 'e4', x: 922, w: 158, day: 12, kind: 'lecture', title: 'Lecture', sub: 'UX design', start: 16, end: 17.5 },
+      { id: 'e5', x: 393, w: 299, day: 13, kind: 'workshop', title: 'Workshop', sub: 'UX Research Basics', start: 12.4, end: 14.7 },
+      { id: 'e6', x: 147, w: 299, day: 14, kind: 'workshop', title: 'Workshop', sub: 'UX Research Basics', start: 10.9, end: 13.2 },
+      { id: 'e7', x: 675, w: 299, day: 15, kind: 'workshop', title: 'Workshop', sub: 'UX Research Basics', start: 14.5, end: 16.8 },
+      { id: 'e8', x: 272, w: 299, day: 16, kind: 'workshop', title: 'Workshop', sub: 'UX Research Basics', start: 10.8, end: 13 },
     ],
   },
   last: {
@@ -47,9 +47,9 @@ const WEEKS: Record<string, Week> = {
     events: [
       ev('l1', 3, 'lecture', 'Design foundations', 10, 11.5),
       ev('l2', 4, 'workshop', 'Wireframing', 13, 15.3),
-      ev('l3', 5, 'lecture', 'Design foundations', 11, 12.3, 'error'),
+      ev('l3', 5, 'lecture', 'Design foundations', 11, 12.3),
       ev('l4', 6, 'exam', 'Quiz review · Cohort 2', 14, 15.6),
-      ev('l5', 8, 'workshop', 'Wireframing', 11.5, 13.8, 'warning'),
+      ev('l5', 8, 'workshop', 'Wireframing', 11.5, 13.8),
     ],
   },
   next: {
@@ -57,10 +57,10 @@ const WEEKS: Record<string, Week> = {
     events: [
       ev('n1', 17, 'lecture', 'Design systems', 12, 14),
       ev('n2', 18, 'workshop', 'Prototyping basics', 10.5, 12.8),
-      ev('n3', 19, 'lecture', 'Design systems', 15, 16.5, 'error'),
+      ev('n3', 19, 'lecture', 'Design systems', 15, 16.5),
       ev('n4', 20, 'exam', 'Final portfolio · Cohort 3', 11, 12.6),
-      ev('n5', 21, 'workshop', 'Prototyping basics', 13.5, 15.8, 'warning'),
-      ev('n6', 22, 'workshop', 'Usability testing', 10.5, 12.8, 'success'),
+      ev('n5', 21, 'workshop', 'Prototyping basics', 13.5, 15.8),
+      ev('n6', 22, 'workshop', 'Usability testing', 10.5, 12.8),
     ],
   },
 };
@@ -124,7 +124,7 @@ export default function Schedule() {
                         type="button"
                         role="gridcell"
                         aria-pressed={selected === e.id}
-                        className={`schedule__event schedule__event--${e.tone}${e.kind === 'exam' ? ' schedule__event--exam' : ''}${e.title.startsWith('Workshop') ? ' schedule__event--wide-sub' : ''}${selected === e.id ? ' schedule__event--selected' : ''}`}
+                        className={`schedule__event schedule__event--${TONE[e.kind]}${e.kind === 'exam' ? ' schedule__event--exam' : ''}${e.title.startsWith('Workshop') ? ' schedule__event--wide-sub' : ''}${selected === e.id ? ' schedule__event--selected' : ''}`}
                         style={{ left: px(e.x), width: px(e.w) }}
                         onClick={() => setPicked(e.id)}
                         onMouseEnter={showTip(e)}
