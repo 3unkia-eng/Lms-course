@@ -284,3 +284,5 @@ table.data-table.analytics-table th:nth-child(4) { width: 16.8%; }
 @media (max-width: 767px) { .students-page .filters__group { width: 100%; } }
 .students-page .filters { width: 100%; }
 
+/* Students row hover: tint only the 56px row, not the 4px gap under it, so it lines up with the divider */
+.students-page .data-table .data-table__row--link:hover td { background: linear-gradient(var(--surface-primary-hover), var(--surface-primary-hover)) top / 100% calc(100% - var(--spacing-1)) no-repeat; }
