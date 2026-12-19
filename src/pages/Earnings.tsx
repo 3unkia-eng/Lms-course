@@ -21,7 +21,7 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 export default function Earnings() {
   return (
     <AppShell title="Earnings">
-      <DemoRegion id="earnings.charts" skeleton={<div className="split split--even earnings-top"><Chart /><Chart /></div>} group="Earnings" label="Earnings charts" states={['loading', 'error']} errorTitle="We couldn’t load your earnings">
+      <DemoRegion id="earnings.charts" skeleton={<div className="split split--even earnings-top"><Chart /><Chart /></div>} group="Earnings" label="Earnings charts" emptyIllustration="first" emptyTitle="No earnings yet" emptyDescription="Earnings show up here after your first sale." errorTitle="We couldn’t load your earnings">
         <div className="split split--even earnings-top">
           <DailyEarnings />
           <RevenueBreakdown />

@@ -182,17 +182,20 @@ export interface DemoTemplate {
   label: string;
   hint: string;
   values: Values;
-  app?: { offline?: boolean; sessionExpired?: boolean; latency?: number };
+  app?: { offline?: boolean; sessionExpired?: boolean; latency?: number; /** connection drops and returns on its own */ flaky?: boolean };
+  /** Toast shown when the template is applied (for states that only show up after an action) */
+  notice?: string;
   /** Start from an account with no courses */
   newInstructor?: boolean;
 }
 const REGIONS = ['dashboard.content', 'students.list', 'student.content', 'messages.inbox', 'notifications.list', 'schedule.grid', 'analytics.content', 'course.content', 'earnings.charts', 'earnings.payouts'];
 const allRegions = (value: string): Values => Object.fromEntries([...REGIONS, 'courses.list'].map((id) => [id, value]));
+/** Ordered for presenting: the first ones tell the best story. */
 export const DEMO_TEMPLATES: DemoTemplate[] = [
   { id: 'new', label: 'New instructor', hint: 'No courses, no students, empty pages', values: allRegions('empty'), newInstructor: true },
   { id: 'loading', label: 'Everything loading', hint: 'Every section shows its loading skeleton', values: allRegions('loading') },
-  { id: 'server', label: 'Server trouble', hint: 'Every section fails to load', values: allRegions('error') },
-  { id: 'actions', label: 'Actions fail', hint: 'Delete, remove, withdraw, send, save, publish and uploads fail', values: { 'courses.delete': 'fails', 'messages.send': 'fails', 'settings.save': 'fails', 'publish.result': 'fails', 'cover.upload': 'fails', 'session.upload': 'fails', 'editor.save': 'fails', 'player.video': 'fails' } },
-  { id: 'flaky', label: 'Flaky network', hint: 'Offline banner and slow responses', values: {}, app: { offline: true, latency: 2500 } },
+  { id: 'server', label: 'Server trouble', hint: 'Every section fails to load, Retry keeps failing', values: allRegions('error') },
+  { id: 'flaky', label: 'Flaky network', hint: 'Connection drops and returns every few seconds, slow responses', values: {}, app: { offline: true, latency: 2500, flaky: true } },
   { id: 'expired', label: 'Session expired', hint: 'Signed-out dialog over the page', values: {}, app: { sessionExpired: true } },
+  { id: 'actions', label: 'Actions fail', hint: 'Delete, send, save, publish and uploads fail', values: { 'courses.delete': 'fails', 'messages.send': 'fails', 'settings.save': 'fails', 'publish.result': 'fails', 'cover.upload': 'fails', 'session.upload': 'fails', 'editor.save': 'fails', 'player.video': 'fails' }, notice: 'Actions now fail. Try deleting a course, sending a message or saving settings.' },
 ];
