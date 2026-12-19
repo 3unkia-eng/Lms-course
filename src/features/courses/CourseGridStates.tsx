@@ -6,7 +6,7 @@ import { Button, EmptyState, Skeleton } from '../../components/core';
 export function CourseGridSkeleton({ count = 6 }: { count?: number }) {
   return (
     <div className="course-table__wrap" aria-busy="true" aria-label="Loading courses">
-      <table className="course-table">
+      <table className="course-table course-table--list">
         <thead>
           <tr>
             <th scope="col" className="course-table__course">Course</th>
