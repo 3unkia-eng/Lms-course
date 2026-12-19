@@ -60,7 +60,7 @@
   color: var(--icon-brand);
 }
 .stat__icon svg { width: var(--icon-size-md); height: var(--icon-size-md); }
-.stat__value { font-size: var(--size-3xl); line-height: var(--leading-7); font-weight: var(--weight-medium); color: var(--text-primary); }
+.stat__value { font-size: var(--size-2xl); line-height: var(--leading-6); font-weight: var(--weight-semibold); color: var(--text-primary); }
 .stat__trend { display: flex; align-items: center; gap: var(--gap-2xs); font-size: var(--size-xs); line-height: var(--leading-1); white-space: nowrap; }
 .stat__trend-value { font-weight: var(--weight-semibold); color: var(--text-success); }
 .stat__trend-caption { color: var(--text-tertiary); }
@@ -246,7 +246,6 @@
 }
 @media (max-width: 767px) {
   .stat { padding: var(--padding-md) var(--padding-lg); gap: var(--gap-sm); }
-  .stat__value { font-size: var(--size-2xl); line-height: var(--leading-6); }
   .dashboard-overview .lms-card, .dashboard-overview .lms-activity, .dashboard-overview .upcoming { padding: var(--padding-lg); }
   .field-row { grid-template-columns: minmax(0, 1fr); }
   .course-header { flex-direction: column; align-items: stretch; }
