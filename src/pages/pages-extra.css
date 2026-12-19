@@ -320,3 +320,8 @@ table.data-table.analytics-table th:nth-child(4) { width: 16.8%; }
 /* Clear all: ghost button in the brand text colour (Figma: × icon + text, right edge of the filter row) */
 .students-page .filters__clear.lms-button--ghost-neutral { color: var(--text-brand); }
 .students-page .filters__clear.lms-button--ghost-neutral:hover:not(:disabled) { background: var(--surface-brand-subtle-default); }
+
+/* Row hover on Analytics › Course performance and Earnings › Payouts, same tint as Courses / Students. Their wrappers clip (overflow hidden + radius), so the last row's tint follows the rounded corners. */
+.analytics-table tbody tr, .earnings-payouts .data-table tbody tr { transition: background-color var(--motion-duration-fast) var(--motion-easing); }
+.analytics-table tbody tr:hover td, .earnings-payouts .data-table tbody tr:hover td { background: var(--surface-secondary-default); }
+[data-theme="dark"] .analytics-table tbody tr:hover td, [data-theme="dark"] .earnings-payouts .data-table tbody tr:hover td { background: var(--surface-primary-hover); }
