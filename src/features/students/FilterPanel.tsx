@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { SlidersHorizontal } from 'lucide-react';
+import { Settings2 } from 'lucide-react';
 import { Button, Input } from '../../components/core';
 import { usePresence } from '../../lib/usePresence';
 import './FilterPanel.css';
@@ -30,7 +30,7 @@ export function FilterPanel({ fields, header = 'Filters', demoOpen }: { fields: 
       <Button
         appearance="outlined"
         intent="neutral"
-        leadingIcon={<SlidersHorizontal />}
+        leadingIcon={<Settings2 />}
         className={count ? 'lms-filter__btn lms-filter__btn--on' : 'lms-filter__btn'}
         aria-label={count ? `Filters, ${count} on` : 'Filters'}
         aria-haspopup="dialog"
