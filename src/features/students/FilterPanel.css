@@ -1,8 +1,8 @@
 /* Filter panel: same popover tokens as Menu / Select / Global search. */
 .lms-filter { position: relative; display: inline-flex; flex: none; }
-.lms-filter__btn--on { border-color: var(--border-brand); color: var(--text-brand); }
+.lms-filter__btn--on { border-color: var(--border-brand); }
 .lms-filter__count {
-  position: absolute; top: calc(var(--spacing-1) * -1.5); right: calc(var(--spacing-1) * -1.5);
+  position: absolute; top: calc(var(--spacing-1) * -2); right: calc(var(--spacing-1) * -2);
   display: inline-flex; align-items: center; justify-content: center;
   min-width: var(--spacing-5); height: var(--spacing-5); padding-inline: var(--spacing-1);
   border-radius: var(--radius-full); background: var(--background-brand); color: var(--text-on-brand, var(--text-inverse));
