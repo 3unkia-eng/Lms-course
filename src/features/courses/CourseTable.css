@@ -28,14 +28,13 @@
 .course-table__menu .lms-icon-button { width: var(--spacing-8); height: var(--spacing-8); opacity: 0; transition: opacity var(--motion-duration-fast) var(--motion-easing); }
 .course-table__row:hover .course-table__menu .lms-icon-button, .course-table__row:focus-within .course-table__menu .lms-icon-button, .course-table__menu .lms-icon-button[aria-expanded='true'] { opacity: 1; }
 .course-table__row { transition: background-color var(--motion-duration-fast) var(--motion-easing); }
-.course-table__row:hover { background: var(--surface-primary-hover); }
+.course-table__row:hover td { background: var(--surface-primary-hover); } /* on the cells, so the last row's rounded corners clip the tint */
 .course-table td .lms-skeleton { margin-inline: auto; }
 .course-table td .course-table__cell .lms-skeleton { margin-inline: 0; }
 
 /* Figma Courses (1074:11338): toolbar 10px frame inside a 32px content padding, table 56 header / 56 rows on a 16-gap grid */
 .courses-toolbar { margin-block: calc(var(--spacing-1) * 4.5); }
 @media (max-width: 1023px) { .courses-toolbar { margin-block: 0; } }
-.course-table__wrap { padding-bottom: var(--padding-md); }
 table.course-table { table-layout: fixed; min-width: 0; }
 table.course-table th, table.course-table td { height: calc(var(--spacing-1) * 14); padding-block: 0; padding-inline: var(--padding-sm); }
 table.course-table th:first-child, table.course-table td:first-child { padding-inline-start: var(--padding-lg); }
@@ -49,3 +48,5 @@ table.course-table th:last-child, table.course-table td.course-table__menu { wid
 .course-table thead th:last-child { border-top-right-radius: var(--card-radius); }
 .course-table tbody tr:last-child td:first-child { border-bottom-left-radius: var(--card-radius); }
 .course-table tbody tr:last-child td:last-child { border-bottom-right-radius: var(--card-radius); }
+/* Card bottom padding lives inside the last row, so its hover tint reaches the card's rounded bottom edge */
+table.course-table tbody tr:last-child td { height: calc(var(--spacing-1) * 14 + var(--padding-md)); padding-bottom: var(--padding-md); }
