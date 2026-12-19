@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { Users as UsersIcon } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, Users, CheckCircle2, Clock, GraduationCap } from '../components/icons';
-import { ArrowDown, ArrowUp, ChevronsUpDown } from 'lucide-react';
 import { AppShell } from '../components/composite';
 import { Avatar, photoFor, Badge, Button, EmptyState, Input } from '../components/core';
 import { STUDENTS, enrollmentsOf, type Student, type StudentStatus } from '../data/mock';
@@ -103,7 +102,6 @@ export default function Students() {
       <th scope="col" className={optional ? 'data-table__optional' : undefined} aria-sort={on ? (sort!.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
         <button type="button" className={`th-sort${on ? ' th-sort--on' : ''}`} onClick={() => toggleSort(key)}>
           {label}
-          <span className="th-sort__icon" aria-hidden>{on ? (sort!.dir === 'asc' ? <ArrowUp /> : <ArrowDown />) : <ChevronsUpDown />}</span>
         </button>
       </th>
     );
