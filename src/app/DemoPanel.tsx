@@ -6,6 +6,7 @@ import { Select } from '../components/core/Select/Select';
 import { usePrototype, type PrototypeSettings } from '../data/prototype';
 import { markDemoDirty, panelVisible } from '../data/demoGuard';
 import { DEMO_TEMPLATES, useDemoActions, useDemoUi, useDemoValues, type DemoControlDef, type DemoTemplate } from '../data/demo';
+import { useToast } from './toast';
 import { useStore } from '../data/store';
 import { useNotifications } from '../data/notifications';
 import { sampleCourse } from '../data/seed';
@@ -145,6 +146,7 @@ export function DemoPanel() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const host = useHost();
+  const toast = useToast();
   /** Moderator tooling lives on the Dashboard only (Sani 2026-12-18); ?panel=off hides it there too */
   const hidden = !panelVisible() || pathname !== '/';
   useEffect(() => {
@@ -154,6 +156,13 @@ export function DemoPanel() {
   const [template, setTemplate] = useState<string | null>(null);
   // True while the "New instructor" template has emptied the courses, so leaving it can restore them.
   const [emptied, setEmptied] = useState(false);
+  // Flaky network: the connection drops and comes back on its own (offline banner, then "Back online" toast).
+  useEffect(() => {
+    if (template !== 'flaky') return;
+    let off = true;
+    const id = window.setInterval(() => { off = !off; set({ offline: off }); }, 4000);
+    return () => window.clearInterval(id);
+  }, [template, set]);
   if (hidden) return null;
 
   const courseId = pathname.match(/^\/courses\/([^/]+)/)?.[1];
@@ -173,6 +182,8 @@ export function DemoPanel() {
     if (t.newInstructor) { reset(true); setEmptied(true); navigate('/'); }
     else if (emptied) { reset(); setEmptied(false); navigate('/'); }
     setTemplate(t.id);
+    // after the "Back online" toast (one toast shows at a time)
+    if (t.notice) window.setTimeout(() => toast.show({ tone: 'warning', message: t.notice! }), 400);
   };
 
   // Dialog controls first (what is on top), then the screen, in the order they appeared.
@@ -208,7 +219,7 @@ export function DemoPanel() {
                 {DEMO_TEMPLATES.map((t) => (
                   <li key={t.id}>
                     <button type="button" role="radio" aria-checked={template === t.id} className={template === t.id ? 'is-on' : undefined} title={t.hint} onClick={() => applyTemplate(t)}>
-                      <span>{t.label}</span>{template === t.id && <Check aria-hidden />}
+                      <span>{t.label}<small className="demo-states__hint">{t.hint}</small></span>{template === t.id && <Check aria-hidden />}
                     </button>
                   </li>
                 ))}

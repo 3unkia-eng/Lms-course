@@ -164,3 +164,6 @@ body.demo-open .toast-region { right: calc(var(--padding-xl) + var(--space-72) +
 
 /* Icon sits beside the label, not above it (Dark mode row) */
 .demo-panel__check > span { display: inline-flex; align-items: center; gap: var(--gap-xs); }
+
+.demo-states button > span { display: flex; flex-direction: column; gap: var(--gap-2xs, 0); }
+.demo-states__hint { color: var(--text-tertiary); font-size: var(--size-xs); font-weight: var(--weight-normal); }
