@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Users as UsersIcon } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, Users, CheckCircle2, Clock, GraduationCap } from '../components/icons';
+import { ArrowDown, ArrowUp, ChevronsUpDown } from 'lucide-react';
 import { AppShell } from '../components/composite';
 import { Avatar, photoFor, Badge, Button, EmptyState, Input } from '../components/core';
-import { STUDENTS, enrollmentsOf, type StudentStatus } from '../data/mock';
+import { STUDENTS, enrollmentsOf, type Student, type StudentStatus } from '../data/mock';
+import { useDemoControl } from '../data/demo';
 import { Stat } from './Dashboard';
 import './pages.css';
 import './pages-extra.css';
@@ -21,7 +23,31 @@ const STATUS: Record<StudentStatus, { badge: 'info' | 'published' | 'neutral'; l
 };
 /** The students listed in Figma 1795:18674 (7 rows, no row menu); the tab counters are counted from these rows. */
 const FIGMA_ROWS = ['kimiya-kalhor', 'sheida-bakhshi', 'ali-parsa', 'neda-maleki', 'reza-karimi', 'mina-ahmadi', 'omid-rahimi'];
+const COURSES = [...new Set(STUDENTS.flatMap((s) => enrollmentsOf(s).map((e) => e.course)))].sort();
 const LISTED = FIGMA_ROWS.map((id) => STUDENTS.find((s) => s.id === id)!);
+
+const COURSE_OPTIONS = [{ value: '', label: 'All courses' }, ...COURSES.map((c) => ({ value: c, label: c }))];
+const ACTIVE_OPTIONS = [
+  { value: '', label: 'Any time' },
+  { value: 'today', label: 'Today' },
+  { value: 'week', label: 'This week' },
+  { value: 'month', label: 'Last 30 days' },
+  { value: 'inactive', label: 'Inactive 30+ days' },
+];
+const PROGRESS_OPTIONS = [
+  { value: '', label: 'Any progress' },
+  { value: 'new', label: 'Not started' },
+  { value: 'going', label: 'In progress' },
+  { value: 'done', label: 'Completed' },
+];
+type SortKey = 'name' | 'courses' | 'active';
+const matchesActive = (s: Student, v: string) =>
+  !v || (v === 'today' ? s.daysAgo === 0 : v === 'week' ? s.daysAgo <= 7 : v === 'month' ? s.daysAgo <= 30 : s.daysAgo > 30);
+/** With a course picked the progress applies to that course, otherwise to any of the student's courses. */
+const matchesProgress = (s: Student, course: string, v: string) => {
+  if (!v) return true;
+  return enrollmentsOf(s).filter((e) => !course || e.course === course).some((e) => (v === 'new' ? e.progress === 0 : v === 'done' ? e.progress === 100 : e.progress > 0 && e.progress < 100));
+};
 
 export function StatusBadge({ status }: { status: StudentStatus }) {
   return <Badge status={STATUS[status].badge}>{STATUS[status].label}</Badge>;
@@ -31,12 +57,55 @@ export default function Students() {
   const navigate = useNavigate();
   const students = LISTED;
   const [q, setQ] = useState('');
+  const [course, setCourse] = useState('');
+  const [active, setActive] = useState('');
+  const [progress, setProgress] = useState('');
+  const [sort, setSort] = useState<{ key: SortKey; dir: 'asc' | 'desc' } | null>(null);
+  const filtered = !!(q || course || active || progress);
+  const clear = () => { setQ(''); setCourse(''); setActive(''); setProgress(''); };
+  // Demo panel: show the filter states without clicking through them
+  const demoFilters = useDemoControl({
+    id: 'students.filters', group: 'Students', label: 'Filters', target: '.students-page .filters',
+    options: [
+      { value: 'none', label: 'No filters' },
+      { value: 'course', label: 'Course: Design Systems 101' },
+      { value: 'stale', label: 'Last active: Inactive 30+ days' },
+      { value: 'empty', label: 'All filters (no results)' },
+    ],
+  });
+  useEffect(() => {
+    clear();
+    if (demoFilters === 'course') setCourse('Design Systems 101');
+    if (demoFilters === 'stale') setActive('inactive');
+    if (demoFilters === 'empty') { setCourse('Motion Basics'); setActive('today'); setProgress('done'); }
+  }, [demoFilters]);
 
-  const list = useMemo(
-    () => students.filter((s) =>
-      (!q || `${s.name} ${s.email}`.toLowerCase().includes(q.toLowerCase()))),
-    [students, q],
-  );
+  const toggleSort = (key: SortKey) => setSort((cur) => (cur?.key !== key ? { key, dir: 'asc' } : cur.dir === 'asc' ? { key, dir: 'desc' } : null));
+  const list = useMemo(() => {
+    const out = students.filter((s) =>
+      (!q || `${s.name} ${s.email}`.toLowerCase().includes(q.trim().toLowerCase()))
+      && (!course || enrollmentsOf(s).some((e) => e.course === course))
+      && matchesActive(s, active) && matchesProgress(s, course, progress));
+    if (!sort) return out;
+    const f = sort.dir === 'asc' ? 1 : -1;
+    const cmp: Record<SortKey, (a: Student, b: Student) => number> = {
+      name: (a, b) => a.name.localeCompare(b.name),
+      courses: (a, b) => enrollmentsOf(a).length - enrollmentsOf(b).length,
+      active: (a, b) => a.daysAgo - b.daysAgo, // ascending = most recent first
+    };
+    return [...out].sort((a, b) => f * cmp[sort.key](a, b) || a.name.localeCompare(b.name));
+  }, [students, q, course, active, progress, sort]);
+  const sortHead = (key: SortKey, label: string, optional = false) => {
+    const on = sort?.key === key;
+    return (
+      <th scope="col" className={optional ? 'data-table__optional' : undefined} aria-sort={on ? (sort!.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
+        <button type="button" className={`th-sort${on ? ' th-sort--on' : ''}`} onClick={() => toggleSort(key)}>
+          {label}
+          <span className="th-sort__icon" aria-hidden>{on ? (sort!.dir === 'asc' ? <ArrowUp /> : <ArrowDown />) : <ChevronsUpDown />}</span>
+        </button>
+      </th>
+    );
+  };
 
   return (
     <AppShell
@@ -53,10 +122,14 @@ export default function Students() {
       <div className="students-page">
         <div className="stack">
           <div className="filters">
-            {/* Figma 1795:18674: one search field, left-aligned, a third of the table width */}
             <div className="filters__group">
-              <Input className="filters__field" label="Search students" hideLabel type="search" value={q} onChange={setQ} placeholder="Search by name" leadingIcon={<Search />} />
+              <Input className="filters__field filters__search" label="Search students" hideLabel type="search" value={q} onChange={setQ} placeholder="Search students" leadingIcon={<Search />} />
+              <Input className="filters__field filters__select" label="Course" hideLabel value={course} onChange={setCourse} options={COURSE_OPTIONS} />
+              <Input className="filters__field filters__select" label="Last active" hideLabel value={active} onChange={setActive} options={ACTIVE_OPTIONS} />
+              <Input className="filters__field filters__select" label="Progress" hideLabel value={progress} onChange={setProgress} options={PROGRESS_OPTIONS} />
+              {filtered && <Button appearance="ghost" intent="neutral" onClick={clear} className="filters__clear">Clear filters</Button>}
             </div>
+            <p className="visually-hidden" role="status">{list.length} {list.length === 1 ? 'student' : 'students'} shown</p>
           </div>
 
           <div id="students-panel">
@@ -64,20 +137,20 @@ export default function Students() {
               <EmptyState
                 illustration="empty" icon={<Search />}
                 title="No students match"
-                description="Try another name."
-                action={<Button appearance="outlined" intent="neutral" onClick={() => { setQ(''); }}>Clear filters</Button>}
+                description="Try changing or clearing the filters."
+                action={<Button appearance="outlined" intent="neutral" onClick={clear}>Clear filters</Button>}
               />
             ) : (
               <div className="data-table-wrap">
                 <table className="data-table">
                   <thead>
                     <tr>
-                      <th scope="col">Student</th>
-                      <th scope="col">Courses</th>
-                      <th scope="col" className="data-table__optional">Last active</th>
+                      {sortHead('name', 'Student')}
+                      {sortHead('courses', 'Courses')}
+                      {sortHead('active', 'Last active', true)}
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody key={`${q}|${course}|${active}|${progress}|${sort?.key}${sort?.dir}`} className="data-table__body--fade">
                     {list.map((s) => (
                       <tr key={s.id} className="data-table__row--link" onClick={(e) => { if (!(e.target as HTMLElement).closest('button, a')) navigate(`/students/${s.id}`); }}>
                         <td>

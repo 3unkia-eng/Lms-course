@@ -293,3 +293,19 @@ table.data-table.analytics-table th:nth-child(4) { width: 16.8%; }
 /* Card bottom padding lives inside the last row so its hover tint reaches the card's rounded bottom edge (same as Courses) */
 .students-page .data-table tbody tr:last-child td { height: calc(var(--spacing-1) * 15 + var(--spacing-2)); padding-bottom: calc(var(--spacing-1) + var(--spacing-2)); }
 .students-page .data-table tbody tr:last-child td::before { bottom: 0; }
+
+/* Students filters: search + 3 dropdowns (Select) + Clear filters; sortable column headers; rows fade when the list changes */
+.students-page .filters__group { width: 100%; flex-wrap: wrap; }
+.students-page .filters__group > .filters__search { flex: 1 1 var(--space-52); width: auto; max-width: calc(var(--spacing-1) * 70); }
+.students-page .filters__group > .filters__select, .students-page .filters__group > .filters__select:last-child { flex: 0 1 calc(var(--spacing-1) * 44); width: auto; min-width: 0; }
+.students-page .filters__clear { margin-inline-start: auto; }
+@media (max-width: 767px) {
+  .students-page .filters__group > .filters__search, .students-page .filters__group > .filters__select, .students-page .filters__group > .filters__select:last-child { flex: 1 1 100%; max-width: none; }
+  .students-page .filters__clear { margin-inline-start: 0; align-self: flex-start; }
+}
+.th-sort { display: inline-flex; align-items: center; gap: var(--spacing-1); padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: var(--radius-sm); }
+.th-sort:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
+.th-sort__icon { display: inline-flex; color: var(--text-tertiary); transition: color var(--motion-duration-fast) var(--motion-easing); }
+.th-sort__icon svg { width: var(--spacing-4); height: var(--spacing-4); }
+.th-sort:hover .th-sort__icon, .th-sort--on .th-sort__icon { color: var(--text-primary); }
+.data-table__body--fade { animation: lms-fade-in var(--motion-duration-base) var(--motion-easing) both; }

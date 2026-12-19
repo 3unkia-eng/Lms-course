@@ -11,24 +11,26 @@ export interface Student {
   course: string;
   progress: number;
   lastActive: string;
+  /** Whole days since the last activity (the sample "today" is Dec 3); drives the Last active filter */
+  daysAgo: number;
   joined: string;
   status: StudentStatus;
   country: string;
 }
 
 export const STUDENTS: Student[] = [
-  { id: 'kimiya-kalhor', name: 'Kimiya Kalhor', email: 'kimiya.k@example.com', course: 'Design Systems 101', progress: 100, lastActive: 'Today', joined: 'Sep 12', status: 'completed', country: 'Iran' },
-  { id: 'sheida-bakhshi', name: 'Sheida Bakhshi', email: 'sheida.b@example.com', course: 'UX Research Basics', progress: 64, lastActive: 'Today', joined: 'Oct 2', status: 'active', country: 'Germany' },
-  { id: 'ali-parsa', name: 'Ali Parsa', email: 'ali.parsa@example.com', course: 'Design Systems 101', progress: 100, lastActive: 'Yesterday', joined: 'Aug 28', status: 'completed', country: 'Iran' },
-  { id: 'neda-maleki', name: 'Neda Maleki', email: 'neda.m@example.com', course: 'Design Systems 101', progress: 0, lastActive: 'Nov 30', joined: 'Nov 30', status: 'active', country: 'Canada' },
-  { id: 'reza-karimi', name: 'Reza Karimi', email: 'reza.k@example.com', course: 'Advanced Figma Prototyping', progress: 82, lastActive: 'Today', joined: 'Oct 15', status: 'active', country: 'Iran' },
-  { id: 'mina-ahmadi', name: 'Mina Ahmadi', email: 'mina.a@example.com', course: 'Typography for Screens', progress: 45, lastActive: 'Dec 1', joined: 'Oct 21', status: 'active', country: 'UK' },
-  { id: 'sara-jafari', name: 'Sara Jafari', email: 'sara.j@example.com', course: 'Color Theory Fundamentals', progress: 100, lastActive: 'Nov 18', joined: 'Jul 3', status: 'completed', country: 'Turkey' },
-  { id: 'omid-rahimi', name: 'Omid Rahimi', email: 'omid.r@example.com', course: 'Advanced Figma Prototyping', progress: 12, lastActive: 'Oct 29', joined: 'Oct 1', status: 'inactive', country: 'Iran' },
-  { id: 'laleh-moradi', name: 'Laleh Moradi', email: 'laleh.m@example.com', course: 'UX Research Basics', progress: 91, lastActive: 'Yesterday', joined: 'Sep 30', status: 'active', country: 'Netherlands' },
-  { id: 'arash-nouri', name: 'Arash Nouri', email: 'arash.n@example.com', course: 'Typography for Screens', progress: 30, lastActive: 'Nov 2', joined: 'Sep 18', status: 'inactive', country: 'USA' },
-  { id: 'parisa-hosseini', name: 'Parisa Hosseini', email: 'parisa.h@example.com', course: 'Design Systems 101', progress: 57, lastActive: 'Today', joined: 'Nov 6', status: 'active', country: 'Iran' },
-  { id: 'kian-sadeghi', name: 'Kian Sadeghi', email: 'kian.s@example.com', course: 'Color Theory Fundamentals', progress: 76, lastActive: 'Dec 2', joined: 'Oct 9', status: 'active', country: 'Sweden' },
+  { id: 'kimiya-kalhor', name: 'Kimiya Kalhor', email: 'kimiya.k@example.com', course: 'Design Systems 101', progress: 100, lastActive: 'Today', daysAgo: 0, joined: 'Sep 12', status: 'completed', country: 'Iran' },
+  { id: 'sheida-bakhshi', name: 'Sheida Bakhshi', email: 'sheida.b@example.com', course: 'UX Research Basics', progress: 64, lastActive: 'Today', daysAgo: 0, joined: 'Oct 2', status: 'active', country: 'Germany' },
+  { id: 'ali-parsa', name: 'Ali Parsa', email: 'ali.parsa@example.com', course: 'Design Systems 101', progress: 100, lastActive: 'Yesterday', daysAgo: 1, joined: 'Aug 28', status: 'completed', country: 'Iran' },
+  { id: 'neda-maleki', name: 'Neda Maleki', email: 'neda.m@example.com', course: 'Design Systems 101', progress: 0, lastActive: 'Nov 30', daysAgo: 3, joined: 'Nov 30', status: 'active', country: 'Canada' },
+  { id: 'reza-karimi', name: 'Reza Karimi', email: 'reza.k@example.com', course: 'Advanced Figma Prototyping', progress: 82, lastActive: 'Today', daysAgo: 0, joined: 'Oct 15', status: 'active', country: 'Iran' },
+  { id: 'mina-ahmadi', name: 'Mina Ahmadi', email: 'mina.a@example.com', course: 'Typography for Screens', progress: 45, lastActive: 'Dec 1', daysAgo: 2, joined: 'Oct 21', status: 'active', country: 'UK' },
+  { id: 'sara-jafari', name: 'Sara Jafari', email: 'sara.j@example.com', course: 'Color Theory Fundamentals', progress: 100, lastActive: 'Nov 18', daysAgo: 15, joined: 'Jul 3', status: 'completed', country: 'Turkey' },
+  { id: 'omid-rahimi', name: 'Omid Rahimi', email: 'omid.r@example.com', course: 'Advanced Figma Prototyping', progress: 12, lastActive: 'Oct 29', daysAgo: 35, joined: 'Oct 1', status: 'inactive', country: 'Iran' },
+  { id: 'laleh-moradi', name: 'Laleh Moradi', email: 'laleh.m@example.com', course: 'UX Research Basics', progress: 91, lastActive: 'Yesterday', daysAgo: 1, joined: 'Sep 30', status: 'active', country: 'Netherlands' },
+  { id: 'arash-nouri', name: 'Arash Nouri', email: 'arash.n@example.com', course: 'Typography for Screens', progress: 30, lastActive: 'Nov 2', daysAgo: 31, joined: 'Sep 18', status: 'inactive', country: 'USA' },
+  { id: 'parisa-hosseini', name: 'Parisa Hosseini', email: 'parisa.h@example.com', course: 'Design Systems 101', progress: 57, lastActive: 'Today', daysAgo: 0, joined: 'Nov 6', status: 'active', country: 'Iran' },
+  { id: 'kian-sadeghi', name: 'Kian Sadeghi', email: 'kian.s@example.com', course: 'Color Theory Fundamentals', progress: 76, lastActive: 'Dec 2', daysAgo: 1, joined: 'Oct 9', status: 'active', country: 'Sweden' },
 ];
 
 export interface Enrollment { course: string; progress: number; status: StudentStatus }
