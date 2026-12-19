@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bell, Close as MenuClose, Search } from '../../icons';
 import { CircleHelp, LogOut, Menu as MenuIcon, Settings, User } from 'lucide-react';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { Avatar, photoFor, Breadcrumb, IconButton, Input, Menu, NotificationItem, type Crumb } from '../../core';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { GlobalSearch } from '../../../features/search/GlobalSearch';
+import { Avatar, photoFor, Breadcrumb, IconButton, Menu, NotificationItem, type Crumb } from '../../core';
 import { useNotifications } from '../../../data/notifications';
 import { notificationVisual } from '../../../data/notificationVisual';
 import { useToast } from '../../../app/toast';
@@ -10,7 +11,7 @@ import './Topbar.css';
 
 /**
  * Topbar (Composite · Figma 248:1857). Show breadcrumb=true on every screen (2026-12-06): the Breadcrumb sits
- * on the left, search on the right, then Notifications and the account Avatar. Below 1024 (Show menu,
+ * on the left, global search on the right (Courses, Students, Sessions), then Notifications and the account Avatar. Below 1024 (Show menu,
  * Show search button) a menu button opens the drawer and search collapses into an icon button.
  * Below 768 the breadcrumb shows the current page only, truncated. Page actions never go here.
  */
@@ -26,17 +27,6 @@ export interface TopbarProps {
 export function Topbar({ showSearch = true, breadcrumb, onNavigate, onMenu }: TopbarProps) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const [params, setParams] = useSearchParams();
-  const onCourses = pathname === '/courses';
-  const [typed, setTyped] = useState('');
-  // On Courses the search filters the grid as you type (and shows the ?q= in the URL); elsewhere Enter opens Courses.
-  const q = onCourses ? params.get('q') ?? '' : typed;
-  const setQ = (v: string) => {
-    if (!onCourses) { setTyped(v); return; }
-    const next = new URLSearchParams(params);
-    if (v) next.set('q', v); else next.delete('q');
-    setParams(next, { replace: true });
-  };
   const toast = useToast();
   const { items, unread, markRead, markAllRead } = useNotifications();
   // New notification arrives (unread goes up): the bell shakes once.
@@ -48,7 +38,7 @@ export function Topbar({ showSearch = true, breadcrumb, onNavigate, onMenu }: To
   }, [unread]);
   // Small screens: the search icon button swaps the breadcrumb for the search field.
   const [searching, setSearching] = useState(false);
-  const searchRef = useRef<HTMLInputElement & HTMLTextAreaElement & HTMLSelectElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
   useEffect(() => setSearching(false), [pathname]);
   useEffect(() => { if (searching) searchRef.current?.focus(); }, [searching]);
   return (
@@ -62,23 +52,15 @@ export function Topbar({ showSearch = true, breadcrumb, onNavigate, onMenu }: To
         {breadcrumb && <Breadcrumb items={breadcrumb} onNavigate={onNavigate} />}
       </div>
       {showSearch && (
-        <form
-          role="search"
-          className="lms-topbar__search"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (!onCourses) { navigate(q ? `/courses?q=${encodeURIComponent(q)}` : '/courses'); setTyped(''); }
-          }}
-          onBlur={(e) => { if (!q && !e.currentTarget.contains(e.relatedTarget as Node | null)) setSearching(false); }}
-        >
-          <Input label="Search courses" hideLabel type="search" value={q} onChange={setQ} placeholder="Search courses…" leadingIcon={<Search />} ref={searchRef} />
-        </form>
+        <div role="search" className="lms-topbar__search" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setSearching(false); }}>
+          <GlobalSearch ref={searchRef} onDone={() => setSearching(false)} />
+        </div>
       )}
       {showSearch && (
         <span className="lms-topbar__search-btn">
           <IconButton
             appearance="ghost"
-            label={searching ? 'Close search' : 'Search courses'}
+            label={searching ? 'Close search' : 'Search'}
             icon={searching ? <MenuClose /> : <Search />}
             onClick={() => setSearching((v) => !v)}
           />
