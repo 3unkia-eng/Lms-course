@@ -60,8 +60,8 @@ export function CourseTable({ courses, to, actions }: { courses: Course[]; to: (
                     <Link to={to(c)} className="course-table__link">{title}</Link>
                   </div>
                 </td>
-                <td className="course-table__optional">{c.level ? <Badge status="neutral">{c.level}</Badge> : '—'}</td>
-                <td className="course-table__optional"><Badge status="neutral">{n} {n === 1 ? 'session' : 'sessions'}</Badge></td>
+                <td className="course-table__optional">{c.level || '—'}</td>
+                <td className="course-table__optional">{n} {n === 1 ? 'session' : 'sessions'}</td>
                 <td className="course-table__completion"><ProgressBar value={completion(c)} label={`${title} completion`} /></td>
                 <td className="course-table__optional">{updated(c.updatedAt)}</td>
                 <td><Badge status={c.status}>{STATUS_LABEL[c.status]}</Badge></td>
