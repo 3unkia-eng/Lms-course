@@ -3,7 +3,7 @@
   width: 100%;
   min-width: calc(var(--spacing-1) * 200);
   border-collapse: separate;
-  border-spacing: 0; /* borders sit inside the 56px row (Figma stroke is the row's bottom edge) */
+  border-spacing: 0; /* borders sit inside the row (Figma stroke is the row's bottom edge) */
   font-size: var(--size-xs);
   line-height: var(--leading-1);
   color: var(--text-primary);
@@ -40,23 +40,31 @@
 table.course-table { table-layout: fixed; min-width: 0; }
 table.course-table th, table.course-table td { height: calc(var(--spacing-1) * 14); padding-block: 0; padding-inline: var(--padding-sm); }
 table.course-table th:first-child, table.course-table td:first-child { padding-inline-start: var(--padding-lg); }
+table.course-table th.course-table__course { width: 28%; }
+table.course-table th:last-child, table.course-table td.course-table__menu { width: var(--spacing-10); padding-inline: 0; }
 /* Figma grid: 16 padding, 16 gaps, Course = 2 units, five columns = 1 unit each (290 / 145 at 1440). Cells carry half a gap each side. */
-table.course-table th.course-table__course { width: calc((100% - var(--spacing-4) * 7) * 2 / 7 + var(--padding-lg) * 2); }
-table.course-table th:nth-child(n+2):nth-child(-n+6) { width: calc((100% - var(--spacing-4) * 7) / 7 + var(--padding-lg)); }
-table.course-table th:not(:first-child), table.course-table td:not(:first-child) { padding-inline: 0 var(--padding-lg); }
-table.course-table th:first-child, table.course-table td:first-child { padding-inline-end: var(--padding-lg); }
+table.course-table--list th.course-table__course { width: calc((100% - var(--spacing-4) * 7) * 2 / 7 + var(--padding-lg) * 2); }
+table.course-table--list th:nth-child(n+2):nth-child(-n+6) { width: calc((100% - var(--spacing-4) * 7) / 7 + var(--padding-lg)); }
+table.course-table--list th:not(:first-child), table.course-table--list td:not(:first-child) { padding-inline: 0 var(--padding-lg); }
+table.course-table--list th:first-child, table.course-table--list td:first-child { padding-inline-end: var(--padding-lg); }
 /* Actions column takes no room (Figma has none): the row menu floats over the end of the row on hover / focus */
-table.course-table th:last-child, table.course-table td.course-table__menu { width: 0; padding: 0 !important; position: relative; }
-table.course-table td.course-table__menu .lms-icon-button, table.course-table td.course-table__menu .lms-menu { position: absolute; inset-inline-end: var(--padding-sm); top: 50%; translate: 0 -50%; }
-.course-table__wrap { padding-block-end: var(--padding-md); }
+table.course-table--list th:last-child, table.course-table--list td.course-table__menu { width: 0; padding: 0 !important; position: relative; }
+table.course-table--list td.course-table__menu .lms-icon-button, table.course-table--list td.course-table__menu .lms-menu { position: absolute; inset-inline-end: var(--padding-sm); top: 50%; translate: 0 -50%; }
+/* Figma's 12px table bottom padding lives inside the last row so its hover tint reaches the card's rounded bottom */
+table.course-table--list tbody tr:last-child td { height: calc(var(--spacing-1) * 14 + var(--padding-md)); padding-block-end: var(--padding-md); }
 /* Remaining columns share the rest equally, so the table never grows past its card (no horizontal scroll) */
 @media (max-width: 767px) { .course-table__optional { display: none; } table.course-table th.course-table__course { width: 45%; } }
 
 /* The wrap no longer clips, so the table rounds its own corners */
 .course-table thead th:first-child { border-top-left-radius: var(--card-radius); }
 .course-table thead th:last-child { border-top-right-radius: var(--card-radius); }
+/* Courses list: the Actions column is zero-width, so the Status cell is the visual right edge */
+.course-table--list thead th:last-child { border-top-right-radius: 0; }
+.course-table--list thead th:nth-child(6) { border-top-right-radius: var(--card-radius); }
 .course-table tbody tr:last-child td:first-child { border-bottom-left-radius: var(--card-radius); }
 .course-table tbody tr:last-child td:last-child { border-bottom-right-radius: var(--card-radius); }
+.course-table--list tbody tr:last-child td:last-child { border-bottom-right-radius: 0; }
+.course-table--list tbody tr:last-child td:nth-child(6) { border-bottom-right-radius: var(--card-radius); }
 
 /* Figma Progress: 10 gap between track and a 32px label → 103px track in a 145px column */
-.course-table .lms-progress { gap: var(--spacing-2-5); }
+.course-table--list .lms-progress { gap: var(--spacing-2-5); }

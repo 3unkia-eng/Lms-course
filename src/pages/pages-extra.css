@@ -235,8 +235,8 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
   line-height: var(--leading-1);
   font-weight: var(--weight-medium);
 }
-.data-table th:first-child, .course-table th:first-child { border-top-left-radius: var(--radius-md); }
-.data-table th:last-child, .course-table th:last-child { border-top-right-radius: var(--radius-lg); }
+.data-table th:first-child { border-top-left-radius: var(--radius-md); }
+.data-table th:last-child { border-top-right-radius: var(--radius-lg); }
 
 /* Analytics › Course performance (Figma 1811:23521): outlined table, left aligned columns, 36 header, 37 rows */
 .data-table-wrap:has(> .analytics-table) { border: var(--border-width-default) solid var(--border-secondary); border-radius: var(--radius-md); overflow: hidden; }

@@ -35,7 +35,7 @@ function updated(at: number) {
 export function CourseTable({ courses, to, actions }: { courses: Course[]; to: (c: Course) => string; actions: (c: Course) => MenuItem[] }) {
   return (
     <div className="course-table__wrap">
-      <table className="course-table">
+      <table className="course-table course-table--list">
         <thead>
           <tr>
             <th scope="col" className="course-table__course">Course</th>
