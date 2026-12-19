@@ -55,3 +55,16 @@
 .lms-dialog--large .lms-dialog__content { overflow-y: auto; min-height: 0; padding: var(--spacing-1); margin: calc(var(--spacing-1) * -1); }
 .lms-dialog--large .lms-dialog__actions { flex: none; }
 .lms-dialog--large { width: min(calc(var(--spacing-1) * 180), calc(100vw - var(--spacing-8))); }
+
+/* Micro-interactions: content settles in a beat after the card (head, content, buttons rise and fade one after another) */
+.lms-dialog[open] .lms-dialog__head,
+.lms-dialog[open] .lms-dialog__title,
+.lms-dialog[open] .lms-dialog__content,
+.lms-dialog[open] .lms-dialog__actions { animation: lms-rise var(--motion-duration-overlay) var(--motion-easing) backwards; }
+.lms-dialog[open] .lms-dialog__content { animation-delay: calc(var(--motion-duration-fast) * 0.5); }
+.lms-dialog[open] .lms-dialog__actions { animation-delay: var(--motion-duration-fast); }
+.lms-dialog[open]:has([data-demo-host]) .lms-dialog__content { animation: none; }
+@keyframes lms-rise { from { opacity: 0; transform: translateY(var(--spacing-2)); } to { opacity: 1; transform: none; } }
+.lms-dialog__close { transition: background-color var(--motion-duration-fast) var(--motion-easing), transform var(--motion-duration-base) var(--motion-easing); }
+.lms-dialog__close:hover { transform: rotate(90deg); }
+.lms-dialog__close:active { transform: rotate(90deg) scale(0.92); }

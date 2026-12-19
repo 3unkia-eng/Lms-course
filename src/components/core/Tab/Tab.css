@@ -38,3 +38,18 @@
   .lms-tabs--segmented { max-width: 100%; }
   .lms-tabs--segmented .lms-tab { flex: 1 1 0; min-width: 0; padding-inline: var(--padding-sm); }
 }
+
+/* Micro-interaction: the active highlight is one shared indicator that slides between tabs */
+.lms-tabs { position: relative; }
+.lms-tabs__indicator { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; transition: transform var(--motion-duration-overlay) var(--motion-easing), width var(--motion-duration-overlay) var(--motion-easing); }
+.lms-tab { position: relative; z-index: 1; }
+.lms-tab:active:not(:disabled) { transform: scale(0.97); }
+.lms-tab { transition: background-color var(--motion-duration-fast) var(--motion-easing), color var(--motion-duration-base) var(--motion-easing), transform var(--motion-duration-fast) var(--motion-easing); }
+/* Text tabs: soft brand pill */
+.lms-tabs:not(.lms-tabs--segmented):not(.lms-tabs--plain) .lms-tabs__indicator { height: var(--tab-height); border-radius: var(--radius-lg); background: var(--surface-brand-soft-default); }
+.lms-tabs:not(.lms-tabs--segmented):not(.lms-tabs--plain) .lms-tab--active { background: transparent; }
+/* Segmented: brand fill (track has 2px padding, so the indicator is inset) */
+.lms-tabs--segmented .lms-tabs__indicator { top: var(--spacing-0-5); height: calc(var(--control-height) - var(--spacing-1-5)); border-radius: var(--radius-sm); background: var(--surface-brand-medium-default); }
+.lms-tabs--segmented .lms-tab--active { background: transparent; }
+/* Plain: thin brand line under the label */
+.lms-tabs--plain .lms-tabs__indicator { top: auto; bottom: 0; height: var(--border-width-thick); border-radius: var(--radius-full); background: var(--border-brand); }
