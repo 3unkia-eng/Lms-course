@@ -274,7 +274,6 @@ table.data-table.analytics-table th:nth-child(4) { width: 16.8%; }
 .students-page .data-table td::after { content: ''; position: absolute; inset-inline: 0; bottom: var(--spacing-1); border-bottom: var(--border-width-default) solid var(--border-primary); }
 .students-page .data-table tbody tr:last-child td::after { display: none; }
 .students-page .data-table th { height: calc(var(--spacing-1) * 14); }
-.students-page .data-table-wrap { padding-bottom: var(--spacing-2); }
 .students-page .data-table th:nth-child(1), .students-page .data-table th:nth-child(3) { width: 32.62%; }
 .students-page .data-table th:nth-child(2) { width: 34.75%; }
 /* Figma 1795:18674 filters: one search field on the left (1/3 of the table), 2px shorter than a control */
@@ -291,3 +290,6 @@ table.data-table.analytics-table th:nth-child(4) { width: 16.8%; }
 .students-page .data-table td::before { content: ''; position: absolute; inset-inline: 0; top: calc(var(--spacing-1) * -1); bottom: var(--spacing-1); z-index: -1; background: transparent; }
 .students-page .data-table tbody tr:first-child td::before { top: 0; }
 .students-page .data-table .data-table__row--link:hover td::before { background: var(--surface-primary-hover); }
+/* Card bottom padding lives inside the last row so its hover tint reaches the card's rounded bottom edge (same as Courses) */
+.students-page .data-table tbody tr:last-child td { height: calc(var(--spacing-1) * 15 + var(--spacing-2)); padding-bottom: calc(var(--spacing-1) + var(--spacing-2)); }
+.students-page .data-table tbody tr:last-child td::before { bottom: 0; }
