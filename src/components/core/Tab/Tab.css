@@ -30,7 +30,8 @@
 /* Plain: label only, no pill, no inner padding */
 .lms-tabs--plain { gap: var(--spacing-1-5); } /* Figma 2070: tab labels sit 12px inside, 30px apart */
 .lms-tabs--plain .lms-tab--active { color: var(--text-brand); }
-.lms-tabs--plain .lms-tab { padding-inline: var(--padding-md); border-radius: var(--tab-radius); background: transparent; height: var(--tab-height); } /* Figma Tab hover: rounded 12 fill, label text/primary */
+.lms-tabs--plain .lms-tab { padding-inline: var(--padding-md); border-radius: var(--tab-radius); background: transparent; height: var(--tab-height); } /* Hover = label colour only, no box (same in light and dark) */
+.lms-tabs--plain .lms-tab:hover:not(.lms-tab--active) { background: transparent; color: var(--text-primary); }
 .lms-tabs--plain .lms-tab--active { background: transparent; }
 
 /* Narrow screens: segmented tabs shrink to fit instead of scrolling inside themselves */
