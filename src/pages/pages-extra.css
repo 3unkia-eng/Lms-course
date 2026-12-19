@@ -308,6 +308,8 @@ table.data-table.analytics-table th:nth-child(4) { width: 16.8%; }
 
 .students-page .filters__group > .filters__select, .students-page .filters__group > .filters__select:last-child { flex: 0 1 calc(var(--spacing-1) * 44); width: auto; min-width: 0; }
 .students-page .filters__clear { margin-inline-start: auto; }
+/* Active filters are chips next to the Filters button; Clear all sits at the far right */
+.students-page .filters__group { row-gap: var(--gap-sm); }
 @media (max-width: 767px) {
   .students-page .filters__group > .filters__search { flex: 1 1 0; max-width: none; }
   .students-page .filters__clear { margin-inline-start: 0; align-self: flex-start; }
@@ -315,3 +317,6 @@ table.data-table.analytics-table th:nth-child(4) { width: 16.8%; }
 .th-sort { display: inline-flex; align-items: center; gap: var(--spacing-1); padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: var(--radius-sm); }
 .th-sort:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
 .data-table__body--fade { animation: lms-fade-in var(--motion-duration-base) var(--motion-easing) both; }
+/* Clear all: ghost button in the brand text colour (Figma: × icon + text, right edge of the filter row) */
+.students-page .filters__clear.lms-button--ghost-neutral { color: var(--text-brand); }
+.students-page .filters__clear.lms-button--ghost-neutral:hover:not(:disabled) { background: var(--surface-brand-subtle-default); }

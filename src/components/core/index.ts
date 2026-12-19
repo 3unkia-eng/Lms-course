@@ -25,6 +25,7 @@ export { Menu } from './Menu/Menu';
 export type { MenuItem } from './Menu/Menu';
 export { Select } from './Select/Select';
 export { ListInput } from './ListInput/ListInput';
+export { Chip } from './Chip/Chip';
 export { ChoiceGroup } from './ChoiceCard/ChoiceCard';
 export type { ChoiceOption } from './ChoiceCard/ChoiceCard';
 export { RadioGroup } from './Radio/Radio';

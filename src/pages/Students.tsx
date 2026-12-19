@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Users as UsersIcon } from 'lucide-react';
+import { Users as UsersIcon, X } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, Users, CheckCircle2, Clock, GraduationCap } from '../components/icons';
 import { AppShell } from '../components/composite';
-import { Avatar, photoFor, Badge, Button, EmptyState, Input } from '../components/core';
+import { Avatar, photoFor, Badge, Button, Chip, EmptyState, Input } from '../components/core';
 import { STUDENTS, enrollmentsOf, type Student, type StudentStatus } from '../data/mock';
 import { useDemoControl } from '../data/demo';
 import { Stat } from './Dashboard';
@@ -63,6 +63,12 @@ export default function Students() {
   const [sort, setSort] = useState<{ key: SortKey; dir: 'asc' | 'desc' } | null>(null);
   const filtered = !!(q || course || active || progress);
   const clear = () => { setQ(''); setCourse(''); setActive(''); setProgress(''); };
+  const labelOf = (opts: { value: string; label: string }[], v: string) => opts.find((o) => o.value === v)?.label ?? v;
+  const chips = [
+    course && { id: 'course', text: `Course: ${course}`, remove: () => setCourse('') },
+    active && { id: 'active', text: `Last active: ${labelOf(ACTIVE_OPTIONS, active)}`, remove: () => setActive('') },
+    progress && { id: 'progress', text: `Progress: ${labelOf(PROGRESS_OPTIONS, progress)}`, remove: () => setProgress('') },
+  ].filter(Boolean) as { id: string; text: string; remove: () => void }[];
   // Demo panel: show the filter states without clicking through them
   const demoFilters = useDemoControl({
     id: 'students.filters', group: 'Students', label: 'Filters', target: '.students-page .filters',
@@ -70,6 +76,7 @@ export default function Students() {
       { value: 'none', label: 'No filters' },
       { value: 'course', label: 'Course: Design Systems 101' },
       { value: 'stale', label: 'Last active: Inactive 30+ days' },
+      { value: 'multi', label: 'Three filters as chips' },
       { value: 'panel', label: 'Filter panel open (Course on)' },
       { value: 'empty', label: 'All filters (no results)' },
     ],
@@ -77,6 +84,7 @@ export default function Students() {
   useEffect(() => {
     clear();
     if (demoFilters === 'course' || demoFilters === 'panel') setCourse('Design Systems 101');
+    if (demoFilters === 'multi') { setCourse('Design Systems 101'); setActive('month'); setProgress('going'); }
     if (demoFilters === 'stale') setActive('inactive');
     if (demoFilters === 'empty') { setCourse('Motion Basics'); setActive('today'); setProgress('done'); }
   }, [demoFilters]);
@@ -129,7 +137,8 @@ export default function Students() {
                 { id: 'active', label: 'Last active', value: active, options: ACTIVE_OPTIONS, onChange: setActive },
                 { id: 'progress', label: 'Progress', value: progress, options: PROGRESS_OPTIONS, onChange: setProgress },
               ]} />
-              {filtered && <Button appearance="ghost" intent="neutral" onClick={clear} className="filters__clear">Clear filters</Button>}
+              {chips.map((c) => <Chip key={c.id} onRemove={c.remove} removeLabel={`Remove filter ${c.text}`}>{c.text}</Chip>)}
+              {filtered && <Button appearance="ghost" intent="neutral" leadingIcon={<X />} onClick={clear} className="filters__clear">Clear all</Button>}
             </div>
             <p className="visually-hidden" role="status">{list.length} {list.length === 1 ? 'student' : 'students'} shown</p>
           </div>

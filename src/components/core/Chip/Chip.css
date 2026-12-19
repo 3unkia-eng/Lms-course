@@ -1,0 +1,16 @@
+.lms-chip {
+  display: inline-flex; align-items: center; gap: var(--gap-sm); max-width: 100%;
+  padding: var(--padding-xs) var(--padding-md);
+  border-radius: var(--chip-radius); background: var(--surface-secondary-default); color: var(--text-primary);
+  font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-medium);
+  animation: lms-chip-in var(--motion-duration-base) var(--motion-easing) both;
+}
+.lms-chip__label { min-width: 0; overflow-wrap: anywhere; }
+.lms-chip__remove {
+  display: inline-flex; flex: none; padding: 0; border: 0; border-radius: var(--radius-full);
+  background: none; color: inherit; cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing);
+}
+.lms-chip__remove svg { width: var(--icon-size-close); height: var(--icon-size-close); }
+.lms-chip__remove:hover { background: var(--surface-secondary-hover); }
+.lms-chip__remove:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
