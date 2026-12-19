@@ -13,7 +13,7 @@
   font: inherit;
   text-align: center;
   cursor: pointer;
-  transition: background-color var(--motion-duration-fast) var(--motion-easing), border-color var(--motion-duration-fast) var(--motion-easing);
+  transition: background-color var(--motion-duration-fast) var(--motion-easing), border-color var(--motion-duration-fast) var(--motion-easing), transform var(--motion-duration-base) var(--motion-easing);
 }
 .lms-choice:hover { background: var(--surface-primary-hover); border-color: var(--border-brand); }
 .lms-choice:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
@@ -22,3 +22,13 @@
 .lms-choice__icon svg { width: var(--icon-size-md); height: var(--icon-size-md); }
 .lms-choice__title { font-size: var(--size-base); line-height: var(--leading-3); font-weight: var(--weight-semibold); }
 .lms-choice__description { display: none; } /* Figma shows the title only; the card keeps aria-checked and the title as its name */
+
+/* Micro-interactions: card lifts on hover, presses on click; icon pops */
+.lms-choice:hover { transform: translateY(calc(var(--spacing-0-5) * -1)); }
+.lms-choice:active { transform: scale(0.98); }
+.lms-choice__icon { transition: transform var(--motion-duration-base) var(--motion-easing); }
+.lms-choice:hover .lms-choice__icon { transform: scale(1.1); }
+.lms-choice-grid .lms-choice { animation: lms-rise var(--motion-duration-overlay) var(--motion-easing) backwards; }
+.lms-choice-grid .lms-choice:nth-child(2) { animation-delay: calc(var(--motion-duration-fast) * 0.5); }
+.lms-choice-grid .lms-choice:nth-child(3) { animation-delay: var(--motion-duration-fast); }
+.lms-choice-grid .lms-choice:nth-child(4) { animation-delay: calc(var(--motion-duration-fast) * 1.5); }
