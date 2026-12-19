@@ -24,7 +24,7 @@
   vertical-align: middle;
   white-space: nowrap;
 }
-.data-table tbody tr:last-child td { border-bottom: 0; }
+.data-table tbody tr:last-child td { border-bottom-color: transparent; } /* keep the 1px so the last row is exactly as tall as the others */
 .data-table__num { text-align: right; font-variant-numeric: tabular-nums; }
 .data-table th.data-table__num { text-align: right; }
 .data-table__muted { color: var(--text-tertiary); }
@@ -240,10 +240,11 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 
 /* Analytics › Course performance (Figma 1811:23521): outlined table, left aligned columns, 36 header, 37 rows */
 .data-table-wrap:has(> .analytics-table) { border: var(--border-width-default) solid var(--border-secondary); border-radius: var(--radius-md); overflow: hidden; }
-table.data-table.analytics-table { table-layout: fixed; border-collapse: collapse; }
+table.data-table.analytics-table { table-layout: fixed; border-collapse: separate; border-spacing: 0; }
 table.data-table.analytics-table th, table.data-table.analytics-table td { padding: calc(var(--spacing-1) * 2.5) var(--padding-lg); text-align: left; height: auto; }
 table.data-table.analytics-table td { border-top: var(--border-width-default) solid var(--border-secondary); }
-table.data-table.analytics-table tbody tr:first-child td { border-top: 0; }
+table.data-table.analytics-table tbody tr:first-child td { border-top-color: transparent; }
+table.data-table.analytics-table td { height: calc(var(--spacing-1) * 9.5); }
 table.data-table.analytics-table th { border-radius: 0; }
 table.data-table.analytics-table th:nth-child(1) { width: 31%; }
 table.data-table.analytics-table th:nth-child(2), table.data-table.analytics-table th:nth-child(3) { width: 16.6%; }

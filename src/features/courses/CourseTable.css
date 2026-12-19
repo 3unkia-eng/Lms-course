@@ -50,8 +50,6 @@ table.course-table--list th:first-child, table.course-table--list td:first-child
 /* Actions column takes no room (Figma has none): the row menu floats over the end of the row on hover / focus */
 table.course-table--list th:last-child, table.course-table--list td.course-table__menu { width: 0; padding: 0 !important; position: relative; }
 table.course-table--list td.course-table__menu .lms-icon-button, table.course-table--list td.course-table__menu .lms-menu { position: absolute; inset-inline-end: var(--padding-sm); top: 50%; translate: 0 -50%; }
-/* Figma's 12px table bottom padding lives inside the last row so its hover tint reaches the card's rounded bottom */
-table.course-table--list tbody tr:last-child td { height: calc(var(--spacing-1) * 14 + var(--padding-md)); padding-block-end: var(--padding-md); }
 /* Remaining columns share the rest equally, so the table never grows past its card (no horizontal scroll) */
 @media (max-width: 767px) { .course-table__optional { display: none; } table.course-table th.course-table__course { width: 45%; } }
 
