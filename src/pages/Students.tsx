@@ -40,7 +40,10 @@ const PROGRESS_OPTIONS = [
   { value: 'going', label: 'In progress' },
   { value: 'done', label: 'Completed' },
 ];
-type SortKey = 'name' | 'courses' | 'active';
+type SortKey = 'name' | 'courses' | 'joined' | 'active';
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** "Sep 12" -> 912, so join dates order within the sample year */
+const joinedKey = (s: Student) => { const [m, d] = s.joined.split(' '); return MONTHS.indexOf(m) * 100 + Number(d); };
 const matchesActive = (s: Student, v: string) =>
   !v || (v === 'today' ? s.daysAgo === 0 : v === 'week' ? s.daysAgo <= 7 : v === 'month' ? s.daysAgo <= 30 : s.daysAgo > 30);
 /** With a course picked the progress applies to that course, otherwise to any of the student's courses. */
@@ -100,6 +103,7 @@ export default function Students() {
     const cmp: Record<SortKey, (a: Student, b: Student) => number> = {
       name: (a, b) => a.name.localeCompare(b.name),
       courses: (a, b) => enrollmentsOf(a).length - enrollmentsOf(b).length,
+      joined: (a, b) => joinedKey(b) - joinedKey(a), // ascending = newest first
       active: (a, b) => a.daysAgo - b.daysAgo, // ascending = most recent first
     };
     return [...out].sort((a, b) => f * cmp[sort.key](a, b) || a.name.localeCompare(b.name));
@@ -157,6 +161,7 @@ export default function Students() {
                     <tr>
                       {sortHead('name', 'Student')}
                       {sortHead('courses', 'Courses')}
+                      {sortHead('joined', 'Joined', true)}
                       {sortHead('active', 'Last active', true)}
                     </tr>
                   </thead>
@@ -172,6 +177,7 @@ export default function Students() {
                           </span>
                         </td>
                         <td><span className="students-courses"><GraduationCap />{enrollmentsOf(s).length} {enrollmentsOf(s).length === 1 ? 'Course' : 'Courses'}</span></td>
+                        <td className="data-table__muted data-table__optional">{s.joined}</td>
                         <td className="data-table__muted data-table__optional">{s.lastActive}</td>
                       </tr>
                     ))}

@@ -326,3 +326,8 @@ table.data-table.analytics-table th:nth-child(4) { width: 16.8%; }
 .analytics-table tbody tr, .earnings-payouts .data-table tbody tr { transition: background-color var(--motion-duration-fast) var(--motion-easing); }
 .analytics-table tbody tr:hover td, .earnings-payouts .data-table tbody tr:hover td { background: var(--surface-secondary-default); }
 [data-theme="dark"] .analytics-table tbody tr:hover td, [data-theme="dark"] .earnings-payouts .data-table tbody tr:hover td { background: var(--surface-primary-hover); }
+/* Students: 4 columns (Student, Courses, Joined, Last active) */
+.students-page .data-table th:nth-child(1) { width: 28%; }
+.students-page .data-table th:nth-child(2) { width: 26%; }
+.students-page .data-table th:nth-child(3) { width: 22%; }
+.students-page .data-table th:nth-child(4) { width: 24%; }
