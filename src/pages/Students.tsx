@@ -149,7 +149,6 @@ export default function Students() {
                 illustration="empty" icon={<Search />}
                 title="No students match"
                 description="Try changing or clearing the filters."
-                action={<Button appearance="outlined" intent="neutral" onClick={clear}>Clear filters</Button>}
               />
             ) : (
               <div className="data-table-wrap">
