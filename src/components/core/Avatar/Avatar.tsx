@@ -27,6 +27,7 @@ export function Avatar({ name, size = 'md', src, className }: AvatarProps) {
 const PHOTOS: Record<string, string> = {
   'Sanaz Kiani': 'sanaz', 'Sheida Bakhshi': 'sheida', 'Reza Karimi': 'reza',
   'Kimiya Kalhor': 'kimiya', 'Laleh Moradi': 'laleh', 'Mina Ahmadi': 'mina',
+  'Ali Parsa': 'ali', 'Neda Maleki': 'neda', 'Omid Rahimi': 'omid',
 };
 /** Photo path for the people that have one in the Figma design (relative to the page). */
 export function photoFor(name: string): string | undefined {

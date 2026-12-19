@@ -3,7 +3,7 @@ import { Users as UsersIcon } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, Users, CheckCircle2, Clock, GraduationCap } from '../components/icons';
 import { AppShell } from '../components/composite';
-import { Avatar, Badge, Button, EmptyState, Input } from '../components/core';
+import { Avatar, photoFor, Badge, Button, EmptyState, Input } from '../components/core';
 import { STUDENTS, enrollmentsOf, type StudentStatus } from '../data/mock';
 import { Stat } from './Dashboard';
 import './pages.css';
@@ -82,7 +82,7 @@ export default function Students() {
                       <tr key={s.id} className="data-table__row--link" onClick={(e) => { if (!(e.target as HTMLElement).closest('button, a')) navigate(`/students/${s.id}`); }}>
                         <td>
                           <span className="person">
-                            <Avatar name={s.name} size="sm" />
+                            <Avatar name={s.name} size="sm" src={photoFor(s.name)} />
                             <span className="person__text">
                               <Link className="person__name" to={`/students/${s.id}`}>{s.name}</Link>
                             </span>

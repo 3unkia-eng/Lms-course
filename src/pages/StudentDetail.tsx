@@ -1,7 +1,7 @@
 import { Mail } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AppShell } from '../components/composite';
-import { Avatar, Button, Card, ProgressBar } from '../components/core';
+import { Avatar, photoFor, Button, Card, ProgressBar } from '../components/core';
 import { STUDENTS, enrollmentsOf } from '../data/mock';
 import { StatusBadge } from './Students';
 import './pages.css';
@@ -47,7 +47,7 @@ export default function StudentDetail() {
         </div>
         <Card>
           <div className="profile">
-            <Avatar name={s.name} />
+            <Avatar name={s.name} src={photoFor(s.name)} />
             <span className="profile__name">{s.name}</span>
             <span className="profile__email">{s.email}</span>
             <dl className="facts">
