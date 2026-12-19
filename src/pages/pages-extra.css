@@ -284,8 +284,8 @@ table.data-table.analytics-table th:nth-child(4) { width: 16.8%; }
 @media (max-width: 767px) { .students-page .filters__group { width: 100%; } }
 .students-page .filters { width: 100%; }
 
-/* Students row hover: the tint fills the row from divider to divider. The divider sits 4px above each cell's bottom edge,
-   so the tint starts 4px above the cell (at the previous divider) and ends at this row's own divider. */
+/* Students row hover: the tint fills the row from divider to divider. Each divider sits one spacing step above its cell's
+   bottom edge, so the tint starts one step above the cell (at the previous divider) and ends at its own divider. */
 .students-page .data-table td { isolation: isolate; }
 .students-page .data-table .data-table__row--link:hover td { background: none; }
 .students-page .data-table td::before { content: ''; position: absolute; inset-inline: 0; top: calc(var(--spacing-1) * -1); bottom: var(--spacing-1); z-index: -1; background: transparent; }
