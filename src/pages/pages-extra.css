@@ -295,7 +295,8 @@ table.data-table.analytics-table th:nth-child(4) { width: 16.8%; }
 .students-page .data-table .data-table__row--link:hover td { background: none; }
 .students-page .data-table td::before { content: ''; position: absolute; inset-inline: 0; top: calc(var(--spacing-1) * -1); bottom: var(--spacing-1); z-index: -1; background: transparent; }
 .students-page .data-table tbody tr:first-child td::before { top: 0; }
-.students-page .data-table .data-table__row--link:hover td::before { background: var(--surface-primary-hover); }
+.students-page .data-table .data-table__row--link:hover td::before { background: var(--surface-secondary-default); }
+[data-theme="dark"] .students-page .data-table .data-table__row--link:hover td::before { background: var(--surface-primary-hover); }
 /* The last row is the same height as the others; its hover tint runs to the table's bottom edge and follows the card's rounded corners */
 .students-page .data-table tbody tr:last-child td::before { bottom: 0; }
 .students-page .data-table tbody tr:last-child td:first-child::before { border-bottom-left-radius: var(--card-radius); }
