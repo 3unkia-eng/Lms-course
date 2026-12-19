@@ -290,17 +290,19 @@ table.data-table.analytics-table th:nth-child(4) { width: 16.8%; }
 .students-page .data-table td::before { content: ''; position: absolute; inset-inline: 0; top: calc(var(--spacing-1) * -1); bottom: var(--spacing-1); z-index: -1; background: transparent; }
 .students-page .data-table tbody tr:first-child td::before { top: 0; }
 .students-page .data-table .data-table__row--link:hover td::before { background: var(--surface-primary-hover); }
-/* Card bottom padding lives inside the last row so its hover tint reaches the card's rounded bottom edge (same as Courses) */
-.students-page .data-table tbody tr:last-child td { height: calc(var(--spacing-1) * 15 + var(--spacing-2)); padding-bottom: calc(var(--spacing-1) + var(--spacing-2)); }
+/* The last row is the same height as the others; its hover tint runs to the table's bottom edge and follows the card's rounded corners */
 .students-page .data-table tbody tr:last-child td::before { bottom: 0; }
+.students-page .data-table tbody tr:last-child td:first-child::before { border-bottom-left-radius: var(--card-radius); }
+.students-page .data-table tbody tr:last-child td:last-child::before { border-bottom-right-radius: var(--card-radius); }
 
 /* Students filters: search + 3 dropdowns (Select) + Clear filters; sortable column headers; rows fade when the list changes */
 .students-page .filters__group { width: 100%; flex-wrap: wrap; }
-.students-page .filters__group > .filters__search { flex: 1 1 var(--space-52); width: auto; max-width: calc(var(--spacing-1) * 70); }
+.students-page .filters__group > .filters__search { flex: 0 1 calc(var(--spacing-1) * 70); width: auto; min-width: 0; }
+
 .students-page .filters__group > .filters__select, .students-page .filters__group > .filters__select:last-child { flex: 0 1 calc(var(--spacing-1) * 44); width: auto; min-width: 0; }
 .students-page .filters__clear { margin-inline-start: auto; }
 @media (max-width: 767px) {
-  .students-page .filters__group > .filters__search, .students-page .filters__group > .filters__select, .students-page .filters__group > .filters__select:last-child { flex: 1 1 100%; max-width: none; }
+  .students-page .filters__group > .filters__search { flex: 1 1 0; max-width: none; }
   .students-page .filters__clear { margin-inline-start: 0; align-self: flex-start; }
 }
 .th-sort { display: inline-flex; align-items: center; gap: var(--spacing-1); padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: var(--radius-sm); }

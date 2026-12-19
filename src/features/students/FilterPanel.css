@@ -1,0 +1,23 @@
+/* Filter panel: same popover tokens as Menu / Select / Global search. */
+.lms-filter { position: relative; display: inline-flex; flex: none; }
+.lms-filter__btn--on { border-color: var(--border-brand); color: var(--text-brand); }
+.lms-filter__count {
+  position: absolute; top: calc(var(--spacing-1) * -1.5); right: calc(var(--spacing-1) * -1.5);
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: var(--spacing-5); height: var(--spacing-5); padding-inline: var(--spacing-1);
+  border-radius: var(--radius-full); background: var(--background-brand); color: var(--text-on-brand, var(--text-inverse));
+  font-size: var(--size-xs); line-height: var(--leading-1); font-weight: var(--weight-semibold);
+  pointer-events: none; animation: lms-fade-in var(--motion-duration-fast) var(--motion-easing) both;
+}
+.lms-filter__panel {
+  position: absolute; top: calc(100% + var(--spacing-2)); left: 0; z-index: var(--layer-overlay);
+  width: calc(var(--space-64) + var(--spacing-6));
+  padding: var(--padding-lg);
+  display: flex; flex-direction: column; gap: var(--gap-lg);
+  border: var(--border-width-default) solid var(--border-secondary);
+  border-radius: var(--menu-radius); background: var(--surface-primary-default); box-shadow: var(--shadow-overlay);
+  transform-origin: top left; animation: lms-pop-in var(--motion-duration-overlay) var(--motion-easing) both;
+}
+.lms-filter__panel[data-state='closed'] { animation: lms-pop-out var(--motion-duration-overlay) var(--motion-easing-exit) both; pointer-events: none; }
+.lms-filter__header { margin: 0; color: var(--text-primary); font-size: var(--size-sm); line-height: var(--leading-2); font-weight: var(--weight-semibold); }
+.lms-filter__fields { display: flex; flex-direction: column; gap: var(--gap-md); }

@@ -10,6 +10,7 @@ import { useDemoControl } from '../data/demo';
 import { Stat } from './Dashboard';
 import './pages.css';
 import './pages-extra.css';
+import { FilterPanel } from '../features/students/FilterPanel';
 import { DemoRegion } from '../features/demo/DemoRegion';
 
 /**
@@ -70,12 +71,13 @@ export default function Students() {
       { value: 'none', label: 'No filters' },
       { value: 'course', label: 'Course: Design Systems 101' },
       { value: 'stale', label: 'Last active: Inactive 30+ days' },
+      { value: 'panel', label: 'Filter panel open (Course on)' },
       { value: 'empty', label: 'All filters (no results)' },
     ],
   });
   useEffect(() => {
     clear();
-    if (demoFilters === 'course') setCourse('Design Systems 101');
+    if (demoFilters === 'course' || demoFilters === 'panel') setCourse('Design Systems 101');
     if (demoFilters === 'stale') setActive('inactive');
     if (demoFilters === 'empty') { setCourse('Motion Basics'); setActive('today'); setProgress('done'); }
   }, [demoFilters]);
@@ -124,9 +126,11 @@ export default function Students() {
           <div className="filters">
             <div className="filters__group">
               <Input className="filters__field filters__search" label="Search students" hideLabel type="search" value={q} onChange={setQ} placeholder="Search students" leadingIcon={<Search />} />
-              <Input className="filters__field filters__select" label="Course" hideLabel value={course} onChange={setCourse} options={COURSE_OPTIONS} />
-              <Input className="filters__field filters__select" label="Last active" hideLabel value={active} onChange={setActive} options={ACTIVE_OPTIONS} />
-              <Input className="filters__field filters__select" label="Progress" hideLabel value={progress} onChange={setProgress} options={PROGRESS_OPTIONS} />
+              <FilterPanel demoOpen={demoFilters === 'panel'} fields={[
+                { id: 'course', label: 'Course', value: course, options: COURSE_OPTIONS, onChange: setCourse },
+                { id: 'active', label: 'Last active', value: active, options: ACTIVE_OPTIONS, onChange: setActive },
+                { id: 'progress', label: 'Progress', value: progress, options: PROGRESS_OPTIONS, onChange: setProgress },
+              ]} />
               {filtered && <Button appearance="ghost" intent="neutral" onClick={clear} className="filters__clear">Clear filters</Button>}
             </div>
             <p className="visually-hidden" role="status">{list.length} {list.length === 1 ? 'student' : 'students'} shown</p>
