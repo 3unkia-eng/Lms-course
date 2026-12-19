@@ -284,5 +284,10 @@ table.data-table.analytics-table th:nth-child(4) { width: 16.8%; }
 @media (max-width: 767px) { .students-page .filters__group { width: 100%; } }
 .students-page .filters { width: 100%; }
 
-/* Students row hover: tint only the 56px row, not the 4px gap under it, so it lines up with the divider */
-.students-page .data-table .data-table__row--link:hover td { background: linear-gradient(var(--surface-primary-hover), var(--surface-primary-hover)) top / 100% calc(100% - var(--spacing-1)) no-repeat; }
+/* Students row hover: the tint fills the row from divider to divider. Each divider sits one spacing step above its cell's
+   bottom edge, so the tint starts one step above the cell (at the previous divider) and ends at its own divider. */
+.students-page .data-table td { isolation: isolate; }
+.students-page .data-table .data-table__row--link:hover td { background: none; }
+.students-page .data-table td::before { content: ''; position: absolute; inset-inline: 0; top: calc(var(--spacing-1) * -1); bottom: var(--spacing-1); z-index: -1; background: transparent; }
+.students-page .data-table tbody tr:first-child td::before { top: 0; }
+.students-page .data-table .data-table__row--link:hover td::before { background: var(--surface-primary-hover); }
