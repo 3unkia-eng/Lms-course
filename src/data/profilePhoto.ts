@@ -63,3 +63,22 @@ export function saveProfile(next: Profile): void {
   try { localStorage.setItem(DETAILS_KEY, JSON.stringify(profile)); } catch { /* still shown this session */ }
   listeners.forEach((l) => l());
 }
+
+/** Payout method (Settings › Payouts), saved the same way as the profile. */
+const PAYOUT_KEY = 'lms-payout:v1';
+export interface Payout { method: string; account: string; schedule: string }
+const DEFAULT_PAYOUT: Payout = { method: 'bank', account: 'DE89 3704 0044 0532 0130 00', schedule: 'biweekly' };
+function readPayout(): Payout {
+  try { return { ...DEFAULT_PAYOUT, ...JSON.parse(localStorage.getItem(PAYOUT_KEY) ?? '{}') }; } catch { return DEFAULT_PAYOUT; }
+}
+let payout = readPayout();
+
+export function usePayout(): Payout {
+  return useSyncExternalStore(subscribe, () => payout);
+}
+
+export function savePayout(next: Payout): void {
+  payout = { ...next, account: next.account.trim() };
+  try { localStorage.setItem(PAYOUT_KEY, JSON.stringify(payout)); } catch { /* still shown this session */ }
+  listeners.forEach((l) => l());
+}
