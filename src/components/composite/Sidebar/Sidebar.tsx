@@ -1,4 +1,4 @@
-import { useOwnPhoto } from '../../../data/profilePhoto';
+import { useOwnPhoto, useProfile } from '../../../data/profilePhoto';
 import { BarChart3, Calendar, ChevronLeft, ChevronRight, BookOpen, Banknote, GraduationCap, LayoutGrid, MessageCircle, Users } from '../../icons';
 import type { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -37,8 +37,10 @@ const NAV: { to: string; label: SidebarItem; icon: ReactNode; end?: boolean }[] 
   { to: '/earnings', label: 'Earnings', icon: <Banknote /> },
 ];
 
-export function Sidebar({ userName = 'Sanaz Kiani', userRole = 'Instructor', onNavigate, activeItem, guard, collapsed = false, onToggleCollapsed }: SidebarProps) {
+export function Sidebar({ userName, userRole = 'Instructor', onNavigate, activeItem, guard, collapsed = false, onToggleCollapsed }: SidebarProps) {
   const ownPhoto = useOwnPhoto();
+  const profile = useProfile();
+  userName = userName ?? profile.name;
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const fromRoute = (to: string) => (to === '/' ? pathname === '/' : pathname.startsWith(to));
@@ -83,7 +85,7 @@ export function Sidebar({ userName = 'Sanaz Kiani', userRole = 'Instructor', onN
       <div className="lms-sidebar__user">
         <Tooltip text="Open profile" placement="end" className="lms-sidebar__tip lms-sidebar__tip--user">
           <button type="button" className="lms-sidebar__avatar" aria-label="Open profile" onClick={openProfile}>
-            <Avatar name={userName} src={userName === 'Sanaz Kiani' ? ownPhoto : photoFor(userName)} />
+            <Avatar name={userName} src={userName === profile.name ? ownPhoto : photoFor(userName)} />
           </button>
         </Tooltip>
         <div className="lms-sidebar__user-text">

@@ -1,4 +1,4 @@
-import { useOwnPhoto } from '../../../data/profilePhoto';
+import { useOwnPhoto, useProfile } from '../../../data/profilePhoto';
 import { useEffect, useRef, useState } from 'react';
 import { Bell, Close as MenuClose, Search } from '../../icons';
 import { CircleHelp, LogOut, Menu as MenuIcon, Settings, User } from 'lucide-react';
@@ -27,6 +27,7 @@ export interface TopbarProps {
 
 export function Topbar({ showSearch = true, breadcrumb, onNavigate, onMenu }: TopbarProps) {
   const ownPhoto = useOwnPhoto();
+  const { name: ownName } = useProfile();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const toast = useToast();
@@ -97,7 +98,7 @@ export function Topbar({ showSearch = true, breadcrumb, onNavigate, onMenu }: To
       />
       <Menu
         label="Account"
-        header={<span className="lms-topbar__account">Sanaz Kiani<span>Instructor</span></span>}
+        header={<span className="lms-topbar__account">{ownName}<span>Instructor</span></span>}
         items={[
           { label: 'Profile & settings', icon: <User />, onSelect: () => navigate('/settings') },
           { label: 'Payout settings', icon: <Settings />, onSelect: () => navigate('/settings?tab=payouts') },
@@ -106,7 +107,7 @@ export function Topbar({ showSearch = true, breadcrumb, onNavigate, onMenu }: To
         ]}
         trigger={(p) => (
           <button {...p} type="button" className="lms-topbar__avatar-btn" aria-label="Account menu">
-            <Avatar name="Sanaz Kiani" src={ownPhoto} size="lg" />
+            <Avatar name={ownName} src={ownPhoto} size="lg" />
           </button>
         )}
       />

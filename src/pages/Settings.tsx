@@ -7,7 +7,7 @@ import { useSearchParams } from 'react-router-dom';
 import { AppShell } from '../components/composite';
 import { Avatar, Button, Card, Input, RadioGroup, Tabs, Toggle } from '../components/core';
 import { useToast } from '../app/toast';
-import { setOwnPhoto, useOwnPhoto } from '../data/profilePhoto';
+import { saveProfile, setOwnPhoto, useOwnPhoto, useProfile } from '../data/profilePhoto';
 import { LANGUAGES } from '../data/types';
 import './pages.css';
 import './pages-extra.css';
@@ -39,11 +39,13 @@ export default function Settings() {
   const tab = (TABS.includes(params.get('tab') as Tab) ? params.get('tab') : 'profile') as Tab;
   const setTab = (t: Tab) => setParams(t === 'profile' ? {} : { tab: t }, { replace: true });
 
-  const [name, setName] = useState('Sanaz Kiani');
-  const [email, setEmail] = useState('sanaz@academy.io');
-  const [headline, setHeadline] = useState('Product designer and design systems teacher');
-  const [bio, setBio] = useState('I teach UI design, prototyping and design systems to beginners and working designers.');
-  const [language, setLanguage] = useState('English');
+  const saved = useProfile();
+  const [name, setName] = useState(saved.name);
+  const [email, setEmail] = useState(saved.email);
+  const [headline, setHeadline] = useState(saved.headline);
+  const [bio, setBio] = useState(saved.bio);
+  const [language, setLanguage] = useState(saved.language);
+  const profileDirty = name.trim() !== saved.name || email.trim() !== saved.email || headline.trim() !== saved.headline || bio.trim() !== saved.bio || language !== saved.language;
   const [notify, setNotify] = useState<Record<string, boolean>>({ enroll: true, messages: true, reviews: true, payouts: true, digest: false });
   const [method, setMethod] = useState('bank');
   const [account, setAccount] = useState('DE89 3704 0044 0532 0130 00');
@@ -68,7 +70,7 @@ export default function Settings() {
       <div id="settings-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="settings-card">
         {tab === 'profile' && (
           <Card title="Profile" description="Students see this on your course pages.">
-            <form className="stack" onSubmit={(e) => { e.preventDefault(); if (!nameError && !emailError) save('Profile'); }}>
+            <form className="stack" onSubmit={(e) => { e.preventDefault(); if (profileDirty && !nameError && !emailError) { if (saveResult !== 'fails') saveProfile({ name, email, headline, bio, language }); save('Profile'); } }}>
               <div className="settings-avatar">
                 <span className="settings-avatar__frame">
                   <Avatar name={name || 'S K'} src={photo} size="lg" />
@@ -84,7 +86,7 @@ export default function Settings() {
               <Input label="Bio" value={bio} onChange={setBio} multiline maxLength={300} />
               <Input label="Teaching language" value={language} onChange={setLanguage} options={LANGUAGES.map((l) => ({ value: l, label: l }))} />
               <div className="form-actions">
-                <Button type="submit" disabled={!!nameError || !!emailError}>Save changes</Button>
+                <Button type="submit" disabled={!profileDirty || !!nameError || !!emailError}>Save changes</Button>
               </div>
             </form>
           </Card>
