@@ -65,6 +65,7 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .profile .lms-avatar { width: var(--avatar-lg-size); height: var(--avatar-lg-size); font-size: var(--size-xl); line-height: var(--leading-5); }
 .profile__name { font-size: var(--size-lg); line-height: var(--leading-3); font-weight: var(--weight-semibold); color: var(--text-primary); text-transform: capitalize; }
 .profile__email { font-size: var(--size-sm); line-height: var(--leading-2); color: var(--text-secondary); }
+.profile .lms-button { margin-top: var(--gap-sm); }
 .facts { display: flex; flex-direction: column; width: 100%; margin: 0; }
 .facts div { display: flex; justify-content: space-between; gap: var(--gap-md); padding: var(--padding-sm) 0; border-bottom: var(--border-width-default) solid var(--border-secondary); font-size: var(--size-sm); line-height: var(--leading-2); }
 .facts div:last-child { border-bottom: 0; }

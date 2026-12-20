@@ -21,10 +21,8 @@ export default function StudentDetail() {
   return (
     <AppShell
       title={s.name}
-      subtitle={`Student since ${s.joined}`}
       back="/students"
       breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Students', to: '/students' }, { label: s.name }]}
-      actions={<Button leadingIcon={<Mail />} onClick={() => navigate(`/messages?to=${s.id}`)}>Send message</Button>}
     >
       <DemoRegion id="student.content" skeletonKind="student" group="Student" label="Student profile" states={['loading', 'error']} errorTitle="We couldn’t load this student">
       <div className="split split--stretch">
@@ -55,6 +53,7 @@ export default function StudentDetail() {
             <Avatar name={s.name} src={photoFor(s.name)} />
             <span className="profile__name">{s.name}</span>
             <span className="profile__email">{s.email}</span>
+            <Button appearance="outlined" intent="neutral" fullWidth leadingIcon={<Mail />} onClick={() => navigate(`/messages?to=${s.id}`)}>Send message</Button>
             <dl className="facts">
               <div><dt>Country</dt><dd>{s.country}</dd></div>
               <div><dt>Joined</dt><dd>{s.joined}</dd></div>
