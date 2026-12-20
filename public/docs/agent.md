@@ -1,6 +1,6 @@
-# agent.md — LMS Design System v3.0.0
+# agent.md — LMS Design System v3.1.0
 
-> Status: AI draft — awaiting review by the design system owner. Source of truth: Figma file Foundation (`fkI3mGHWAToov6nhyWUZx5`): components page `🟢 | components` (239:4895), screens page `🟣 | dashboard` (239:1782, flow 250:1945, UI states board 263:3431). Snapshot 2026-12-02. Generated from the same data as `tokens.css` and the live docs site. Do not edit by hand; regenerate.
+> Status: AI draft — awaiting review by the design system owner. Source of truth: Figma file Foundation (`fkI3mGHWAToov6nhyWUZx5`): components page `🟢 | components` (239:4895), screens page `🟣 | dashboard` (239:1782, flow 250:1945, UI states board 263:3431). Snapshot 2026-12-20. Generated from the same data as `tokens.css` and the live docs site. Do not edit by hand; regenerate.
 
 ## 0. How to use this file
 
@@ -148,33 +148,22 @@ Modes are HTML attributes on any element: `data-theme="dark"`, `data-brand="red-
 
 | Token | CSS | Light | Dark |
 |---|---|---|---|
-| background/primary | `--background-primary` | #ffffff | #000000 |
-| background/secondary | `--background-secondary` | #f3f4f6 | #111827 |
+| background/primary | `--background-primary` | #fafafa | #000000 |
+| background/secondary | `--background-secondary` | #f9f9f9 | #000000 |
 | background/tertiary | `--background-tertiary` | #e5e7eb | #1f2937 |
 | background/brand | `--background-brand` | #6366f1 | #818cf8 |
-| surface/primary/default | `--surface-primary-default` | #ffffff | #111827 |
-| surface/primary/hover | `--surface-primary-hover` | #f9fafb | #1f2937 |
-| surface/secondary/default | `--surface-secondary-default` | #f3f4f6 | #1f2937 |
-| surface/secondary/hover | `--surface-secondary-hover` | #e5e7eb | #374151 |
-| surface/tertiary/default | `--surface-tertiary-default` | #e5e7eb | #374151 |
-| surface/tertiary/hover | `--surface-tertiary-hover` | #d1d5db | #4b5563 |
-| surface/brand/subtle/default | `--surface-brand-subtle-default` | #e0e7ff | #312e81 |
-| surface/brand/medium/default | `--surface-brand-medium-default` | #4f46e5 | #818cf8 |
-| surface/brand/medium/hover | `--surface-brand-medium-hover` | #4338ca | #818cf8 |
-| surface/error/soft/default | `--surface-error-soft-default` | #ffe9e6 | #68160e |
-| surface/success/soft/default | `--surface-success-soft-default` | #e1f3de | #063e17 |
-| surface/warning/soft/default | `--surface-warning-soft-default` | #ffebd4 | #4a2f00 |
-| surface/info/soft/default | `--surface-info-soft-default` | #dbeafe | #1e3a8a |
-| border/primary/default | `--border-primary-default` | #d1d5db | #374151 |
 | border/primary/hover | `--border-primary-hover` | #9ca3af | #4b5563 |
-| border/secondary | `--border-secondary` | #e5e7eb | #1f2937 |
-| border/brand | `--border-brand` | #a5b4fc | #a5b4fc |
+| border/primary | `--border-primary` | #e5e7eb | #374151 |
+| border/secondary | `--border-secondary` | #f3f4f6 | #4b5563 |
+| border/brand | `--border-brand` | #a5b4fc | #4f46e5 |
 | border/error | `--border-error` | #e06f5f | #ff8a79 |
 | border/success | `--border-success` | #689d6c | #82b885 |
-| border/warning | `--border-warning` | #bd862e | #dba046 |
+| border/warning | `--border-warning` | #dba046 | #f3bd6f |
 | border/info | `--border-info` | #3b82f6 | #60a5fa |
 | text/primary | `--text-primary` | #000000 | #ffffff |
 | text/secondary | `--text-secondary` | #4b5563 | #d1d5db |
+| text/tertiary | `--text-tertiary` | #6b7280 | #9ca3af |
+| text/Quaternary | `--text-quaternary` | #374151 | #9ca3af |
 | text/brand | `--text-brand` | #4f46e5 | #a5b4fc |
 | text/error | `--text-error` | #80281e | #ffb4a8 |
 | text/success | `--text-success` | #1d5128 | #a4d2a5 |
@@ -182,62 +171,83 @@ Modes are HTML attributes on any element: `data-theme="dark"`, `data-brand="red-
 | text/info | `--text-info` | #1e40af | #93c5fd |
 | text/inverse | `--text-inverse` | #ffffff | #000000 |
 | icon/primary | `--icon-primary` | #000000 | #ffffff |
-| icon/secondary | `--icon-secondary` | #374151 | #9ca3af |
-| icon/brand | `--icon-brand` | #4f46e5 | #a5b4fc |
-| icon/border | `--icon-border` | #d1d5db | #f3f4f6 |
-| icon/error | `--icon-error` | #80281e | #ffb4a8 |
-| icon/success | `--icon-success` | #1d5128 | #a4d2a5 |
-| icon/warning | `--icon-warning` | #624000 | #f3bd6f |
-| icon/info | `--icon-info` | #1e40af | #93c5fd |
-| icon/inverse | `--icon-inverse` | #ffffff | #000000 |
-| text/disabled | `--text-disabled` | #9ca3af | #6b7280 |
-| background/overlay | `--background-overlay` | #0f121a7a | #000000a3 |
-| border/focus | `--border-focus` | #4f46e5 | #a5b4fc |
+| surface/disabled | `--surface-disabled` | #e5e7eb | #374151 |
+| surface/primary/default | `--surface-primary-default` | #ffffff | #111827 |
+| surface/primary/hover | `--surface-primary-hover` | #f9fafb | #1f2937 |
+| surface/secondary/default | `--surface-secondary-default` | #f3f4f6 | #1f2937 |
+| surface/secondary/hover | `--surface-secondary-hover` | #e5e7eb | #374151 |
+| surface/tertiary/default | `--surface-tertiary-default` | #e5e7eb | #374151 |
+| surface/tertiary/hover | `--surface-tertiary-hover` | #d1d5db | #4b5563 |
+| surface/tertiary/pressed | `--surface-tertiary-pressed` | #9ca3af | #6b7280 |
+| surface/brand/subtle/default | `--surface-brand-subtle-default` | #e0e7ff | #312e81 |
 | surface/brand/subtle/hover | `--surface-brand-subtle-hover` | #c7d2fe | #3730a3 |
+| surface/brand/medium/default | `--surface-brand-medium-default` | #4f46e5 | #818cf8 |
+| surface/brand/medium/hover | `--surface-brand-medium-hover` | #4338ca | #818cf8 |
+| surface/brand/medium/pressed | `--surface-brand-medium-pressed` | #3730a3 | #a5b4fc |
+| surface/brand/strong/default | `--surface-brand-strong-default` | #a5b4fc | #4f46e5 |
+| surface/brand/soft/default | `--surface-brand-soft-default` | #eef2ff | #1e1b4b |
+| surface/error/soft/default | `--surface-error-soft-default` | #ffe9e6 | #68160e |
+| surface/error/soft/hover | `--surface-error-soft-hover` | #ffd6d0 | #80281e |
 | surface/error/medium/default | `--surface-error-medium-default` | #b65042 | #e06f5f |
 | surface/error/medium/hover | `--surface-error-medium-hover` | #9d3d30 | #ff8a79 |
 | surface/error/medium/pressed | `--surface-error-medium-pressed` | #80281e | #ffb4a8 |
-| surface/error/soft/hover | `--surface-error-soft-hover` | #ffd6d0 | #80281e |
-| surface/warning/medium/default | `--surface-warning-medium-default` | #dba046 | #dba046 |
-| surface/warning/medium/hover | `--surface-warning-medium-hover` | #bd862e | #f3bd6f |
-| surface/warning/medium/pressed | `--surface-warning-medium-pressed` | #97660a | #ffdaaa |
-| surface/warning/soft/hover | `--surface-warning-soft-hover` | #ffdaaa | #624000 |
-| surface/info/medium/default | `--surface-info-medium-default` | #2563eb | #3b82f6 |
-| surface/info/medium/hover | `--surface-info-medium-hover` | #1d4ed8 | #60a5fa |
-| surface/info/medium/pressed | `--surface-info-medium-pressed` | #1e40af | #93c5fd |
-| surface/info/soft/hover | `--surface-info-soft-hover` | #bfdbfe | #1e40af |
+| surface/success/soft/default | `--surface-success-soft-default` | #e1f3de | #063e17 |
+| surface/success/soft/hover | `--surface-success-soft-hover` | #cae8c8 | #1d5128 |
 | surface/success/medium/default | `--surface-success-medium-default` | #477b4d | #689d6c |
 | surface/success/medium/hover | `--surface-success-medium-hover` | #34673b | #82b885 |
 | surface/success/medium/pressed | `--surface-success-medium-pressed` | #1d5128 | #a4d2a5 |
-| surface/success/soft/hover | `--surface-success-soft-hover` | #cae8c8 | #1d5128 |
-| surface/brand/medium/pressed | `--surface-brand-medium-pressed` | #3730a3 | #a5b4fc |
-| surface/tertiary/pressed | `--surface-tertiary-pressed` | #9ca3af | #6b7280 |
+| surface/warning/soft/default | `--surface-warning-soft-default` | #ffebd4 | #4a2f00 |
+| surface/warning/soft/hover | `--surface-warning-soft-hover` | #ffdaaa | #624000 |
+| surface/warning/medium/default | `--surface-warning-medium-default` | #dba046 | #dba046 |
+| surface/warning/medium/hover | `--surface-warning-medium-hover` | #bd862e | #f3bd6f |
+| surface/warning/medium/pressed | `--surface-warning-medium-pressed` | #97660a | #ffdaaa |
+| surface/info/soft/default | `--surface-info-soft-default` | #dbeafe | #1e3a8a |
+| surface/info/soft/hover | `--surface-info-soft-hover` | #bfdbfe | #1e40af |
+| surface/info/medium/default | `--surface-info-medium-default` | #2563eb | #3b82f6 |
+| surface/info/medium/hover | `--surface-info-medium-hover` | #1d4ed8 | #60a5fa |
+| surface/info/medium/pressed | `--surface-info-medium-pressed` | #1e40af | #93c5fd |
+| icon/secondary | `--icon-secondary` | #4b5563 | #9ca3af |
+| icon/TERITIARY | `--icon-teritiary` | #6b7280 | #6b7280 |
+| text/disabled | `--text-disabled` | #9ca3af | #6b7280 |
+| background/overlay | `--background-overlay` | #0f121a7a | #000000a3 |
+| border/focus | `--border-focus` | #818cf8 | #818cf8 |
 | text/warning inverse | `--text-warning-inverse` | #311e00 | #311e00 |
 | background/inverse | `--background-inverse` | #111827 | #f3f4f6 |
-| text/tertiary | `--text-tertiary` | #6b7280 | #9ca3af |
-| surface/disabled | `--surface-disabled` | #e5e7eb | #374151 |
-| surface/brand/strong/default | `--surface-brand-strong-default` | #a5b4fc | #4f46e5 |
-| surface/brand/soft/default | `--surface-brand-soft-default` | #eef2ff | #1e1b4b |
+| illustration/blob | `--illustration-blob` | #c7d2fe | #312e81 |
+| icon/card/icon | `--icon-card-icon` | #312e81 | #a5b4fc |
+| illustration/surface | `--illustration-surface` | #ffffff | #111827 |
+| illustration/line | `--illustration-line` | #000000 | #e0e7ff |
+| illustration/accent | `--illustration-accent` | #a5b4fc | #818cf8 |
+| chart/beginner | `--chart-beginner` | #97660a | #97660a |
+| chart/intermediate | `--chart-intermediate` | #bd862e | #bd862e |
+| chart/advance | `--chart-advance` | #dba046 | #dba046 |
+| chart/returning | `--chart-returning` | #ffdaaa | #ffdaaa |
+| icon/brand | `--icon-brand` | #4f46e5 | #6366f1 |
 
 ### 3.2 Spacing
 
 | Token | CSS | px |
 |---|---|---|
 | padding/none | `--padding-none` | 0 |
+| gap/3xs | `--gap-3xs` | 0 |
 | gap/2xs | `--gap-2xs` | 4 |
 | gap/xs | `--gap-xs` | 6 |
 | gap/sm | `--gap-sm` | 10 |
 | gap/md | `--gap-md` | 12 |
 | gap/lg | `--gap-lg` | 16 |
 | gap/xl | `--gap-xl` | 24 |
-| padding/xs | `--padding-xs` | 4 |
+| gap/xxl | `--gap-xxl` | 32 |
+| padding/xs | `--padding-xs` | 2 |
+| gap/xxxl | `--gap-xxxl` | 40 |
+| padding/s | `--padding-s` | 4 |
 | padding/sm | `--padding-sm` | 8 |
 | padding/md | `--padding-md` | 12 |
 | padding/lg | `--padding-lg` | 16 |
 | padding/xl | `--padding-xl` | 24 |
+| padding/xxl | `--padding-xxl` | 32 |
 | layout/section gap | `--layout-section-gap` | 40 |
 
-Global scale (`spacing/n` = n × 4px; only the steps in use are kept): 0=0, 0_5=2, 1=4, 1_5=6, 2=8, 2_5=10, 3=12, 4=16, 6=24, 7=28, 8=32, 10=40, 28=112, 36=144.
+Global scale (`spacing/n` = n × 4px; only the steps in use are kept): 0=0, 0-1=1, 0_5=2, 1=4, 1_5=6, 2=8, 2_5=10, 3=12, 4=16, 6=24, 7=28, 8=32, 10=40, 36=144, 12=48.
 
 ### 3.3 Radius
 
@@ -261,75 +271,57 @@ Styles used by components: 20/32 semibold (page title), 16/24 semibold (card/cou
 
 | Pair | Light | Dark |
 |---|---|---|
-| Button/filled/foreground on Button/filled/brand/default/background | 6.29 | 7.04 |
-| Button/filled/neutral/foreground on Button/filled/neutral/default/background | 16.96 | 10.31 |
-| Button/filled/foreground on Button/filled/danger/default/background | 4.98 | 6.61 |
-| Button/filled/warning/foreground on Button/filled/warning/default/background | 6.94 | 6.94 |
-| Button/filled/foreground on Button/filled/info/default/background | 5.17 | 5.71 |
-| Button/filled/foreground on Button/filled/success/default/background | 4.99 | 6.63 |
-| Button/subtle/brand/foreground on background/primary | 6.29 | 10.53 |
-| Button/subtle/danger/foreground on background/primary | 9.37 | 12.35 |
-| Button/disabled/foreground on Button/disabled/background | 2.05 | 2.13 |
-| Badge/draft/text on Badge/draft/background | 8.03 | 7.26 |
-| Badge/published/text on Badge/published/background | 8.0 | 7.22 |
-| Badge/info/text on Badge/info/background | 5.1 | 5.73 |
-| Badge/neutral/text on Badge/neutral/background | 6.87 | 9.96 |
-| Avatar/text on Avatar/background | 5.1 | 5.73 |
-| Icon button/icon on Icon button/default/background | 21.0 | 21.0 |
-| Icon button/border on Icon button/default/background | 1.47 | 2.04 |
-| Input/value/text on Input/default/background | 21.0 | 21.0 |
-| Input/placeholder/text on Input/default/background | 4.83 | 8.27 |
-| Input/error/text on background/primary | 9.37 | 12.35 |
-| Input/default/border on Input/default/background | 1.47 | 2.04 |
-| Toggle/thumb/background on Toggle/track/on/background | 6.29 | 7.04 |
-| Toggle/track/off/background on background/primary | 1.47 | 2.78 |
-| Checkbox/icon on Checkbox/checked/background | 6.29 | 7.04 |
-| Checkbox/unchecked/border on Checkbox/unchecked/background | 1.47 | 2.04 |
-| Tab/active/text on Tab/active/background | 6.29 | 10.53 |
-| Tab/default/text on background/primary | 7.56 | 14.25 |
-| Nav item/default/foreground on Sidebar/background | 6.76 | 10.85 |
-| Nav item/active/foreground on Nav item/active/background | 6.29 | 8.9 |
-| Step/indicator/icon on Step/indicator/completed/background | 6.29 | 7.04 |
-| Step/indicator/current/text on Step/indicator/current/background | 5.1 | 5.73 |
-| Step/indicator/upcoming/text on Step/indicator/upcoming/background | 6.87 | 9.96 |
+| text/inverse on Button/filled/brand/default/background | 6.29 | 7.04 |
+| text/primary on Button/filled/neutral/default/background | 16.96 | 10.31 |
+| text/inverse on Button/filled/danger/default/background | 4.98 | 6.61 |
+| text/warning inverse on Button/filled/warning/default/background | 6.94 | 6.94 |
+| text/inverse on Button/filled/info/default/background | 5.17 | 5.71 |
+| text/inverse on Button/filled/success/default/background | 4.99 | 6.63 |
+| text/brand on background/primary | 6.02 | 10.53 |
+| text/error on background/primary | 8.98 | 12.35 |
+| text/disabled on Button/disabled/background | 2.05 | 2.13 |
+| text/warning on Badge/draft/background | 8.03 | 7.26 |
+| text/success on Badge/published/background | 8.0 | 7.22 |
+| text/brand on Badge/info/background | 5.1 | 5.73 |
+| text/secondary on Badge/neutral/background | 6.87 | 9.96 |
+| text/brand on surface/brand/subtle/default | 5.1 | 5.73 |
+| icon/primary on background/primary | 20.12 | 21.0 |
+| border/primary on background/primary | 1.19 | 2.04 |
+| text/primary on background/primary | 20.12 | 21.0 |
+| text/tertiary on background/primary | 4.63 | 8.27 |
+| background/primary on Toggle/track/on/background | 6.02 | 7.04 |
+| Toggle/track/off/background on background/primary | 1.41 | 2.78 |
+| text/inverse on Checkbox/checked/background | 6.29 | 7.04 |
+| Checkbox/unchecked/border on background/primary | 1.19 | 2.04 |
+| text/secondary on background/primary | 7.24 | 14.25 |
+| text/secondary on surface/brand/soft/default | 6.76 | 10.85 |
+| Nav item/active/foreground on Nav item/active/background | 5.62 | 8.02 |
+| text/inverse on Step/indicator/completed/background | 6.29 | 7.04 |
+| text/brand on Step/indicator/current/background | 5.1 | 5.73 |
+| text/secondary on Step/indicator/upcoming/background | 6.87 | 9.96 |
 | text/primary on surface/primary/default | 21.0 | 17.74 |
 | text/secondary on surface/primary/default | 7.56 | 12.04 |
-| Step/title/text on surface/primary/default | 21.0 | 17.74 |
 | text/tertiary on surface/primary/default | 4.83 | 6.99 |
-| Course card/cover/icon on background/primary | 6.29 | 10.53 |
-| Session row/index/text on Session row/index/background | 5.1 | 5.73 |
+| icon/brand on background/primary | 6.02 | 4.7 |
 | text/primary on surface/info/soft/default | 17.21 | 10.36 |
 | text/secondary on surface/warning/soft/default | 6.51 | 8.39 |
-| icon/error on surface/error/soft/default | 8.06 | 7.22 |
+| text/error on surface/error/soft/default | 8.06 | 7.22 |
 | text/primary on surface/success/soft/default | 18.08 | 12.29 |
 | text/brand on surface/primary/default | 6.29 | 8.9 |
-| icon/warning on surface/primary/default | 9.32 | 10.41 |
-| text/primary on Table header/background | 17.04 | 11.42 |
+| text/warning on surface/primary/default | 9.32 | 10.41 |
+| text/primary on surface/brand/subtle/default | 17.04 | 11.42 |
 | Heatmap cell/level 4/background on surface/primary/default | 4.47 | 5.95 |
 | Heatmap cell/level 2/background on surface/primary/default | 1.49 | 1.79 |
-| Gauge/indicator/background on Gauge/track/background | 3.61 | 3.46 |
-| Spinner/foreground on background/primary | 21.0 | 21.0 |
-| Chart column/tooltip/text on Chart column/tooltip/background | 17.74 | 19.08 |
+| background/brand on surface/tertiary/default | 3.61 | 3.46 |
+| text/inverse on background/inverse | 17.74 | 19.08 |
 | Chart column/primary/default/background on surface/primary/default | 4.47 | 5.95 |
-| Progress bar/indicator/background on Progress bar/track/background | 3.61 | 3.46 |
-| Radio/dot/background on Radio/checked/background | 6.29 | 7.04 |
-| Radio/unchecked/border on Radio/unchecked/background | 1.47 | 2.04 |
-| Chip/selected/foreground on Chip/selected/background | 5.1 | 5.73 |
-| Chip/unselected/foreground on Chip/unselected/background | 21.0 | 21.0 |
-| Menu item/default/foreground on background/primary | 21.0 | 21.0 |
-| Menu item/danger/foreground on Menu item/danger/hover/background | 8.06 | 7.22 |
-| Tooltip/foreground on Tooltip/background | 17.74 | 19.08 |
-| Link/default/foreground on background/primary | 6.29 | 10.53 |
-| Divider/label/text on background/primary | 4.83 | 8.27 |
-| text/primary on background/primary | 21.0 | 21.0 |
-| text/secondary on background/primary | 7.56 | 14.25 |
-| File upload/title/text on File upload/background | 21.0 | 21.0 |
-| File upload/error/text on File upload/background | 9.37 | 12.35 |
-| Accordion/title/text on Accordion/background | 21.0 | 21.0 |
-| Page item/active/foreground on Page item/active/background | 5.1 | 5.73 |
-| Breadcrumb/default/foreground on background/primary | 7.56 | 14.25 |
-| Breadcrumb/current/foreground on background/primary | 21.0 | 21.0 |
-| Line chart/line/border on surface/primary/default | 1.99 | 8.9 |
+| background/brand on surface/secondary/hover | 3.61 | 3.46 |
+| text/inverse on Radio/checked/background | 6.29 | 7.04 |
+| Radio/unchecked/border on background/primary | 1.19 | 2.04 |
+| text/brand on Chip/selected/background | 5.1 | 5.73 |
+| text/error on Menu item/danger/hover/background | 8.06 | 7.22 |
+| text/brand on Page item/active/background | 5.1 | 5.73 |
+| border/brand on surface/primary/default | 1.99 | 2.82 |
 
 ## 5. Components
 
@@ -337,14 +329,14 @@ Styles used by components: 20/32 semibold (page title), 16/24 semibold (card/cou
 
 Triggers an action. One Button = one action. Use for: Actions on a page, form or dialog (Save draft, Publish course, Add session, Delete). Not for: Navigation between pages (use Nav item or a link). Toggling a setting (use Toggle).
 
-- **size**: md: height 44 · sm: height 32; hug width; outlined keeps a 1px border inside the same height
+- **size**: md: height 48 (Button/height → spacing/12) · sm: height 32; hug width; outlined keeps a 1px border inside the same height
 - **padding**: md: Button/md/padding/horizontal → padding/lg 16, vertical → padding/md 12 · sm: padding/md 12, spacing/1_5 6
 - **gap**: gap/xs 6
 - **radius**: Button/radius → radius/md = 12
 - **type**: label/md: 16 / 20 Medium (Inter)
 - **properties**: `Label` Text = Button (any string); `Leading icon` Boolean = false (true / false); `Leading icon swap` Instance swap = plus (any icon from Icons page); `Trailing icon` Boolean = false (true / false); `Trailing icon swap` Instance swap = arrow-right-01 (any icon from Icons page); `Appearance` Variant = filled (filled (primary) / outlined (secondary) / ghost (tertiary)); `Intent` Variant = brand (brand (Main) / neutral, danger, warning, info, success (Secondary)); `Size` Variant = md (md / sm); `State` Variant = default (default / hover / pressed / focus / loading / disabled)
 - **anatomy**: Container → Button/{appearance}/{intent}/{state}/background, Button/{appearance}/{intent}/{state}/border; Leading Icon → Button/{appearance}/{intent}/foreground; Label → Button/{appearance}/{intent}/foreground; Trailing Icon → Button/{appearance}/{intent}/foreground; Spinner → Button/{appearance}/{intent}/foreground; Focus Ring → Button/{intent}/focus/border, Focus ring/opacity, Focus ring/radius, Focus ring/width
-- **tokens** (light / dark): `--button-filled-brand-default-background` #4f46e5/#818cf8; `--button-filled-brand-hover-background` #4338ca/#818cf8; `--button-filled-foreground` #ffffff/#000000; `--button-filled-neutral-default-background` #e5e7eb/#374151; `--button-filled-neutral-hover-background` #d1d5db/#4b5563; `--button-radius` 12px; `--button-filled-neutral-foreground` #000000/#ffffff; `--button-subtle-brand-foreground` #4f46e5/#a5b4fc; `--button-outlined-brand-border` #a5b4fc/#a5b4fc; `--button-subtle-brand-hover-background` #e0e7ff/#312e81; `--button-outlined-neutral-default-border` #e5e7eb/#1f2937; `--button-outlined-neutral-hover-border` #9ca3af/#4b5563; `--button-subtle-neutral-foreground` #000000/#ffffff; `--button-outlined-neutral-hover-background` #f9fafb/#1f2937; `--button-disabled-background` #e5e7eb/#374151; `--button-disabled-foreground` #9ca3af/#6b7280; `--button-filled-brand-pressed-background` #3730a3/#a5b4fc; `--button-subtle-brand-pressed-background` #c7d2fe/#3730a3; `--button-filled-neutral-pressed-background` #9ca3af/#6b7280; `--button-subtle-neutral-pressed-background` #e5e7eb/#374151; `--button-filled-danger-default-background` #b65042/#e06f5f; `--button-filled-danger-hover-background` #9d3d30/#ff8a79; `--button-filled-danger-pressed-background` #80281e/#ffb4a8; `--button-subtle-danger-hover-background` #ffe9e6/#68160e; `--button-subtle-danger-pressed-background` #ffd6d0/#80281e; `--button-outlined-danger-border` #e06f5f/#ff8a79; `--button-subtle-danger-foreground` #80281e/#ffb4a8; `--button-filled-warning-default-background` #dba046/#dba046; `--button-filled-warning-hover-background` #bd862e/#f3bd6f; `--button-filled-warning-pressed-background` #97660a/#ffdaaa; `--button-filled-warning-foreground` #311e00/#311e00; `--button-subtle-warning-hover-background` #ffebd4/#4a2f00; `--button-subtle-warning-pressed-background` #ffdaaa/#624000; `--button-outlined-warning-border` #bd862e/#dba046; `--button-subtle-warning-foreground` #624000/#f3bd6f; `--button-filled-info-default-background` #2563eb/#3b82f6; `--button-filled-info-hover-background` #1d4ed8/#60a5fa; `--button-filled-info-pressed-background` #1e40af/#93c5fd; `--button-subtle-info-hover-background` #dbeafe/#1e3a8a; `--button-subtle-info-pressed-background` #bfdbfe/#1e40af; `--button-outlined-info-border` #3b82f6/#60a5fa; `--button-subtle-info-foreground` #1e40af/#93c5fd; `--button-filled-success-default-background` #477b4d/#689d6c; `--button-filled-success-hover-background` #34673b/#82b885; `--button-filled-success-pressed-background` #1d5128/#a4d2a5; `--button-subtle-success-hover-background` #e1f3de/#063e17; `--button-subtle-success-pressed-background` #cae8c8/#1d5128; `--button-outlined-success-border` #689d6c/#82b885; `--button-subtle-success-foreground` #1d5128/#a4d2a5; `--button-disabled-border` #e5e7eb/#1f2937; `--button-brand-focus-border` #4f46e5/#818cf8; `--button-md-padding-horizontal` 16px; `--button-md-padding-vertical` 12px; `--button-sm-padding-horizontal` 12px; `--button-sm-padding-vertical` 6px; `--button-neutral-focus-border` #4b5563/#d1d5db; `--button-danger-focus-border` #b65042/#e06f5f; `--button-warning-focus-border` #dba046/#dba046; `--button-info-focus-border` #2563eb/#3b82f6; `--button-success-focus-border` #477b4d/#689d6c; `--button-ghost-neutral-hover-background` #f3f4f6/#1f2937
+- **tokens** (light / dark): `--button-filled-brand-default-background` #4f46e5/#818cf8; `--button-filled-brand-hover-background` #4338ca/#818cf8; `--button-filled-neutral-default-background` #e5e7eb/#374151; `--button-filled-neutral-hover-background` #d1d5db/#4b5563; `--button-radius` 12px; `--button-outlined-brand-border` #a5b4fc/#4f46e5; `--button-subtle-brand-hover-background` #e0e7ff/#312e81; `--button-outlined-neutral-hover-background` #f9fafb/#1f2937; `--button-disabled-background` #e5e7eb/#374151; `--button-filled-brand-pressed-background` #3730a3/#a5b4fc; `--button-subtle-brand-pressed-background` #c7d2fe/#3730a3; `--button-filled-neutral-pressed-background` #9ca3af/#6b7280; `--button-subtle-neutral-pressed-background` #e5e7eb/#374151; `--button-filled-danger-default-background` #b65042/#e06f5f; `--button-filled-danger-hover-background` #9d3d30/#ff8a79; `--button-filled-danger-pressed-background` #80281e/#ffb4a8; `--button-subtle-danger-hover-background` #ffe9e6/#68160e; `--button-subtle-danger-pressed-background` #ffd6d0/#80281e; `--button-outlined-danger-border` #e06f5f/#ff8a79; `--button-filled-warning-default-background` #dba046/#dba046; `--button-filled-warning-hover-background` #bd862e/#f3bd6f; `--button-filled-warning-pressed-background` #97660a/#ffdaaa; `--button-subtle-warning-hover-background` #ffebd4/#4a2f00; `--button-subtle-warning-pressed-background` #ffdaaa/#624000; `--button-outlined-warning-border` #dba046/#f3bd6f; `--button-filled-info-default-background` #2563eb/#3b82f6; `--button-filled-info-hover-background` #1d4ed8/#60a5fa; `--button-filled-info-pressed-background` #1e40af/#93c5fd; `--button-subtle-info-hover-background` #dbeafe/#1e3a8a; `--button-subtle-info-pressed-background` #bfdbfe/#1e40af; `--button-outlined-info-border` #3b82f6/#60a5fa; `--button-filled-success-default-background` #477b4d/#689d6c; `--button-filled-success-hover-background` #34673b/#82b885; `--button-filled-success-pressed-background` #1d5128/#a4d2a5; `--button-subtle-success-hover-background` #e1f3de/#063e17; `--button-subtle-success-pressed-background` #cae8c8/#1d5128; `--button-outlined-success-border` #689d6c/#82b885; `--button-brand-focus-border` #4f46e5/#818cf8; `--button-md-padding-horizontal` 16px; `--button-md-padding-vertical` 12px; `--button-sm-padding-horizontal` 12px; `--button-sm-padding-vertical` 6px; `--button-neutral-focus-border` #4b5563/#d1d5db; `--button-danger-focus-border` #b65042/#e06f5f; `--button-warning-focus-border` #dba046/#dba046; `--button-info-focus-border` #2563eb/#3b82f6; `--button-success-focus-border` #477b4d/#689d6c; `--button-ghost-neutral-hover-background` #f3f4f6/#1f2937; `--button-height` 48px
 - **must**: Use a native <button> element; type="button" unless it submits a form. Keyboard: Tab to focus, Enter and Space activate. Visible focus ring (State=focus): 2px ring in Button/focus/<intent>/border at Focus ring/opacity (50%), 2px gap, radius Focus ring/radius. In code: a ::after ring on :focus-visible using those variables. Loading: keep the button width, set aria-busy="true" and keep the label for screen readers (visually hidden). Disabled: use the disabled attribute and keep the label readable; explain why nearby if the reason is not obvious. md height 44 meets the 44×44 touch target; sm 32 is for desktop-dense areas only.
 - **do**: Use exactly one filled brand Button per view (e.g. Publish course). Write labels as verb + object: "Add session". Pair a filled brand with an outlined neutral for Cancel/Back. Use Intent=danger for destructive actions (Delete course).
 - **never**: Don't detach the Button to change its color. Pick another Intent instead. Don't use two filled brand Buttons side by side. Don't use warning/info/success Intents for the main action of a page; they are for contextual actions inside alerts and banners.
@@ -362,7 +354,7 @@ Shows a short, read-only status such as Draft or Published. Use for: Course and 
 - **type**: 12 / 16 Medium
 - **properties**: `Label` Text = Draft (any string); `Status` Variant = draft (draft / published / info / neutral)
 - **anatomy**: Container → Badge/{status}/background; Label → Badge/{status}/text
-- **tokens** (light / dark): `--badge-draft-background` #ffebd4/#4a2f00; `--badge-draft-text` #624000/#f3bd6f; `--badge-published-background` #e1f3de/#063e17; `--badge-published-text` #1d5128/#a4d2a5; `--badge-info-background` #e0e7ff/#312e81; `--badge-info-text` #4f46e5/#a5b4fc; `--badge-neutral-background` #f3f4f6/#1f2937; `--badge-neutral-text` #4b5563/#d1d5db; `--badge-radius` 999px
+- **tokens** (light / dark): `--badge-draft-background` #ffebd4/#4a2f00; `--badge-published-background` #e1f3de/#063e17; `--badge-info-background` #e0e7ff/#312e81; `--badge-neutral-background` #f3f4f6/#1f2937; `--badge-radius` 999px
 - **must**: Badge is not interactive: no tabindex, no hover. Color is never the only signal: the label always names the status. If the badge updates live, announce it with a polite live region in the parent.
 - **do**: Use draft for unpublished courses and published for live ones. Keep the label to one word.
 - **never**: Don't add icons by detaching. Request a property instead. Don't invent new colors per screen; map new statuses to the 4 existing ones first.
@@ -379,8 +371,8 @@ Represents a person with their initials. Use for: Instructor and student identit
 - **radius**: Avatar/radius → radius/full
 - **type**: 12 / 16 Medium
 - **properties**: `Initials` Text = SK (1–2 letters); `Size` Variant = sm (sm / md / lg)
-- **anatomy**: Container → Avatar/background; Initials → Avatar/text
-- **tokens** (light / dark): `--avatar-background` #e0e7ff/#312e81; `--avatar-text` #4f46e5/#a5b4fc; `--avatar-radius` 999px; `--avatar-sm-size` 32px; `--avatar-md-size` 40px; `--avatar-lg-size` 46px
+- **anatomy**: Container → surface/brand/subtle/default; Initials → text/brand
+- **tokens** (light / dark): `--avatar-radius` 999px; `--avatar-sm-size` 32px; `--avatar-md-size` 40px; `--avatar-lg-size` 46px
 - **must**: Decorative next to a visible name: aria-hidden="true". Alone: role="img" with aria-label set to the full name.
 - **do**: Show the full name next to the Avatar wherever space allows. Use lg (46) in the Topbar and md (40) in lists; keep one size per list.
 - **never**: Don't put more than 2 letters. Don't use it as a button without wrapping it in Icon button behaviour.
@@ -397,8 +389,8 @@ An action shown only as an icon, such as notifications or more options. Use for:
 - **radius**: radius/md = 12 (semantic; Icon button/radius token removed 2026-12-01 as unused)
 - **type**: —
 - **properties**: `Icon` Instance swap = bell (any icon); `State` Variant = default (default / hover / pressed / disabled); `Focus ring` Boolean = false (true / false)
-- **anatomy**: Container → Icon button/{state}/background, Icon button/{state}/border; Icon → Icon button/icon
-- **tokens** (light / dark): `--icon-button-default-background` #ffffff/#000000; `--icon-button-hover-background` #f9fafb/#1f2937; `--icon-button-border` #d1d5db/#374151; `--icon-button-icon` #000000/#ffffff; `--icon-button-pressed-background` #e5e7eb/#374151; `--icon-button-disabled-background` #f3f4f6/#1f2937; `--icon-button-disabled-icon` #9ca3af/#6b7280; `--icon-button-focus-border` #4f46e5/#a5b4fc; `--icon-button-hover-border` #4b5563/#d1d5db; `--icon-button-disabled-border` #d1d5db/#374151
+- **anatomy**: Container → Icon button/{state}/background, Icon button/{state}/border; Icon → icon/primary
+- **tokens** (light / dark): `--icon-button-hover-background` #f9fafb/#1f2937; `--icon-button-pressed-background` #e5e7eb/#374151; `--icon-button-disabled-background` #f3f4f6/#1f2937
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. aria-label is required and describes the action ("Open notifications"). Keyboard: Tab, Enter, Space. 46×46 exceeds the 44×44 target.
 - **do**: Add a tooltip with the same text as aria-label. Use an icon everyone knows (bell, more, close) and keep it 20 px.
 - **never**: Don't use for destructive actions without confirmation. Don't use an Icon button without a tooltip and aria-label.
@@ -409,19 +401,19 @@ An action shown only as an icon, such as notifications or more options. Use for:
 
 Lets people enter or pick a single value. Also covers Textarea (Multiline) and Select (Trailing icon = chevron). Use for: Course title, description, price, search, and dropdown pickers. Not for: Yes/no choices (use Toggle or Checkbox).
 
-- **size**: width 320 (fills parent); field 46 high (1px border), 48 in focus (2px border); multiline field 112
+- **size**: width 320 (fills parent); field 48 high (Input/height → spacing/12) with a 1px border; multiline field 112
 - **padding**: Field: 12 all sides
 - **gap**: gap/xs 6 between Label, Field, Helper; 10 inside Field
 - **radius**: Input/radius → radius/md = 12
 - **type**: Label 14/20 Medium · Value 14/20 Regular · Helper 12/16 Regular
 - **properties**: `Label` Text = Label (string); `Show label` Boolean = true; `Value` Text = Value (string); `Helper text` Text = Helper text (string); `Show helper` Boolean = false; `Leading icon` Boolean = false; `Leading icon swap` Instance swap = search (icon); `Trailing icon` Boolean = false; `Trailing icon swap` Instance swap = chevron-down (icon); `Multiline` Variant = false (false / true); `State` Variant = default (default / placeholder / focus / error / disabled / read-only)
-- **anatomy**: Label → Input/label/text; Field (Container) → Input/{state}/background, Input/{state}/border; Leading icon → Input/icon; Value / Placeholder → Input/value/text, Input/placeholder/text; Trailing icon → Input/icon; Helper text → Input/helper/text, Input/error/text
-- **tokens** (light / dark): `--input-default-background` #ffffff/#000000; `--input-disabled-background` #f3f4f6/#1f2937; `--input-default-border` #d1d5db/#374151; `--input-focus-border` #a5b4fc/#a5b4fc; `--input-error-border` #e06f5f/#ff8a79; `--input-label-text` #000000/#ffffff; `--input-value-text` #000000/#ffffff; `--input-placeholder-text` #6b7280/#9ca3af; `--input-helper-text` #4b5563/#d1d5db; `--input-error-text` #80281e/#ffb4a8; `--input-icon` #000000/#ffffff; `--input-radius` 12px; `--input-disabled-foreground` #9ca3af/#6b7280; `--input-hover-border` #4b5563/#d1d5db; `--input-read-only-background` #f3f4f6/#1f2937; `--input-read-only-border` #e5e7eb/#1f2937; `--input-disabled-border` #d1d5db/#374151
+- **anatomy**: Label → text/primary; Field (Container) → Input/{state}/background, Input/{state}/border; Leading icon → icon/primary; Value / Placeholder → text/primary, text/tertiary; Trailing icon → icon/primary; Helper text → Input/helper/text, text/error
+- **tokens** (light / dark): `--input-radius` 12px; `--input-height` 48px
 - **must**: Every field has a visible <label for>. Placeholder never replaces the label. Error: aria-invalid="true" and aria-describedby pointing to the helper text. Error is shown by text, not only by the red border. Focus: border becomes 2px border/brand (State=focus variant, as in Figma). Select: use native <select> or a combobox with listbox semantics.
 - **do**: Keep labels short and specific: "Course title". Use helper text for format hints ("Max 60 characters").
 - **never**: Don't make a new 'Login Input' or 'Search Input' component. Use properties. Don't put a slot inside Input.
 - **edge cases (Do / Don't, board `Input · Edge cases`)**: Do: {labels}. Don't: Don't let long text overflow the component or push other parts out. Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens. Don't keep left-aligned text in a right-to-left layout.
-- **limits**: 2026-12-01: disabled Leading/Trailing icons now use Input/disabled/foreground (→ text/disabled, shared with disabled text); before, they stayed Input/icon. Field border now border/primary/hover (neutral/400 | neutral/600) at Sani request, 2026-12-01. Long values: single line scrolls horizontally; Multiline grows to max 5 lines then scrolls.
+- **limits**: 2026-12-01: disabled Leading/Trailing icons now use Input/disabled/foreground (→ text/disabled, shared with disabled text); before, they stayed icon/primary. Field border now border/primary/hover (neutral/400 | neutral/600) at Sani request, 2026-12-01. Long values: single line scrolls horizontally; Multiline grows to max 5 lines then scrolls.
 
 ### Toggle (Core, Figma 247:1849, 8 variants)
 
@@ -433,8 +425,8 @@ Turns a setting on or off immediately. Use for: Settings that take effect at onc
 - **radius**: Toggle/radius → radius/full
 - **type**: —
 - **properties**: `Checked` Variant = true (true / false); `State` Variant = default (default / hover / pressed / disabled); `Focus ring` Boolean = false (true / false)
-- **anatomy**: Track (Container) → Toggle/track/on, Toggle/track/off; Thumb → Toggle/thumb/background
-- **tokens** (light / dark): `--toggle-track-on-background` #4f46e5/#818cf8; `--toggle-track-off-background` #d1d5db/#4b5563; `--toggle-thumb-background` #ffffff/#000000; `--toggle-radius` 999px; `--toggle-track-disabled-background` #e5e7eb/#374151; `--toggle-thumb-disabled-background` #f3f4f6/#1f2937; `--toggle-track-on-hover-background` #4338ca/#818cf8; `--toggle-track-on-pressed-background` #3730a3/#a5b4fc; `--toggle-track-off-hover-background` #9ca3af/#6b7280; `--toggle-track-off-pressed-background` #9ca3af/#6b7280
+- **anatomy**: Track (Container) → Toggle/track/on, Toggle/track/off; Thumb → background/primary
+- **tokens** (light / dark): `--toggle-track-on-background` #4f46e5/#818cf8; `--toggle-track-off-background` #d1d5db/#4b5563; `--toggle-radius` 999px; `--toggle-track-disabled-background` #e5e7eb/#374151; `--toggle-thumb-disabled-background` #f3f4f6/#1f2937; `--toggle-track-on-hover-background` #4338ca/#818cf8; `--toggle-track-on-pressed-background` #3730a3/#a5b4fc; `--toggle-track-off-hover-background` #9ca3af/#6b7280; `--toggle-track-off-pressed-background` #9ca3af/#6b7280
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. role="switch" with aria-checked. Keyboard: Space toggles. Always pair with a visible text label. Hit area must be at least 44×24 including label (track alone is 40×24).
 - **do**: Put the label on the left and the Toggle on the right in settings rows. Apply the change at once and show the new state in the label if it is not obvious.
 - **never**: Don't use a Toggle inside a form that has a Submit button. Don't use a Toggle for choices that need a Save button.
@@ -451,8 +443,8 @@ Selects one or more options from a list. Use for: Multi-select lists, agreeing t
 - **radius**: Checkbox/radius → radius/xs = 2
 - **type**: —
 - **properties**: `Checked` Variant = false (true / false / indeterminate); `State` Variant = default (default / hover / pressed / disabled); `Focus ring` Boolean = false (true / false)
-- **anatomy**: Container → Checkbox/{checked}/{state}/background, Checkbox/{checked}/{state}/border; Check icon → Checkbox/icon
-- **tokens** (light / dark): `--checkbox-checked-background` #4f46e5/#818cf8; `--checkbox-unchecked-background` #ffffff/#000000; `--checkbox-unchecked-border` #d1d5db/#374151; `--checkbox-icon` #ffffff/#000000; `--checkbox-radius` 4px; `--checkbox-checked-hover-background` #4338ca/#818cf8; `--checkbox-unchecked-hover-border` #9ca3af/#4b5563; `--checkbox-disabled-background` #e5e7eb/#374151; `--checkbox-disabled-border` #e5e7eb/#1f2937; `--checkbox-disabled-icon` #9ca3af/#6b7280; `--checkbox-checked-pressed-background` #3730a3/#a5b4fc; `--checkbox-unchecked-pressed-border` #a5b4fc/#a5b4fc; `--checkbox-unchecked-pressed-background` #f3f4f6/#1f2937
+- **anatomy**: Container → Checkbox/{checked}/{state}/background, Checkbox/{checked}/{state}/border; Check icon → text/inverse
+- **tokens** (light / dark): `--checkbox-checked-background` #4f46e5/#818cf8; `--checkbox-unchecked-border` #e5e7eb/#374151; `--checkbox-radius` 4px; `--checkbox-checked-hover-background` #4338ca/#818cf8; `--checkbox-unchecked-hover-border` #a5b4fc/#4f46e5; `--checkbox-disabled-background` #e5e7eb/#374151; `--checkbox-disabled-border` #e5e7eb/#374151; `--checkbox-checked-pressed-background` #3730a3/#a5b4fc; `--checkbox-unchecked-pressed-border` #818cf8/#818cf8; `--checkbox-unchecked-pressed-background` #f3f4f6/#1f2937
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. Indeterminate: set input.indeterminate = true (aria-checked="mixed"). Native <input type="checkbox"> with a <label>. 20×20 is below the 24×24 minimum (WCAG 2.5.8); the clickable label must extend the target. Keyboard: Space.
 - **do**: Always render with a text label that is also clickable. Use an indeterminate parent for "Select all" when only some rows are checked.
 - **never**: Don't use for a single instant setting. Don't use Checkboxes for options that exclude each other (use Radio).
@@ -463,14 +455,14 @@ Selects one or more options from a list. Use for: Multi-select lists, agreeing t
 
 Switches between views of the same content. Use for: Courses list filters (All, Draft, Published), course detail sections. Not for: Moving to another page (use Nav item).
 
-- **size**: height 36, hug width
+- **size**: height 48 (Tab/height → spacing/12), hug width
 - **padding**: padding/sm 8 · padding/md 12
 - **gap**: 0
 - **radius**: Tab/radius → radius/md = 12
 - **type**: 14 / 20 Medium
 - **properties**: `Label` Text = Tab (string); `State` Variant = default (default / hover / pressed / active / disabled); `Focus ring` Boolean = false (true / false)
-- **anatomy**: Container → Tab/active/background; Label → Tab/{state}/text
-- **tokens** (light / dark): `--tab-default-text` #4b5563/#d1d5db; `--tab-active-text` #4f46e5/#a5b4fc; `--tab-active-background` #ffffff/#000000; `--tab-radius` 12px; `--tab-hover-background` #f9fafb/#1f2937; `--tab-hover-text` #000000/#ffffff; `--tab-pressed-background` #e5e7eb/#374151; `--tab-pressed-text` #000000/#ffffff; `--tab-disabled-text` #9ca3af/#6b7280
+- **anatomy**: Container → background/primary; Label → Tab/{state}/text
+- **tokens** (light / dark): `--tab-radius` 12px; `--tab-hover-background` #f9fafb/#1f2937; `--tab-pressed-background` #e5e7eb/#374151; `--tab-height` 48px
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. role="tablist" on the group, role="tab" with aria-selected on each, role="tabpanel" on content. Arrow keys move between tabs; Tab moves into the panel. Height 36 is below 44; keep 8px between tabs for touch.
 - **do**: Keep 2–6 tabs. Show counts in the label when helpful: "Draft (3)". Keep the selected Tab visible when the list scrolls.
 - **never**: Don't wrap tabs to two rows; scroll horizontally instead. Don't use Tabs to move to another page (use Nav item).
@@ -488,7 +480,7 @@ A link to a top-level page in the Sidebar. Use for: Dashboard, Courses, Students
 - **type**: 14 / 20 Medium
 - **properties**: `Label` Text = Nav item (string); `Icon` Instance swap = home (icon); `State` Variant = default (default / hover / pressed / active / disabled); `Focus ring` Boolean = false (true / false)
 - **anatomy**: Container → Nav item/{state}/background; Icon → Nav item/{state}/foreground; Label → Nav item/{state}/foreground
-- **tokens** (light / dark): `--nav-item-hover-background` #f9fafb/#1f2937; `--nav-item-active-background` #ffffff/#111827; `--nav-item-default-foreground` #4b5563/#d1d5db; `--nav-item-active-foreground` #4f46e5/#a5b4fc; `--nav-item-radius` 12px; `--nav-item-pressed-background` #e5e7eb/#374151; `--nav-item-disabled-foreground` #9ca3af/#6b7280
+- **tokens** (light / dark): `--nav-item-hover-background` #f9fafb/#1f2937; `--nav-item-active-background` #eef2ff/#1e1b4b; `--nav-item-active-foreground` #4f46e5/#a5b4fc; `--nav-item-radius` 12px; `--nav-item-pressed-background` #e5e7eb/#374151; `--nav-item-disabled-foreground` #9ca3af/#6b7280
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. Render as <a href>. The active item gets aria-current="page". Wrap the group in <nav aria-label="Main">.
 - **do**: Use the same icon for a page everywhere it appears. Mark exactly one item as active: the current page.
 - **never**: Don't nest Nav items more than one level. Don't use a Nav item for actions; it only moves between pages.
@@ -505,8 +497,8 @@ One step of a multi-step flow, with its number and title. Use for: Inside Steppe
 - **radius**: Step/radius → radius/full (indicator)
 - **type**: Number & Title 14/20 Semi Bold · Description 12/16 Regular
 - **properties**: `Number` Text = 1 (1–9); `Title` Text = Step title (string); `Description` Text = Description (string); `Show label` Boolean = true (true / false); `Show description` Boolean = true (true / false); `State` Variant = completed (completed / current / upcoming)
-- **anatomy**: Indicator → Step/indicator/*; Title → Step/title/text; Description → Step/description/text
-- **tokens** (light / dark): `--step-indicator-completed-background` #4f46e5/#818cf8; `--step-indicator-current-background` #e0e7ff/#312e81; `--step-indicator-upcoming-background` #f3f4f6/#1f2937; `--step-indicator-current-border` #a5b4fc/#a5b4fc; `--step-indicator-current-text` #4f46e5/#a5b4fc; `--step-indicator-upcoming-text` #4b5563/#d1d5db; `--step-indicator-icon` #ffffff/#000000; `--step-title-text` #000000/#ffffff; `--step-description-text` #4b5563/#d1d5db; `--step-radius` 999px
+- **anatomy**: Indicator → Step/indicator/*; Title → text/primary; Description → text/secondary
+- **tokens** (light / dark): `--step-indicator-completed-background` #4f46e5/#818cf8; `--step-indicator-current-background` #e0e7ff/#312e81; `--step-indicator-upcoming-background` #f3f4f6/#1f2937; `--step-indicator-current-border` #a5b4fc/#4f46e5; `--step-radius` 999px
 - **must**: Current step: aria-current="step". Completed state must also be announced in text (visually hidden "completed").
 - **do**: Keep titles to 1–2 words. Show the number until the step is completed, then a check.
 - **never**: Don't use Step outside Stepper. Don't write long titles; they truncate in the Stepper.
@@ -542,7 +534,6 @@ Main app navigation with logo, nav groups and the user row. Use for: Every app s
 - **type**: Name 16/24 Semi Bold · Section 12/16 Medium · Nav 14/20
 - **properties**: `User name` Text = Sanaz Kiani (string); `User role` Text = Instructor (string); `Active item` Variant = Dashboard (Dashboard / Courses / Students / Messages / Analytics / Earnings)
 - **anatomy**: Logo → Sidebar/logo/*; Navigation → Nav item/*; Spacer → —; User → Sidebar/user/*
-- **tokens** (light / dark): `--sidebar-background` #eef2ff/#1e1b4b; `--sidebar-logo-background` #4f46e5/#818cf8; `--sidebar-logo-icon` #ffffff/#000000
 - **must**: <nav aria-label="Main"> landmark. Settings icon in user row needs aria-label.
 - **do**: Pick the active page with the Active item variant. Keep the user block at the bottom and the logo at the top.
 - **never**: Don't detach to reorder items; edit the main component. Don't add more than ~7 Nav items.
@@ -593,8 +584,8 @@ A course summary with cover, status, title and stats. Use for: Dashboard, Course
 - **radius**: Course card/radius → radius/lg = 16
 - **type**: Title 16/24 Semi Bold · Meta 12/16 Regular
 - **properties**: `Title` Text = Course title (string); `Category` Text = Design (string); `Sessions` Text = 8 sessions (string); `Duration` Text = 4h 30m (string); `Students` Text = 0 students (string); `Cover` Slot = Status badge + icon (Badge, icon or illustration)
-- **anatomy**: Cover (slot) → Course card/cover/*; Category → Course card/category/text; Title → text/primary; Meta → Course card/meta/*; Footer → Course card/meta/*, Icon button/*
-- **tokens** (light / dark): `--course-card-cover-icon` #4f46e5/#a5b4fc; `--course-card-radius` 16px; `--course-card-category-text` #4f46e5/#a5b4fc
+- **anatomy**: Cover (slot) → Course card/cover/*; Category → text/brand; Title → text/primary; Meta → Course card/meta/*; Footer → Course card/meta/*, Icon button/*
+- **tokens** (light / dark): `--course-card-radius` 16px
 - **must**: Whole card is one link (title is the link text). Cover icon is decorative (aria-hidden).
 - **do**: Show real counts ("0 students" is fine for drafts). Keep cards in a grid with equal widths so titles line up.
 - **never**: Don't put buttons inside the card. Don't show more than 2 lines of title.
@@ -612,7 +603,7 @@ One session in a course outline, editable or read-only. Use for: Add sessions, P
 - **type**: Title 14/20 Semi Bold · Meta 12/16 Regular
 - **properties**: `Number` Text = 01 (2 digits); `Title` Text = Session title (string); `Meta` Text = Video · 12 min (type · duration); `Type icon` Instance swap = video (icon); `Show drag handle` Boolean = true; `Show actions` Boolean = true; `Show badge` Boolean = false
 - **anatomy**: Drag handle → icon/primary; Index → Session row/index/*; Text → text/primary, text/tertiary; Free preview badge → Badge/info/*; Actions → icon/primary
-- **tokens** (light / dark): `--session-row-index-background` #e0e7ff/#312e81; `--session-row-index-text` #4f46e5/#a5b4fc; `--session-row-radius` 12px
+- **tokens** (light / dark): `--session-row-radius` 999px
 - **must**: Drag handle needs a keyboard alternative (Move up / Move down buttons). Action icons need aria-labels ("Edit session 1").
 - **do**: Turn off drag handle and actions in Preview and Publish. Show the order number so drag and drop has a visible result.
 - **never**: Don't detach to hide parts; use the booleans. Don't show drag handles where the order cannot change.
@@ -715,8 +706,8 @@ A segmented semi-circle that shows one percentage, with the value and a caption 
 - **radius**: segment ends rounded
 - **type**: Value 30/36 Bold · Caption 12/16 Regular
 - **properties**: `Value` Text = 72% (0–100%); `Caption` Text = Avg. completion rate (string); `State` Variant = default (default / start / step 1 … step 9)
-- **anatomy**: Track → Gauge/track/background, Gauge/segment/length, Gauge/segment/width; Indicator → Gauge/indicator/background; Value → text/primary; Caption → text/tertiary
-- **tokens** (light / dark): `--gauge-track-background` #e5e7eb/#374151; `--gauge-indicator-background` #6366f1/#818cf8; `--gauge-segment-length` 24px; `--gauge-segment-width` 4px
+- **anatomy**: Track → surface/tertiary/default, Gauge/segment/length, Gauge/segment/width; Indicator → background/brand; Value → text/primary; Caption → text/tertiary
+- **tokens** (light / dark): `--gauge-segment-length` 24px; `--gauge-segment-width` 4px
 - **must**: Expose the value as text (role="img" with aria-label "Average course completion rate: 72%"); the ring is decorative. The indicator needs 3:1 against the track and the card. Respect prefers-reduced-motion.
 - **do**: Pair it with a dot legend that gives the counts behind the rate. Show the number in the middle; the arc is only a hint.
 - **never**: Don't show more than one value in a ring. Don't animate the Gauge every time the page scrolls; play it once.
@@ -733,8 +724,7 @@ Shows that something is loading when the wait time is unknown. Use for: Inside B
 - **radius**: none (ring)
 - **type**: none
 - **properties**: 
-- **anatomy**: Indicator → Spinner/foreground
-- **tokens** (light / dark): `--spinner-foreground` #000000/#ffffff
+- **anatomy**: Indicator → icon/primary
 - **must**: Give the busy region aria-busy="true" and a visually hidden text such as 'Loading'. Respect prefers-reduced-motion: slow the rotation or show a static ring.
 - **do**: Inside a Button, recolour it with the Button foreground token. Add a short label when the wait is longer than 1 s ("Loading courses…").
 - **never**: Don't show a Spinner for less than 300 ms; it only flickers. Don't use a Spinner when you can show a Skeleton of the content.
@@ -785,8 +775,8 @@ One month of a stacked bar chart with a tooltip on hover. Use for: Inside Bar ch
 - **radius**: Chart column/bar/radius → spacing/1 = 4
 - **type**: Tooltip 12/16 Medium
 - **properties**: `Primary value` Text = — (number); `Secondary value` Text = — (number); `State` Variant = default (default / hover / selected)
-- **anatomy**: Container → Chart column/secondary/{state}/background; Primary → Chart column/primary/default/background; Tooltip → Chart column/tooltip/background, text, radius, padding/horizontal, padding/vertical, swatch/size, swatch/radius
-- **tokens** (light / dark): `--chart-column-tooltip-background` #111827/#f3f4f6; `--chart-column-tooltip-text` #ffffff/#000000; `--chart-column-tooltip-radius` 8px; `--chart-column-tooltip-padding` 8px; `--chart-column-width` 32px; `--chart-column-primary-default-background` #6366f1/#818cf8; `--chart-column-secondary-default-background` #e0e7ff/#312e81; `--chart-column-secondary-hover-background` #c7d2fe/#3730a3; `--chart-column-bar-radius` 4px; `--chart-column-tooltip-gap` 6px; `--chart-column-tooltip-swatch-radius` 2px; `--chart-column-tooltip-swatch-size` 8px
+- **anatomy**: Container → Chart column/secondary/{state}/background; Primary → Chart column/primary/default/background; Tooltip → background/inverse, text, radius, padding/horizontal, padding/vertical, swatch/size, swatch/radius
+- **tokens** (light / dark): `--chart-column-tooltip-radius` 8px; `--chart-column-tooltip-padding` 8px; `--chart-column-width` 32px; `--chart-column-primary-default-background` #6366f1/#818cf8; `--chart-column-secondary-default-background` #e0e7ff/#312e81; `--chart-column-secondary-hover-background` #c7d2fe/#3730a3; `--chart-column-bar-radius` 4px; `--chart-column-tooltip-gap` 6px; `--chart-column-tooltip-swatch-radius` 2px; `--chart-column-tooltip-swatch-size` 8px
 - **must**: Columns are focusable buttons in code; focus shows the same tooltip as hover. The tooltip text is also in an accessible table.
 - **do**: Keep only one column selected. Use the active state for the current period only.
 - **never**: Don't resize the nested bar; resize the column itself. Don't add values on top of every column.
@@ -820,8 +810,8 @@ Linear progress with a known end, with an optional percentage label. Use for: Le
 - **radius**: Progress bar/radius → radius/full
 - **type**: Label 12/16 Medium
 - **properties**: `Label` Text = 72% (0–100%); `Show label` Boolean = true (true / false)
-- **anatomy**: Track → Progress bar/track/background, Progress bar/radius; Indicator → Progress bar/indicator/background; Label → text/secondary
-- **tokens** (light / dark): `--progress-bar-track-background` #e5e7eb/#374151; `--progress-bar-indicator-background` #6366f1/#818cf8; `--progress-bar-radius` 999px
+- **anatomy**: Track → surface/secondary/hover, Progress bar/radius; Indicator → background/brand; Label → text/secondary
+- **tokens** (light / dark): `--progress-bar-radius` 999px
 - **must**: role="progressbar" with aria-valuenow, aria-valuemin=0, aria-valuemax=100.
 - **do**: Round to whole percent. Show the percent next to the bar when the exact value matters.
 - **never**: Don't animate backwards. Don't use it for unknown waiting times (use Spinner).
@@ -856,7 +846,7 @@ KPI tile with a label, a big value and a helper line. Use for: Dashboard stats r
 - **type**: Label 14/20 Medium · Value 30/40 Bold · Helper 12/16 Regular
 - **properties**: `Label` Text = Active courses (string); `Value` Text = 6 (string); `Helper text` Text = 4 published · 2 drafts (string); `Show helper` Boolean = true (true / false); `Show action` Boolean = true (true / false); `Show icon` Boolean = false (true / false); `Icon` Instance swap = book (any icon); `Show trend` Boolean = false (true / false); `Delta` Text = +2 (string); `Period` Text = vs. last 30 days (string)
 - **anatomy**: Container → surface/primary/default, border/secondary, Stat card/radius; Header → text/secondary; Value → text/primary; Helper text → text/tertiary
-- **tokens** (light / dark): `--stat-card-radius` 16px; `--stat-card-icon-background` #eef2ff/#1e1b4b; `--stat-card-delta-text` #1d5128/#a4d2a5; `--stat-card-icon-foreground` #4f46e5/#a5b4fc
+- **tokens** (light / dark): `--stat-card-radius` 16px
 - **must**: Label and value are read together (e.g. a <dl>).
 - **do**: Keep values short (≤ 7 characters). Show the period ("vs. last 30 days") under the value.
 - **never**: Don't colour the value to show good or bad; use the helper text. Don't show more than one number per card.
@@ -874,7 +864,7 @@ Monthly stacked bar chart with summary, legend, axis and gridlines. Use for: Das
 - **type**: Value 24/36 Bold · Caption, ticks, months 12/16 Regular
 - **properties**: `Value` Text = 1,386 (string); `Caption` Text = — (string); `Show legend` Boolean = true (true / false)
 - **anatomy**: Summary → text/primary, text/tertiary; Chart area → border/secondary, radius, padding; Plot → Bar chart/grid/border, text/tertiary, Bar chart/axis/width
-- **tokens** (light / dark): `--bar-chart-grid-border` #a5b4fc/#a5b4fc; `--bar-chart-axis-width` 28px; `--bar-chart-container-radius` 16px; `--bar-chart-container-padding` 12px; `--bar-chart-plot-height` 144px
+- **tokens** (light / dark): `--bar-chart-axis-width` 28px; `--bar-chart-container-radius` 16px; `--bar-chart-container-padding` 12px; `--bar-chart-plot-height` 144px
 - **must**: Provide the data as a table or an accessible summary. Columns are reachable by keyboard.
 - **do**: Keep the 0–250 scale on the axis consistent with column heights. Highlight one bar (the current period) and keep the others neutral.
 - **never**: Don't place it in a card narrower than 600 px. Don't start the axis above zero.
@@ -891,8 +881,8 @@ Column labels row for a data table. Use for: Top of Activity table. Not for: Sec
 - **radius**: Table header/radius → radius/sm 8
 - **type**: 12/16 Semibold
 - **properties**: `Show course` Boolean = true (true / false); `Show progress` Boolean = true (true / false)
-- **anatomy**: Container → Table header/background, border/secondary, Table header/radius; Column labels → text/primary
-- **tokens** (light / dark): `--table-header-background` #e0e7ff/#312e81; `--table-header-radius` 8px
+- **anatomy**: Container → surface/brand/subtle/default, border/secondary, Table header/radius; Column labels → text/primary
+- **tokens** (light / dark): `--table-header-radius` 8px
 - **must**: Use <th scope="col">.
 - **do**: Mirror the column widths and gap of Table row exactly. Use short column names (one or two words).
 - **never**: Don't change one column width without changing Table row. Don't make header text bold and coloured at the same time.
@@ -926,8 +916,8 @@ Picks exactly one option from a short visible list. Use for: Course level, visib
 - **radius**: Radio/radius → radius/full
 - **type**: —
 - **properties**: `Checked` Variant = false (true / false); `State` Variant = default (default / hover / pressed / disabled); `Focus ring` Boolean = false (true / false)
-- **anatomy**: Container → Radio/{checked}/{state}/background, Radio/unchecked/{state}/border; Dot → Radio/dot/background, Radio/disabled/dot/background
-- **tokens** (light / dark): `--radio-checked-background` #4f46e5/#818cf8; `--radio-checked-hover-background` #4338ca/#818cf8; `--radio-checked-pressed-background` #3730a3/#a5b4fc; `--radio-unchecked-background` #ffffff/#000000; `--radio-unchecked-border` #d1d5db/#374151; `--radio-unchecked-hover-border` #9ca3af/#4b5563; `--radio-unchecked-pressed-background` #f3f4f6/#1f2937; `--radio-unchecked-pressed-border` #a5b4fc/#a5b4fc; `--radio-dot-background` #ffffff/#000000; `--radio-disabled-background` #e5e7eb/#374151; `--radio-disabled-border` #e5e7eb/#1f2937; `--radio-disabled-dot-background` #9ca3af/#6b7280; `--radio-radius` 999px
+- **anatomy**: Container → Radio/{checked}/{state}/background, Radio/unchecked/{state}/border; Dot → text/inverse, Radio/disabled/dot/background
+- **tokens** (light / dark): `--radio-checked-background` #4f46e5/#818cf8; `--radio-checked-hover-background` #4338ca/#818cf8; `--radio-checked-pressed-background` #3730a3/#a5b4fc; `--radio-unchecked-border` #e5e7eb/#374151; `--radio-unchecked-hover-border` #a5b4fc/#4f46e5; `--radio-unchecked-pressed-background` #f3f4f6/#1f2937; `--radio-unchecked-pressed-border` #818cf8/#818cf8; `--radio-disabled-background` #e5e7eb/#374151; `--radio-disabled-border` #e5e7eb/#374151; `--radio-disabled-dot-background` #9ca3af/#6b7280; `--radio-radius` 999px
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. Native <input type="radio"> in a <fieldset> with a <legend>. Arrow keys move and select inside the group; Tab enters/leaves the group. 20×20 is below 24×24; the label must be clickable.
 - **do**: Always show a group label and pre-select a sensible default. List options in a logical order (small to large, or by frequency).
 - **never**: Don't use a single Radio alone (use Checkbox). Don't use Radios for more than ~6 options (use a Select).
@@ -945,7 +935,7 @@ Compact filter or removable tag. Use for: Catalog filters (Design, Free), course
 - **type**: 14 / 20 Medium
 - **properties**: `Label` Text = Design (string); `Selected` Variant = false (true / false); `State` Variant = default (default / hover / pressed / disabled); `Leading icon` Boolean = false; `Leading icon swap` Instance swap = tag-01 (icon); `Remove` Boolean = false; `Focus ring` Boolean = false (true / false)
 - **anatomy**: Container → Chip/{selected}/{state}/background, Chip/{selected}/border; Leading icon → Chip/{selected}/foreground; Label → Chip/{selected}/foreground; Remove icon → Chip/{selected}/foreground
-- **tokens** (light / dark): `--chip-unselected-background` #ffffff/#000000; `--chip-unselected-border` #d1d5db/#374151; `--chip-unselected-foreground` #000000/#ffffff; `--chip-unselected-hover-background` #f9fafb/#1f2937; `--chip-unselected-pressed-background` #e5e7eb/#374151; `--chip-selected-background` #e0e7ff/#312e81; `--chip-selected-border` #a5b4fc/#a5b4fc; `--chip-selected-foreground` #4f46e5/#a5b4fc; `--chip-selected-hover-background` #c7d2fe/#3730a3; `--chip-selected-pressed-background` #c7d2fe/#3730a3; `--chip-disabled-background` #e5e7eb/#374151; `--chip-disabled-border` #e5e7eb/#1f2937; `--chip-disabled-foreground` #9ca3af/#6b7280; `--chip-radius` 999px
+- **tokens** (light / dark): `--chip-unselected-border` #e5e7eb/#374151; `--chip-unselected-hover-background` #f9fafb/#1f2937; `--chip-unselected-pressed-background` #e5e7eb/#374151; `--chip-selected-background` #e0e7ff/#312e81; `--chip-selected-border` #a5b4fc/#4f46e5; `--chip-selected-hover-background` #c7d2fe/#3730a3; `--chip-selected-pressed-background` #c7d2fe/#3730a3; `--chip-disabled-background` #e5e7eb/#374151; `--chip-disabled-border` #e5e7eb/#374151; `--chip-radius` 999px; `--chip-unselected-hover-border` #a5b4fc/#4f46e5
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. Filter chips: role="checkbox" or aria-pressed for Selected. Height 32 < 44: keep 8px gap between chips on touch.
 - **do**: Let chips wrap to new lines; show “+N” when space runs out. Show the selected state with the Selected variant, not a custom colour.
 - **never**: Don't use chips as primary actions. Don't mix filter and removable chips in one row.
@@ -962,8 +952,8 @@ One row inside a Menu. Use for: ⋯ actions on Course card, Select options, user
 - **radius**: Menu item/radius → radius/md
 - **type**: 14 / 20 Regular
 - **properties**: `Label` Text = Edit course (string); `Intent` Variant = default (default / danger); `State` Variant = default (default / hover / pressed / disabled); `Leading icon` Boolean = true; `Leading icon swap` Instance swap = pencil-edit-02 (icon); `Selected` Boolean = false; `Focus ring` Boolean = false (true / false)
-- **anatomy**: Container → Menu item/{intent}/{state}/background; Leading icon → Menu item/{intent}/foreground; Label → Menu item/{intent}/foreground; Selected icon → Menu item/selected/icon
-- **tokens** (light / dark): `--menu-item-default-foreground` #000000/#ffffff; `--menu-item-hover-background` #f9fafb/#1f2937; `--menu-item-pressed-background` #e5e7eb/#374151; `--menu-item-danger-foreground` #80281e/#ffb4a8; `--menu-item-danger-hover-background` #ffe9e6/#68160e; `--menu-item-danger-pressed-background` #ffd6d0/#80281e; `--menu-item-disabled-foreground` #9ca3af/#6b7280; `--menu-item-selected-icon` #4f46e5/#a5b4fc; `--menu-item-radius` 12px
+- **anatomy**: Container → Menu item/{intent}/{state}/background; Leading icon → Menu item/{intent}/foreground; Label → Menu item/{intent}/foreground; Selected icon → icon/brand
+- **tokens** (light / dark): `--menu-item-hover-background` #f9fafb/#1f2937; `--menu-item-pressed-background` #e5e7eb/#374151; `--menu-item-danger-hover-background` #ffe9e6/#68160e; `--menu-item-danger-pressed-background` #ffd6d0/#80281e; `--menu-item-radius` 12px
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. role="menuitem" (or role="option" with aria-selected in a Select). Arrow keys move, Enter selects, Esc closes and returns focus to the trigger.
 - **do**: Put the danger item last, after a Divider. Start labels with a verb ("Duplicate course").
 - **never**: Don't put more than ~8 items; group with Dividers. Don't put two danger items in one Menu.
@@ -998,8 +988,8 @@ Short hint on hover and keyboard focus. Use for: Icon-only buttons, chart values
 - **radius**: Tooltip/radius → radius/sm
 - **type**: 12 / 16 Medium
 - **properties**: `Label` Text = Completion rate this week (string); `Placement` Variant = top (top / bottom / start / end)
-- **anatomy**: Body → Tooltip/background; Label → Tooltip/foreground; Arrow → Tooltip/background
-- **tokens** (light / dark): `--tooltip-background` #111827/#f3f4f6; `--tooltip-foreground` #ffffff/#000000; `--tooltip-radius` 8px
+- **anatomy**: Body → background/inverse; Label → text/inverse; Arrow → background/inverse
+- **tokens** (light / dark): `--tooltip-radius` 8px
 - **must**: Show on hover AND focus; dismiss with Esc. Target gets aria-describedby; icon-only buttons still need aria-label. Touch has no hover: never hide required info in a tooltip.
 - **do**: Keep it under ~80 characters. Show it on hover and on keyboard focus.
 - **never**: Don't put links or buttons inside. Don't repeat the visible label in the Tooltip.
@@ -1017,7 +1007,7 @@ Inline navigation in text or next to a heading. Use for: Forgot password?, View 
 - **type**: md 14 / 20 Medium · sm 12 / 16 Medium
 - **properties**: `Label` Text = View all courses (string); `Size` Variant = md (md / sm); `State` Variant = default (default / hover / pressed / disabled); `Trailing icon` Boolean = false; `Trailing icon swap` Instance swap = arrow-up-right (icon); `Focus ring` Boolean = false (true / false)
 - **anatomy**: Label → Link/{state}/foreground; Trailing icon → Link/{state}/foreground
-- **tokens** (light / dark): `--link-default-foreground` #4f46e5/#a5b4fc; `--link-hover-foreground` #4f46e5/#a5b4fc; `--link-pressed-foreground` #000000/#ffffff; `--link-disabled-foreground` #9ca3af/#6b7280; `--link-radius` 4px
+- **tokens** (light / dark): `--link-radius` 4px
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. Render as <a href>; external links add a visually hidden “(opens in new tab)”. Inside body text, links must not rely on colour alone: underline them.
 - **do**: Use descriptive labels (not “click here”). Add the external icon when the link opens a new tab.
 - **never**: Don't style a Button as a Link. Don't use "click here" or bare URLs as the label.
@@ -1034,8 +1024,7 @@ Inline navigation in text or next to a heading. Use for: Forgot password?, View 
 - **radius**: none
 - **type**: Label 12 / 16 Medium
 - **properties**: `Orientation` Variant = horizontal (horizontal / vertical); `Label` Variant = false (true / false); `Label text` Text = or (string)
-- **anatomy**: Line → Divider/line/border; Label → Divider/label/text
-- **tokens** (light / dark): `--divider-line-border` #e5e7eb/#1f2937; `--divider-label-text` #6b7280/#9ca3af
+- **anatomy**: Line → border/secondary; Label → text/tertiary
 - **must**: Decorative by default (aria-hidden); use role="separator" only between real groups.
 - **do**: Let horizontal dividers fill their container. Use the Label variant to name a group ("or").
 - **never**: Don't stack dividers with borders. Don't use a Divider where gap or a Card border already separates.
@@ -1052,8 +1041,8 @@ Dialog over the page for a decision or a short task. Use for: Delete course, Pub
 - **radius**: Modal/radius → radius/lg
 - **type**: Title 18 Semi Bold · Description 14 Regular
 - **properties**: `Size` Variant = sm (sm / md); `Intent` Variant = default (default / danger); `Title` Text = Publish course (string); `Description` Text = … (string); `Show description` Boolean = true; `Show close` Boolean = true; `Content` Slot = — (any)
-- **anatomy**: Overlay → Modal/overlay/background; Container → background/primary, border/secondary; Header → text/primary, text/secondary; Content (Slot) → —; Footer → Button/*
-- **tokens** (light / dark): `--modal-radius` 16px; `--modal-overlay-background` #0f121a7a/#000000a3
+- **anatomy**: Overlay → background/overlay; Container → background/primary, border/secondary; Header → text/primary, text/secondary; Content (Slot) → —; Footer → Button/*
+- **tokens** (light / dark): `--modal-radius` 16px
 - **must**: role="dialog" aria-modal="true" labelled by the title. Focus moves in, is trapped, and returns to the trigger on close; Esc closes. Danger confirm names the action (“Delete course”).
 - **do**: Mobile: full width minus 16px. Put the main action on the right and Cancel next to it.
 - **never**: Don't open a Modal from a Modal. Don't use a Modal for information that can sit on the page.
@@ -1070,8 +1059,8 @@ Drop zone for one file. Use for: Course cover image, lesson video, handouts. Not
 - **radius**: File upload/radius → radius/lg
 - **type**: Title 14 Semi Bold · Helper 12 Medium
 - **properties**: `State` Variant = default (default / hover / drag-over / uploading / error / disabled); `Title` Text = Click to upload or drag and drop (string); `Helper text` Text = PNG or JPG · 1600×900 · max 5 MB (string)
-- **anatomy**: Container → File upload/{state}/background, File upload/{state}/border; Icon → File upload/icon, File upload/icon/background; Title → File upload/title/text; Helper text → File upload/helper/text, File upload/error/text; Progress → Progress bar/*
-- **tokens** (light / dark): `--file-upload-background` #ffffff/#000000; `--file-upload-border` #d1d5db/#374151; `--file-upload-hover-background` #f9fafb/#1f2937; `--file-upload-hover-border` #9ca3af/#4b5563; `--file-upload-drag-over-background` #e0e7ff/#312e81; `--file-upload-drag-over-border` #a5b4fc/#a5b4fc; `--file-upload-error-border` #e06f5f/#ff8a79; `--file-upload-error-text` #80281e/#ffb4a8; `--file-upload-disabled-background` #e5e7eb/#374151; `--file-upload-disabled-foreground` #9ca3af/#6b7280; `--file-upload-icon-background` #f3f4f6/#1f2937; `--file-upload-icon` #000000/#ffffff; `--file-upload-title-text` #000000/#ffffff; `--file-upload-helper-text` #4b5563/#d1d5db; `--file-upload-radius` 16px
+- **anatomy**: Container → File upload/{state}/background, File upload/{state}/border; Icon → File upload/icon, File upload/icon/background; Title → text/primary; Helper text → File upload/helper/text, text/error; Progress → Progress bar/*
+- **tokens** (light / dark): `--file-upload-hover-background` #f9fafb/#1f2937; `--file-upload-hover-border` #a5b4fc/#4f46e5; `--file-upload-drag-over-background` #e0e7ff/#312e81; `--file-upload-drag-over-border` #818cf8/#818cf8; `--file-upload-error-border` #e06f5f/#ff8a79; `--file-upload-disabled-background` #e5e7eb/#374151; `--file-upload-radius` 16px
 - **must**: A real <input type="file"> behind a <label>; keyboard Enter/Space opens the picker. Announce upload progress and errors with aria-live.
 - **do**: Always state the type and size limit before upload. Show the file row with name and size after upload.
 - **never**: Don't rely on drag and drop (mobile has none). Don't hide the error; say the type or size problem in the helper text.
@@ -1088,8 +1077,8 @@ Section that expands to show its content. Use for: Curriculum modules, FAQ. Not 
 - **radius**: Accordion/radius → radius/md
 - **type**: Title 14 Semi Bold · Meta 12 Medium
 - **properties**: `Expanded` Variant = false (true / false); `State` Variant = default (default / hover / disabled); `Title` Text = Module 1 · Research basics (string); `Meta` Text = 4 lessons · 32 min (string); `Show meta` Boolean = true; `Content` Slot = — (any); `Focus ring` Boolean = false (true / false)
-- **anatomy**: Header → Accordion/title/text, Accordion/meta/text, Accordion/icon; Content (Slot) → —; Divider → Accordion/border
-- **tokens** (light / dark): `--accordion-background` #ffffff/#000000; `--accordion-hover-background` #f9fafb/#1f2937; `--accordion-border` #e5e7eb/#1f2937; `--accordion-title-text` #000000/#ffffff; `--accordion-meta-text` #4b5563/#d1d5db; `--accordion-icon` #000000/#ffffff; `--accordion-disabled-foreground` #9ca3af/#6b7280; `--accordion-radius` 12px
+- **anatomy**: Header → text/primary, Accordion/meta/text, Accordion/icon; Content (Slot) → —; Divider → border/secondary
+- **tokens** (light / dark): `--accordion-hover-background` #f9fafb/#1f2937; `--accordion-radius` 12px
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. Header is a <button aria-expanded> controlling the content region.
 - **do**: Allow several open at once in curriculum. Show lesson count and time in the meta line.
 - **never**: Don't nest accordions. Don't hide content that most users need; show it open.
@@ -1107,7 +1096,7 @@ One page number in Pagination. Use for: Inside Pagination only. Not for: Standal
 - **type**: 14 / 20 Medium
 - **properties**: `Label` Text = 2 (string); `State` Variant = default (default / hover / pressed / active / disabled); `Focus ring` Boolean = false (true / false)
 - **anatomy**: Container → Page item/{state}/background; Label → Page item/{state}/foreground
-- **tokens** (light / dark): `--page-item-default-foreground` #4b5563/#d1d5db; `--page-item-hover-background` #f9fafb/#1f2937; `--page-item-pressed-background` #e5e7eb/#374151; `--page-item-active-background` #e0e7ff/#312e81; `--page-item-active-foreground` #4f46e5/#a5b4fc; `--page-item-disabled-foreground` #9ca3af/#6b7280; `--page-item-radius` 12px
+- **tokens** (light / dark): `--page-item-hover-background` #f9fafb/#1f2937; `--page-item-pressed-background` #e5e7eb/#374151; `--page-item-active-background` #e0e7ff/#312e81; `--page-item-radius` 12px
 - **must**: Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible. Active page: aria-current="page"; “…” is not focusable.
 - **do**: Keep min width 36 for 2–3 digit numbers. Mark the current page with the active state.
 - **never**: Don't show more than 7 items. Don't use Page items outside Pagination.
@@ -1158,8 +1147,8 @@ Shows where the page sits (Home › Courses › New course). The last item is th
 - **radius**: —
 - **type**: sm / medium
 - **properties**: 
-- **anatomy**: Items → Breadcrumb/*; Separator → Breadcrumb/separator
-- **tokens** (light / dark): `--breadcrumb-default-foreground` #4b5563/#d1d5db; `--breadcrumb-hover-foreground` #000000/#ffffff; `--breadcrumb-current-foreground` #000000/#ffffff; `--breadcrumb-separator` #374151/#9ca3af; `--breadcrumb-radius` 4px
+- **anatomy**: Items → Breadcrumb/*; Separator → icon/secondary
+- **tokens** (light / dark): `--breadcrumb-radius` 4px
 - **must**: <nav aria-label="Breadcrumb"> with an ordered list; separators aria-hidden.
 - **do**: Collapse the middle to “…” when deeper than 4. Start with the top-level section, not "Home", when the Sidebar already shows it.
 - **never**: Don't repeat the page title twice in a row. Don't use it on top-level pages.
@@ -1193,7 +1182,7 @@ One uploaded file attached to a form: icon, name, meta, status and a remove acti
 - **radius**: radius/md
 - **type**: Name 14/20 Medium · Meta 12/16 Regular
 - **properties**: `Name` Text = lesson-01-intro.mp4 (string); `Meta` Text = MP4 · 182 MB · Uploaded (string); `File icon` Instance swap = video (any icon); `Show status` Boolean = true (true / false); `Show remove` Boolean = true (true / false)
-- **anatomy**: Container → surface/primary/default, border/secondary; Icon container → File upload/icon/background, File upload/icon; Name → text/primary; Meta → text/secondary; Status → icon/success; Remove → Icon button/*
+- **anatomy**: Container → surface/primary/default, border/secondary; Icon container → File upload/icon/background, File upload/icon; Name → text/primary; Meta → text/secondary; Status → text/success; Remove → Icon button/*
 - **must**: The remove button has aria-label "Remove <file name>". Upload progress and errors are announced in a polite live region.
 - **do**: Show the real file name and size. Use one File item per file, under the File upload zone.
 - **never**: Don't hide the remove action while the form is still editable. Don't put several files in one row.
@@ -1210,13 +1199,141 @@ A daily trend for one metric: thin brand line, soft fading area, faint gridlines
 - **radius**: —
 - **type**: Value 24/32 Semibold · Caption 12/16 Regular · Axis 12/16 Regular
 - **properties**: `Value` Text = 1,124 (string); `Caption` Text = New enrollments · last 30 days (string); `State` Variant = default (default / hover)
-- **anatomy**: Summary → text/primary, text/tertiary; Grid → border/secondary; Y axis → Line chart/axis/width, text/tertiary; Area → Line chart/area/background; Line → Line chart/line/border, Line chart/line/width; Guide + Point → Line chart/guide/border, Line chart/point/background, Line chart/point/size
-- **tokens** (light / dark): `--line-chart-line-border` #a5b4fc/#a5b4fc; `--line-chart-line-width` 2px; `--line-chart-area-background` #e0e7ff/#312e81; `--line-chart-axis-width` 28px; `--line-chart-guide-border` #d1d5db/#374151; `--line-chart-point-background` #6366f1/#818cf8; `--line-chart-point-size` 8px
+- **anatomy**: Summary → text/primary, text/tertiary; Grid → border/secondary; Y axis → Line chart/axis/width, text/tertiary; Area → surface/brand/subtle/default; Line → border/brand, Line chart/line/width; Guide + Point → Line chart/guide/border, Line chart/point/background, Line chart/point/size
+- **tokens** (light / dark): `--line-chart-line-width` 4px; `--line-chart-axis-width` 28px; `--line-chart-point-size` 8px
 - **must**: Give the chart a text summary (role="img" + aria-label with the total and the trend). Offer the data as a table for screen readers. The line needs 3:1 against the card.
 - **do**: Show one metric per chart. Label the x axis sparsely (every 5 days on desktop, every other label on mobile). Use it for change over time with at least 5 points. Show the hover value with the guide line and point.
 - **never**: Don't use it for categories without an order (use Bar chart). Don't draw more than 2 lines in one chart.
 - **edge cases (Do / Don't, board `Line chart · Edge cases`)**: Do: {labels}. Don't: Don't pin light-mode colours on a dark surface; let the variable mode switch the tokens.
 - **limits**: No data yet: show the Empty state inside the card instead of a flat line. Mobile: X labels every other tick; the period select moves under the value. Hover is not available on touch: tap a point to show the Tooltip.
+
+### Choice card (Core, Figma 1992:19872, 3 variants)
+
+A large selectable card with an icon, a title and one line of description. Picks one option from a short set. Use for: Add session modal: choose Video, Article or Quiz. Not for: Many options or yes/no (use Radio or Toggle).
+
+- **size**: 260 × 118 (fills its grid cell, 2 × 2 in the modal)
+- **padding**: padding/lg 16
+- **gap**: icon → text 6 · title → description gap/2xs 4
+- **radius**: radius/lg = 16
+- **type**: Title 16/24 Semibold · Description 14/20 Regular
+- **properties**: `Title` Text = Video (string); `Description` Text = Video lesson (string); `Icon` Instance swap = video (any icon); `State` Variant = default (default / hover / selected)
+- **anatomy**: Container → surface/primary/default, border/primary, border/brand; Icon → surface/brand/medium/default, text/inverse; Title → text/primary; Description → text/secondary
+- **must**: Render as a radio group: each card is role="radio" inside role="radiogroup" with a group label. Arrow keys move between cards; selected state is also shown by the border, not colour alone. Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible.
+- **do**: Keep titles to one word and descriptions to one short line. Pre-select the most common option.
+- **never**: Don't put more than 4 cards in one group. Don't use it for navigation.
+- **limits**: Long description wraps to two lines and the cards in the row keep equal height. Mobile: the 2 × 2 grid becomes one column.
+
+### Option card (Core, Figma 1673:12209, 4 variants)
+
+A card that describes one way to start a task, with an icon, a title and a short description. Use for: Create course: pick how to start (Course, Session). Not for: Selecting among settings (use Choice card or Radio).
+
+- **size**: 260 × 118
+- **padding**: padding/lg 16
+- **gap**: gap/md 12
+- **radius**: radius/lg = 16
+- **type**: Title 16/24 Semibold · Description 14/20 Regular
+- **properties**: `Title` Text = Course (string); `Description` Text = Give your course a clear title and choose where it belongs. (string); `Tone` Variant = brand (brand / info); `State` Variant = default (default / hover)
+- **anatomy**: Container → background/primary, border/primary; Icon container → surface/brand/soft/default; Title → text/primary; Description → text/secondary
+- **must**: If the whole card is a link or button, give it one accessible name (the title). Keyboard focus shows the Focus ring (2px border/focus, 2px outside); in code use :focus-visible.
+- **do**: Use for two or three starting points.
+- **never**: Don't mix with Choice card in the same group.
+- **limits**: Description longer than two lines is cut with an ellipsis; keep it short.
+
+### Theme card (Core, Figma 2059:17159, 6 variants)
+
+A card with a mini preview of the app and a Radio. Chooses the colour theme. Use for: Settings › Appearance: Light, Dark, System. Not for: Any choice that has no visual preview (use Radio).
+
+- **size**: 228 × 128
+- **padding**: padding/sm 8
+- **gap**: gap/sm 10
+- **radius**: radius/lg = 16 (preview radius/md = 12)
+- **type**: Label 16/20 Medium
+- **properties**: `Theme` Variant = light (light / dark / system); `Selected` Variant = true (true / false)
+- **anatomy**: Container → border/primary, border/brand; Preview → background/primary, surface/*; Footer → Radio/*, text/primary
+- **must**: Each card is one radio of a radiogroup; the label is the theme name. Selection is shown by the Radio and the border.
+- **do**: Apply the theme immediately and remember it.
+- **never**: Don't add themes that the product does not support.
+- **limits**: System follows the device setting and updates when it changes.
+
+### Checklist item (Core, Figma 1289:9072, 2 variants)
+
+One row of a checklist that shows whether a step is done, with a short hint. Use for: Publish checklist before a course goes live (Title, category and level · Done). Not for: Navigation lists (use Nav item).
+
+- **size**: 320 × 50 (fills its parent)
+- **padding**: padding/sm 8
+- **gap**: gap/sm 10 · label → hint gap/2xs 4
+- **radius**: radius/md = 12
+- **type**: Label 12/16 · Hint 12/16
+- **properties**: `Label` Text = Title, category and level (string); `Hint` Text = Done (string); `Status` Variant = done (done / todo)
+- **anatomy**: Status icon → text/success; Label → text/primary; Hint → text/tertiary; Chevron → text/primary
+- **must**: Do not rely on the icon colour: the hint says Done or the missing item.
+- **do**: Put the not-done items where the person can act on them.
+- **never**: Don't hide the hint.
+- **limits**: Long label wraps; the status icon stays centred on the first line.
+
+### List item (Core, Figma 2065:15639, 1 variant)
+
+A single line with a leading icon, a label and an optional remove action. Use for: Short lists inside forms, e.g. lesson attachments and requirements. Not for: Rows with several fields (use Session row or Table row).
+
+- **size**: 400 × 24 (fills its parent)
+- **padding**: padding/s 4 vertical
+- **gap**: gap/sm 10
+- **radius**: —
+- **type**: 14/20 Medium
+- **properties**: `Label` Text = List item (string)
+- **anatomy**: Leading icon → text/success; Label → text/primary; Remove → text/primary
+- **must**: The remove button needs aria-label "Remove <label>".
+- **do**: Keep each item to one line.
+- **never**: Don't nest lists.
+- **limits**: Long label truncates with an ellipsis.
+
+### Notification item (Composite, Figma 2604:23681, 10 variants)
+
+One notification: a kind icon, a title, a detail line, a time and an unread dot. Use for: Notifications panel in the Topbar and the Notifications page (enrollment, message, review, payout, system). Not for: Transient feedback after an action (use Toast). Built from: Avatar-style icon container, Badge dot.
+
+- **size**: 360 × 64 (fills the panel)
+- **padding**: padding/lg 16 horizontal · padding/md 12 vertical
+- **gap**: gap/md 12 · title → detail gap/2xs 4
+- **radius**: icon container radius/md = 12
+- **type**: Title 14/20 Medium · Detail and time 12/16 Regular
+- **properties**: `Kind` Variant = enrollment (enrollment / message / review / payout / system); `Unread` Variant = false (true / false)
+- **anatomy**: Leading Icon → surface/{tone}/soft/default, text/{tone}; Title → text/primary; Detail → text/tertiary; Time → text/tertiary; Unread dot → background/brand
+- **must**: Unread is also announced (visually hidden text "Unread"), not only a dot. The row is one button or link.
+- **do**: Put the newest first and group by day.
+- **never**: Don't use for errors that block the user (use Alert).
+- **limits**: Long title truncates on one line; the full text is in the notification page. Empty list shows an Empty state.
+
+### Select (Core, Figma , 1 variant)
+
+A button that opens a listbox so the person picks one value. Looks the same on every operating system. Use for: Category, level, language and period pickers in forms and filters. Not for: Two or three options with room to show them (use Radio) or many options with search. Built from: Input, Menu, Menu item.
+
+- **size**: same field as Input (height 48, fills parent); list max height space/80 with scroll
+- **padding**: field: Input padding · option: padding/sm 8 · padding/md 12
+- **gap**: option gap/sm 10 · list offset spacing/2
+- **radius**: field Input/radius · list Menu/radius → radius/lg
+- **type**: 14/20 Regular · selected Semibold
+- **properties**: `Value` Text =  (string); `Placeholder` Text = Select… (string); `Invalid` Boolean = false (true / false); `Disabled` Boolean = false (true / false)
+- **anatomy**: Field → Input/*; Placeholder → text/tertiary; List → background/primary, border/primary, Menu/radius; Option → Menu item/*, text/brand
+- **must**: Button with aria-haspopup="listbox"; list is role="listbox", options role="option" with aria-selected. Enter, Space or ArrowDown open; arrows, Home, End and type-ahead move; Enter picks; Esc closes and returns focus.
+- **do**: Pre-select a sensible default or show a clear placeholder.
+- **never**: Don't use the native select; it looks different on each system.
+- **limits**: Many options: the list scrolls inside max height. Long label truncates with an ellipsis.
+
+### Date picker (Core, Figma , 1 variant)
+
+A field that opens a month calendar so the person picks one date. Use for: Publish date and schedule fields in Create course and Schedule. Not for: Typing a date from memory with no calendar, or ranges (not supported). Built from: Input, Icon button.
+
+- **size**: field like Input (height 48); popover at least space/80 wide
+- **padding**: popover padding/md 12
+- **gap**: gap/sm 10 · day grid spacing/1 4
+- **radius**: Menu/radius → radius/lg · day Menu item/radius → radius/md
+- **type**: Title 14/20 Semibold · days 14/20 · weekdays 12/16
+- **properties**: `Value` Text =  (yyyy-mm-dd); `Min` Text =  (yyyy-mm-dd); `Invalid` Boolean = false (true / false); `Disabled` Boolean = false (true / false)
+- **anatomy**: Field → Input/*; Header → text/primary, icon/primary; Weekdays → text/tertiary; Day → Button/filled/brand/default/background, text/inverse, text/disabled
+- **must**: Arrow keys move by day and week, PageUp/PageDown by month, Enter picks, Esc closes. Selected and today are not shown by colour alone (border and weight).
+- **do**: Show the format in the placeholder.
+- **never**: Don't allow dates in the past for publish dates.
+- **limits**: Out-of-month days are dimmed. Mobile: the popover is limited to the viewport width.
 
 ### Segment (usage only; spec, tokens and anatomy not documented here yet: see the `Segment · Documentation` board)
 
@@ -1227,15 +1344,15 @@ Use for: Inside TabsList only (Courses filter: All / Published / Draft). Not for
 
 ### 3.5 Stroke, opacity, layout
 
-Stroke: `--border-width-default` 1px, `--border-width-thick` 2px. Opacity: `--opacity-50` 0.5. Layout: `--layout-section-gap` 40px, `--layout-card-min-width` 160px, `--layout-course-card-min-width` 280px.
+Stroke: `--border-width-xs` 1px, `--border-width-sm` 2px, `--border-width-md` 4px. Opacity: `--opacity-50` 0.5. Layout: `--layout-section-gap` 40px, `--layout-card-min-width` 160px, `--layout-course-card-min-width` 280px.
 
 ## 6. Known issues (do not copy these patterns into new work)
 
-1. **Text contrast below 4.5:1** (medium). text/tertiary on background/secondary (light) = 4.39:1. Use text/tertiary only on white or card surfaces (background/primary, surface/primary/default). Fix proposed: Keep captions on white/card surfaces, or use text/secondary on gray and brand-soft surfaces.
-2. **Control borders below 3:1** (medium). border/primary/default on background/primary (light) = 1.47:1; border/primary/default on background/primary (dark) = 2.04:1. WCAG 1.4.11 asks 3:1 for the boundary of form controls. Fix proposed: Point border/primary/default one step darker (neutral/400 light, neutral/600 dark). Minor release.
+1. **Brand mode does not reach some brand tokens** (high). 2 semantic tokens alias colors/indigo/* directly instead of brand/*, so the 'red brand' mode leaves them indigo. Fix proposed: Re-alias each to the matching brand/* step.
+2. **Control borders below 3:1** (medium). border/primary on background/primary (light) = 1.19:1; border/primary on background/primary (dark) = 2.04:1. WCAG 1.4.11 asks 3:1 for the boundary of form controls. Fix proposed: Point border/primary one step darker (neutral/400 light, neutral/600 dark). Minor release.
 3. **Missing states (checked against the shared state matrix, section 1b)** (medium). Done in 3.0.0: Button loading, Input read-only, Checkbox pressed + indeterminate, Toggle hover + pressed, Tab and Nav item pressed + disabled (focus is a Boolean ring on all four). Still missing: Badge status names (draft/published → warning/success) and the Stepper axis ('state' = Default | basic info …) are pending API renames. Fix proposed: Add as variants one component at a time, each with its own state tokens (Component/type/priority/state/property).
 4. **Core families: what is still missing** (low). Built in 3.0.0 (2026-12-01): Radio, Chip, Menu item + Menu, Tooltip, Link, Divider, Modal, File upload, Accordion, Page item + Pagination, Breadcrumb item + Breadcrumb — each with a Documentation and a Usage examples board. Still not built: Slider (not needed yet), Date picker, multi-file upload, collapsed Sidebar. No shadows by design (owner decision 2026-12-01): Menu and Modal use a 1px border and surface tokens; not on the backlog. Fix proposed: Build only what the product needs, following the 8-step path in section 1c.
-5. **Naming leftovers** (low). TabsList uses nested instances named 'shadcn/TabsTrigger' and a camel-case set name; semantic icon/border (neutral/300 | neutral/100) mixes two categories in one name. Fix proposed: Rename to 'Tabs list' / 'Tab trigger'; rename icon/border to a border/* or icon/* role. Next minor.
+5. **Naming leftovers** (low). Two different components are both named TabsList (a 3-tab core set and a 6-tab composite); the TabsList trigger instances keep the 'shadcn/TabsTrigger' name. Semantic icon/* is now only icon/primary, icon/secondary, icon/brand and icon/card/icon (merged into text/* on 2026-12-16); text/Quaternary and icon/TERITIARY keep legacy casing. Fix proposed: Rename to 'Tabs list' / 'Tab trigger' and fix the casing in the next minor.
 
 ## 7. Change process and versioning
 
@@ -1243,6 +1360,6 @@ Stroke: `--border-width-default` 1px, `--border-width-thick` 2px. Opacity: `--op
 - PATCH: fix with no visual or API change (typo in token name inside Figma only, wrong binding). MINOR: backward-compatible addition (new variant, state, component, token). MAJOR: breaking change (rename/remove a CSS variable, remove a variant, change a public property such as Disabled, redesign).
 - Each release lists renames in `design-system/changes/<version>-*.md` (old name → new name, old CSS → new CSS).
 - Steps: 1 Request (problem, proposal, affected tokens/components) → 2 Impact & risk analysis (list dependents, choose version type, check contrast in both themes and brands) → 3 Change design and code together → 4 Owner review → 5 Changelog entry per component and system → 6 Publish Figma library + git tag + regenerate tokens.css, agent.md, docs site.
-- Current version: 3.0.0.
+- Current version: 3.1.0.
 - 2026-12-02 component-token slim: 362 → 297 component tokens; pass-through tokens on composites removed (bind the semantic token), Focus ring/* shared by Button and Icon button; see `design-system/changes/3.0.0-component-token-slim.md`.
 - 2026-12-01 cleanup (Figma only): 41 unused variables, the old backyard Button set and 362 hidden unused layers removed; see `design-system/changes/3.0.0-cleanup.md`. Never re-add a removed token without a use; never delete a token that is bound to a layer (also on backyard or inside instances of deleted mains) or aliased by another token.
