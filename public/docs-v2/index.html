@@ -861,6 +861,31 @@ pre.code { background: var(--chrome-code); padding: 16px; border-radius: var(--r
 .copy { font: inherit; font-size: 11.5px; border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 6px; padding: 2px 8px; cursor: pointer; font-family: var(--f-mono); }
 .ovgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
 .ovgrid a { text-decoration: none; color: inherit; }
+
+.tt-in { flex: 1; min-width: 240px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; font: inherit; background: var(--card); color: var(--ink); }
+.tt-in:focus-visible { outline: 2px solid var(--border-focus); }
+.tt-out { padding: 24px 0 8px; overflow-wrap: anywhere; font-family: var(--font-family); }
+.tt-w { display: flex; gap: 12px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 15px; } .tt-w code { min-width: 130px; font-weight: 400; } .tt-w span { color: var(--text-secondary); }
+.pg-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+.pg-l { font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-secondary); min-width: 54px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.seg button { border: 0; background: transparent; font: inherit; font-size: 12px; padding: 5px 12px; border-radius: 999px; cursor: pointer; color: var(--ink); }
+.seg button:hover { background: var(--background-secondary, #f3f3f3); }
+.seg button[aria-pressed="true"] { background: var(--night); color: var(--colors-white); }
+.seg button:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 1px; }
+.pg-stage { transition: width .2s; margin-inline: auto; max-width: 100%; }
+.pg-h { margin: 8px 0 0; font-size: 12px; color: var(--text-secondary); }
+.copied-toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--night); color: var(--colors-white); padding: 9px 16px; border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none; transition: .2s; z-index: 99; }
+.copied-toast.on { opacity: 1; transform: translate(-50%, 0); }
+.lbx { position: fixed; inset: 0; background: rgb(8 8 20 / .86); z-index: 98; display: none; overflow: auto; padding: 32px; cursor: zoom-out; }
+.lbx.on { display: block; }
+.lbx img { display: block; margin: 0 auto; max-width: none; width: min(100%, var(--lw, 1600px)); background: #fff; border-radius: 10px; }
+.lbx.fit img { width: min(100%, var(--lw)); }
+code, .mono, .semc, [data-copy] { cursor: copy; }
+.ovfilter { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 16px; }
+.ovfilter input { flex: 1; min-width: 200px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; font: inherit; background: var(--card); color: var(--ink); }
+.ovfilter input:focus-visible { outline: 2px solid var(--border-focus); }
+
 .ovc.hot { border-color: var(--border-brand); box-shadow: 0 0 0 1px var(--border-brand), 0 4px 14px rgb(0 0 0 / .06); }
 .ovc.hot .ovt::after { content: 'Most used'; margin-left: auto; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-brand); }
 .ovgrid .panel { padding: 14px; height: 100%; }
@@ -1998,14 +2023,20 @@ page('radius', 'Foundations', 'Radius', () => {
 
 page('typography', 'Foundations', 'Typography', () => {
   const sizes = DATA.tokens.filter(t => t.n.startsWith('size/'));
+  const W = DATA.tokens.filter(t => t.n.startsWith('weight/') && t.uses > 1);
   const L = ['leading/1','leading/2','leading/3','leading/4','leading/4','leading/5','leading/6','leading/7','leading/8'];
-  return `${head('Type', 'typography', 'Typography', 'Inter through the <code>font/family</code> token; the new font mode switches it to Roboto Mono. Text styles in Figma are named size/weight, e.g. base/semibold.')}
-  <div class="tbl"><table><thead><tr><th>Size</th><th>px</th><th>Leading</th><th>Sample</th></tr></thead><tbody>${sizes.slice(0, 9).map((t, i) => `<tr><td class="mono">${t.n}</td><td class="num">${t.r.default}</td><td class="mono">${L[i]} · ${T[L[i]].r.default}</td><td><span class="x" style="font-size:var(${t.css});line-height:var(${T[L[i]].css});font-weight:var(--weight-semibold)">Introduction to UI Design</span></td></tr>`).join('')}</tbody></table></div>
-  <div class="grid2">
-   <div class="panel"><h4>Larger sizes</h4>${sizes.slice(9).map(t => `${t.n.split('/')[1]} ${t.r.default}`).join(' · ')}</div>
-   <div class="panel"><h4>Weights</h4>${DATA.tokens.filter(t => t.n.startsWith('weight/')).map(t => `${t.n.split('/')[1]} ${t.r.default}`).join(' · ')}</div>
-   <div class="panel"><h4>Tracking</h4>${DATA.tokens.filter(t => t.n.startsWith('tracking/')).map(t => `${t.n.split('/')[1]} ${t.r.default}`).join(' · ')}</div>
-   <div class="panel"><h4>Semantic</h4>${DATA.tokens.filter(t => t.c === '✨ Semantic typography').map(t => `<code>${t.n}</code> ${esc(t.r.default)}`).join('<br>')}</div>
+  return `${head('Type', 'typography', 'Typography', 'One family: Inter, through the <code>font/family</code> token. Only the sizes and weights the site really uses are listed. Try your own text below; click any token to copy it.')}
+  <div class="tbl"><table><thead><tr><th>Size</th><th>px</th><th>Leading</th><th>Sample</th></tr></thead><tbody>${sizes.slice(0, 9).map((t, i) => !t.uses ? '' : `<tr><td class="mono">${t.n}</td><td class="num">${t.r.default}</td><td class="mono">${L[i]} · ${T[L[i]].r.default}</td><td><span class="x tt-s" style="font-size:var(${t.css});line-height:var(${T[L[i]].css});font-weight:var(--weight-semibold)">Introduction to UI Design</span></td></tr>`).join('')}</tbody></table></div>
+  <div class="tt panel" data-tt>
+   <div class="pg-bar"><span class="pg-l">Text</span><input id="ttext" class="tt-in" type="text" value="Introduction to UI design" aria-label="Sample text" maxlength="80"></div>
+   <div class="pg-bar"><span class="pg-l">Size</span><div class="seg" role="group">${sizes.filter(t => t.uses).map((t, i) => `<button type="button" data-tt-size="${t.css}|${T[L[sizes.indexOf(t)]].css}" data-sz="${t.n} ${t.r.default} / ${T[L[sizes.indexOf(t)]].r.default}" aria-pressed="${t.n === 'size/xl'}">${t.n.split('/')[1]} · ${t.r.default}</button>`).join('')}</div></div>
+   <div class="pg-bar"><span class="pg-l">Weight</span><div class="seg" role="group">${W.map(t => `<button type="button" data-tt-weight="${t.css}" data-wt="${t.n} ${t.r.default}" aria-pressed="${t.n === 'weight/semibold'}">${t.n.split('/')[1]} · ${t.r.default}</button>`).join('')}</div></div>
+   <div class="tt-out" id="ttout" style="font-size:var(--size-xl);line-height:var(--leading-4);font-weight:var(--weight-semibold)">Introduction to UI design</div>
+   <p class="pg-h" id="ttinfo"><code>size/xl</code> 20px / 28px · <code>weight/semibold</code> 600 · <code>family/sans</code> Inter</p>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+   <div class="panel"><h4>Weights used</h4>${W.map(t => `<div class="tt-w" style="font-weight:var(${t.css})"><code>${t.n}</code> ${t.r.default} <span>Aa Bb Cc 123</span></div>`).join('')}</div>
+   <div class="panel"><h4>Semantic</h4>${DATA.tokens.filter(t => t.c === '✨ Semantic typography' && t.n !== 'font/family').map(t => `<code>${t.n}</code> ${esc(t.r.default)}`).join('<br>')}<br><code>font/family</code> Inter</div>
   </div>
   ${H2('01', 'Styles used by components')}
   <div class="tbl"><table><tbody>${[['20 / 32 semibold', 'Topbar title'], ['16 / 24 semibold', 'Card and course titles, Sidebar name'], ['14 / 20 medium', 'Button, Input label, Tab, Nav item'], ['14 / 20 semibold', 'Step and session titles'], ['14 / 20 regular', 'Input value, descriptions'], ['12 / 16 medium', 'Badge, Avatar, section labels'], ['12 / 16 regular', 'Helper text, meta']].map(r => `<tr><td class="mono" style="width:180px">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>
@@ -2112,6 +2143,7 @@ page('explorer', 'Tools', 'Token explorer', () => `${head('Tools', 'explorer', '
 
 /* components overview */
 page('components', 'Components', 'All components', () => `<header class="band"><div class="eyebrow"><span>Components</span></div><h1 class="pt">Building blocks for every course screen</h1><p class="lede">${DATA.components.filter(c => c.kind === 'Core').length} core components do one job each. ${DATA.components.filter(c => c.kind !== 'Core').length} composites combine them once a pattern repeats in three or more places. The ${PRIO.length} most used in the site come first.</p></header>
+  <div class="ovfilter"><input id="cfilter" type="search" placeholder="Search components" aria-label="Search components" autocomplete="off"></div>
   ${['Most used', 'Core', 'Composite'].map(k => `${H2('', k + (k === 'Most used' ? '' : ' components'))}<div class="ovgrid${k === 'Most used' ? ' top' : ''}">${DATA.components.filter(c => k === 'Most used' ? PRIO.includes(c.name) : !PRIO.includes(c.name) && (c.kind === 'Core') === (k === 'Core')).map(c => `<div class="panel ovc${PRIO.includes(c.name) ? ' hot' : ''}"><div class="pv" aria-hidden="true" inert><div class="pvi">${ovPreview(c)}</div></div><div class="ovt"><a class="ovl" href="#c-${slug(c.name)}">${esc(c.name)}</a></div><p>${esc(c.summary)}</p></div>`).join('')}</div>`).join('')}`, DATA.components.length, 'core');
 const PRIO = ['Button', 'Input', 'Card', 'Badge', 'Avatar', 'Icon button', 'Toggle', 'Checkbox', 'Select', 'Nav item', 'Sidebar', 'Topbar', 'Course card', 'Empty state', 'Alert', 'Toast', 'Menu', 'Tooltip', 'Skeleton', 'Tab', 'TabsList'];
 const prioRank = n => { const i = PRIO.indexOf(n); return i < 0 ? 999 : i; };
@@ -2203,6 +2235,17 @@ function edgeLive(c) {
   return `<div class="le-grid ${LE_WIDE.includes(c.name) ? 'wide' : ''}">${P.map(([d, n]) => `<div class="le-pair${n ? '' : ' solo'}">${card('do', d[0], d[1])}${n ? card('dont', n[0], n[1]) : ''}</div>`).join('')}</div>`;
 }
 const CTABS = [['overview', 'Overview'], ['specs', 'Specs'], ['guidelines', 'Guidelines'], ['a11y', 'Accessibility']];
+
+/* ---------- interactive playground ---------- */
+function playground(c) {
+  let st = []; try { st = statesFor(c).slice(0, 14); } catch (_) {}
+  const seg = (attr, items, on) => `<div class="seg" role="group">${items.map(([v, l]) => `<button type="button" data-${attr}="${v}" aria-pressed="${v === on}">${l}</button>`).join('')}</div>`;
+  return `<div class="pg" data-c="${esc(c.name)}">
+  <div class="pg-bar"><span class="pg-l">State</span>${seg('pg-state', [['-1', 'Live'], ...st.map((s, i) => [String(i), esc(s[0])])], '-1')}</div>
+  <div class="pg-bar"><span class="pg-l">Theme</span>${seg('pg-theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], 'auto')}<span class="pg-l">Direction</span>${seg('pg-dir', [['ltr', 'LTR'], ['rtl', 'RTL']], 'ltr')}<span class="pg-l">Width</span>${seg('pg-w', [['100', 'Full'], ['768', 'Tablet'], ['375', 'Mobile']], '100')}</div>
+  <div class="stage dots ds pg-stage" aria-live="polite"><div class="pg-in">${liveFor(c)}</div></div>
+  <p class="pg-h">Live preview: hover, click and use the keyboard. Pick a state to see it frozen.</p></div>`;
+}
 function hasEdge(c) { return !!(c.edgeDo.length || gfig('edge', c, '') || EDGE_LIVE[c.name]); }
 function edgeBlock(c) {
   return `${gfig('edge', c, '') ? `<p>Every edge case from the Figma board <b>${esc(c.name)} · Edge cases</b>: the Do card shows the right handling; where a case can be broken on purpose, a Don't card sits next to it.</p>` : EDGE_LIVE[c.name] ? '<p>Each pair is drawn live with the same tokens as Figma, so it follows the Modes switch. The Do card shows the right handling; the Don\'t card breaks it on purpose.</p>' : '<p>No separate edge-case board in Figma yet; the rules below come from the component spec.</p>'}
@@ -2219,7 +2262,7 @@ function compPage(c) {
   <nav class="ctabs" role="tablist" aria-label="${esc(c.name)} sections">${CTABS.map(([k, l]) => `<a role="tab" href="${base}/${k}" aria-selected="${k === tab}">${l}</a>`).join('')}</nav>`;
   const panels = {
     overview: () => `<h2 id="overview">Overview</h2>
-  <div class="stage dots ds">${liveFor(c)}</div>
+  ${playground(c)}
   <div class="grid2" style="margin-top:12px"><div class="panel"><h4>Use for</h4>${esc(c.use)}</div><div class="panel"><h4>Don't use for</h4>${esc(c.avoid)}</div></div>
   <h2 id="states">States</h2>
   <p>Left: Light. Right: Dark. Both follow the Brand, Neutral, Radius and Font switches.</p>
@@ -2303,6 +2346,61 @@ page('versioning', 'Process', 'Versioning & changes', () => `<header class="band
   </tbody></table></div>
   <h2>Pending proposals</h2>
   <div class="tbl"><table><thead><tr><th>Proposal</th><th>Type</th><th>Source</th></tr></thead><tbody>${DATA.findings.map((f, i) => `<tr><td>${esc(f.title)}</td><td>${/major/i.test(f.fix) ? 'major' : /minor/i.test(f.fix) ? 'minor' : 'patch'}</td><td><a href="#audit">Audit #${i + 1}</a></td></tr>`).join('')}</tbody></table></div>`);
+
+/* ---------- interactivity (delegated) ---------- */
+(function () {
+  const toast = document.createElement('div'); toast.className = 'copied-toast'; toast.setAttribute('role', 'status'); document.body.appendChild(toast);
+  let tt; const say = m => { toast.textContent = m; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1400); };
+  const copy = s => { try { navigator.clipboard.writeText(s).then(() => say('Copied ' + (s.length > 40 ? s.slice(0, 40) + '…' : s)), () => say('Copy not allowed here')); } catch (_) { say('Copy not allowed here'); } };
+  const lbx = document.createElement('div'); lbx.className = 'lbx'; lbx.innerHTML = '<img alt="">'; document.body.appendChild(lbx);
+  lbx.addEventListener('click', () => lbx.classList.remove('on'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lbx.classList.remove('on'); });
+  const setPressed = (b, g) => { b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+  document.addEventListener('click', e => {
+    const T = e.target;
+    /* playground controls */
+    const pg = T.closest('.pg'); 
+    if (pg) {
+      const stage = pg.querySelector('.pg-stage'), inn = pg.querySelector('.pg-in'), comp = DATA.components.find(x => x.name === pg.dataset.c);
+      const b = T.closest('.seg button');
+      if (b) {
+        setPressed(b);
+        if ('pgState' in b.dataset) { const i = +b.dataset.pgState; inn.innerHTML = i < 0 ? liveFor(comp) : statesFor(comp)[i][1]; }
+        if ('pgTheme' in b.dataset) { if (b.dataset.pgTheme === 'auto') stage.removeAttribute('data-fix-theme'); else stage.setAttribute('data-fix-theme', b.dataset.pgTheme); }
+        if ('pgDir' in b.dataset) stage.setAttribute('dir', b.dataset.pgDir);
+        if ('pgW' in b.dataset) stage.style.width = b.dataset.pgW === '100' ? '' : b.dataset.pgW + 'px';
+        return;
+      }
+      const stageHit = T.closest('.pg-in');
+      if (stageHit) {
+        const pi = T.closest('.x-pi'); if (pi && !pi.disabled) { pi.parentElement.querySelectorAll('.x-pi').forEach(x => x.removeAttribute('aria-current')); pi.setAttribute('aria-current', 'page'); pi.classList.add('is-active'); return; }
+        const sel = T.closest('.x-sel .bt'); if (sel && !sel.disabled) { const w = sel.parentElement; const open = sel.getAttribute('aria-expanded') === 'true'; sel.setAttribute('aria-expanded', !open); let ul = w.querySelector('ul'); if (open && ul) ul.remove(); else if (!open && !ul) { w.insertAdjacentHTML('beforeend', '<ul role="listbox"><li class="on act" role="option" aria-selected="true">Beginner</li><li role="option">Intermediate</li><li role="option">Advanced</li></ul>'); } return; }
+        const lo = T.closest('.x-sel li'); if (lo) { const w = lo.closest('.x-sel'); w.querySelector('.bt span').textContent = lo.textContent; w.querySelector('.bt').classList.remove('ph'); w.querySelector('ul').remove(); w.querySelector('.bt').setAttribute('aria-expanded', 'false'); return; }
+      }
+    }
+    /* copy tokens and code */
+    const tok = T.closest('[data-tok]'); if (tok && !T.closest('#tokpanel')) { const d = T.closest('[data-tok]').dataset.tok; if (e.altKey || e.metaKey) { copy(d); } }
+    const cd = T.closest('code, .mono'); if (cd && !T.closest('a, button, input') && cd.textContent.trim().length > 1 && cd.textContent.length < 160) copy(cd.textContent.trim());
+    /* zoom guideline images */
+    const im = T.closest('.gfig a'); if (im && !e.metaKey && !e.ctrlKey) { e.preventDefault(); const g = im.querySelector('img'); lbx.querySelector('img').src = g.src; lbx.style.setProperty('--lw', g.naturalWidth + 'px'); lbx.classList.add('on'); }
+  });
+
+  /* typography tester */
+  const ttApply = () => {
+    const o = document.getElementById('ttout'); if (!o) return;
+    const sz = document.querySelector('[data-tt-size][aria-pressed="true"]'), wt = document.querySelector('[data-tt-weight][aria-pressed="true"]'); if (!sz || !wt) return;
+    const [s, l] = sz.dataset.ttSize.split('|'); o.style.fontSize = `var(${s})`; o.style.lineHeight = `var(${l})`; o.style.fontWeight = `var(${wt.dataset.ttWeight})`;
+    const [sn, ...r] = sz.dataset.sz.split(' '); const [wn, wv] = wt.dataset.wt.split(' ');
+    document.getElementById('ttinfo').innerHTML = `<code>${sn}</code> ${r.join(' ')} · <code>${wn}</code> ${wv} · <code>family/sans</code> Inter`;
+  };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-tt-size],[data-tt-weight]'); if (!b) return; setPressed(b); ttApply(); });
+  document.addEventListener('input', e => { if (e.target.id === 'ttext') { const o = document.getElementById('ttout'); o.textContent = e.target.value || ' '; document.querySelectorAll('.tt-s').forEach(x => x.textContent = e.target.value || ' '); } });
+  /* component search on the All components page */
+  document.addEventListener('input', e => {
+    const i = e.target.closest('#cfilter'); if (!i) return; const q = i.value.trim().toLowerCase();
+    document.querySelectorAll('#view .ovc').forEach(c => { c.style.display = !q || c.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+  });
+})();
 /* ---------- router ---------- */
 const DEST = [
   { k: 'home', label: 'Home', icon: 'home', ids: ['overview', 'whats-new', 'usage'] },
