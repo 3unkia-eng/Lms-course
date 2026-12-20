@@ -6,6 +6,17 @@ import { photoFor } from '../components/core';
  * localStorage as a small data URL, and shown wherever the account avatar appears (Topbar, Sidebar, Settings).
  */
 const KEY = 'lms-profile-photo:v1';
+
+/** `?reset=profile` (e.g. .../Lms-course/?reset=profile) clears the saved photo, profile details and payout, back to the sample account. */
+try {
+  const url = new URL(window.location.href);
+  if (url.searchParams.get('reset') === 'profile') {
+    ['lms-profile-photo:v1', 'lms-profile:v1', 'lms-payout:v1'].forEach((k) => localStorage.removeItem(k));
+    url.searchParams.delete('reset');
+    window.history.replaceState(null, '', url.toString());
+  }
+} catch { /* no storage: nothing to clear */ }
+
 const DETAILS_KEY = 'lms-profile:v1';
 export interface Profile { name: string; email: string; headline: string; bio: string; language: string }
 const DEFAULT_PROFILE: Profile = {
