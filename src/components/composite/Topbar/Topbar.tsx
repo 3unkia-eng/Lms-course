@@ -1,9 +1,10 @@
+import { useOwnPhoto } from '../../../data/profilePhoto';
 import { useEffect, useRef, useState } from 'react';
 import { Bell, Close as MenuClose, Search } from '../../icons';
 import { CircleHelp, LogOut, Menu as MenuIcon, Settings, User } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { GlobalSearch } from '../../../features/search/GlobalSearch';
-import { Avatar, photoFor, Breadcrumb, IconButton, Menu, NotificationItem, type Crumb } from '../../core';
+import { Avatar, Breadcrumb, IconButton, Menu, NotificationItem, type Crumb } from '../../core';
 import { useNotifications } from '../../../data/notifications';
 import { notificationVisual } from '../../../data/notificationVisual';
 import { useToast } from '../../../app/toast';
@@ -25,6 +26,7 @@ export interface TopbarProps {
 }
 
 export function Topbar({ showSearch = true, breadcrumb, onNavigate, onMenu }: TopbarProps) {
+  const ownPhoto = useOwnPhoto();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const toast = useToast();
@@ -104,7 +106,7 @@ export function Topbar({ showSearch = true, breadcrumb, onNavigate, onMenu }: To
         ]}
         trigger={(p) => (
           <button {...p} type="button" className="lms-topbar__avatar-btn" aria-label="Account menu">
-            <Avatar name="Sanaz Kiani" src={photoFor('Sanaz Kiani')} size="lg" />
+            <Avatar name="Sanaz Kiani" src={ownPhoto} size="lg" />
           </button>
         )}
       />

@@ -1,0 +1,41 @@
+import { useSyncExternalStore } from 'react';
+import { photoFor } from '../components/core';
+
+/**
+ * The signed-in instructor's profile photo. Chosen in Settings › Profile (camera button), kept in
+ * localStorage as a small data URL, and shown wherever the account avatar appears (Topbar, Sidebar, Settings).
+ */
+const KEY = 'lms-profile-photo:v1';
+const listeners = new Set<() => void>();
+const read = () => { try { return localStorage.getItem(KEY) ?? undefined; } catch { return undefined; } };
+let current = read();
+
+function subscribe(fn: () => void) { listeners.add(fn); return () => { listeners.delete(fn); }; }
+
+/** Photo of the signed-in person: their chosen photo, else the default one. */
+export function useOwnPhoto(): string | undefined {
+  const own = useSyncExternalStore(subscribe, () => current);
+  return own ?? photoFor('Sanaz Kiani');
+}
+
+/** Shrinks the picked image to 256px (square crop) so it fits in localStorage, then saves and shows it everywhere. */
+export function setOwnPhoto(file: File): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const size = 256;
+      const side = Math.min(img.width, img.height);
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = size;
+      canvas.getContext('2d')!.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+      URL.revokeObjectURL(url);
+      current = canvas.toDataURL('image/jpeg', 0.85);
+      try { localStorage.setItem(KEY, current); } catch { /* storage full: still shown this session */ }
+      listeners.forEach((l) => l());
+      resolve();
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Could not read the image')); };
+    img.src = url;
+  });
+}
