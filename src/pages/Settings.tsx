@@ -7,7 +7,7 @@ import { useSearchParams } from 'react-router-dom';
 import { AppShell } from '../components/composite';
 import { Avatar, Button, Card, Input, RadioGroup, Tabs, Toggle } from '../components/core';
 import { useToast } from '../app/toast';
-import { saveProfile, setOwnPhoto, useOwnPhoto, useProfile } from '../data/profilePhoto';
+import { saveProfile, savePayout, setOwnPhoto, useOwnPhoto, usePayout, useProfile } from '../data/profilePhoto';
 import { LANGUAGES } from '../data/types';
 import './pages.css';
 import './pages-extra.css';
@@ -47,9 +47,11 @@ export default function Settings() {
   const [language, setLanguage] = useState(saved.language);
   const profileDirty = name.trim() !== saved.name || email.trim() !== saved.email || headline.trim() !== saved.headline || bio.trim() !== saved.bio || language !== saved.language;
   const [notify, setNotify] = useState<Record<string, boolean>>({ enroll: true, messages: true, reviews: true, payouts: true, digest: false });
-  const [method, setMethod] = useState('bank');
-  const [account, setAccount] = useState('DE89 3704 0044 0532 0130 00');
-  const [schedule, setSchedule] = useState('biweekly');
+  const savedPayout = usePayout();
+  const [method, setMethod] = useState(savedPayout.method);
+  const [account, setAccount] = useState(savedPayout.account);
+  const [schedule, setSchedule] = useState(savedPayout.schedule);
+  const payoutDirty = method !== savedPayout.method || account.trim() !== savedPayout.account || schedule !== savedPayout.schedule;
 
   const nameError = name.trim() ? undefined : 'Enter your name';
   const emailError = /^\S+@\S+\.\S+$/.test(email) ? undefined : 'Enter an email like name@example.com';
@@ -167,12 +169,12 @@ export default function Settings() {
         )}
         {tab === 'payouts' && (
           <Card title="Payout method" description="Where we send your earnings.">
-            <form className="stack" onSubmit={(e) => { e.preventDefault(); if (account.trim()) save('Payout settings'); }}>
+            <form className="stack" onSubmit={(e) => { e.preventDefault(); if (payoutDirty && account.trim()) { if (saveResult !== 'fails') savePayout({ method, account, schedule }); save('Payout settings'); } }}>
               <Input label="Method" value={method} onChange={setMethod} options={[{ value: 'bank', label: 'Bank transfer (IBAN)' }, { value: 'paypal', label: 'PayPal' }]} />
               <Input label={method === 'bank' ? 'IBAN' : 'PayPal email'} value={account} onChange={setAccount} error={account.trim() ? undefined : 'This field is required'} />
               <Input label="Schedule" value={schedule} onChange={setSchedule} options={[{ value: 'biweekly', label: 'Every 2 weeks' }, { value: 'monthly', label: 'Monthly' }, { value: 'manual', label: 'Only when I withdraw' }]} />
               <div className="form-actions">
-                <Button type="submit" disabled={!account.trim()}>Save payout settings</Button>
+                <Button type="submit" disabled={!payoutDirty || !account.trim()}>Save payout settings</Button>
               </div>
             </form>
           </Card>
