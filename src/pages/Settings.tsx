@@ -1,12 +1,13 @@
 import { usePrototype, type ThemeMode } from '../data/prototype';
 import { useDemoControl, failOption } from '../data/demo';
 import { cx } from '../lib/cx';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Camera } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { AppShell } from '../components/composite';
-import { Avatar, photoFor, Button, Card, Input, RadioGroup, Tabs, Toggle } from '../components/core';
+import { Avatar, Button, Card, Input, RadioGroup, Tabs, Toggle } from '../components/core';
 import { useToast } from '../app/toast';
+import { setOwnPhoto, useOwnPhoto } from '../data/profilePhoto';
 import { LANGUAGES } from '../data/types';
 import './pages.css';
 import './pages-extra.css';
@@ -32,8 +33,7 @@ const NOTIFY = [
 export default function Settings() {
   const toast = useToast();
   const fileInput = useRef<HTMLInputElement>(null);
-  const [photo, setPhoto] = useState<string>();
-  useEffect(() => () => { if (photo) URL.revokeObjectURL(photo); }, [photo]);
+  const photo = useOwnPhoto();
   const { settings, set } = usePrototype();
   const [params, setParams] = useSearchParams();
   const tab = (TABS.includes(params.get('tab') as Tab) ? params.get('tab') : 'profile') as Tab;
@@ -71,9 +71,9 @@ export default function Settings() {
             <form className="stack" onSubmit={(e) => { e.preventDefault(); if (!nameError && !emailError) save('Profile'); }}>
               <div className="settings-avatar">
                 <span className="settings-avatar__frame">
-                  <Avatar name={name || 'S K'} src={photo ?? photoFor('Sanaz Kiani')} size="lg" />
+                  <Avatar name={name || 'S K'} src={photo} size="lg" />
                   <button type="button" className="settings-avatar__camera" aria-label="Change profile photo" onClick={() => fileInput.current?.click()}><Camera aria-hidden /></button>
-                  <input ref={fileInput} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) setPhoto(URL.createObjectURL(f)); e.target.value = ''; }} />
+                  <input ref={fileInput} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) setOwnPhoto(f).then(() => toast.show({ tone: 'success', message: 'Profile photo updated.' }), () => toast.show({ tone: 'error', message: 'Couldn’t use that image. Try another file.' })); e.target.value = ''; }} />
                 </span>
               </div>
               <div className="field-row">
