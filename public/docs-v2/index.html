@@ -2245,17 +2245,9 @@ const CTABS = [['overview', 'Overview'], ['specs', 'Specs'], ['guidelines', 'Gui
 
 /* ---------- interactive playground ---------- */
 function playground(c) {
-  let st = []; try { st = statesFor(c).slice(0, 14); } catch (_) {}
-  const seg = (attr, items, on) => `<div class="seg" role="group">${items.map(([v, l]) => `<button type="button" data-${attr}="${v}" aria-pressed="${v === on}">${l}</button>`).join('')}</div>`;
   return `<div class="pg" data-c="${esc(c.name)}">
-  <div class="pg-tools">
-   <label class="pg-f"><span class="pg-l">State</span><select class="pg-sel" data-pg-statesel aria-label="State">${[['-1', 'Interactive'], ...st.map((s, i) => [String(i), esc(s[0])])].map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
-   <span class="pg-f"><span class="pg-l">Theme</span>${seg('pg-theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], 'auto')}</span>
-   <span class="pg-f"><span class="pg-l">Direction</span>${seg('pg-dir', [['ltr', 'LTR'], ['rtl', 'RTL']], 'ltr')}</span>
-   <span class="pg-f"><span class="pg-l">Width</span>${seg('pg-w', [['100', 'Full'], ['768', 'Tablet'], ['375', 'Mobile']], '100')}</span>
-  </div>
-  <div class="stage dots ds pg-stage" aria-live="polite"><div class="pg-in">${liveFor(c)}</div></div>
-  <p class="pg-h">Interactive preview: hover, click and use the keyboard. Pick a state to freeze it.</p></div>`;
+  <div class="stage dots ds pg-stage"><div class="pg-in">${liveFor(c)}</div></div>
+  <p class="pg-h">Live preview: hover and click to try it.</p></div>`;
 }
 function hasEdge(c) { return !!(c.edgeDo.length || gfig('edge', c, '') || EDGE_LIVE[c.name]); }
 function edgeBlock(c) {
