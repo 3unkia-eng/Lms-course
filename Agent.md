@@ -212,6 +212,10 @@ URL presets for test scripts: `?scenario=offline`, `loading`, `load-error`, `ses
 - Rollback: Vercel → Deployments → pick the last good one → Promote to Production (instant). Or `git revert` the bad commit on a branch and merge.
 - Backups: the code lives in three places (GitHub, Vercel's immutable deployments, GitHub Pages). Design tokens live in Figma (version history) and in `tokens/tokens.json`. Participant data is only in each browser's `localStorage`, so there is nothing server-side to back up.
 
+## 10b. Welcome message and guided tour (2026-12-20, code only, no Figma frame)
+
+`src/features/tour/` (TourProvider, TourCoachmark, steps.ts, tour.css). First visit to the Dashboard shows a welcome Dialog (Start tour / Maybe later); the choice is remembered in localStorage `lms-tour:v1`, so it appears once. The tour has 5 coachmark steps (New course, Basic info, Course details, Add sessions, Publish) with step counter, Back / Next, close (X, Esc, Skip tour) and a congratulations Dialog with confetti at the end. Targets are found by `data-tour="new-course"` / `data-tour="publish"` and the `#section-*` ids. Restart: account menu › Take the tour, Demo panel › Guided tour. The welcome is skipped when the URL asks for a demo scenario (`?scenario=`, `?demo=`, `?panel=on`). Adding a step: edit `steps.ts` only.
+
 ## 11. Demo panel (standing rule from Sani, 2026-12-16)
 
 The Demo panel (visible by default, `?panel=off` hides; floating button bottom right, `src/app/DemoPanel.tsx`) shows every state of every screen. **Whenever a section, page, dialog or state is added or changed, the demo MUST be updated in the same PR, and the new part must work in it.**

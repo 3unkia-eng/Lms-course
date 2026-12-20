@@ -70,7 +70,7 @@ export default function Dashboard() {
   const isNew = live.length === 0;
 
   const createButton = (full = false) => (
-    <Button leadingIcon={<Plus />} onClick={start} fullWidth={full}>{isNew ? 'Create course' : 'New course'}</Button>
+    <Button data-tour="new-course" leadingIcon={<Plus />} onClick={start} fullWidth={full}>{isNew ? 'Create course' : 'New course'}</Button>
   );
 
   /** Stats + charts. `fresh` = new instructor: stats show "—" and the first-course card replaces the charts. */
