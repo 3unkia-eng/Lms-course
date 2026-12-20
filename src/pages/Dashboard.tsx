@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useProfile } from '../data/profilePhoto';
 import { Banknote, BookOpen, GraduationCap, PlayCircle, Plus, Users } from '../components/icons';
 import { Link, useNavigate } from 'react-router-dom';
 import { ActionBar, AppShell } from '../components/composite';
@@ -62,6 +63,7 @@ export function Stat({ title, value, icon, trend, caption, to }: { title: string
 }
 
 export default function Dashboard() {
+  const firstName = useProfile().name.split(/\s+/)[0] || 'there';
   const { courses } = useStore();
   const start = useStartCourse();
   const live = courses.filter((c) => c.status !== 'archived' && c.title.trim());
@@ -109,7 +111,7 @@ export default function Dashboard() {
 
   return (
     <AppShell
-      title={isNew ? 'Welcome, Sanaz.' : 'Welcome back, Sanaz.'}
+      title={isNew ? `Welcome, ${firstName}.` : `Welcome back, ${firstName}.`}
       subtitle={isNew ? 'Let’s set up your first course.' : undefined}
       showTitle
       breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Dashboard' }]}
