@@ -120,6 +120,8 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .share { display: flex; flex-direction: column; gap: var(--gap-lg); margin: 0; padding: 0; list-style: none; }
 .share li { display: flex; flex-direction: column; gap: var(--gap-xs); }
 .share__top { display: flex; justify-content: space-between; gap: var(--gap-md); font-size: var(--size-sm); line-height: var(--leading-2); }
+.share__top { align-items: center; }
+.share__title { display: flex; align-items: center; gap: var(--gap-sm); min-width: 0; }
 .share__name { color: var(--text-primary); font-weight: var(--weight-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .share__value { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .rating { display: inline-flex; align-items: center; gap: var(--gap-2xs); }
@@ -135,6 +137,12 @@ a.stat:focus-visible { outline: var(--border-width-thick) solid var(--border-foc
 .settings-row__desc { font-size: var(--size-xs); line-height: var(--leading-1); color: var(--text-tertiary); }
 .settings-avatar { display: flex; align-items: center; gap: var(--gap-lg); }
 .settings-avatar .lms-avatar { width: calc(var(--spacing-1) * 24); height: calc(var(--spacing-1) * 24); font-size: var(--size-2xl); line-height: var(--leading-6); } /* 96px, bigger beside Change photo (Sani 2026-12-18) */
+.settings-avatar__frame { position: relative; display: inline-flex; }
+.settings-avatar__camera { position: absolute; right: calc(var(--spacing-1) * -1); bottom: calc(var(--spacing-1) * -1); display: inline-flex; align-items: center; justify-content: center; width: var(--spacing-10); height: var(--spacing-10); padding: 0; border: var(--border-width-thick) solid var(--surface-primary-default); border-radius: var(--avatar-radius); background: var(--button-filled-brand-default-background); color: var(--text-inverse); cursor: pointer; transition: background-color var(--motion-duration-fast) var(--motion-easing); }
+.settings-avatar__camera:hover { background: var(--button-filled-brand-hover-background); }
+.settings-avatar__camera:active { background: var(--button-filled-brand-pressed-background); }
+.settings-avatar__camera:focus-visible { outline: var(--border-width-thick) solid var(--border-focus); outline-offset: var(--border-width-thick); }
+.settings-avatar__camera svg { width: var(--icon-size-md); height: var(--icon-size-md); }
 .form-actions { display: flex; justify-content: flex-end; gap: var(--gap-sm); }
 .notif-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .notif { display: flex; align-items: flex-start; gap: var(--gap-md); width: 100%; padding: var(--padding-md); border: 0; border-bottom: var(--border-width-default) solid var(--border-secondary); background: transparent; font: inherit; text-align: left; cursor: pointer; }

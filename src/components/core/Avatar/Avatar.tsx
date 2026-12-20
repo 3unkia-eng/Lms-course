@@ -28,6 +28,7 @@ const PHOTOS: Record<string, string> = {
   'Sanaz Kiani': 'sanaz', 'Sheida Bakhshi': 'sheida', 'Reza Karimi': 'reza',
   'Kimiya Kalhor': 'kimiya', 'Laleh Moradi': 'laleh', 'Mina Ahmadi': 'mina',
   'Ali Parsa': 'ali', 'Neda Maleki': 'neda', 'Omid Rahimi': 'omid',
+  'Sara Jafari': 'sara', 'Arash Nouri': 'arash', 'Parisa Hosseini': 'parisa', 'Kian Sadeghi': 'kian',
 };
 /** Photo path for the people that have one in the Figma design (relative to the page). */
 export function photoFor(name: string): string | undefined {

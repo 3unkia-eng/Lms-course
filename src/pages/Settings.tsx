@@ -1,7 +1,8 @@
 import { usePrototype, type ThemeMode } from '../data/prototype';
 import { useDemoControl, failOption } from '../data/demo';
 import { cx } from '../lib/cx';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Camera } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { AppShell } from '../components/composite';
 import { Avatar, photoFor, Button, Card, Input, RadioGroup, Tabs, Toggle } from '../components/core';
@@ -30,6 +31,9 @@ const NOTIFY = [
 
 export default function Settings() {
   const toast = useToast();
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [photo, setPhoto] = useState<string>();
+  useEffect(() => () => { if (photo) URL.revokeObjectURL(photo); }, [photo]);
   const { settings, set } = usePrototype();
   const [params, setParams] = useSearchParams();
   const tab = (TABS.includes(params.get('tab') as Tab) ? params.get('tab') : 'profile') as Tab;
@@ -66,8 +70,11 @@ export default function Settings() {
           <Card title="Profile" description="Students see this on your course pages.">
             <form className="stack" onSubmit={(e) => { e.preventDefault(); if (!nameError && !emailError) save('Profile'); }}>
               <div className="settings-avatar">
-                <Avatar name={name || 'S K'} src={photoFor('Sanaz Kiani')} size="lg" />
-                <Button appearance="outlined" intent="neutral" onClick={() => toast.show({ tone: 'info', message: 'Photo upload opens your files in the real product.' })}>Change photo</Button>
+                <span className="settings-avatar__frame">
+                  <Avatar name={name || 'S K'} src={photo ?? photoFor('Sanaz Kiani')} size="lg" />
+                  <button type="button" className="settings-avatar__camera" aria-label="Change profile photo" onClick={() => fileInput.current?.click()}><Camera aria-hidden /></button>
+                  <input ref={fileInput} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) setPhoto(URL.createObjectURL(f)); e.target.value = ''; }} />
+                </span>
               </div>
               <div className="field-row">
                 <Input label="Full name" value={name} onChange={setName} error={nameError} />
