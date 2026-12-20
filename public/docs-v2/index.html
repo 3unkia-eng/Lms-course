@@ -1266,8 +1266,8 @@ td.num, td.mono { white-space: nowrap; }
 .x-in.multi .x-field { align-items: flex-start; min-height: 112px; }
 .x-help { font: var(--weight-normal) var(--size-xs)/var(--leading-1) var(--font-family); color: var(--input-helper-text); }
 .x-in.is-error .x-help { color: var(--input-error-text); }
-.x-tg { width: 40px; height: 24px; padding: var(--padding-xs); border-radius: var(--toggle-radius); background: var(--toggle-track-off-background); border: 0; cursor: pointer; display: flex; }
-.x-tg span { width: 16px; height: 16px; border-radius: var(--toggle-radius); background: var(--toggle-thumb-background); transition: transform .15s; }
+.x-tg { width: 40px; height: 24px; padding: var(--padding-xs); border-radius: var(--toggle-radius); background: var(--toggle-track-off-background); border: 0; cursor: pointer; display: flex; align-items: center; box-sizing: border-box; flex-shrink: 0; }
+.x-tg span { flex: none; display: block; width: 16px; height: 16px; border-radius: var(--toggle-radius); background: var(--toggle-thumb-background); transition: transform .15s; }
 .x-tg[aria-checked="true"] { background: var(--toggle-track-on-background); }
 .x-tg[aria-checked="true"] span { transform: translateX(16px); }
 .x-cb { width: 20px; height: 20px; border-radius: var(--checkbox-radius); border: 1px solid var(--checkbox-unchecked-border); background: var(--checkbox-unchecked-background); display: inline-grid; place-items: center; color: var(--checkbox-icon); cursor: pointer; padding: 0; }
