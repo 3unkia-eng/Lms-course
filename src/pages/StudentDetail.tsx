@@ -33,8 +33,8 @@ export default function StudentDetail() {
             <ul className="share">
               {courses.map((c) => (
                 <li key={c.course}>
-                  <span className="share__top"><span className="share__name">{c.course}</span><span className="share__value"><StatusBadge status={c.status} /></span></span>
-                  <ProgressBar value={c.progress} label={`${c.course} progress`} />
+                  <span className="share__top"><span className="share__title"><span className="share__name">{c.course}</span><StatusBadge status={c.status} /></span><span className="share__value">{Math.round(c.progress)}%</span></span>
+                  <ProgressBar value={c.progress} label={`${c.course} progress`} showValue={false} />
                 </li>
               ))}
             </ul>
