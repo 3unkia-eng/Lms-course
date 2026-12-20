@@ -10,6 +10,7 @@ import { useToast } from './toast';
 import { useStore } from '../data/store';
 import { useNotifications } from '../data/notifications';
 import { sampleCourse } from '../data/seed';
+import { useTour } from '../features/tour/TourProvider';
 import './DemoPanel.css';
 
 /**
@@ -147,6 +148,7 @@ export function DemoPanel() {
   const navigate = useNavigate();
   const host = useHost();
   const toast = useToast();
+  const tour = useTour();
   /** Moderator tooling lives on the Dashboard only (Sani 2026-12-18); ?panel=off hides it there too */
   const hidden = !panelVisible() || pathname !== '/';
   useEffect(() => {
@@ -246,6 +248,10 @@ export function DemoPanel() {
             </Section>
             <Section title="Notifications">
               <button type="button" className="demo-panel__btn" onClick={receive}>Send a new notification (bell shakes)</button>
+            </Section>
+            <Section title="Guided tour">
+              <button type="button" className="demo-panel__btn" onClick={() => { actions.setOpen(false); tour.start(); }}>Start tour</button>
+              <button type="button" className="demo-panel__btn" onClick={() => { actions.setOpen(false); tour.showWelcome(); }}>Show welcome message</button>
             </Section>
             <Section title="Data">
               {course && <button type="button" className="demo-panel__btn" onClick={() => updateCourse(course.id, sampleCourse())}>Fill this course with sample data</button>}

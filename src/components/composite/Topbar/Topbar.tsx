@@ -1,13 +1,14 @@
 import { useOwnPhoto, useProfile } from '../../../data/profilePhoto';
 import { useEffect, useRef, useState } from 'react';
 import { Bell, Close as MenuClose, Search } from '../../icons';
-import { CircleHelp, LogOut, Menu as MenuIcon, Settings, User } from 'lucide-react';
+import { CircleHelp, LogOut, Sparkles, Menu as MenuIcon, Settings, User } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { GlobalSearch } from '../../../features/search/GlobalSearch';
 import { Avatar, Breadcrumb, IconButton, Menu, NotificationItem, type Crumb } from '../../core';
 import { useNotifications } from '../../../data/notifications';
 import { notificationVisual } from '../../../data/notificationVisual';
 import { useToast } from '../../../app/toast';
+import { useTour } from '../../../features/tour/TourProvider';
 import './Topbar.css';
 
 /**
@@ -31,6 +32,7 @@ export function Topbar({ showSearch = true, breadcrumb, onNavigate, onMenu }: To
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const toast = useToast();
+  const tour = useTour();
   const { items, unread, markRead, markAllRead } = useNotifications();
   // New notification arrives (unread goes up): the bell shakes once.
   const [ring, setRing] = useState(false);
@@ -102,6 +104,7 @@ export function Topbar({ showSearch = true, breadcrumb, onNavigate, onMenu }: To
         items={[
           { label: 'Profile & settings', icon: <User />, onSelect: () => navigate('/settings') },
           { label: 'Payout settings', icon: <Settings />, onSelect: () => navigate('/settings?tab=payouts') },
+          { label: 'Take the tour', icon: <Sparkles />, onSelect: () => tour.start() },
           { label: 'Help center', icon: <CircleHelp />, onSelect: () => toast.show({ tone: 'info', message: 'Help center opens in a new tab in the real product.' }) },
           { label: 'Sign out', icon: <LogOut />, danger: true, dividerBefore: true, onSelect: () => toast.show({ tone: 'info', message: 'Signed out (prototype). Reload to continue testing.' }) },
         ]}

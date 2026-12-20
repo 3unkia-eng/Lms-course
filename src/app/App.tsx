@@ -21,6 +21,7 @@ import Notifications from '../pages/Notifications';
 import PageNotFound from '../pages/NotFound';
 import { NotificationsProvider } from '../data/notifications';
 import { useStartCourse } from '../pages/Dashboard';
+import { TourProvider } from '../features/tour/TourProvider';
 
 function NewCourse() {
   const start = useStartCourse();
@@ -53,6 +54,7 @@ export default function App() {
         <HashRouter>
           <NotificationsProvider>
           <ToastProvider>
+            <TourProvider>
             <ScrollToTop />
             <Routes>
               <Route path="/" element={<Dashboard />} />
@@ -77,6 +79,7 @@ export default function App() {
               <Route path="*" element={<PageNotFound />} />
             </Routes>
             <DemoPanel />
+            </TourProvider>
           </ToastProvider>
           </NotificationsProvider>
         </HashRouter>
